@@ -39,10 +39,17 @@
   // exact alias -> small typo -> known answer inside a longer phrase -> unique short form
   // sequel numbers must agree for any match that isn't exact: "Persona 4" is not "Persona 3", "Mega Man X5" is not "X4"
   const digits = s => (s.match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join(',');
+  // name keys that also appear with a number attached as a different answer ("persona" -> "persona2" is Innocent Sin)
+  const numCache = new WeakMap();
+  function numbered(keys) { let s = numCache.get(keys); if (s) return s; s = new Set(); const bases = new Map();
+    for (const [key, ans] of keys) { const b = key.replace(/\d+$/, ''); if (b !== key && b) (bases.get(b) || bases.set(b, new Set()).get(b)).add(ans.key); }
+    for (const [key, ans] of keys) { const o = bases.get(key); if (o && [...o].some(x => x !== ans.key)) s.add(key + '|' + ans.key); }
+    numCache.set(keys, s); return s; }
   function matchKeys(keys, raw) { const k = norm(raw); if (!k) return { none: true };
     if (keys.has(k)) return { ans: keys.get(k) };
-    // (a listed series with no number, like "Tekken", still accepts "Tekken 5")
-    const dk = digits(k), sameNum = key => { const d = digits(key); return !d || !dk || d === dk; };
+    // (a listed series with no number, like "Tekken", still accepts "Tekken 5"; but when the bank lists numbered
+    // entries of that name as different answers, like "Persona 2" or "Persona Q2", an unlisted number is not that answer)
+    const dk = digits(k), sameNum = key => { const d = digits(key); return !d || !dk || d === dk ? !(dk && !d && numbered(keys).has(key + '|' + keys.get(key).key)) : false; };
     let best = 9, hits = new Set(); for (const [key, ans] of keys) { if (key.length < 5 || !sameNum(key)) continue; const tol = key.length <= 7 ? 1 : 2, d = osa(k, key, tol); if (d <= tol) { if (d < best) { best = d; hits = new Set([ans]); } else if (d === best) hits.add(ans); } }
     if (hits.size === 1) return { ans: [...hits][0], fuzzy: true }; if (hits.size > 1) return { ambiguous: true };
     const toks = (raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').split(/[^a-z0-9]+/).filter(Boolean), spans = new Set();
