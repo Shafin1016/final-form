@@ -37,6 +37,16 @@ jobs:
         run: |
           node tools/build-server-data.mjs
           if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      # Pushes made by this job don't start the "tests" workflow (GitHub never triggers workflows from them),
+      # so run the same checks here: if new prompts break anything, nothing is deployed or published and
+      # the run fails (GitHub emails the repo owner). The next night tries again.
+      - uses: oven-sh/setup-bun@v2
+        if: steps.diff.outputs.changed == 'yes'
+      - name: Test before publishing
+        if: steps.diff.outputs.changed == 'yes'
+        run: |
+          node tools/build-server-data.mjs --check
+          bun test tests/
       # the server must know the new prompts before the site does
       - uses: supabase/setup-cli@v1
         if: steps.diff.outputs.changed == 'yes'
