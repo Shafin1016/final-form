@@ -73,6 +73,7 @@ test('prompt gates: repeats, too few answers, unconfirmed answers, critic', asyn
 test('makePrompts fills the next days, skips days already stocked, and the file round-trips into the game bank', async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ffn-'));
   fs.copyFileSync(path.resolve(import.meta.dir, '../prompts-auto.js'), path.join(tmp, 'prompts-auto.js'));
+  writeAuto([], tmp);                     // start empty, whatever the nightly job has already published
   const auto: any[] = readAuto(tmp); expect(auto).toEqual([]);
   auto.push({ id: 'auto-11-3', day: 11, lvl: 3, q: 'Name an existing auto prompt', cat: 'Anime', src: 'Any series', open: true, a: '\nE A' });
   let n = 0;
