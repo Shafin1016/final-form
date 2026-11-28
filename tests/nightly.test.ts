@@ -48,6 +48,35 @@ test('review: approves only confident + wiki-confirmed, rejects confident no, le
   expect(calls.filter(c => c[1] === '/admin/decide').length).toBe(0);
 });
 
+test('review: items undecided for STALE_DAYS are settled without a human', async () => {
+  const day = 864e5, now = Date.parse('2026-12-10T00:00:00Z'), old = new Date(now - (SET.staleDays + 1) * day).toISOString(), fresh = new Date(now - day).toISOString();
+  const queue = {
+    answers: [
+      { prompt_id: 'op-strawhats', key: 'kaya', name: 'Kaya', status: 'ai', created_at: old },       // model errors, wiki has it -> approve
+      { prompt_id: 'op-strawhats', key: 'madeup', name: 'Madeup', status: 'ai', created_at: old },   // model errors, no wiki page -> stays (playable, capped)
+    ],
+    verdicts: [
+      { prompt_id: 'op-strawhats', norm: 'ymir', raw: 'ymir', verdict: 'invalid', review_status: 'open', first_at: old },     // model errors -> reject
+      { prompt_id: 'op-strawhats', norm: 'carrot', raw: 'Carrot', verdict: 'claim', review_status: 'open', first_at: old },   // model unsure -> reject
+      { prompt_id: 'op-strawhats', norm: 'stern', raw: 'Stern', verdict: 'invalid', review_status: 'open', first_at: fresh }, // too new: retried another night
+    ],
+  };
+  const calls: any[] = [];
+  const api = async (m: string, p: string, b?: any) => { calls.push([m, p, b]); return m === 'GET' ? queue : { ok: true }; };
+  const ask = async (_c: any, _i: string, d: any) => { if (d.answer === 'Carrot') return { v: 'unsure', c: .5 }; throw new Error('model http 503'); };
+  const wiki = async (_c: any, _p: any, name: string) => name === 'Kaya' ? { site: 'onepiece.fandom.com', title: name } : null;
+  const r = await review({ api, core, prompts, cfg, ask, wiki, log: quiet, now });
+  expect(r.approved.map((x: any) => x.text)).toEqual(['Kaya']);
+  expect(r.rejected.map((x: any) => x.text).sort()).toEqual(['Carrot', 'ymir']);
+  expect(r.left.map((x: any) => x.text)).toEqual(['Madeup']);
+  expect(r.errors).toBe(4);                          // Kaya, Madeup, ymir, Stern; Stern is just retried next night
+  const decides = calls.filter(c => c[1] === '/admin/decide').map(c => c[2]);
+  expect(decides).toContainEqual({ type: 'answer', p: 'op-strawhats', key: 'kaya', action: 'approve' });
+  expect(decides).toContainEqual({ type: 'verdict', p: 'op-strawhats', norm: 'ymir', action: 'reject' });
+  expect(decides).toContainEqual({ type: 'verdict', p: 'op-strawhats', norm: 'carrot', action: 'reject' });
+  expect(decides.length).toBe(3);
+});
+
 const fakeAnswers = (n: number, prefix = 'Hero') => Array.from({ length: n }, (_, i) => ({ name: `${prefix} ${i + 1}`, aliases: [`h${i + 1}`], tier: 'EDCBAS'[i % 6] }));
 const okCritic = async () => ({ ok: true, clear: .95, family_friendly: true, stable: true });
 
@@ -73,6 +102,7 @@ test('prompt gates: repeats, too few answers, unconfirmed answers, critic', asyn
 test('makePrompts fills the next days, skips days already stocked, and the file round-trips into the game bank', async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ffn-'));
   fs.copyFileSync(path.resolve(import.meta.dir, '../prompts-auto.js'), path.join(tmp, 'prompts-auto.js'));
+  writeAuto([], tmp);                     // start empty, whatever the nightly job has already published
   const auto: any[] = readAuto(tmp); expect(auto).toEqual([]);
   auto.push({ id: 'auto-11-3', day: 11, lvl: 3, q: 'Name an existing auto prompt', cat: 'Anime', src: 'Any series', open: true, a: '\nE A' });
   let n = 0;

@@ -8,6 +8,8 @@ psql -q -c "drop database if exists $DB" -c "create database $DB" >/dev/null
 trap 'psql -q -c "drop database if exists $DB" >/dev/null' EXIT
 q() { psql -X -q -t -A -v ON_ERROR_STOP=1 -d "$DB" -c "$1"; }
 for r in anon authenticated service_role; do psql -q -c "do \$\$ begin create role $r nologin; exception when duplicate_object then null; end \$\$" >/dev/null; done
+# Supabase's service_role bypasses row-level security (every table has RLS on and no policies); match that here
+psql -q -c "alter role service_role bypassrls" >/dev/null
 fail=0; ok() { if [ "$2" == "$3" ]; then echo "  ok   $1"; else echo "  FAIL $1: expected [$3] got [$2]"; fail=1; fi; }
 asrole() { psql -X -q -t -A -d "$DB" -c "set role $1; $2" 2>&1 || true; }
 

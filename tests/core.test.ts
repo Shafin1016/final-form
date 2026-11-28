@@ -7,7 +7,8 @@ import vm from 'node:vm';
 
 const ROOT = path.resolve(import.meta.dir, '..');
 const ctx: any = { window: {} }; vm.createContext(ctx);
-for (const f of ['ff-core.js', 'prompts.js', 'prompts2.js', 'prompts3.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
+// prompts-auto.js holds the nightly job's AI-written prompts; the server bank includes them too
+for (const f of ['ff-core.js', 'prompts.js', 'prompts2.js', 'prompts3.js', 'prompts-auto.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
 const C = ctx.window.FFCore, PROMPTS = ctx.window.FF_PROMPTS.map((p: any) => ({ ...p, ...C.parseAnswers(p.a) }));
 
 test('5,000+ panel answers match exactly as before', () => {
