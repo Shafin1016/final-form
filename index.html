@@ -462,7 +462,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611262020';
+const CUT_V = '202611281650';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -637,8 +637,9 @@ async function resolve(ans, why, raw) {
     // K.O. banner, and the next rival only appears by leaping in
     G.emptyStage = tier === 'S'; if (tier !== 'S') await playCut('k', null, dead.id);
     G.emptyStage = true; G.rvN++; showBackdrop();
-    await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
-    G.emptyStage = false; if (!FAST) { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
+    // Silver Instinct's own scene already ends with the next rival leaping in, so it skips the banner and the entrance
+    if (cut !== 's') await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
+    G.emptyStage = false; if (!FAST && cut !== 's') { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
   if (G.hp <= 0) { await banner('DEFEATED', 'Your HP hit zero'); }
   G.round++;
   if (G.round >= CFG.rounds || G.hp <= 0) { $('nextBtn').textContent = 'See results ▸'; } else $('nextBtn').textContent = 'Next prompt ▸';
