@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phantom Rush · Preview</title>
+<title>Instant Replay · Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -28,8 +28,8 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>PHANTOM RUSH</h1><div class="sub">C rank · ability preview</div>
-<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html" class="on">C · Phantom Rush</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<h1>INSTANT REPLAY</h1><div class="sub">C rank · ability preview</div>
+<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html" class="on">C · Instant Replay</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -693,7 +693,7 @@ function hush() { if (!AC) return; LIVE.forEach(n => { try { n.stop(); } catch (
 
 const sfx = fn => { if (!AC || !soundOn) return; try { fn(); } catch (e) { console.warn(e); } };
 
-/* ================= TIMELINE: PHANTOM RUSH ================= */
+/* ================= TIMELINE: INSTANT REPLAY ================= */
 const HW0 = 150, HM = 430, RW0 = 810, RM = 650, RS = 2.05, HS = 1.3, SS = 1.9, HX = HM, RX = RM;
 const T = { walk: .45, meet: 2.55, stand: 2.9, standUp: 3.3, rstand: 3.2, rstandUp: 3.6, barrage: 3.7, wind: 5.0, final: 5.2, land: 5.85, cost: 6.15, rise: 6.85, glyph: 7.25, end: 9.2 };
 const HIT_H = [4.02, 4.38, 4.72], HIT_R = [4.2, 4.56, 4.86];
@@ -812,18 +812,24 @@ function step(dt) {
 }
 const SPAL = { skin: '#7d5cff', skinS: '#4b2fbe', skinL: '#a993ff', back: '#5f43d8', backS: '#39239b', backL: '#8a73f0', boot: '#7d5cff', bootS: '#4b2fbe', bootB: '#5f43d8', bootBS: '#39239b', band: '#241460', line: 'rgba(30,12,90,.75)' };
 const GPAL = { skin: '#e2b33c', skinS: '#a7781a', skinL: '#f6d670', back: '#c39a2e', backS: '#8a6511', backL: '#e2c05c', boot: '#e2b33c', bootS: '#a7781a', bootB: '#c39a2e', bootBS: '#8a6511', band: '#5a3d06', line: 'rgba(90,60,5,.75)' };
-function drawStand(g, J, a, pal = SPAL, glow = '#b29bff', wisp = '#5f43d8') { if (a <= 0) return; g.save();
-  const P = [], base = J.hip; for (let j = 0; j <= 10; j++) { const u = j / 10; P.push([base[0] - J.f * 26 * u * u - Math.sin(now * 3 + u * 4) * 8 * u, base[1] + 8 + 120 * u]); }
-  const Tw = tube(P, [[0, 34], [.4, 26], [1, 2]], J.s / 1.3);
-  g.globalAlpha = .22 * a; tubePath(g, tube(P, [[0, 46], [.4, 36], [1, 4]], J.s / 1.3)); g.fillStyle = glow; g.fill(); drawRivalOld(g, J, { flat: glow, ex: 9, noLegs: true });
-  g.globalAlpha = .6 * a; tubePath(g, Tw); g.fillStyle = wisp; g.fill(); g.globalAlpha = .82 * a; drawRivalOld(g, J, { pal, ink: 2.2, noLegs: true }); g.globalAlpha = a;
-  const ex2 = J.head[0] + 3.4 * J.s * J.f, ey = J.head[1] - 1.4 * J.s; g.strokeStyle = '#f3eeff'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ex2 - 2.4 * J.s * J.f, ey + .6 * J.s); g.lineTo(ex2 + 4 * J.s * J.f, ey - .3 * J.s); g.stroke(); g.restore(); }
+// Instant Replay: the broadcast replays each fighter behind them. A glitchy copy of the fighter's own silhouette,
+// split into offset colour channels with scanlines and a REPLAY tag (cobalt/pink for the hero, yellow/black for
+// the rival), throws the barrage. Same pose data and timing as before; no guardian spirit, no wisp tail.
+function drawStand(g, J, a, pal = SPAL) { if (a <= 0) return; const hero = pal === SPAL, A = hero ? '#1f3cff' : '#ffd400', B = hero ? '#ff4f7a' : '#0b0b0d', body = hero ? '#f3f1ea' : '#0b0b0d';
+  const sil = (dx, dy, col) => { g.save(); g.translate(dx, dy); drawRivalOld(g, J, { flat: col, noLegs: true }); g.restore(); };
+  const glitch = Math.floor(now * 12) % 5 === 0 ? 10 : 0;
+  g.save(); g.globalAlpha = .55 * a; sil(-7 - glitch, 0, A); sil(7, 2, B); g.globalAlpha = .88 * a; sil(0, 0, body);
+  const top = J.head[1] - 34, bot = J.hip[1] + 16, cx = (J.head[0] + J.hip[0]) / 2;
+  g.globalAlpha = .3 * a; g.fillStyle = hero ? '#1f3cff' : '#0b0b0d'; for (let y = top; y < bot; y += 5) g.fillRect(cx - 78, y, 156, 1.5);
+  g.globalAlpha = a; const tx = J.head[0] - 40, ty = J.head[1] - 62; g.fillStyle = B; g.fillRect(tx, ty, 80, 19); g.fillStyle = hero ? '#0b0b0d' : '#ffd400';
+  g.font = '700 12px "Chivo Mono", ui-monospace, monospace'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('▶▶ REPLAY', tx + 6, ty + 10);
+  g.restore(); }
 // a blur of phantom fists from the spirit's shoulder into the target
-function ghostFists(g, from, tgt, n, a, dir = 1, cols = ['#5f43d8', '#8a73f0', '#7d5cff', 'rgba(30,12,90,.7)', '#c9b8ff'], spread = [36, 80], salt = 131) { const sv = seed; seed = (Math.floor(now * 60) * salt) % 2147483646 + 1; g.save(); g.lineCap = 'round';
+function ghostFists(g, from, tgt, n, a, dir = 1, cols = ['#1f3cff', '#ff4f7a', '#f3f1ea', 'rgba(11,11,13,.85)', '#ffffff'], spread = [36, 80], salt = 131) { const sv = seed; seed = (Math.floor(now * 60) * salt) % 2147483646 + 1; g.save(); g.lineCap = 'round';
   for (let i = 0; i < n; i++) { const tp = [tgt[0] + rand(-spread[0], spread[0]), tgt[1] + rand(-spread[1], spread[1])], sh = [from[0] + rand(-10, 10), from[1] + rand(-14, 14)], ext = rand(.55, 1), fp = [lerp(sh[0], tp[0], ext), lerp(sh[1], tp[1], ext)], al = rand(.3, .7) * a;
     g.globalAlpha = al * .5; g.strokeStyle = cols[4]; g.lineWidth = 2; g.beginPath(); g.moveTo(lerp(sh[0], fp[0], .2), lerp(sh[1], fp[1], .2) - 6); g.lineTo(fp[0] - 14 * dir, fp[1] - 6); g.stroke();
     g.globalAlpha = al; g.strokeStyle = cols[0]; g.lineWidth = 20; g.beginPath(); g.moveTo(lerp(sh[0], fp[0], .35), lerp(sh[1], fp[1], .35)); g.lineTo(fp[0], fp[1]); g.stroke(); g.strokeStyle = cols[1]; g.lineWidth = 11; g.stroke();
-    g.save(); g.translate(fp[0], fp[1]); g.scale(dir, 1); g.fillStyle = cols[2]; g.beginPath(); g.roundRect(-6, -13, 22, 26, 6); g.fill(); g.strokeStyle = cols[3]; g.lineWidth = 1.6; g.stroke(); g.restore(); }
+    g.save(); g.translate(fp[0], fp[1]); g.scale(dir, 1); g.fillStyle = cols[2]; g.beginPath(); g.rect(-6, -13, 22, 26); g.fill(); g.strokeStyle = cols[3]; g.lineWidth = 1.6; g.stroke(); g.restore(); }
   g.restore(); seed = sv; }
 let menaces = [];
 
@@ -851,23 +857,23 @@ function render(sdt) {
   if (t > T.barrage) { ctx.save(); ctx.strokeStyle = 'rgba(25,26,29,.5)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (const dy of [3, 8]) { ctx.beginPath(); ctx.moveTo(RM + 10, G + dy); ctx.lineTo(Math.max(RM + 10, rJ.ftB[0]), G + dy); ctx.stroke(); } ctx.restore(); }
   if (t > T.land && t < T.land + .5 && rnd() < .9) spawn(2, () => ({ x: rJ.ftB[0] + rand(-10, 10), y: G - 3, vx: rand(-120, 20), vy: rand(-90, -20), g: 120, drag: 2, life: rand(.4, .9), s: rand(2, 4.5), c: 'rgba(170,173,178,.6)' }));
   // menacing glyphs (behind the fighters)
-  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; for (const m of menaces) { const k = (t - m.t0) / m.life, a = Math.min(1, k * 5) * (1 - clamp((k - .7) / .3)); ctx.save(); ctx.translate(m.x, m.y - k * 40); ctx.rotate(m.rot + Math.sin((t - m.t0) * 6) * .05); ctx.scale(1 + .08 * Math.sin((t - m.t0) * 14), 1); ctx.globalAlpha = a * .95; ctx.font = `900 ${m.sz}px "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", sans-serif`; ctx.lineWidth = 6; ctx.strokeStyle = '#1a0f33'; ctx.strokeText('ゴ', 0, 0); ctx.fillStyle = '#8b5cf6'; ctx.fillText('ゴ', 0, 0); ctx.restore(); } ctx.restore();
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; for (const m of menaces) { const k = (t - m.t0) / m.life, a = Math.min(1, k * 5) * (1 - clamp((k - .7) / .3)); ctx.save(); ctx.translate(m.x, m.y - k * 40); ctx.rotate(m.rot + Math.sin((t - m.t0) * 6) * .05); ctx.scale(1 + .08 * Math.sin((t - m.t0) * 14), 1); ctx.globalAlpha = a * .95; ctx.font = `900 ${m.sz}px "Big Shoulders Display", Impact, sans-serif`; ctx.lineWidth = 6; ctx.strokeStyle = '#0b0b0d'; ctx.strokeText('▶▶', 0, 0); ctx.fillStyle = '#ffd400'; ctx.fillText('▶▶', 0, 0); ctx.restore(); } ctx.restore();
   // rival
   const flashR = st.fin && t < T.final + .1; drawRival(ctx, rJ, { lit: flashR });
   
   if (t > T.land && t < T.rise + 1 && rnd() < .5) spawn(1, () => ({ x: rJ.hip[0] + rand(-30, 30), y: lerp(rJ.hip[1], rJ.head[1], rnd()), vx: rand(-10, 10), vy: rand(-50, -20), life: rand(.7, 1.3), s: rand(3, 5), c: 'rgba(80,82,88,.35)' }));
   // spirit (behind the hero) + hero
-  if (gJ) drawStand(ctx, gJ, rss.a, GPAL, '#ffd76b', '#b8860b');
+  if (gJ) drawStand(ctx, gJ, rss.a, GPAL);
   if (sJ) drawStand(ctx, sJ, ss.a);
   drawScarfTails(ctx, SCARF, SCARF_D); drawHero(ctx, hJ, { eye: t > T.meet - .3 && !st.cost ? '#ffffff' : null }); drawScarfWrap(ctx, hJ, SCARF, SCARF_D);
   if (st.gbreak === 1 && gJ) { st.gbreak = 2; const c = gJ.sh; spawn(60, () => { const a = rand(-1.2, 1.2), v = rand(200, 700); return { x: c[0] + rand(-30, 30), y: c[1] + rand(-60, 60), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, drag: 2.5, g: 200, life: rand(.4, .9), s: rand(1.4, 3), c: pick(['#ffe08a', '#e2b33c', '#ffffff']) }; }); ripples.push({ x: c[0] - 30, y: c[1], r: 90, life: .35, max: .35, ry: 1.3, w: 3, col: '#ffe08a' }); }
   // the clash: both barrages meet in mid-air
   if (sJ && gJ && t >= T.barrage + .05 && t < T.wind) { const mid = [(sJ.sh[0] + gJ.sh[0]) / 2, (sJ.sh[1] + gJ.sh[1]) / 2 + 10];
     ghostFists(ctx, sJ.sh, [mid[0] + 4, mid[1]], 9, ss.a, 1, undefined, [16, 60], 131);
-    ghostFists(ctx, gJ.sh, [mid[0] - 4, mid[1]], 9, rss.a, -1, ['#a7781a', '#e2c05c', '#e2b33c', 'rgba(90,60,5,.7)', '#ffe9a8'], [16, 60], 977);
+    ghostFists(ctx, gJ.sh, [mid[0] - 4, mid[1]], 9, rss.a, -1, ['#0b0b0d', '#ffd400', '#ffd400', 'rgba(11,11,13,.85)', '#ffffff'], [16, 60], 977);
     for (let i = 0; i < 4; i++) if (rnd() < .8) spawn(1, () => ({ x: mid[0] + rand(-14, 14), y: mid[1] + rand(-60, 60), vx: rand(-260, 260), vy: rand(-260, 120), drag: 4, life: rand(.12, .3), s: rand(1, 2.2), c: pick(['#ffffff', '#c8b6ff', '#ffe08a']), streak: true, len: 9 }));
     if (rnd() < .25) ripples.push({ x: mid[0] + rand(-10, 10), y: mid[1] + rand(-50, 50), r: rand(20, 36), life: .14, max: .14, ry: 1.4, w: 2, col: '#ffffff' });
-    for (const h of HIT_H) if (t > h - .05 && t < h + .03) { ghostFists(ctx, gJ.sh, [hJ.head[0] + 4, hJ.head[1] + 4], 1, rss.a, -1, ['#a7781a', '#e2c05c', '#e2b33c', 'rgba(90,60,5,.7)', '#ffe9a8'], [2, 2], 3); }
+    for (const h of HIT_H) if (t > h - .05 && t < h + .03) { ghostFists(ctx, gJ.sh, [hJ.head[0] + 4, hJ.head[1] + 4], 1, rss.a, -1, ['#0b0b0d', '#ffd400', '#ffd400', 'rgba(11,11,13,.85)', '#ffffff'], [2, 2], 3); }
     for (const h of HIT_R) if (t > h - .05 && t < h + .03) { ghostFists(ctx, sJ.sh, [rJ.head[0] - 6, lerp(rJ.head[1], rJ.neck[1], .5)], 1, ss.a, 1, undefined, [2, 2], 5); } }
   for (const h of HIT_H) if (t >= h && !st['hh' + h]) { st['hh' + h] = 1; shake = 7; spawn(12, () => ({ x: hJ.head[0] + 10, y: hJ.head[1], vx: rand(-260, 40), vy: rand(-180, 120), drag: 4, life: rand(.15, .3), s: rand(1, 2), c: pick(['#ffffff', '#ffe08a']), streak: true, len: 8 })); }
   for (const h of HIT_R) if (t >= h && !st['hr' + h]) { st['hr' + h] = 1; shake = 5; spawn(12, () => ({ x: rJ.head[0] - 10, y: rJ.head[1] + 10, vx: rand(-40, 260), vy: rand(-180, 120), drag: 4, life: rand(.15, .3), s: rand(1, 2), c: pick(['#ffffff', '#c8b6ff']), streak: true, len: 8 })); }
@@ -879,14 +885,14 @@ function render(sdt) {
   if (flash > .01) { ctx.save(); ctx.globalAlpha = Math.min(1, flash); ctx.fillStyle = flashC; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.drawImage(vig, 0, 0, W, H);
   const lb = t > 0 && t < T.glyph + .4 ? clamp(prog(t, 0, .5)) * (t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 46 * lb); ctx.fillRect(0, H - 46 * lb, W, 46 * lb); }
-  if (t > T.glyph) endCard(t - T.glyph, 'C', 'RARE', 'PHANTOM RUSH', '3 5   D E A L T   ·   0   T A K E N', '#6aa8ff');
+  if (t > T.glyph) endCard(t - T.glyph, 'C', 'RARE', 'INSTANT REPLAY', '3 5   D E A L T   ·   0   T A K E N', '#6aa8ff');
   overlays();
 }
 function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a0 = T.meet - .2, a1 = T.barrage + 1.0;
-  if (t > a0 && t < a1) { const a = clamp((t - a0) / .2) * (1 - prog(t, a1 - .2, a1)); lowerThird(a, 'PHANTOM RUSH', 'C RANK  ·  RARE', '#6aa8ff', '#f2f1ec', '#6aa8ff', 46); }
+  if (t > a0 && t < a1) { const a = clamp((t - a0) / .2) * (1 - prog(t, a1 - .2, a1)); lowerThird(a, 'INSTANT REPLAY', 'C RANK  ·  RARE', '#6aa8ff', '#f2f1ec', '#6aa8ff', 46); }
 }
 let last = 0;
 requestAnimationFrame(frame);
