@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spiral Orb · Preview</title>
+<title>Freeze Frame · Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,9 +28,9 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>SPIRAL ORB</h1><div class="sub">D rank · ability preview (alternate)</div>
-<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d" class="on">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
-<div class="nav" style="margin-top:-8px"><a href="d.html">Other D cutscene: Black Crescent</a></div>
+<h1>FREEZE FRAME</h1><div class="sub">D rank · ability preview (alternate)</div>
+<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d" class="on">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<div class="nav" style="margin-top:-8px"><a href="d.html">Other D cutscene: Wipe Cut</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -683,7 +683,7 @@ function hush() { if (!AC) return; LIVE.forEach(n => { try { n.stop(); } catch (
 
 const sfx = fn => { if (!AC || !soundOn) return; try { fn(); } catch (e) { console.warn(e); } };
 
-/* ================= TIMELINE: SPIRAL ORB ================= */
+/* ================= TIMELINE: FREEZE FRAME ================= */
 const HX = 250, RX = 640, RS = 2.05, HS = 1.3, REACH = 128;
 const T = { raise: .4, orb: .55, orbFull: 1.45, dash: 1.6, slam: 1.76, pop: 2.12, recover: 3.1, glyph: 3.9, end: 5.8 };
 function speedAt(t) { if (t > T.slam - .003 && t < T.slam + .04) return .1; if (t >= T.slam + .04 && t < T.pop) return .45; if (t >= T.pop - .003 && t < T.pop + .04) return .12; if (t >= T.pop + .04 && t < T.pop + .3) return .55; return 1; }
@@ -725,9 +725,8 @@ const EVENTS = [
   [T.orb, () => { const J = solve(OP.palm, HX, HS, 1, 0); cut(1.9, J.hF[0] + 8, J.hF[1] - 18); camTo(2.05, J.hF[0] + 8, J.hF[1] - 18, .6); }],
   [T.dash, () => { cut(1.12, HX + 170, G - 150); camTo(1.12, RX - 60, G - 150, 7); for (let i = 0; i < 10; i++) streaks.push({ x: rand(HX - 30, RX - 130), y: G - rand(30, 200), len: rand(80, 200), dir: -1, life: .28, max: .28 }); }],
   [T.slam, st => { st.slam = 1; impact = .05; shake = 10; cut(1.4, RX - 60, G - 140); camTo(1.5, RX - 55, G - 140, .7); }],
-  [T.pop, st => { st.pop = 1; flash = .4; flashC = '#cfe6ff'; shake = 12; cut(1.15, RX + 20, G - 150); camTo(1.02, W / 2 + 40, H / 2 - 10, 1.3); dmg.push({ who: 'rival', text: '−25', col: '#ffffff', t0: T.pop + .06 });
-      const c = [RX - 30, G - 130]; spawn(60, () => { const a = rand(0, 6.28), v = rand(160, 620); return { x: c[0], y: c[1], vx: Math.cos(a) * v + Math.sin(a) * 200, vy: Math.sin(a) * v - Math.cos(a) * 200, drag: 3, life: rand(.3, .8), s: rand(1.2, 2.6), c: pick(['#ffffff', '#9fd0ff', '#3d8bff']), streak: true, len: 10 }; });
-      ripples.push({ x: c[0], y: c[1], r: 150, life: .5, max: .5, ry: 1, w: 3, col: '#9fd0ff' }); }],
+  [T.pop, st => { st.pop = 1; flash = .4; flashC = '#ffffff'; shake = 12; cut(1.15, RX + 20, G - 150); camTo(1.02, W / 2 + 40, H / 2 - 10, 1.3); dmg.push({ who: 'rival', text: '−25', col: '#ffffff', t0: T.pop + .06 });
+      const c = [RX - 30, G - 130]; spawn(60, () => { const a = rand(0, 6.28), v = rand(160, 620); return { x: c[0], y: c[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6, drag: 3, life: rand(.3, .8), s: rand(1.4, 2.8), c: pick(['#ffffff', '#ffd400', '#0b0b0d']), streak: true, len: 10 }; }); }],
   [T.recover - .3, () => camTo(1.02, 560, H / 2 - 6, 1.2)],
 ];
 const SND = [
@@ -779,13 +778,17 @@ function armFx(k, hurt) { return T => { const g = ctx; g.save(); tubePath(g, T);
   if (hurt > 0) { const sv = seed; seed = 77; g.fillStyle = `rgba(110,28,60,${.75 * hurt})`; g.beginPath(); T.P.forEach((p, i) => { const w = T.W[i] * .95; i ? g.lineTo(p[0] + T.N[i][0] * w, p[1] + T.N[i][1] * w) : g.moveTo(p[0] + T.N[i][0] * w, p[1] + T.N[i][1] * w); }); for (let i = T.P.length - 1; i >= 0; i--) { const p = T.P[i], w = T.W[i] * .95; g.lineTo(p[0] - T.N[i][0] * w, p[1] - T.N[i][1] * w); } g.fill();
     g.strokeStyle = `rgba(255,96,80,${hurt})`; g.lineWidth = 1.5; for (let c = 0; c < 3; c++) { const i0 = 2 + c * 4; let i = i0; g.beginPath(); g.moveTo(T.P[i][0], T.P[i][1]); for (let j = 1; j < 5 && i + j < T.P.length; j++) { const q = T.P[i + j], w = T.W[i + j] * rand(-.8, .8); g.lineTo(q[0] + T.N[i + j][0] * w, q[1] + T.N[i + j][1] * w); } g.stroke(); } seed = sv; }
   g.restore(); }; }
-// spinning blue sphere
-function drawOrb(x, y, r, k) { if (r <= .5) return; const g = ctx; g.save(); g.lineCap = 'round';
-  g.fillStyle = 'rgba(70,150,255,.18)'; g.beginPath(); g.arc(x, y, r * 1.45, 0, 7); g.fill();
-  g.fillStyle = '#2f7bff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#8fc6ff'; g.beginPath(); g.arc(x, y, r * .72, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, r * .38, 0, 7); g.fill();
-  for (let j = 0; j < 9; j++) { const rr = r * (.55 + .08 * j), rot = now * (13 + j * 1.7) * (j % 2 ? -1 : 1) + j * 1.1, tilt = .35 + .07 * j; g.save(); g.translate(x, y); g.rotate(j * .7 + now * 2); g.scale(1, tilt + .4); g.strokeStyle = j % 3 === 0 ? '#ffffff' : 'rgba(200,232,255,.85)'; g.lineWidth = (1.2 + (j % 3) * .6) / (tilt + .4); g.beginPath(); g.arc(0, 0, rr, rot, rot + 1.6 + (j % 3) * .5); g.stroke(); g.restore(); }
-  g.save(); g.translate(x, y); g.scale(1, .3); g.strokeStyle = 'rgba(220,240,255,.75)'; g.lineWidth = 2.5; for (let j = 0; j < 4; j++) { const a = -now * 16 + j * Math.PI / 2; g.beginPath(); g.arc(0, 0, r * 1.7, a, a + .9); g.stroke(); } g.restore();
-  g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.restore(); }
+// the viewfinder
+// Freeze Frame: the hero frames the rival in a camera viewfinder held between the palms (yellow crop marks,
+// a white crosshair, a blinking REC dot), then drives it into him. Same size and path as the old orb.
+function drawOrb(x, y, r, k) { if (r <= .5) return; const g = ctx; g.save();
+  const s = r * 1.5, L = s * .45;
+  g.fillStyle = 'rgba(255,212,0,.14)'; g.fillRect(x - s, y - s * .72, s * 2, s * 1.44);
+  g.strokeStyle = '#ffd400'; g.lineWidth = Math.max(2.5, r * .14); g.lineCap = 'square';
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const cx = x + sx * s, cy = y + sy * s * .72; g.beginPath(); g.moveTo(cx - sx * L, cy); g.lineTo(cx, cy); g.lineTo(cx, cy - sy * L * .72); g.stroke(); }
+  g.strokeStyle = '#ffffff'; g.lineWidth = Math.max(1.5, r * .06); g.beginPath(); g.moveTo(x - s * .22, y); g.lineTo(x + s * .22, y); g.moveTo(x, y - s * .22); g.lineTo(x, y + s * .22); g.stroke();
+  if (Math.floor(now * 4) % 2 === 0) { g.fillStyle = '#ff4f7a'; g.beginPath(); g.arc(x + s - L * .5, y - s * .72 + L * .45, Math.max(2.5, r * .1), 0, 7); g.fill(); }
+  g.restore(); }
 function render(sdt) {
   const hs = heroAt(t), rs = rivalAt(t);
   const hJ = solve(hs.p, hs.x, HS, 1, 0), rJ = solve(rs.p, rs.x, RS, -1);
@@ -802,22 +805,22 @@ function render(sdt) {
   const z = cam.z, hw = W / (2 * z), hh = H / (2 * z), cx = clamp(cam.x, hw - 70, W + 70 - hw), cy = clamp(cam.y, hh - 70, H + 70 - hh);
   const ox = (rnd() * 2 - 1) * shake, oy = (rnd() * 2 - 1) * shake;
   ctx.setTransform(DPR * z, 0, 0, DPR * z, (W / 2 - cx * z + ox) * DPR, (H / 2 - cy * z + oy) * DPR);
-  if (impact > 0) { ctx.fillStyle = '#f2f0ea'; ctx.fillRect(-80, -80, W + 160, H + 160); drawRival(ctx, rJ, { flat: '#0b0b0d' }); drawHero(ctx, hJ, { flat: '#0b0b0d' }); ctx.fillStyle = '#0b0b0d'; ctx.beginPath(); ctx.arc(orbP[0], orbP[1], Math.max(orbR, 24), 0, 7); ctx.fill();
-    ctx.strokeStyle = '#0b0b0d'; ctx.lineWidth = 2.2; const sv0 = seed; ctx.beginPath(); seed = 99; for (let i = 0; i < 70; i++) { const a = rand(0, 6.28), r0 = rand(50, 100), r1 = r0 + rand(180, 760), sw = .3; ctx.moveTo(orbP[0] + Math.cos(a) * r0, orbP[1] + Math.sin(a) * r0); ctx.quadraticCurveTo(orbP[0] + Math.cos(a + sw) * (r0 + r1) / 2, orbP[1] + Math.sin(a + sw) * (r0 + r1) / 2, orbP[0] + Math.cos(a + sw * 2) * r1, orbP[1] + Math.sin(a + sw * 2) * r1); } ctx.stroke(); seed = sv0; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); return; }
+  if (impact > 0) { ctx.fillStyle = '#f2f0ea'; ctx.fillRect(-80, -80, W + 160, H + 160); drawRival(ctx, rJ, { flat: '#0b0b0d' }); drawHero(ctx, hJ, { flat: '#0b0b0d' }); ctx.fillStyle = '#0b0b0d'; { const fr = Math.max(orbR, 24) * 1.5; ctx.fillRect(orbP[0] - fr, orbP[1] - fr * .72, fr * 2, fr * 1.44); }
+    ctx.strokeStyle = '#0b0b0d'; ctx.lineWidth = 2.2; const sv0 = seed; ctx.beginPath(); seed = 99; for (let i = 0; i < 70; i++) { const a = rand(0, 6.28), r0 = rand(50, 100), r1 = r0 + rand(180, 760), sw = 0; ctx.moveTo(orbP[0] + Math.cos(a) * r0, orbP[1] + Math.sin(a) * r0); ctx.quadraticCurveTo(orbP[0] + Math.cos(a + sw) * (r0 + r1) / 2, orbP[1] + Math.sin(a + sw) * (r0 + r1) / 2, orbP[0] + Math.cos(a + sw * 2) * r1, orbP[1] + Math.sin(a + sw * 2) * r1); } ctx.stroke(); seed = sv0; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); return; }
   ctx.drawImage(bg, -80, -80, W + 160, H + 160);
   ctx.save(); ctx.beginPath(); ctx.rect(-80, G, W + 160, 220); ctx.clip(); ctx.translate(0, G * 2); ctx.scale(1, -1); ctx.globalAlpha = .22; drawRival(ctx, rJ, { ink: 0 }); drawHero(ctx, hJ, { ink: 0 }); ctx.restore();
   for (const [x, w, a] of [[hJ.hip[0], 34, .5], [rJ.hip[0], 64, RIVAL_KIND === 'none' ? 0 : .55]]) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, G + 2, w, w * .1, 0, 0, 7); ctx.fill(); ctx.restore(); }
   if (st.pop) { ctx.save(); ctx.strokeStyle = 'rgba(25,26,29,.5)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (const dy of [3, 8]) { ctx.beginPath(); ctx.moveTo(RX + 20, G + dy); ctx.lineTo(Math.max(RX + 20, rJ.ftB[0]), G + dy); ctx.stroke(); } ctx.restore(); if (t < T.pop + .7 && rnd() < .9) spawn(2, () => ({ x: rJ.ftB[0] + rand(-10, 10), y: G - 3, vx: rand(-120, 20), vy: rand(-90, -20), g: 120, drag: 2, life: rand(.4, .9), s: rand(2, 4.5), c: 'rgba(170,173,178,.6)' })); }
   ctx.save(); ctx.lineCap = 'round'; for (const s2 of streaks) { const k = 1 - s2.life / s2.max; ctx.strokeStyle = `rgba(235,240,245,${.6 * (1 - k)})`; ctx.lineWidth = 1.3; const x0 = s2.x + s2.dir * k * 50; ctx.beginPath(); ctx.moveTo(x0, s2.y); ctx.lineTo(x0 + s2.dir * s2.len, s2.y); ctx.stroke(); } ctx.restore();
-  for (const g of ghosts) { const k = g.life / g.max; ctx.save(); ctx.globalAlpha = .4 * k; drawHero(ctx, g.J, { flat: '#7fb6ff' }); ctx.restore(); }
+  for (const g of ghosts) { const k = g.life / g.max; ctx.save(); ctx.globalAlpha = .4 * k; drawHero(ctx, g.J, { flat: '#ffd400' }); ctx.restore(); }
   const flashR = st.pop && t < T.pop + .08; drawRival(ctx, rJ, { lit: flashR });
   
-  // spiral scorch on the chest
-  if (st.pop && !flashR) { const c = [lerp(rJ.hip[0], rJ.neck[0], .55), lerp(rJ.hip[1], rJ.neck[1], .55)], heat = 1 - prog(t, T.pop + .3, T.pop + 1.8); ctx.save(); ctx.globalAlpha = .9 * (1 - prog(t, T.recover + .6, T.end)); ctx.lineCap = 'round'; for (const [col, w] of [['#2a0a08', 3], [heat > 0 ? `rgba(160,210,255,${heat})` : 'rgba(0,0,0,0)', 1.4]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 3.2, r = 2 + i * .45; i ? ctx.lineTo(c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r) : ctx.moveTo(c[0], c[1]); } ctx.stroke(); } ctx.restore();
+  // the frame burned into the chest: crop-mark corners
+  if (st.pop && !flashR) { const c = [lerp(rJ.hip[0], rJ.neck[0], .55), lerp(rJ.hip[1], rJ.neck[1], .55)], heat = 1 - prog(t, T.pop + .3, T.pop + 1.8); ctx.save(); ctx.globalAlpha = .9 * (1 - prog(t, T.recover + .6, T.end)); ctx.lineCap = 'round'; for (const [col, w] of [['#2a0a08', 3], [heat > 0 ? `rgba(255,212,0,${heat})` : 'rgba(0,0,0,0)', 1.4]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const cx = c[0] + sx * 15, cy = c[1] + sy * 11; ctx.moveTo(cx - sx * 7, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy - sy * 6); } ctx.stroke(); } ctx.restore();
     if (t < T.recover + .6 && rnd() < .45) spawn(1, () => ({ x: c[0] + rand(-8, 8), y: c[1] + rand(-8, 8), vx: rand(-10, 10), vy: rand(-45, -20), life: rand(.6, 1.1), s: rand(2.5, 4.5), c: 'rgba(80,82,88,.35)' })); }
-  drawScarfTails(ctx, SCARF, SCARF_D); drawHero(ctx, hJ, { eye: t > T.orb && t < T.recover ? '#bfe0ff' : null }); drawScarfWrap(ctx, hJ, SCARF, SCARF_D);
+  drawScarfTails(ctx, SCARF, SCARF_D); drawHero(ctx, hJ, { eye: t > T.orb && t < T.recover ? '#ffd400' : null }); drawScarfWrap(ctx, hJ, SCARF, SCARF_D);
   drawOrb(orbP[0], orbP[1], orbR, 1);
-  if (st.pop && t < T.pop + .5) { const k = prog(t, T.pop, T.pop + .5), c = [RX - 30, G - 130]; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(c[0], c[1], 20 + 90 * E.o(clamp(k * 2.5)), 0, 7); ctx.fill(); ctx.strokeStyle = '#3d8bff'; ctx.lineWidth = 4 * (1 - k); ctx.beginPath(); ctx.arc(c[0], c[1], 40 + 120 * E.o(k), 0, 7); ctx.stroke(); ctx.restore(); }
+  if (st.pop && t < T.pop + .5) { const k = prog(t, T.pop, T.pop + .5), c = [RX - 30, G - 130]; ctx.save(); ctx.globalAlpha = 1 - k; const fw = 30 + 150 * E.o(clamp(k * 2.5)), ow = 60 + 210 * E.o(k); /* shutter: a white 16:9 flash and a yellow frame snapping outward */ ctx.fillStyle = '#ffffff'; ctx.fillRect(c[0] - fw, c[1] - fw * .5625, fw * 2, fw * 1.125); ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 6 * (1 - k); ctx.strokeRect(c[0] - ow, c[1] - ow * .5625, ow * 2, ow * 1.125); ctx.restore(); }
   for (const r of ripples) { const k = 1 - r.life / r.max, rr = r.r * E.o(k); ctx.save(); ctx.globalAlpha = r.life / r.max; ctx.strokeStyle = r.col || '#fff'; ctx.lineWidth = r.w; ctx.beginPath(); ctx.ellipse(r.x, r.y, Math.max(.1, rr), Math.max(.1, rr * r.ry), 0, 0, 7); ctx.stroke(); ctx.restore(); }
   for (const p of parts) { const a = clamp(p.life / Math.min(p.max, .5)); ctx.save(); ctx.globalAlpha = a; if (p.streak) { ctx.strokeStyle = p.c; ctx.lineWidth = p.s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .015, p.y - p.vy * .015); ctx.stroke(); } else { ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); } ctx.restore(); }
   for (const d of dmg) { const k = t - d.t0; if (k < 0 || k > 1.6) continue; const a = clamp(k / .08) * (1 - prog(k, 1.1, 1.6)), sc = k < .12 ? lerp(1.6, 1, E.o(k / .12)) : 1; ctx.save(); ctx.globalAlpha = a; ctx.translate(rJ.head[0] + 10, rJ.head[1] - 34 - k * 22); ctx.scale(sc, sc); ctx.font = '700 30px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.strokeStyle = '#0b0b0e'; ctx.strokeText(d.text, 0, 0); ctx.fillStyle = d.col; ctx.fillText(d.text, 0, 0); ctx.restore(); }
@@ -826,14 +829,14 @@ function render(sdt) {
   if (flash > .01) { ctx.save(); ctx.globalAlpha = Math.min(1, flash); ctx.fillStyle = flashC; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.drawImage(vig, 0, 0, W, H);
   const lb = t > 0 && t < T.glyph + .4 ? clamp(prog(t, 0, .5)) * (t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 40 * lb); ctx.fillRect(0, H - 40 * lb, W, 40 * lb); }
-  if (t > T.glyph) endCard(t - T.glyph, 'D', 'UNCOMMON', 'SPIRAL ORB', '2 5   D E A L T', '#7fd18b');
+  if (t > T.glyph) endCard(t - T.glyph, 'D', 'UNCOMMON', 'FREEZE FRAME', '2 5   D E A L T', '#7fd18b');
   overlays();
 }
 function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a0 = T.raise, a1 = T.dash + .1;
-  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'SPIRAL ORB', 'D RANK  ·  UNCOMMON', '#7fd18b', '#f2f1ec', '#7fd18b', 40); }
+  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'FREEZE FRAME', 'D RANK  ·  UNCOMMON', '#7fd18b', '#f2f1ec', '#7fd18b', 40); }
 }
 let last = 0;
 requestAnimationFrame(frame);
