@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Final Form · Malicious Fate shrine preview</title><meta name="robots" content="noindex">
+<title>Final Form · Blackout shrine preview</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>MALICIOUS FATE · SHRINE PREVIEW</h1><div class="sub">B rank · ability preview</div>
+<h1>BLACKOUT · SHRINE PREVIEW</h1><div class="sub">B rank · ability preview</div>
 
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
@@ -686,7 +686,7 @@ function hush() { if (!AC) return; LIVE.forEach(n => { try { n.stop(); } catch (
 
 const sfx = fn => { if (!AC || !soundOn) return; try { fn(); } catch (e) { console.warn(e); } };
 
-/* ================= TIMELINE: MALICIOUS FATE ================= */
+/* ================= TIMELINE: BLACKOUT ================= */
 const HX = 250, RX = 690, RS = 2.05, HS = 1.3, SHX = HX - 6, PILE_H = 34;
 const T = { sign: .35, expand: .78, rise: 1.0, risen: 2.0, cuts: 2.3, final: 4.75, flame: 99, lit: 99, draw: 99, loose: 99, boom: 99, collapse: 5.75, gone: 6.4, glyph: 6.75, end: 8.75 };
 function speedAt(t) { for (const b of BURSTS.slice(0, 6)) if (t > b - .002 && t < b + .025) return .25; if (t > T.final - .004 && t < T.final + .06) return .1; if (t >= T.final + .06 && t < T.final + .35) return .5; if (t > T.boom - .004 && t < T.boom + .05) return .08; if (t >= T.boom + .05 && t < T.boom + .55) return .42; return 1; }
@@ -771,6 +771,7 @@ const SND = [
 ];
 let sfired = [];
 const DPALS = {
+  blackout: { mul: '#26272d', dark: 'rgba(4,4,6,.72)', sun: '#ffd400', g0: '#0b0b0d', g1: '#000000', line: 'rgba(255,212,0,.6)', ring: 'rgba(255,212,0,.2)', edge: 'rgba(255,79,122,.95)', nosun: true },
   original: { mul: '#c42a1c', dark: 'rgba(25,3,2,.42)', sun: '#ff3b2a', g0: '#3b0907', g1: '#0c0101', line: 'rgba(255,90,70,.55)', ring: 'rgba(255,80,60,.25)', edge: 'rgba(255,70,50,.9)' },
   ink:      { mul: '#5a0f0b', dark: 'rgba(6,1,1,.62)', sun: '#e8382a', g0: '#140303', g1: '#000000', line: 'rgba(232,56,42,.7)', ring: 'rgba(232,56,42,.18)', edge: 'rgba(232,56,42,.95)' },
   bone:     { mul: '#9a958d', dark: 'rgba(18,16,14,.30)', sun: '#f2ede3', g0: '#2b2926', g1: '#0a0a0a', line: 'rgba(242,237,227,.6)', ring: 'rgba(242,237,227,.16)', edge: 'rgba(210,40,30,.95)' },
@@ -804,7 +805,7 @@ Object.assign(DPALS, {
   cd2: { mul: '#771a29', dark: 'rgba(14,1,3,.58)', g0: '#1c0307', g1: '#040001', line: 'rgba(255,66,84,.5)', ring: 'rgba(255,66,84,.15)', edge: 'rgba(255,56,78,.85)', nosun: 1 },
   cd3: { mul: '#771a29', dark: 'rgba(12,1,3,.56)', g0: '#1c0307', g1: '#040001', line: 'rgba(255,80,96,.6)', ring: 'rgba(255,66,84,.15)', edge: 'rgba(255,56,78,.85)', nosun: 1, sky: ['rgba(6,0,1,.5)', 'rgba(6,0,1,0)'], glow: 'rgba(255,60,80,.22)' },
 });
-const DP = DPALS[new URLSearchParams(location.search).get('pal')] || DPALS.cd3;
+const DP = DPALS[new URLSearchParams(location.search).get('pal')] || DPALS.blackout;
 /* ================= BACKGROUND ================= */
 const bg = broadcastBg();
 const vig = (() => { const VD = window.EMBED ? Math.min(DPR, .5) : DPR; const c = document.createElement('canvas'); c.width = W * VD; c.height = H * VD; const g = c.getContext('2d'); g.scale(VD, VD); const r = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, H * 1.05); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = r; g.fillRect(0, 0, W, H); return c; })();
@@ -846,25 +847,18 @@ function armFx(k, hurt) { return T => { const g = ctx; g.save(); tubePath(g, T);
   g.restore(); }; }
 // gritty bone skull (front view): angular sockets, sunken temples, worn teeth, grime
 function skullPath(g, r) { g.beginPath(); g.moveTo(0, -r); g.bezierCurveTo(r * .64, -r * 1.0, r * .96, -r * .64, r * .9, -r * .12); g.lineTo(r * .82, r * .16); g.lineTo(r * .88, r * .3); g.lineTo(r * .62, r * .44); g.lineTo(r * .48, r * .7); g.lineTo(r * .36, r * .9); g.lineTo(-r * .36, r * .9); g.lineTo(-r * .48, r * .7); g.lineTo(-r * .62, r * .44); g.lineTo(-r * .88, r * .3); g.lineTo(-r * .82, r * .16); g.lineTo(-r * .9, -r * .12); g.bezierCurveTo(-r * .96, -r * .64, -r * .64, -r * 1.0, 0, -r); g.closePath(); }
+// Blackout's field: the floor fills with old CRT sets full of static (the same rising field and pile as before).
 function skull(g, x, y, r, rot) { const h = n => { const v = Math.sin(r * 91.7 + rot * 473.1 + n * 12.9898) * 43758.5453; return v - Math.floor(v); };
-  g.save(); g.translate(x, y); g.rotate(rot); g.lineJoin = 'miter';
-  skullPath(g, r); const bg = g.createLinearGradient(-r, -r, r * .8, r); bg.addColorStop(0, '#ffffff'); bg.addColorStop(.6, '#f7f5f1'); bg.addColorStop(1, '#d6d3cd'); g.fillStyle = bg; g.fill();
-  g.save(); skullPath(g, r); g.clip();
-  g.fillStyle = 'rgba(0,0,0,.12)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * r * .78, r * .02, r * .22, r * .34, 0, 0, 7); g.fill(); }         // sunken temples
-  g.fillStyle = 'rgba(0,0,0,.08)'; g.beginPath(); g.ellipse(r * .55, r * .55, r * .7, r * .6, 0, 0, 7); g.fill();                                        // shadow side
-  for (let k = 0; k < 3; k++) { const gx = (h(k + 10) - .5) * r * 1.3, gy = (h(k + 20) - .6) * r, gr = r * (.25 + h(k + 30) * .3), st = g.createRadialGradient(gx, gy, 0, gx, gy, gr); st.addColorStop(0, `rgba(0,0,0,${.05 + h(k) * .05})`); st.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = st; g.fillRect(gx - gr, gy - gr, gr * 2, gr * 2); }
-  g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 14; k++) g.fillRect((h(k + 80) - .5) * r * 1.6, (h(k + 95) - .6) * r * 1.4, r * .05, r * .05); // stains + specks
-  g.restore();
-  // angular sockets with a hard brow
-  for (const s of [-1, 1]) { g.fillStyle = '#050505'; g.beginPath(); g.moveTo(s * r * .08, -r * .12); g.lineTo(s * r * .62, -r * .2); g.lineTo(s * r * .66, r * .02); g.quadraticCurveTo(s * r * .48, r * .3, s * r * .16, r * .2); g.closePath(); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = Math.max(.6, r * .07); g.beginPath(); g.moveTo(s * r * .1, -r * .2); g.lineTo(s * r * .64, -r * .28); g.stroke(); }
-  g.fillStyle = '#050505'; g.beginPath(); g.moveTo(0, r * .26); g.lineTo(-r * .12, r * .5); g.lineTo(0, r * .45); g.lineTo(r * .12, r * .5); g.closePath(); g.fill();
-  // teeth: worn, some missing
-  g.fillStyle = '#0b0b0c'; g.fillRect(-r * .34, r * .62, r * .68, r * .28);
-  for (let k = 0; k < 6; k++) { if (h(k + 40) < .18) continue; const tx = -r * .32 + k * r * .108; g.fillStyle = h(k + 50) < .5 ? '#ffffff' : '#ecebe6'; g.fillRect(tx, r * .62, r * .09, r * (.2 + h(k + 60) * .08)); }
-  // cracks
-  g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = Math.max(.5, r * .06); g.beginPath(); const cx0 = (h(70) - .5) * r * .8; g.moveTo(cx0, -r * .98); g.lineTo(cx0 + r * .12, -r * .68); g.lineTo(cx0 - r * .04, -r * .5); g.lineTo(cx0 + r * .1, -r * .32); g.stroke();
-  g.strokeStyle = 'rgba(60,54,56,.8)'; g.lineWidth = Math.max(.5, r * .06); skullPath(g, r); g.stroke(); g.restore(); }
+  g.save(); g.translate(x, y); g.rotate(rot * .5);
+  const w = r * 2.1, ht = r * 1.6;
+  g.strokeStyle = '#0b0b0d'; g.lineWidth = Math.max(1, r * .1); g.beginPath(); g.moveTo(-r * .2, -ht / 2); g.lineTo(-r * .7, -ht / 2 - r * .7); g.moveTo(r * .2, -ht / 2); g.lineTo(r * .6, -ht / 2 - r * .8); g.stroke();
+  g.fillStyle = '#0b0b0d'; g.fillRect(-w / 2, -ht / 2, w, ht);
+  const sw = w * .78, sh = ht * .7, sx = -w / 2 + w * .07, sy = -ht / 2 + ht * .13;
+  g.fillStyle = '#d9d6ce'; g.fillRect(sx, sy, sw, sh);
+  const fr = Math.floor(now * 14); g.fillStyle = 'rgba(11,11,13,.55)';
+  for (let i = 0; i < 6; i++) { const yy = sy + h(i + fr) * sh, hh = Math.max(1, h(i * 3 + fr) * sh * .18); g.fillRect(sx, Math.min(sy + sh - hh, yy), sw, hh); }
+  g.fillStyle = h(7) > .5 ? '#ffd400' : '#ff4f7a'; g.fillRect(sx + sw + w * .03, sy + sh * .1, w * .08, w * .08);
+  g.restore(); }
 const slopeTop = x => 34 + 150 * Math.pow(clamp((HX - 10 - x) / (HX + 30)), .8);
 const PILE = (() => { const out = []; seed = 909; for (let row = 0; row < 14; row++) { const y = row * 12.5; for (let x = -40 + (row % 2) * 12; x < HX + 130; x += rand(21, 26)) { const top = x > HX + 20 ? 34 * (1 - clamp((x - HX - 20) / 110)) : slopeTop(x); if (y > top - 4 + rand(-4, 4)) continue; out.push({ x, y: -y - rand(0, 3), r: rand(11.5, 15), rot: rand(-.45, .45), dl: clamp((HX + 60 - x) / (HX + 100)) * .75 + y / 400 + rand(0, .08) }); } } seed = 7; return out.sort((a, b) => a.y - b.y); })();
 const SPR = new Map(); function skullSprite(sk) { if (SPR.has(sk)) return SPR.get(sk); const sc = DPR * 2.2, sz = Math.ceil(sk.r * 2.5), c = document.createElement('canvas'); c.width = c.height = Math.ceil(sz * sc); const g = c.getContext('2d'); g.scale(sc, sc); g.save(); g.shadowColor = 'rgba(255,245,245,.9)'; g.shadowBlur = sk.r * .55; skull(g, sz / 2, sz / 2, sk.r, sk.rot); g.restore(); const o = { c, sz }; SPR.set(sk, o); return o; }
@@ -889,64 +883,34 @@ function inkLine(g, x0, y0, x1, y1, w, over = 1) { const dx = x1 - x0, dy = y1 -
   if (w > 1.6 && rnd() < .5) { g.lineWidth = w * rand(.35, .6); const s = rand(.1, .6), e = Math.min(1, s + rand(.2, .4)); g.beginPath(); g.moveTo(lerp(a[0], b[0], s) + rand(-.8, .8), lerp(a[1], b[1], s) + rand(-.8, .8)); g.lineTo(lerp(a[0], b[0], e), lerp(a[1], b[1], e)); g.stroke(); } }
 function inkPoly(g, pts, w) { for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; inkLine(g, p[0], p[1], q[0], q[1], w * rand(.85, 1.25)); } }
 const INKC = '#0b0b0d';
-function drawShrine(g, t, R) { const k = shrineRise(t); if (k <= 0) return; const sv = seed; seed = 4242;
-  g.save(); domClip(g, R); g.beginPath(); g.rect(-200, -400, W + 400, G + 400); g.clip(); g.translate(0, (1 - k) * 520); g.strokeStyle = INKC; g.lineCap = 'round'; g.lineJoin = 'round';
-  const P = (x, y) => [SX(x), SY(y)], poly = pts => () => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
-  // pillar
-  const pil = [P(213, 290), P(232, 290), P(232, 494), P(213, 494)]; glowFill(g, poly(pil), 18); inkPoly(g, pil, 2.6);
-  inkLine(g, SX(227), SY(298), SX(227.5), SY(410), .9); inkLine(g, SX(218), SY(330), SX(218), SY(372), .7);
-  // stepped brackets
-  const br2 = [P(190, 271), P(258, 271), P(258, 290), P(190, 290)], br1 = [P(175, 261), P(272, 261), P(272, 272), P(175, 272)];
-  glowFill(g, poly(br2), 16); glowFill(g, poly(br1), 16); inkPoly(g, br2, 2.2); inkPoly(g, br1, 2.4);
-  inkLine(g, SX(193), SY(281), SX(254), SY(280.5), .9); inkLine(g, SX(180), SY(266.5), SX(240), SY(267), .8);
-  // beam with rafter ends: uneven spacing, uneven weights, some short
-  const beam = [P(-10, 232), P(350, 232), P(350, 262), P(-10, 262)]; glowFill(g, poly(beam), 20); inkPoly(g, beam, 2.8);
-  for (let x = -6; x < 346; x += rand(3.2, 7.5)) { const y0 = 235 + rand(0, 3), y1 = 259 - rand(0, rnd() < .25 ? 9 : 3); inkLine(g, SX(x), SY(y0), SX(x + rand(-.4, .4)), SY(y1), rand(.55, 1.6), .3); }
-  // roof: Japanese-style sweep — the slope sags a little, then the eave curves up to a point; the underside rises to meet it
-  const cub = (p0, p1, p2, p3, n) => { const o = []; for (let i = 0; i <= n; i++) { const u = i / n, a = (1 - u) ** 3, b = 3 * (1 - u) ** 2 * u, c = 3 * (1 - u) * u * u, d = u ** 3; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
-  const roofTop = (dy = 0, n = 40) => [P(-10, 126 + dy), P(150, 128 + dy), ...cub(P(222, 130 + dy), P(320, 176 + dy), P(430, 236 + dy), P(512, 190 + dy), n)];
-  const under = cub(P(512, 190), P(470, 226), P(420, 244), P(330, 244), 30).concat([P(-10, 244)]);
-  const roofPts = roofTop().concat(under); glowFill(g, poly(roofPts), 26);
-  g.save(); poly(roofPts)(); g.clip();
-  // hatched fascia band along the top of the eave: dense, irregular verticals
-  for (let x = -8; x < 222; x += rand(2.2, 5.5)) { const top = 142 + rand(-2, 3), bot = 174 + rand(-4, 2); inkLine(g, SX(x), SY(top), SX(x + rand(-.6, .6)), SY(bot), rand(.5, 1.5), .2); }
-  // along the sweep the band narrows toward the eave tip, leaving a white strip below it
-  const A = roofTop(15, 160), Bt = roofTop(47, 160), BAND = A.map((a, i) => { const u = Math.max(0, (i - 2) / (A.length - 3)), th = lerp(32, 5, Math.pow(u, .7)); return [lerp(a[0], Bt[i][0], th / 32), a[1] + th * SK]; });
-  for (let i = 2; i < A.length; i += 1 + Math.round(rnd() * 2)) { const a = A[i], b = BAND[i]; g.lineWidth = rand(.5, 1.5); g.beginPath(); g.moveTo(a[0] + rand(-.5, .5), a[1] + rand(-1.5, 1)); g.lineTo(b[0] + rand(-.8, .8), b[1] - rand(0, 2.5)); g.stroke(); }
-  // planks follow the curve of the roof: irregular spacing and weights, a few broken
-  for (let d = 50; d < 116; d += rand(6, 12)) { const pts = roofTop(d); g.lineWidth = rand(.6, 1.9); g.beginPath(); const s0 = rnd() < .2 ? Math.round(rand(2, 8)) : 0, e0 = pts.length - (rnd() < .3 ? Math.round(rand(4, 16)) : 0);
-    for (let i = s0; i < e0; i++) { const q = pts[i]; i === s0 ? g.moveTo(q[0], q[1] + rand(-.4, .4)) : g.lineTo(q[0], q[1] + rand(-.4, .4)); } g.stroke(); }
-  // solid line between the hatched band and the white planks, following the sweep up to the eave tip
-  { const pts = BAND; for (let i = 0; i < pts.length - 1; i++) { g.lineWidth = 2.6 * rand(.85, 1.15); g.beginPath(); g.moveTo(pts[i][0], pts[i][1]); g.lineTo(pts[i + 1][0], pts[i + 1][1]); g.stroke(); } }
-  g.restore();
-  // outline: heavy, slightly uneven
-  g.strokeStyle = INKC; for (let i = 0; i < roofPts.length; i++) { const p = roofPts[i], q = roofPts[(i + 1) % roofPts.length]; g.lineWidth = 3 * rand(.8, 1.15); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
-  g.restore(); seed = sv; }
+// Blackout: instead of a shrine, the broadcast control room's video wall rises behind the hero, an ON AIR sign
+// over a grid of monitors cycling colour bars and static. Rises and collapses on the same curve as the old shrine.
+function drawShrine(g, t, R) { const k = shrineRise(t); if (k <= 0) return;
+  g.save(); domClip(g, R); g.beginPath(); g.rect(-200, -400, W + 400, G + 400); g.clip(); g.translate(0, (1 - k) * 520);
+  const cols = 4, rows = 3, mw = 112, mh = 72, gap = 8, x0 = HX - 150, y0 = G - rows * (mh + gap) - 40, fr = Math.floor(now * 6);
+  g.fillStyle = '#0b0b0d'; g.fillRect(x0 - 14, y0 - 54, cols * (mw + gap) + 20, rows * (mh + gap) + 94);
+  g.fillStyle = '#ff4f7a'; g.fillRect(x0 + cols * (mw + gap) / 2 - 70, y0 - 44, 140, 30); g.fillStyle = '#0b0b0d'; g.font = '900 24px "Big Shoulders Display", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ON AIR', x0 + cols * (mw + gap) / 2, y0 - 28);
+  const BARS = ['#f3f1ea', '#ffd400', '#18c3b5', '#6f86ff', '#ff4f7a', '#1f3cff', '#0b0b0d'];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const x = x0 + c * (mw + gap), y = y0 + r * (mh + gap), mode = (r * 5 + c * 3 + fr) % 4;
+    g.fillStyle = '#1b1c20'; g.fillRect(x, y, mw, mh);
+    if (mode === 0) BARS.forEach((col, i) => { g.fillStyle = col; g.fillRect(x + 4 + i * (mw - 8) / 7, y + 4, (mw - 8) / 7 + .5, mh - 8); });
+    else if (mode === 1) { g.fillStyle = '#d9d6ce'; g.fillRect(x + 4, y + 4, mw - 8, mh - 8); g.fillStyle = 'rgba(11,11,13,.5)'; for (let i = 0; i < 7; i++) { const v = Math.sin((i + fr) * 77.7 + c * 13 + r * 7) * 43758.5; const yy = (v - Math.floor(v)) * (mh - 12); g.fillRect(x + 4, y + 4 + yy, mw - 8, 3); } }
+    else if (mode === 2) { g.fillStyle = '#1f3cff'; g.fillRect(x + 4, y + 4, mw - 8, mh - 8); g.fillStyle = '#f3f1ea'; g.font = '700 11px "Chivo Mono", monospace'; g.fillText('NO SIGNAL', x + mw / 2, y + mh / 2); }
+    else { g.fillStyle = '#ffd400'; g.fillRect(x + 4, y + 4, mw - 8, mh - 8); g.fillStyle = '#0b0b0d'; g.fillRect(x + mw / 2 - 10, y + mh / 2 - 14, 20, 28); } }
+  g.restore(); }
 // fangs erupting along the ground toward the rival: horns whose two edges both leave the ground flat and sweep up
 // exponentially to a forward-leaning point (no right angles), cracked and shaded
 const FANGS = [ // x0: back of the base, w: base width, reach: back of base to tip, h: height, dl: delay
   { x0: HX - 44, w: 74, reach: 150, h: 160, dl: 0 }, { x0: HX + 78, w: 58, reach: 118, h: 124, dl: .06 }, { x0: HX + 176, w: 46, reach: 94, h: 96, dl: .12 },
   { x0: HX + 256, w: 36, reach: 74, h: 72, dl: .18 } ];
 const expC = (u, k) => (Math.exp(k * u) - 1) / (Math.exp(k) - 1);
-function drawFangs(g, t, R) { const k = shrineRise(t); if (k <= 0) return; const sv = seed; g.save(); domClip(g, R); g.beginPath(); g.rect(-200, -400, W + 400, G + 2 + 400); g.clip(); g.lineCap = 'round'; g.lineJoin = 'round';
-  FANGS.forEach((f, i) => { const kk = E.o(clamp((k - f.dl) / (1 - f.dl))); if (kk <= 0) return; const base = G + 3 + (1 - kk) * (f.h + 30);
-    const tip = [f.x0 + f.reach, base - f.h], N = 24, back = [], front = [];
-    for (let j = 0; j <= N; j++) { const u = j / N; back.push([lerp(f.x0, tip[0], u), base - f.h * expC(u, 2.3)]); front.push([lerp(f.x0 + f.w, tip[0], u), base - f.h * expC(u, 3.6)]); }
-    const path = () => { g.beginPath(); g.moveTo(back[0][0], back[0][1]); for (const p of back) g.lineTo(p[0], p[1]); for (let j = N; j >= 0; j--) g.lineTo(front[j][0], front[j][1]); g.closePath(); };
-    glowFill(g, path, 18);
-    seed = 300 + i * 37; g.strokeStyle = INKC;
-    // cross-contour lines wrapping around the horn so it reads as round (thin, unevenly spaced, some partial)
-    g.save(); path(); g.clip(); g.strokeStyle = INKC;
-    for (let u = rand(.06, .12); u < .9; u += rand(.07, .13)) { const j = Math.round(u * N), p = back[j], q = front[j], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
-      // bow the line toward the base, more where the horn is thick
-      const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, bow = L * rand(.22, .34), cx = mx + (-dy / L) * bow * -1, cy = my + (dx / L) * bow * -1;
-      const s0 = rnd() < .25 ? rand(.1, .3) : 0, e0 = rnd() < .25 ? rand(.7, .9) : 1, B = v => [(1 - v) * (1 - v) * p[0] + 2 * (1 - v) * v * cx + v * v * q[0], (1 - v) * (1 - v) * p[1] + 2 * (1 - v) * v * cy + v * v * q[1]];
-      g.lineWidth = rand(.55, .95); g.beginPath(); for (let v = s0; v <= e0 + 1e-6; v += .05) { const pt = B(Math.min(v, e0)); v === s0 ? g.moveTo(pt[0], pt[1]) : g.lineTo(pt[0], pt[1]); } g.stroke(); }
-    g.restore();
-    // ink outline: heavy at the base, tapering toward the point
-    for (const [pts, w0, w1] of [[back, 1.9, .8], [front, 1.6, .7]]) for (let j = 0; j < N; j++) { g.lineWidth = lerp(w0, w1, j / N) * rand(.85, 1.15); g.beginPath(); g.moveTo(pts[j][0], pts[j][1]); g.lineTo(pts[j + 1][0], pts[j + 1][1]); g.stroke(); }
-  });
-  g.restore(); seed = sv; }
+// Blackout: studio light rigs rise from the floor where the fangs were, throwing hard yellow cones.
+function drawFangs(g, t, R) { const k = shrineRise(t); if (k <= 0) return; g.save(); domClip(g, R); g.beginPath(); g.rect(-200, -400, W + 400, G + 2 + 400); g.clip();
+  FANGS.forEach((f, i) => { const kk = E.o(clamp((k - f.dl) / (1 - f.dl))); if (kk <= 0) return; const x = f.x0 + f.reach * .5, top = G - f.h * kk;
+    g.fillStyle = 'rgba(255,212,0,.16)'; g.beginPath(); g.moveTo(x - 10, top); g.lineTo(x + 10, top); g.lineTo(x + 70 + f.h * .3, G); g.lineTo(x - 70 - f.h * .3, G); g.closePath(); g.fill();
+    g.strokeStyle = '#0b0b0d'; g.lineWidth = 6; g.beginPath(); g.moveTo(x, G); g.lineTo(x, top + 10); g.stroke();
+    g.fillStyle = '#0b0b0d'; g.fillRect(x - 18, top - 8, 36, 20); g.fillStyle = '#ffd400'; g.fillRect(x - 14, top + 6, 28, 5); });
+  g.restore(); }
 function drawPile(g, cx, base, k) { if (k <= 0) return; const down = t > T.collapse ? 1 - E.i(prog(t, T.collapse, T.gone - .05)) : 1; g.save(); g.beginPath(); g.rect(-200, -400, W + 400, base + 400); g.clip();
   for (const sk of PILE) { const kk = E.o(prog(t, T.rise + sk.dl, T.rise + sk.dl + .5)) * down; if (kk <= 0) continue; const sp = skullSprite(sk), y = base - 6 + sk.y + (1 - kk) * (40 - sk.y); g.drawImage(sp.c, sk.x - sp.sz / 2, y - sp.sz / 2, sp.sz, sp.sz); }
   g.restore(); }
@@ -1086,7 +1050,7 @@ function render(sdt) {
   drawField(ctx, t, true);
   drawScarfTails(ctx, SCARF, SCARF_D);
 
-  drawHero(ctx, hJ, { eye: t > T.sign + .1 && t < T.gone + .3 ? '#ff4a3a' : null });
+  drawHero(ctx, hJ, { eye: t > T.sign + .1 && t < T.gone + .3 ? '#ffd400' : null });
   drawScarfWrap(ctx, hJ, SCARF, SCARF_D);
   if (t > T.sign && t < T.expand + .2) { const k = prog(t, T.sign, T.expand + .2), c = [lerp(hJ.hF[0], hJ.hB[0], .5), lerp(hJ.hF[1], hJ.hB[1], .5)]; ctx.save(); ctx.strokeStyle = `rgba(255,70,50,${1 - k})`; ctx.lineWidth = 1.5; for (const r of [6, 12]) { ctx.beginPath(); ctx.arc(c[0], c[1], r + k * 40, 0, 7); ctx.stroke(); } ctx.restore(); }
   // fire: a small flame in the palm, pulled into an arrow, loosed
@@ -1113,20 +1077,20 @@ function render(sdt) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (flash > .01) { ctx.save(); ctx.globalAlpha = Math.min(1, flash); ctx.fillStyle = flashC; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.drawImage(vig, 0, 0, W, H);
-  if (dom > 0) { ctx.save(); ctx.globalAlpha = .35 * dom; const vg = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(60,0,0,0)'); vg.addColorStop(1, 'rgba(60,0,0,1)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (dom > 0) { ctx.save(); ctx.globalAlpha = .35 * dom; const vg = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,1)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const lb = t > 0 && t < T.glyph + .4 ? clamp(prog(t, 0, .5)) * (t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 44 * lb); ctx.fillRect(0, H - 44 * lb, W, 44 * lb); }
-  if (t > T.glyph) endCard(t - T.glyph, 'B', 'EPIC', 'MALICIOUS FATE', '5 0   D E A L T   ·   0   T A K E N', '#b98cff');
+  if (t > T.glyph) endCard(t - T.glyph, 'B', 'EPIC', 'BLACKOUT', '5 0   D E A L T   ·   0   T A K E N', '#b98cff');
   overlays();
 }
 function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  { const a0 = T.risen + .2, a1 = T.final - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'MALICIOUS FATE', 'B RANK  ·  EPIC', '#b98cff', '#f2f1ec', '#b98cff', 44); } }
+  { const a0 = T.risen + .2, a1 = T.final - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'BLACKOUT', 'B RANK  ·  EPIC', '#b98cff', '#f2f1ec', '#b98cff', 44); } }
   const tc = T.rise + .1, te = T.risen + .15;
   if (t > tc && t < te) { const k = t - tc, a = clamp(k / .18) * (1 - prog(t, te - .25, te)); ctx.save(); ctx.globalAlpha = a;
     const gr = ctx.createLinearGradient(0, 70, 0, 190); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 70, W, 120);
-    const tot = spaced('MALICIOUS FATE', W / 2, 136, '600 46px "Shippori Mincho B1", Georgia, serif', lerp(26, 9, E.o(clamp(k / .5))), '#fff1ee');
-    const lw = 110 * E.o(clamp((k - .1) / .5)); ctx.strokeStyle = 'rgba(185,140,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W / 2 - tot / 2 - 24 - lw, 138); ctx.lineTo(W / 2 - tot / 2 - 24, 138); ctx.moveTo(W / 2 + tot / 2 + 24, 138); ctx.lineTo(W / 2 + tot / 2 + 24 + lw, 138); ctx.stroke(); ctx.restore(); }
+    const tot = spaced('BLACKOUT', W / 2, 136, '900 62px "Big Shoulders Display", Impact, sans-serif', lerp(26, 9, E.o(clamp(k / .5))), '#fff1ee');
+    const lw = 110 * E.o(clamp((k - .1) / .5)); ctx.strokeStyle = 'rgba(255,212,0,.85)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W / 2 - tot / 2 - 24 - lw, 138); ctx.lineTo(W / 2 - tot / 2 - 24, 138); ctx.moveTo(W / 2 + tot / 2 + 24, 138); ctx.lineTo(W / 2 + tot / 2 + 24 + lw, 138); ctx.stroke(); ctx.restore(); }
 }
 let last = 0;
 requestAnimationFrame(frame);
