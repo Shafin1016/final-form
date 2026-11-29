@@ -336,6 +336,23 @@ const TIERS = {
   E: { name: 'Common', col: '#b9bec7', pts: 20, taken: 15, counter: true, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
 };
 const ORDER = ['S', 'A', 'B', 'C', 'D', 'E'];
+// How long each attack is allowed to take. Common and Uncommon hits (and a miss) play only their core exchange,
+// a little faster, with a short hit-stop, so a round keeps moving; the rarer the answer, the more of the cinema
+// you see. Rare attacks drop the closing card, and play faster once you've seen them. Damage and counters are
+// unchanged: this is presentation only. Names are timeline marks inside each cutscene page (its T table).
+const PACE = {
+  e: { from: 'charge', fromOff: .6, to: 'kneel', toOff: .05, speed: 1.15, minSp: .3, noSlow: true, quick: true },   // Spark Fist ~1 s
+  e2: { from: 'pump', fromOff: .9, to: 'kneel', toOff: .1, speed: 1.3, minSp: .3, noSlow: true, quick: true },      // Steam Jet
+  d: { from: 'drawn', fromOff: .5, to: 'flick', toOff: .2, speed: 1.3, minSp: .3, noSlow: true, quick: true },      // Black Crescent
+  d2: { from: 'orb', fromOff: .7, to: 'pop', toOff: .63, speed: 1.25, minSp: .3, noSlow: true, quick: true },       // Spiral Orb
+  x: { from: 'lunge', fromOff: -.2, to: 'kneel', toOff: .05, speed: 1.15, minSp: .3, noSlow: true, quick: true },   // miss: Enemy Counter
+  c: { from: 'walk', fromOff: 1.6, to: 'glyph', toOff: .9, speed: 1.2, again: 1.4 },
+  b: { to: 'glyph', toOff: .9, speed: 1.15, again: 1.35 },
+  a: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
+  s: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
+};
+function paceFor(id) { const p = PACE[id]; if (!p) return null; let seen = 0; try { const o = JSON.parse(localStorage.getItem('ff_seen') || '{}'); seen = o[id] || 0; o[id] = seen + 1; localStorage.setItem('ff_seen', JSON.stringify(o)); } catch (e) { }
+  return seen && p.again ? { ...p, speed: p.again } : p; }
 const MY = k => k === 'S' ? ' myth' : '', MYT = k => k === 'S' ? ' mythT' : '';
 // Mythic reveal: rainbow badge and title, plus sparkles that keep twinkling around the badge
 function mythify(tier) {
@@ -462,7 +479,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611281650';
+const CUT_V = '202611290200';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -499,14 +516,15 @@ function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; 
 function playCut(id, pts, rival) { return new Promise(res => { if (FAST || !frames[id]) return res();
   const rv = rival || curFoe(), ak = id === 'k' ? 'k_' + rv : id;
   placeHero(); activeCut = id; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null; CUR = el;
-  const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv }); setTimeout(() => { for (const k of CUT_IDS) frames[k].classList.toggle('vis', k === id); }, 50);
+  const pace = paceFor(id); if (el) { try { el.playbackRate = pace ? pace.speed : 1; el.preservesPitch = el.webkitPreservesPitch = true; } catch (e) { } }
+    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
   else go();
   $('skipBtn').classList.add('on'); $('hud').classList.add('hide');
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
-function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) CUR.pause(); } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
+function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) { CUR.pause(); CUR.playbackRate = 1; } } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
 $('skipBtn').onclick = () => { if (activeCut) post(activeCut, { ff: 'stop' }); };
 
@@ -624,14 +642,15 @@ async function resolve(ans, why, raw) {
   blip(tier ? 'good' : 'bad');
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken: tier && T.counter ? (willCounter ? taken : 0) : taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack();
-  await wait(FAST ? 0 : 900);
+  const quick = !!(PACE[cut] && PACE[cut].quick);
+  await wait(FAST ? 0 : quick ? 300 : 900);
   await playCut(cut, pts);
   // apply results after the cutscene
   G.score += pts; if (!(tier && T.counter)) G.hp -= taken; G.rv -= dealt; $('scoreTxt').textContent = G.score; setHP();
   if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('pts'); }
   let note = '';
   // weak hits (Common / Uncommon) get answered right away
-  if (tier && T.counter && G.rv > 0) await counterAttack(taken);
+  if (tier && T.counter && G.rv > 0) await counterAttack(taken, quick);
   if (G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
     // the beaten rival dies on screen (Mythic's own scene already blasts him away), the stage stays empty through the
     // K.O. banner, and the next rival only appears by leaping in
@@ -655,16 +674,16 @@ function pickLine(id) { const L = FOE_LINES[id]; if (!L || !L.length) return nul
 let sayTimer = 0, sayTok = 0;
 function rivalSay(f, onlyIf = true, text = null) { const line = text || pickLine(f.id); if (!line || !onlyIf || FAST) return Promise.resolve(); clearInterval(sayTimer); const tok = ++sayTok; $('sayWho').textContent = f.name; $('sayTxt').textContent = ''; $('say').classList.add('on');
   return new Promise(res => { const full = '“' + line + '”'; let i = 0; sayTimer = setInterval(() => { i++; $('sayTxt').textContent = full.slice(0, i); if (i >= full.length) { clearInterval(sayTimer); setTimeout(res, 900); setTimeout(() => { if (tok === sayTok) $('say').classList.remove('on'); }, 2600); } }, 38); }); }
-function banner(b, s) { return new Promise(res => { if (FAST) return res(); $('bannerB').textContent = b; $('bannerS').textContent = s; $('banner').classList.add('on'); setTimeout(() => { $('banner').classList.remove('on'); setTimeout(res, 250); }, 1700); }); }
+function banner(b, s, ms = 1700) { return new Promise(res => { if (FAST) return res(); $('bannerB').textContent = b; $('bannerS').textContent = s; $('banner').classList.add('on'); setTimeout(() => { $('banner').classList.remove('on'); setTimeout(res, 250); }, ms); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // rival answers a weak hit: red flash + shake, −20 over the hero, banner, and a taunt
 const COUNTER_LINES = { oni: [], warden: [], hollow: [] };   // switched off for now, see voice-lines.md
 let lastCounter = {};
-async function counterAttack(n) { const f = foe(G.rvN), L = COUNTER_LINES[f.id] || COUNTER_LINES.oni; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === lastCounter[f.id]) i = (i + 1) % L.length; lastCounter[f.id] = i;
+async function counterAttack(n, quick = false) { const f = foe(G.rvN), L = COUNTER_LINES[f.id] || COUNTER_LINES.oni; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === lastCounter[f.id]) i = (i + 1) % L.length; lastCounter[f.id] = i;
   G.hp -= n; if (FAST) { setHP(); return; }
   const st = $('stage'); st.classList.remove('countered'); st.offsetWidth; st.classList.add('countered'); blip('bad');
   const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + n; st.appendChild(fl); setTimeout(() => fl.remove(), 1600); setHP();
-  await Promise.all([banner('COUNTERATTACK', `${f.name} hits back · −${n} HP`), wait(250).then(() => rivalSay(f, true, L[i]))]); st.classList.remove('countered'); }
+  await Promise.all([banner('COUNTERATTACK', `${f.name} hits back · −${n} HP`, quick ? 650 : 1700), wait(250).then(() => rivalSay(f, true, L[i]))]); st.classList.remove('countered'); }
 
 /* ================= ANSWER CLAIMS ("I think this is an answer") ================= */
 function addClaim(pid, raw) { G.claims = G.claims || []; if (!G.claims.some(c => c.p === pid && c.raw === raw)) G.claims.push({ p: pid, raw });

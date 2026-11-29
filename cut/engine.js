@@ -310,3 +310,16 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.restore(); }
 
 function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
+// ---- pacing: the game can ask for just part of an attack, faster ("quick"), or trim its end card ----
+// play message: { ff: 'play', pace: { from, fromOff, to, toOff, speed, minSp } }, names are keys of the page's T.
+// from/to are timeline marks; speed scales playback. In speedAt, values under .2 are the hit-stop freeze and .2–1 is
+// slow motion: minSp sets how hard the freeze holds (higher = shorter), noSlow skips the slow motion entirely.
+let __q = null;
+function __qsp(v) { if (!__q) return v; if (v < .2) return Math.max(__q.minSp, v); return __q.noSlow ? 1 : v; }
+function __paceStart(k) {
+  __q = null; speedMul = 1;
+  if (!k) return;
+  const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
+  if (from > 0 && window.__at) window.__at(from);
+  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+}
