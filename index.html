@@ -306,7 +306,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .ansrow input:focus{border-color:var(--cobalt);box-shadow:none;outline:none}
 .ansrow .btn.main{background:var(--black);color:var(--sig);font-size:26px;padding:0 22px}
 .fb{font:600 14px var(--ui);color:#3d3b36}.fb.bad{color:#c4103e}.fb.chk{color:var(--black)}
-.fb.chk::before{border-color:rgba(0,0,0,.25);border-top-color:var(--black)}
+.fb.chk{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:var(--paper);padding:5px 10px;font:700 12px var(--num);letter-spacing:.03em}
+.fb.chk::before{content:'REVIEW';border:0;border-radius:0;animation:none;width:auto;height:auto;margin:0;background:var(--sig);color:var(--black);padding:1px 6px;vertical-align:0}
 .strikes{font:700 12px var(--num);letter-spacing:.04em;color:#3d3b36}
 .strikes i{border-radius:0;width:11px;height:11px;border-color:#8d8a82;transform:skewX(-14deg)}.strikes i.x{background:var(--hot);border-color:var(--hot)}
 .tleft{font:900 28px/1 var(--head);color:var(--black)}.tleft.low{color:#c4103e}
@@ -317,6 +318,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sugbox b{font:900 clamp(26px,3.4vw,34px)/1.05 var(--head);text-transform:uppercase}
 .sugbox kbd{border-radius:0;background:rgba(0,0,0,.18)}
 .sugbox .btn.ghost{font:600 14px var(--ui);text-transform:none;border-color:var(--paper)}
+/* first-round guide */
+.coach{background:var(--black);color:var(--paper);padding:14px 16px 16px;margin:0 0 14px;border-left:6px solid var(--sig)}
+.coach b{display:block;font:700 12px var(--num);letter-spacing:.06em;color:var(--sig);text-transform:uppercase;margin-bottom:6px}
+.coach ol{margin:0 0 12px;padding-left:20px;font:500 15px/1.5 var(--ui)}
+.coach .btn{font-size:20px;padding:12px 18px}
 /* round-by-round tiles */
 .track{gap:5px;margin-top:16px}
 .track span{border-radius:0;border:2px dashed #c9c5bb;font:700 14px var(--num);color:#8d8a82;height:34px}
@@ -447,6 +453,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div id="askView">
         <div class="meta"><span id="roundTxt">Round 1 / 7</span><span class="pips" id="pips"></span><span class="chip" id="catTxt">Anime</span></div>
         <div class="q" id="qTxt">—</div>
+          <div class="coach" id="coach" hidden><b>How it works</b><ol><li>Type anything that fits the prompt. Close spellings count.</li><li>Rarer answers hit harder. Common ones land a quick hit and get countered.</li><li>Three wrong guesses or the 30-second clock, and the rival hits you.</li></ol><button class="btn main" type="button" id="coachOk">Got it, start the clock</button></div>
         <form class="ansrow" id="ansForm" autocomplete="off"><input id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn main" type="submit">Attack</button></form>
         <div class="sugbox" id="sugBox" role="status" aria-live="polite"><div class="st"><small>Did you mean</small><b id="sugName"></b></div><div class="sa"><button class="btn ghost" type="button" id="sugNo"></button><button class="btn main" type="button" id="sugYes">Use this<kbd>↵</kbd></button></div></div>
         <div class="under"><span class="fb" id="fb">Rarer answers hit harder.</span><span style="display:flex;gap:16px;align-items:center"><span class="strikes" id="strikes">MISSES <i></i><i></i><i></i></span><span class="tleft" id="tleft">30</span></span></div>
@@ -751,7 +758,12 @@ function nextRound(first) {
   $('catTxt').textContent = `${p.cat} · ${p.src}`; $('qTxt').textContent = p.q; $('ans').value = ''; $('fb').textContent = G.round === 0 ? 'Rarer answers hit harder.' : 'Any valid answer attacks.'; $('fb').className = 'fb';
   drawStrikes(); drawTrack(); $('askView').style.display = ''; $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
   setTimeout(() => $('ans').focus(), first ? 300 : 50);
-  startTimer();
+  let guided = true; try { guided = !!localStorage.getItem('ff_guided'); } catch (e) { }
+  if (G.round === 0 && !guided && !FAST) {   // first round ever: explain, and start the clock only when they're ready
+    $('coach').hidden = false; let go = false;
+    const start = () => { if (go) return; go = true; $('coach').hidden = true; try { localStorage.setItem('ff_guided', '1'); } catch (e) { } $('ans').removeEventListener('input', start); startTimer(); };
+    $('coachOk').onclick = () => { start(); $('ans').focus(); }; $('ans').addEventListener('input', start);
+  } else { $('coach').hidden = true; startTimer(); }
 }
 function drawStrikes() { $('strikes').innerHTML = 'MISSES ' + Array.from({ length: CFG.strikes }, (_, i) => `<i class="${i < G.strikes ? 'x' : ''}"></i>`).join(''); }
 function startTimer(leftMs) { cancelAnimationFrame(timerRAF); const dur = CFG.time * 1000, t0 = performance.now() - (leftMs == null ? 0 : dur - leftMs); let lastSec = Math.ceil((leftMs == null ? dur : leftMs) / 1000);
@@ -960,35 +972,42 @@ const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platin
 const runLabel = r => r.mode === 'daily' ? `Daily #${r.day + 1}` : r.mode === 'challenge' ? 'Challenge' : 'Practice';
 function shareText(r) { const rk = rankOf(r.score);
   return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
-// 1200x900 result card
+// 1200x900 result card, a broadcast "final score" graphic: the arena's cobalt and halftone yellow, a network bug,
+// the score huge, the rank as a skewed badge, seven tier tiles, and a black caption strip with the result and site.
 async function drawCard(r) {
-  try { await Promise.all([document.fonts.load('800 60px "Shippori Mincho B1"'), document.fonts.load('800 40px Inter'), document.fonts.load('600 20px Inter')]); } catch (e) {}
+  try { await Promise.all([document.fonts.load('900 300px "Big Shoulders Display"'), document.fonts.load('700 24px "Chivo Mono"'), document.fonts.load('700 30px "Inter Tight"')]); } catch (e) {}
   const W = 1200, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), rk = rankOf(r.score), ink = RANK_INK[rk.key] || '#fff';
-  const rr = (X, Y, w, h, rad) => { x.beginPath(); x.moveTo(X + rad, Y); x.arcTo(X + w, Y, X + w, Y + h, rad); x.arcTo(X + w, Y + h, X, Y + h, rad); x.arcTo(X, Y + h, X, Y, rad); x.arcTo(X, Y, X + w, Y, rad); x.closePath(); };
-  const spaced = (t, X, Y, sp) => { const ws = [...t].map(ch => x.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let cx = X - tot / 2; [...t].forEach((ch, i) => { x.fillText(ch, cx + ws[i] / 2, Y); cx += ws[i] + sp; }); };
-  const bg = x.createRadialGradient(W / 2, 0, 50, W / 2, H / 2, 900); bg.addColorStop(0, '#1b1f2b'); bg.addColorStop(1, '#07080b'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-  rr(40, 40, W - 80, H - 80, 36); x.fillStyle = 'rgba(19,22,30,.92)'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; x.stroke();
-  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.fillStyle = '#ecebe6'; x.font = '800 62px "Shippori Mincho B1", Georgia, serif'; spaced('FINAL FORM', W / 2, 150, 22);
-  x.fillStyle = '#8a8984'; x.font = '600 26px Inter, sans-serif'; spaced(runLabel(r).toUpperCase(), W / 2, 205, 6);
-  // trophy
-  x.save(); x.translate(W / 2, 285); x.strokeStyle = ink; x.lineWidth = 9; x.lineJoin = 'round'; x.lineCap = 'round';
-  x.beginPath(); x.moveTo(-34, -42); x.lineTo(34, -42); x.lineTo(30, -2); x.quadraticCurveTo(0, 26, -30, -2); x.closePath(); x.stroke();
-  x.beginPath(); x.moveTo(-34, -30); x.quadraticCurveTo(-62, -30, -56, -8); x.quadraticCurveTo(-50, 8, -28, 6); x.stroke();
-  x.beginPath(); x.moveTo(34, -30); x.quadraticCurveTo(62, -30, 56, -8); x.quadraticCurveTo(50, 8, 28, 6); x.stroke();
-  x.beginPath(); x.moveTo(0, 18); x.lineTo(0, 36); x.stroke(); rr(-24, 36, 48, 16, 6); x.stroke(); x.restore();
-  x.fillStyle = ink; x.font = '800 54px Inter, sans-serif'; spaced(rk.name.toUpperCase(), W / 2, 410, 4);
-  x.fillStyle = '#fff'; x.font = '800 96px Inter, sans-serif'; x.fillText(`${r.score} PTS`, W / 2, 520);
-  // tier chips
-  const n = r.ans.length, sz = 96, gap = 18, x0 = W / 2 - (n * sz + (n - 1) * gap) / 2;
-  r.ans.forEach((a, i) => { const X = x0 + i * (sz + gap), Y = 570; rr(X, Y, sz, sz, 18);
-    if (a.t === 'S') { const g = x.createLinearGradient(X, Y, X + sz, Y + sz); ['#ff7eb6', '#ffb86b', '#fff07a', '#7dffb2', '#6fd8ff', '#a98bff'].forEach((col, j, L) => g.addColorStop(j / (L.length - 1), col)); x.fillStyle = g; x.shadowColor = 'rgba(255,170,230,.8)'; x.shadowBlur = 30; }
-    else x.fillStyle = a.t ? TIERS[a.t].col : '#3b2226';
-    x.fill(); x.shadowBlur = 0; x.fillStyle = a.t ? '#0a0a0c' : '#ff8a7a'; x.font = '800 46px "Shippori Mincho B1", Georgia, serif'; x.fillText(a.t || '✕', X + sz / 2, Y + sz / 2 + 16);
-    if (a.t === 'S') { x.fillStyle = '#fff'; [[X + 10, Y + 14, 7], [X + sz - 12, Y + sz - 16, 6], [X + sz - 16, Y + 12, 4]].forEach(([sx, sy, sr]) => { x.beginPath(); x.moveTo(sx, sy - sr * 2); x.lineTo(sx + sr * .5, sy - sr * .5); x.lineTo(sx + sr * 2, sy); x.lineTo(sx + sr * .5, sy + sr * .5); x.lineTo(sx, sy + sr * 2); x.lineTo(sx - sr * .5, sy + sr * .5); x.lineTo(sx - sr * 2, sy); x.lineTo(sx - sr * .5, sy - sr * .5); x.closePath(); x.fill(); }); } });
-  x.fillStyle = '#ecebe6'; x.font = '700 38px Inter, sans-serif';
-  x.fillText(r.vs ? `vs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'Won' : r.score < r.vs.sc ? 'Lost' : 'Tie'}` : r.kos ? `${r.kos} Rival${r.kos > 1 ? 's' : ''} Defeated` : (r.alive ? 'Survived all 7 rounds' : 'Fell in battle'), W / 2, 740);
-  x.fillStyle = '#5d5c58'; x.font = '600 24px Inter, sans-serif'; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, 805);
+  const HEAD = '"Big Shoulders Display", Impact, sans-serif', MONO = '"Chivo Mono", ui-monospace, monospace', UI = '"Inter Tight", Inter, sans-serif';
+  const COB = '#1f3cff', SIG = '#ffd400', HOT = '#ff4f7a', PAPER = '#f3f1ea', BLK = '#0b0b0d';
+  const skewRect = (X, Y, w, h, k, fill) => { x.save(); x.translate(X, Y); x.transform(1, 0, k, 1, 0, 0); x.fillStyle = fill; x.fillRect(0, 0, w, h); x.restore(); };
+  // arena
+  x.fillStyle = COB; x.fillRect(0, 0, W, H);
+  const slab = () => { x.beginPath(); x.moveTo(760, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(520, H); x.closePath(); };
+  x.fillStyle = SIG; slab(); x.fill();
+  x.save(); slab(); x.clip(); x.fillStyle = 'rgba(0,0,0,.14)'; for (let y = 8, row = 0; y < H; y += 18, row++) for (let X = 500 + (row % 2) * 9; X < W; X += 18) { x.beginPath(); x.arc(X, y, 1 + 4.2 * Math.max(0, (X - 520) / (W - 520)), 0, 7); x.fill(); } x.restore();
+  x.fillStyle = 'rgba(255,255,255,.06)'; for (let y = 0; y < H; y += 8) x.fillRect(0, y, 560, 2);
+  // network bug + live chip
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.fillStyle = BLK; x.fillRect(56, 52, 372, 92); x.fillStyle = PAPER; x.font = `900 76px ${HEAD}`; x.fillText('FINAL FORM', 78, 126);
+  x.fillStyle = BLK; x.fillRect(56, 160, 372, 46); x.fillStyle = HOT; x.beginPath(); x.arc(84, 183, 8, 0, 7); x.fill();
+  x.fillStyle = PAPER; x.font = `700 24px ${MONO}`; x.fillText(('LIVE · ' + runLabel(r)).toUpperCase(), 104, 192);
+  // score
+  x.font = `900 330px ${HEAD}`; const sc = String(r.score); x.fillStyle = BLK; x.fillText(sc, 72, 560); x.fillStyle = PAPER; x.fillText(sc, 56, 544);
+  const sw = x.measureText(sc).width; x.fillStyle = SIG; x.fillRect(64 + sw + 10, 448, 120, 60); x.fillStyle = BLK; x.font = `700 30px ${MONO}`; x.fillText('DMG', 64 + sw + 32, 489);
+  // rank badge
+  skewRect(860, 120, 270, 150, -.14, BLK); skewRect(872, 132, 246, 126, -.14, ink);
+  x.textAlign = 'center'; x.fillStyle = BLK; x.font = `900 78px ${HEAD}`; x.fillText(rk.name.toUpperCase(), 988, 220); x.font = `700 20px ${MONO}`; x.fillText('RANK', 988, 248);
+  // the seven rounds
+  const n = r.ans.length, sz = 104, gap = 16, x0 = 60;
+  r.ans.forEach((a, i) => { const X = x0 + i * (sz + gap), Y = 610;
+    skewRect(X + 7, Y + 7, sz, sz, -.1, BLK); skewRect(X, Y, sz, sz, -.1, a.t ? TIERS[a.t].col : BLK); if (!a.t) skewRect(X + 4, Y + 4, sz - 8, sz - 8, -.1, BLK);
+    x.fillStyle = a.t ? BLK : HOT; x.font = `900 76px ${HEAD}`; x.fillText(a.t || '✕', X + sz / 2 - 6, Y + sz / 2 + 27);
+    if (a.t === 'S') { x.fillStyle = BLK; x.font = `700 14px ${MONO}`; x.fillText('MYTHIC', X + sz / 2 - 8, Y + sz - 10); } });
+  // caption strip
+  x.fillStyle = BLK; x.fillRect(0, H - 128, W, 128); x.fillStyle = SIG; x.fillRect(0, H - 128, 14, 128);
+  x.textAlign = 'left'; x.fillStyle = PAPER; x.font = `900 52px ${HEAD}`;
+  x.fillText((r.vs ? `VS ${r.vs.n || 'A FRIEND'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'WON' : r.score < r.vs.sc ? 'LOST' : 'TIE'}` : r.kos ? `${r.kos} RIVAL${r.kos > 1 ? 'S' : ''} K.O.'D` : (r.alive ? 'SURVIVED ALL 7 ROUNDS' : 'FELL IN BATTLE')).toUpperCase(), 48, H - 62);
+  x.fillStyle = SIG; x.font = `700 24px ${MONO}`; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), 48, H - 26);
   return c;
 }
 let shareBlob = null;
