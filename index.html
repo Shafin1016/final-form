@@ -279,7 +279,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .score b{font:900 32px/1 var(--head);text-shadow:none;font-variant-numeric:tabular-nums}
 .score span{font:700 11px var(--num);letter-spacing:.04em;color:var(--black)}
 .float{font:900 44px var(--head);text-shadow:3px 3px 0 var(--black)}
-.float.hurt{color:var(--hot);font-size:48px}
+.float.hurt{color:var(--hot);font-size:48px;left:20%;top:66%}
+.float{top:96px}
 .float.mythT{font-size:56px}
 .banner{top:46%;border:0;border-radius:0;background:var(--sig);color:var(--black);padding:10px 28px 12px;transform:translate(-50%,-50%) skewX(-12deg) scale(.9);transition:opacity .15s,transform .25s cubic-bezier(.2,1.5,.4,1);box-shadow:8px 8px 0 var(--black)}
 .banner.on{transform:translate(-50%,-50%) skewX(-12deg) scale(1)}
@@ -347,6 +348,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .nextrank{border-radius:0;height:8px;background:rgba(0,0,0,.3)}
 #results .mini{color:#eceaf9}
 .medal .shine,.medal .spark{display:none}
+/* the rank badge: flat and square like the tier tiles, no bevel or glow */
+.medal{filter:none;transform:skewX(-8deg);width:168px;height:168px}
+.medal .disc{border-radius:0;box-shadow:8px 8px 0 var(--black)}
+.medal .ring{border-radius:0;inset:14px;box-shadow:none}
+.medal .glyph svg{filter:none}
 .medal.platinum .disc{animation:none}
 .rname{font:900 22px var(--head);letter-spacing:.06em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sig)}
 .recap td{border-top:1px solid var(--line)}
@@ -658,7 +664,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611290200';
+const CUT_V = '202611290400';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
