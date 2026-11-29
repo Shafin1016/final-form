@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Crescent · Preview</title>
+<title>Wipe Cut · Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,9 +28,9 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>BLACK CRESCENT</h1><div class="sub">D rank · ability preview</div>
-<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d" class="on">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
-<div class="nav" style="margin-top:-8px"><a href="d2.html">Other D cutscene: Spiral Orb</a></div>
+<h1>WIPE CUT</h1><div class="sub">D rank · ability preview</div>
+<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d" class="on">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<div class="nav" style="margin-top:-8px"><a href="d2.html">Other D cutscene: Freeze Frame</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -679,7 +679,7 @@ function hush() { if (!AC) return; LIVE.forEach(n => { try { n.stop(); } catch (
 
 const sfx = fn => { if (!AC || !soundOn) return; try { fn(); } catch (e) { console.warn(e); } };
 
-/* ================= TIMELINE: BLACK CRESCENT ================= */
+/* ================= TIMELINE: WIPE CUT ================= */
 const HX = 240, RX = 660, RS = 2.05, HS = 1.3;
 const T = { draw: .45, drawn: .78, raise: .85, swing: 1.55, launch: 1.62, hit: 1.9, recover: 3.0, flick: 2.75, unmake: 3.3, glyph: 4.1, end: 6.0 };
 const SPEED = 1150;
@@ -792,15 +792,20 @@ function drawSword(g, Sg, prog, alpha = 1) { if (prog <= 0) return; const { ux, 
   const b0 = [guard[0] + ux * 2 * s, guard[1] + uy * 2 * s], tip = [b0[0] + ux * L, b0[1] + uy * L];
   g.beginPath(); g.moveTo(b0[0] + nx * w / 2, b0[1] + ny * w / 2); g.lineTo(tip[0] - ux * 8 * s * prog + nx * w / 2, tip[1] - uy * 8 * s * prog + ny * w / 2); g.lineTo(tip[0], tip[1]); g.lineTo(b0[0] - nx * w / 2, b0[1] - ny * w / 2); g.closePath(); g.fillStyle = '#121317'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
   g.strokeStyle = '#f4f6fa'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(b0[0] - nx * w * .42, b0[1] - ny * w * .42); g.lineTo(tip[0], tip[1]); g.stroke(); g.restore(); return tip; }
-function bladeFire(g, Sg, k) { if (k <= 0) return; const sv = seed; seed = (Math.floor(now * 24) * 977) % 2147483646 + 1; const { ux, uy, guard, s } = Sg, nx = -uy, ny = ux; g.save();
-  for (let i = 0; i < 26; i++) { const u = rand(.05, 1), p = [guard[0] + ux * 100 * s * u, guard[1] + uy * 100 * s * u], h = rand(12, 36) * k, w = rand(3.5, 7), dir = [-ux * .35 + 0, -1]; const tipp = [p[0] + dir[0] * h + rand(-4, 4), p[1] + dir[1] * h];
-    g.fillStyle = '#0b0b0e'; g.beginPath(); g.moveTo(p[0] - nx * w, p[1] - ny * w); g.quadraticCurveTo(p[0] + rand(-3, 3), p[1] - h * .5, tipp[0], tipp[1]); g.quadraticCurveTo(p[0] + rand(-3, 3), p[1] - h * .4, p[0] + nx * w, p[1] + ny * w); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = .9; g.stroke(); }
+// the blade crackles with broadcast scan-lines before the cut (yellow and white dashes along the edge)
+function bladeFire(g, Sg, k) { if (k <= 0) return; const sv = seed; seed = (Math.floor(now * 30) * 977) % 2147483646 + 1; const { ux, uy, guard, s } = Sg, nx = -uy, ny = ux; g.save(); g.lineCap = 'butt';
+  for (let i = 0; i < 18; i++) { const u = rand(.06, 1), p = [guard[0] + ux * 100 * s * u, guard[1] + uy * 100 * s * u], off = rand(-9, 9) * k, len = rand(8, 22) * k;
+    g.strokeStyle = i % 4 ? '#ffd400' : '#ffffff'; g.lineWidth = rand(1.5, 3.5); g.beginPath(); g.moveTo(p[0] + nx * off - ux * len / 2, p[1] + ny * off - uy * len / 2); g.lineTo(p[0] + nx * off + ux * len / 2, p[1] + ny * off + uy * len / 2); g.stroke(); }
   g.restore(); seed = sv; }
 function crescentPath(g, x, y, sc, rot) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.beginPath(); g.arc(0, 0, 120, -1.1, 1.1); g.arc(-208, 0, 283, .388, -.388, true); g.closePath(); g.restore(); }
-function drawCrescent(g, x, y, sc, rot, a = 1) { g.save(); g.globalAlpha = a;
-  g.fillStyle = 'rgba(11,11,14,.35)'; crescentPath(g, x - 40, y, sc * .96, rot); g.fill(); crescentPath(g, x - 80, y, sc * .9, rot); g.fill();
-  g.fillStyle = '#0b0b0e'; crescentPath(g, x, y, sc, rot); g.fill();
-  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.strokeStyle = '#ffffff'; g.lineWidth = 4 / sc; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 120, -1.02, 1.02); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1.5 / sc; g.beginPath(); g.arc(-6, 0, 108, -.95, .95); g.stroke(); g.restore();
+// Wipe Cut: the slash throws a broadcast screen-wipe, a tall skewed bar with hazard chevrons and a white leading
+// edge, trailed by two cobalt echoes. Same size and path as the old projectile, so the choreography is untouched.
+function drawCrescent(g, x, y, sc, rot, a = 1) { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
+  const bar = (dx, w) => { g.beginPath(); g.moveTo(dx - w / 2 + 46, -125); g.lineTo(dx + w / 2 + 46, -125); g.lineTo(dx + w / 2 - 46, 125); g.lineTo(dx - w / 2 - 46, 125); g.closePath(); };
+  g.fillStyle = 'rgba(31,60,255,.42)'; bar(-118, 26); g.fill(); g.fillStyle = 'rgba(31,60,255,.72)'; bar(-66, 32); g.fill();
+  g.fillStyle = '#ffd400'; bar(0, 58); g.fill();
+  g.save(); bar(0, 58); g.clip(); g.fillStyle = '#0b0b0d'; for (let yy = -160; yy < 170; yy += 28) { g.beginPath(); g.moveTo(-90, yy); g.lineTo(90, yy - 34); g.lineTo(90, yy - 21); g.lineTo(-90, yy + 13); g.closePath(); g.fill(); } g.restore();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.lineCap = 'square'; g.beginPath(); g.moveTo(29 + 46, -125); g.lineTo(29 - 46, 125); g.stroke();
   g.restore(); }
 let tipHist = [];
 function render(sdt) {
@@ -860,14 +865,14 @@ function render(sdt) {
   if (flash > .01) { ctx.save(); ctx.globalAlpha = Math.min(1, flash); ctx.fillStyle = flashC; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.drawImage(vig, 0, 0, W, H);
   const lb = t > 0 && t < T.glyph + .4 ? clamp(prog(t, 0, .5)) * (t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 40 * lb); ctx.fillRect(0, H - 40 * lb, W, 40 * lb); }
-  if (t > T.glyph) endCard(t - T.glyph, 'D', 'UNCOMMON', 'BLACK CRESCENT', '2 5   D E A L T', '#7fd18b');
+  if (t > T.glyph) endCard(t - T.glyph, 'D', 'UNCOMMON', 'WIPE CUT', '2 5   D E A L T', '#7fd18b');
   overlays();
 }
 function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a0 = T.draw, a1 = T.swing + .15;
-  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'BLACK CRESCENT', 'D RANK  ·  UNCOMMON', '#7fd18b', '#f2f1ec', '#7fd18b', 40); }
+  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'WIPE CUT', 'D RANK  ·  UNCOMMON', '#7fd18b', '#f2f1ec', '#7fd18b', 40); }
 }
 let last = 0;
 requestAnimationFrame(frame);
