@@ -350,12 +350,14 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
-function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); if (__q && __q.skipped) finalStinger(t - __q.skipped); } requestAnimationFrame(frame); }
+function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } if (__rm) { shake = 0; flash = Math.min(flash, .35); } render(sdt); if (__q && __q.skipped) finalStinger(t - __q.skipped); } requestAnimationFrame(frame); }
 // ---- pacing: the game can ask for just part of an attack, faster ("quick"), or trim its end card ----
 // play message: { ff: 'play', pace: { from, fromOff, to, toOff, speed, minSp } }, names are keys of the page's T.
 // from/to are timeline marks; speed scales playback. In speedAt, values under .2 are the hit-stop freeze and .2–1 is
 // slow motion: minSp sets how hard the freeze holds (higher = shorter), noSlow skips the slow motion entirely.
 let __q = null;
+// reduced motion (the viewer's system setting): no screen shake, flashes capped, see frame()
+const __rm = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 function __qsp(v) { if (!__q) return v; if (v < .2) return Math.max(__q.minSp, v); return __q.noSlow ? 1 : v; }
 function __paceStart(k) {
   __q = null; speedMul = 1;

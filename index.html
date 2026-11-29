@@ -542,9 +542,12 @@ const PACE = {
   c: { from: 'walk', fromOff: 1.6, to: 'glyph', toOff: .9, speed: 1.2, again: 1.4 },
   b: { to: 'glyph', toOff: .9, speed: 1.15, again: 1.35 },
   a: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
-  s: { skip: ['wind', .5, 'wind', 10.65], to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
+  s: { skip: ['wind', .5, 'wind', 10.65], to: 'glyph', toOff: .9, speed: 1.45, again: 1.7 },
 };
-function paceFor(id) { const p = PACE[id]; if (!p) return null; let seen = 0; try { const o = JSON.parse(localStorage.getItem('ff_seen') || '{}'); seen = o[id] || 0; o[id] = seen + 1; localStorage.setItem('ff_seen', JSON.stringify(o)); } catch (e) { }
+// reduced motion: every attack plays briefly (its end card is trimmed, playback faster); the engine also drops
+// screen shake and softens flashes inside the cutscenes
+const REDUCE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+function paceFor(id) { const p0 = PACE[id]; if (!p0) return null; const p = REDUCE ? { ...p0, speed: Math.max(p0.speed || 1, 1.6), again: Math.max(p0.again || 0, 1.8), minSp: Math.max(p0.minSp || 0, .5), noSlow: true } : p0; let seen = 0; try { const o = JSON.parse(localStorage.getItem('ff_seen') || '{}'); seen = o[id] || 0; o[id] = seen + 1; localStorage.setItem('ff_seen', JSON.stringify(o)); } catch (e) { }
   return seen && p.again ? { ...p, speed: p.again } : p; }
 const MY = k => k === 'S' ? ' myth' : '', MYT = k => k === 'S' ? ' mythT' : '';
 // Mythic reveal: rainbow badge and title, plus sparkles that keep twinkling around the badge
@@ -672,7 +675,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611290900';
+const CUT_V = '202611291100';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
