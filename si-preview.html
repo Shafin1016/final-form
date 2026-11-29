@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Final Form · Silver Instinct (planet buster) preview</title><meta name="robots" content="noindex">
+<title>Final Form · Final Form (planet buster) preview</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,8 +26,8 @@ canvas{display:block;width:100%;height:auto;background:#000}
 </style>
 </head>
 <body>
-<h1>SILVER INSTINCT</h1><div class="sub">S rank · stick style preview · v3</div>
-<div class="nav"><a href="index.html" class="on">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="a2.html">A · Radiant Cannon</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<h1>FINAL FORM</h1><div class="sub">S rank · stick style preview · v3</div>
+<div class="nav"><a href="index.html" class="on">S · Final Form</a><a href="a.html">A · Rock</a><a href="a2.html">A · Radiant Cannon</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -37,7 +37,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 const W = 960, H = 540, G = 438;
 const cv = document.getElementById('c'); const DPR = Math.min(2, devicePixelRatio || 1);
 cv.width = W * DPR; cv.height = H * DPR; const ctx = cv.getContext('2d');
-/* ===== Silver Instinct rework: still frames for approval (not used by the game) ===== */
+/* ===== Final Form rework: still frames for approval (not used by the game) ===== */
 const SR = (sd => () => (sd = (sd * 16807) % 2147483647) / 2147483647);
 function stars(g, sd) { const r = SR(sd); g.fillStyle = '#020306'; g.fillRect(0, 0, W, H);
   const neb = g.createRadialGradient(W * .3, H * .35, 20, W * .3, H * .35, 520); neb.addColorStop(0, 'rgba(60,70,110,.18)'); neb.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = neb; g.fillRect(0, 0, W, H);
@@ -966,7 +966,7 @@ function render(sdt) {
   ctx.drawImage(vig, 0, 0, W, H);
   const lb = t > 0 && t < T.home + .6 ? clamp(prog(t, 0, .55)) * (t > T.home ? 1 - prog(t, T.home, T.home + .6) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 48 * lb); ctx.fillRect(0, H - 48 * lb, W, 48 * lb); }
   koCard();
-  if (t > T.glyph) endCard(t - T.glyph, 'S', 'MYTHIC', 'SILVER INSTINCT', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff');
+  if (t > T.glyph) endCard(t - T.glyph, 'S', 'MYTHIC', 'FINAL FORM', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff');
   overlays();
 }
 function koCard() {
@@ -1013,11 +1013,11 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.restore(); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  { const a0 = T0.burst + 1.05, a1 = T.vanish - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'SILVER INSTINCT', 'S RANK  ·  MYTHIC', '#dfe8ff', '#f2f1ec', '#dfe8ff', 48); } }
+  { const a0 = T0.burst + 1.05, a1 = T.vanish - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'FINAL FORM', 'S RANK  ·  MYTHIC', '#dfe8ff', '#f2f1ec', '#dfe8ff', 48); } }
   const tc = T0.burst + .06;
   if (t > tc && t < tc + .92) { const k = t - tc, a = clamp(k / .16) * (1 - prog(t, tc + .7, tc + .92)); ctx.save(); ctx.globalAlpha = a;
     const gr = ctx.createLinearGradient(0, 78, 0, 196); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 78, W, 118);
-    const tot = spaced('SILVER INSTINCT', W / 2, 128, '600 48px "Shippori Mincho B1", Georgia, serif', lerp(30, 10, E.o(clamp(k / .55))), '#f3f6ff');
+    const tot = spaced('FINAL FORM', W / 2, 128, '600 48px "Shippori Mincho B1", Georgia, serif', lerp(30, 10, E.o(clamp(k / .55))), '#f3f6ff');
     const lw = 120 * E.o(clamp((k - .1) / .5)); ctx.strokeStyle = 'rgba(220,228,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W / 2 - tot / 2 - 24 - lw, 130); ctx.lineTo(W / 2 - tot / 2 - 24, 130); ctx.moveTo(W / 2 + tot / 2 + 24, 130); ctx.lineTo(W / 2 + tot / 2 + 24 + lw, 130); ctx.stroke();
     ctx.globalAlpha = a * clamp((k - .2) / .3); spaced('S  RANK   ·   THE RAREST ANSWER', W / 2, 168, '600 12px Inter, sans-serif', 4.5, '#dfe6ff'); ctx.restore(); }
   const c0 = STRIKES[3].w - .15, c1 = STRIKES[5].s + .6;
@@ -1028,7 +1028,7 @@ function overlays() {
     ctx.restore(); }
 }
 
-/* ================= SILVER INSTINCT: the planet-buster sequence =================
+/* ================= FINAL FORM: the planet-buster sequence =================
    Spliced into the original cutscene right where the beam used to charge (T.wind). Times below are seconds after TS. */
 const TS = T.wind;
 const Q = {
@@ -1226,7 +1226,7 @@ function shotReturn(sdt, u) { const g = ctx; g.save(); g.setTransform(DPR, 0, 0,
   g.drawImage(vig, 0, 0, W, H);
   RIVAL_KIND = kind0; g.restore();
   flashOver(g, u < Q.land ? 1 - prog(u, Q.wipe, Q.wipe + .12) : .45 * (1 - prog(u, Q.land + .07, Q.land + .3)));
-  if (t > T.glyph) { RIVAL_KIND = nextKind(); endCard(t - T.glyph, 'S', 'MYTHIC', 'SILVER INSTINCT', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff'); RIVAL_KIND = kind0; }
+  if (t > T.glyph) { RIVAL_KIND = nextKind(); endCard(t - T.glyph, 'S', 'MYTHIC', 'FINAL FORM', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff'); RIVAL_KIND = kind0; }
 }
 
 // ---------- the director ----------

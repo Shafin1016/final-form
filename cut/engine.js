@@ -311,7 +311,7 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
-function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
+function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); if (__q && __q.skipped) finalStinger(t - __q.skipped); } requestAnimationFrame(frame); }
 // ---- pacing: the game can ask for just part of an attack, faster ("quick"), or trim its end card ----
 // play message: { ff: 'play', pace: { from, fromOff, to, toOff, speed, minSp } }, names are keys of the page's T.
 // from/to are timeline marks; speed scales playback. In speedAt, values under .2 are the hit-stop freeze and .2–1 is
@@ -323,7 +323,7 @@ function __paceStart(k) {
   if (!k) return;
   const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
   if (from > 0 && window.__at) window.__at(from);
-  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow, skip: k.skip || null }; speedMul = k.speed || 1;
 }
 
 // ---- Fight Broadcast look: the shared arena backdrop and the closing card every attack ends on ----
@@ -380,3 +380,22 @@ function broadcastCard(s, L, rarity, name, dmg) {
     ctx.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('+' + n, bx + 60, y + 66); ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('POINTS', bx + 60, y + 88); }
   ctx.restore();
 }
+
+// ---- pacing: optional skip, to drop a stretch of an attack (pace.skip = [fromMark, fromOff, toMark, toOff]) ----
+// Called by each page's step loop right after time advances. Events inside the skipped stretch still fire once,
+// so the state they set (who is where, what is gone) stays consistent; their particles are cleared.
+function __paceSkip() {
+  if (!__q || !__q.skip || __q.skipped) return;
+  const [fm, fo, tm, to] = __q.skip, a = (T[fm] ?? 0) + (fo || 0), b = (T[tm] ?? 0) + (to || 0);
+  if (t < a) return;
+  __q.skipped = b; const jump = b - t; t = b; realT += jump;
+  try { parts.length = 0; ghosts.length = 0; streaks.length = 0; ripples.length = 0; } catch (e) { }
+}
+// The Mythic's broadcast stinger over the cut: a hot-pink slam, FINAL FORM and K.O., for ~0.9 s after a skip lands.
+function finalStinger(k) { if (k < 0 || k > .9) return;
+  const a = k < .12 ? k / .12 : k > .7 ? 1 - (k - .7) / .2 : 1, sl = 1 - Math.pow(1 - Math.min(1, k / .18), 3);
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = a;
+  ctx.fillStyle = BC.hot; ctx.fillRect(0, H / 2 - 92, W * sl, 184); ctx.fillStyle = BC.black; ctx.fillRect(W - W * sl, H / 2 + 60, W, 26);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = BC.black; ctx.font = '900 132px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('FINAL FORM', W / 2 + (1 - sl) * -300, H / 2 - 12);
+  ctx.fillStyle = BC.sig; ctx.font = '700 16px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('MYTHIC  ·  K.O.  ·  SIGNAL LOST', W / 2, H / 2 + 73);
+  ctx.restore(); }
