@@ -725,14 +725,16 @@ $('sndBtn').onclick = () => { soundOn = !soundOn; localStorage.setItem('ff_sound
 
 /* ================= CUTSCENES (embedded, preloaded) ================= */
 const CUT_IDS = ['x', 'i', 'k', 's', 'a', 'b', 'c', 'd', 'd2', 'e', 'e2'];
+// what most rounds need gates the Play button; the four rare cinematics load right after, in the background
+const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
 const frames = {}, cutSrc = {}, ready = {}, audioIn = {};
 let activeCut = null, cutResolve = null, cutGuard = 0, CUR = null;
-function loadProgress() { const n = CUT_IDS.filter(i => audioIn[i]).length, r = CUT_IDS.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (CUT_IDS.length * 2) * 100) + '%';
-  const ok = r === CUT_IDS.length && (n >= CUT_IDS.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= CUT_IDS.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${CUT_IDS.length}` : `Preparing cutscenes · ${n}/${CUT_IDS.length}`; if (ok || loadTimedOut) enableStart(); }
+function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (C.length * 2) * 100) + '%';
+  const ok = r === C.length && (n >= C.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= C.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${C.length}` : `Preparing cutscenes · ${n}/${C.length}`; if (ok || loadTimedOut) enableStart(); }
 let loadTimedOut = false; setTimeout(() => { loadTimedOut = true; loadProgress(); }, 20000);
-function enableStart() { $('playDaily').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
-function mountCuts() { const st = $('stage');
-  for (const id of CUT_IDS) { const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
+function enableStart() { if (!enableStart.later) { enableStart.later = 1; setTimeout(() => mountCuts(LATER_IDS), 200); } $('playDaily').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
+function mountCuts(ids = CORE_IDS) { const st = $('stage');
+  for (const id of ids) { if (frames[id]) continue; const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
 addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
   if (m.ff === 'ready') { ready[m.id] = 1; if (m.id !== 'x') setTimeout(() => { if (!activeCut || activeCut !== m.id) post(m.id, { ff: 'warm' }); }, 1500 + CUT_IDS.indexOf(m.id) * 350); if (m.id === 'x') { if (activeCut) post('x', { ff: 'still', t: .3, rival: curFoe() }); else showBackdrop(); } loadProgress(); }
   else if (m.ff === 'seek') { const el = AUDS[m.id]; if (el && m.id === activeCut && !el.paused) { try { el.currentTime = m.t; } catch (e) { } } }
@@ -743,11 +745,13 @@ function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); }
 function curFoe() { return foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
 function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; if ($('home').classList.contains('on')) { if (f.parentNode !== hs) { hs.appendChild(f); post('x', { ff: 'still', t: .3, rival: curFoe() }); } f.classList.add('vis'); } else if (f.parentNode !== $('stage')) { $('stage').insertBefore(f, $('stage').firstChild); post('x', { ff: 'still', t: .3, rival: curFoe() }); } }
-function playCut(id, pts, rival) { return new Promise(res => { if (FAST || !frames[id]) return res();
+async function waitCut(id, ms = 6000) { if (!frames[id]) mountCuts([id]); const t0 = performance.now(); while (!ready[id] && performance.now() - t0 < ms) await wait(100); return !!ready[id]; }
+function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival) : undefined);
+  return new Promise(res => { if (FAST || !frames[id]) return res();
   const rv = rival || curFoe(), ak = id === 'k' ? 'k_' + rv : id;
   placeHero(); activeCut = id; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null; CUR = el;
   const pace = paceFor(id); if (el) { try { el.playbackRate = pace ? pace.speed : 1; el.preservesPitch = el.webkitPreservesPitch = true; } catch (e) { } }
-    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k].classList.toggle('vis', k === id); }, 50);
+    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
