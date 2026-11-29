@@ -318,6 +318,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sugbox b{font:900 clamp(26px,3.4vw,34px)/1.05 var(--head);text-transform:uppercase}
 .sugbox kbd{border-radius:0;background:rgba(0,0,0,.18)}
 .sugbox .btn.ghost{font:600 14px var(--ui);text-transform:none;border-color:var(--paper)}
+/* streak chip, next-daily countdown, analytics notice */
+.streak{font:700 11px var(--num);letter-spacing:.06em;text-transform:uppercase;background:var(--hot);color:var(--black);padding:6px 8px}
+.nextmatch{margin-top:14px;font:700 13px var(--num);letter-spacing:.04em;color:var(--sig)}
+.consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:560px;margin:0 auto;background:var(--black);color:var(--paper);border-left:6px solid var(--sig);padding:14px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
+.consent p{margin:0 0 12px;font:500 14px/1.5 var(--ui)}.consent b{color:var(--sig)}
+.consent-btns{display:flex;gap:10px;flex-wrap:wrap}.consent .btn{font-size:18px;padding:11px 18px}
+.linkbtn{background:none;border:0;padding:0;color:var(--sig);font:700 13px var(--num);text-decoration:underline;cursor:pointer}
 /* first-round guide */
 .coach{background:var(--black);color:var(--paper);padding:14px 16px 16px;margin:0 0 14px;border-left:6px solid var(--sig)}
 .coach b{display:block;font:700 12px var(--num);letter-spacing:.06em;color:var(--sig);text-transform:uppercase;margin-bottom:6px}
@@ -406,7 +413,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><h1>FINAL FORM</h1><span id="dayLabel">Daily</span></div>
+    <div class="brand"><h1>FINAL FORM</h1><span id="dayLabel">Daily</span><span class="streak" id="streakChip" hidden></span></div>
     <div style="display:flex;gap:8px"><button class="iconbtn" id="howBtn">How to play</button><button class="iconbtn" id="myRepBtn">My report</button><button class="iconbtn" id="sndBtn">Sound on</button></div>
   </div>
 
@@ -484,16 +491,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
     <div class="card" style="margin-top:12px"><h3>Your rounds</h3><table class="recap" id="recap"></table></div>
     <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice run</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn">Copy report for the developer</button></div>
+    <div class="nextmatch" id="nextMatch"></div>
     <div class="foot" id="foot"></div>
   </section>
 </div>
 
+<div class="consent" id="consent" hidden role="dialog" aria-label="Anonymous play statistics">
+  <p><b>Help tune the game?</b> We'd like to count anonymous play statistics: rounds, rarity tiers, timings and scores. Never what you type, never who you are.</p>
+  <div class="consent-btns"><button class="btn main" type="button" id="consentYes">Allow</button><button class="btn ghost" type="button" id="consentNo">No thanks</button></div>
+</div>
 <div class="modal" id="howModal"><div class="card"><h3>How to play</h3>
 <p>You get seven prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
 <p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. Common and Uncommon hits get countered: the rival strikes back for 15 HP after a Common hit and 10 HP after an Uncommon one.</p>
 <p style="margin-top:10px">Three answers we don't recognise, or the timer running out, and the rival counterattacks. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
 <p style="margin-top:10px">Your score is the total damage you deal. It sets your rank: Bronze, Silver, Gold or Platinum.</p>
-<div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
+<p style="margin-top:10px;font-size:13px;color:var(--muted)">Anonymous play statistics: <button type="button" class="linkbtn" id="phToggle">off</button></p>
+  <div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
 <div class="modal" id="repModal"><div class="card"><h3>Your play report</h3>
 <p style="font-size:13px;color:var(--muted)">Every run on this device, with what you typed, rejected guesses and anything you flagged. Copy it and send it to the developer.</p>
 <textarea class="rep" id="repTxt" readonly></textarea>
@@ -589,6 +602,27 @@ const PROMPTS = window.FF_PROMPTS.map(p => Object.assign({}, p, window.FFCore.pa
 /* ================= DAILY SELECTION ================= */
 const EPOCH = new Date(2026, 10, 17); const today = new Date(); today.setHours(0, 0, 0, 0);
 const DAY = Math.max(0, Math.round((today - EPOCH) / 864e5)), DAYNO = DAY + 1;
+
+/* ================= ANALYTICS (opt-in) =================
+   PostHog loads only after the player taps Allow on the notice; the choice is kept in this browser. We send game
+   events only (no autocapture, no session recording, no person profiles), and never the text a player types. */
+const PH = { key: 'phc_pgWD7ZPR46TmDgftXmEDwy59NZVaj5yZeJW2iheS42nv', host: 'https://us.i.posthog.com', js: 'https://us-assets.i.posthog.com/static/array.js' };
+let phOn = false; const phQueue = [];
+const consentOf = () => { try { return localStorage.getItem('ff_consent'); } catch (e) { return null; } };
+function loadPH() { if (phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
+  el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
+  document.head.appendChild(el); }
+function track(e, props) { if (consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
+function setConsent(v) { try { localStorage.setItem('ff_consent', v); } catch (e) { } $('consent').hidden = true; $('phToggle').textContent = v === 'yes' ? 'on · turn off' : 'off · turn on';
+  if (v === 'yes') loadPH(); else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
+
+/* ================= DAILY STREAK ================= */
+function streakRead() { try { return JSON.parse(localStorage.getItem('ff_streak') || '{}'); } catch (e) { return {}; } }
+function streakNow() { const o = streakRead(); return o.last === DAY || o.last === DAY - 1 ? o.n || 0 : 0; }
+function bumpStreak() { const o = streakRead(); if (o.last !== DAY) { o.n = o.last === DAY - 1 ? (o.n || 0) + 1 : 1; o.last = DAY; try { localStorage.setItem('ff_streak', JSON.stringify(o)); } catch (e) { } } return o.n || 1; }
+function showStreak() { const n = streakNow(), c = $('streakChip'); c.hidden = n < 2; c.textContent = `${n}-day streak`; }
+// time until the next daily (local midnight, the same clock the day number uses)
+function untilNext() { const t = new Date(); t.setHours(24, 0, 0, 0); const ms = t - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3); return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':'); }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const hashStr = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const byHash = (a, b) => hashStr(a.id) - hashStr(b.id);
@@ -722,10 +756,12 @@ function playCut(id, pts, rival) { return new Promise(res => { if (FAST || !fram
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
 function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) { CUR.pause(); CUR.playbackRate = 1; } } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
-$('skipBtn').onclick = () => { if (activeCut) post(activeCut, { ff: 'stop' }); };
+$('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut: activeCut }); post(activeCut, { ff: 'stop' }); } };
 
 /* ================= HOME ================= */
-$('dayLabel').textContent = `Daily #${DAYNO} · ${today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+$('dayLabel').textContent = `Daily #${DAYNO} · ${today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; showStreak();
+{ const c = consentOf(); $('phToggle').textContent = c === 'yes' ? 'on · turn off' : 'off · turn on'; if (c === 'yes') loadPH(); else if (!c && !Q.has('fast')) $('consent').hidden = false; }
+$('consentYes').onclick = () => setConsent('yes'); $('consentNo').onclick = () => setConsent('no'); $('phToggle').onclick = () => setConsent(consentOf() === 'yes' ? 'no' : 'yes');
 $('playDaily').textContent = localStorage.getItem('ff_daily_' + DAY) ? `Replay daily #${DAYNO}` : `Play daily #${DAYNO}`;
 $('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k], ab = Object.values(T.abil).join(' / '); return `<div class="lrow"><b class="${MYT(k)}" style="color:${T.col}">${k}</b><span class="nm"><span class="${MYT(k)}">${T.name}</span><small>${({ S: 'rarest 1–2 answers', A: 'next-rarest ~8%', B: 'rare ~14%', C: 'middle ~20%', D: 'popular ~25%', E: 'most popular ~30%' })[k]} · ${ab}</small></span><span class="pt${MYT(k)}" style="color:${T.col}">${k === 'S' ? 'K.O.' : T.pts + ' dmg'}<span class="back">${T.taken ? `counter −${T.taken} HP` : 'no hit back'}</span></span></div>`; }).join('') + `<div class="lrow"><b style="color:var(--X)">✕</b><span class="nm">Miss<small>3 wrong guesses or time out · Enemy Counter</small></span><span class="pt" style="color:var(--X)">0 dmg<span class="back">rival hits −${CFG.missDmg} HP</span></span></div>`;
 $('rankList').innerHTML = RANKS.map((r, i) => `<div class="rk"><b style="background:${r.t};-webkit-background-clip:text;background-clip:text;color:transparent">${r.name}</b><span>${i < RANKS.length - 1 ? `${r.min}–${RANKS[i + 1].min - 1}` : `${r.min}+`} pts</span></div>`).join('');
@@ -740,7 +776,7 @@ $('homeBtn').onclick = () => { $('playDaily').textContent = `Replay daily #${DAY
 /* ================= GAME ================= */
 let G = null, timerRAF = 0;
 function startGame(mode) {
-  refreshLive();
+  refreshLive(); track('game_started', { mode, day: DAYNO });
   const r = mode === 'daily' ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
   G = { mode, prompts: mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : mode === 'daily' ? dailySet(DAY) : pickSet(r), round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], strikes: 0, kos: 0, over: false };
   loadExtras(G.prompts); if (AI_DOWN || aiFails) aiHealth();
@@ -765,7 +801,7 @@ function nextRound(first) {
   if (G.round === 0 && !guided && !FAST) {   // first round ever: explain, and start the clock only when they're ready
     $('coach').hidden = false; let go = false;
     const start = () => { if (go) return; go = true; $('coach').hidden = true; try { localStorage.setItem('ff_guided', '1'); } catch (e) { } $('ans').removeEventListener('input', start); startTimer(); };
-    $('coachOk').onclick = () => { start(); $('ans').focus(); }; $('ans').addEventListener('input', start);
+    $('coachOk').onclick = () => { track('guide_dismissed', { how: 'button' }); start(); $('ans').focus(); }; $('ans').addEventListener('input', start);
   } else { $('coach').hidden = true; startTimer(); }
 }
 function drawStrikes() { $('strikes').innerHTML = 'MISSES ' + Array.from({ length: CFG.strikes }, (_, i) => `<i class="${i < G.strikes ? 'x' : ''}"></i>`).join(''); }
@@ -842,7 +878,7 @@ async function resolve(ans, why, raw) {
   $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${willCounter ? ` · the rival will counter for ${taken} HP` : T.counter ? '' : taken ? ` · costs you ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`;
   blip(tier ? 'good' : 'bad');
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken: tier && T.counter ? (willCounter ? taken : 0) : taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
-  drawTrack();
+  drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   const quick = !!(PACE[cut] && PACE[cut].quick);
   await wait(FAST ? 0 : quick ? 300 : 900);
   await playCut(cut, pts);
@@ -909,6 +945,8 @@ async function endGame() {
   const run = { v: 1, ts: Date.now(), day: DAY, ...(G.mode === 'challenge' && CH ? { vs: { n: CH.n, sc: CH.sc } } : {}), mode: G.mode, score: G.score, rank: rank.key, hp: Math.max(0, G.hp), kos: G.kos, alive: G.hp > 0, ans: G.prompts.map((p, i) => { const r = G.res[i], o = { p: p.id, a: r ? r.a : null, t: r ? r.tier : null, pts: r ? r.pts : 0 }; if (r && r.raw && r.tier) o.r = r.raw; if (r && r.sug) o.sug = 1; if (r && r.miss && r.miss.length) o.miss = r.miss; return o; }), claims: (G.claims || []).slice() }; if (G.unsure && G.unsure.length) run.unsure = G.unsure.slice(); if (G.aiErr && G.aiErr.length) run.aiErr = G.aiErr.slice(); if (API) run.check = AI_DOWN ? 'off' : 'on';
   if (Q.get('who')) run.who = Q.get('who');
   if (G.mode === 'daily') localStorage.setItem('ff_daily_' + DAY, JSON.stringify(run));
+  if (G.mode === 'daily') run.streak = bumpStreak(); showStreak();
+  track('game_finished', { mode: run.mode, day: DAYNO, score: run.score, rank: run.rank, kos: run.kos, alive: run.alive, streak: run.streak || 0, mythics: run.ans.filter(a => a.t === 'S').length, misses: run.ans.filter(a => !a.t).length });
   window.__lastRun = run;
   show('results'); renderResults(run, null);
   const where = await Store.save(run); const all = await Store.stats(); if (all) { all.stats = blend(all.stats); EFF = all.stats; } renderResults(run, all, where);
@@ -945,6 +983,7 @@ function renderResults(run, all, where) {
   $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? `<br>You beat <b>${pct}%</b> of ${n - 1} other run${n - 1 === 1 ? '' : 's'}.` : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((run.score - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${next.min - run.score} points to ${next.name}` : 'Top rank reached';
+  const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
   $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, run.score);
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
@@ -1010,14 +1049,14 @@ async function drawCard(r) {
   x.fillStyle = BLK; x.fillRect(0, H - 128, W, 128); x.fillStyle = SIG; x.fillRect(0, H - 128, 14, 128);
   x.textAlign = 'left'; x.fillStyle = PAPER; x.font = `900 52px ${HEAD}`;
   x.fillText((r.vs ? `VS ${r.vs.n || 'A FRIEND'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'WON' : r.score < r.vs.sc ? 'LOST' : 'TIE'}` : r.kos ? `${r.kos} RIVAL${r.kos > 1 ? 'S' : ''} K.O.'D` : (r.alive ? 'SURVIVED ALL 7 ROUNDS' : 'FELL IN BATTLE')).toUpperCase(), 48, H - 62);
-  x.fillStyle = SIG; x.font = `700 24px ${MONO}`; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), 48, H - 26);
+  x.fillStyle = SIG; x.font = `700 24px ${MONO}`; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') + (r.streak > 1 ? `  ·  ${r.streak}-DAY STREAK` : ''), 48, H - 26);
   return c;
 }
 let shareBlob = null;
 function openModal(which) { $('shareView').hidden = which !== 'share'; $('chalView').hidden = which !== 'chal'; $('shareModal').classList.add('on'); }
 $('shareModal').onclick = e => { if (e.target === $('shareModal')) $('shareModal').classList.remove('on'); };
 $('shareClose').onclick = $('chalClose').onclick = () => $('shareModal').classList.remove('on');
-$('shareBtn').onclick = async () => { const r = window.__lastRun; if (!r) return;
+$('shareBtn').onclick = async () => { const r = window.__lastRun; if (!r) return; track('share_opened', { mode: r.mode, score: r.score });
   const c = await drawCard(r); $('shareImg').src = c.toDataURL('image/png'); shareBlob = await new Promise(res => c.toBlob(res, 'image/png'));
   $('shareNative').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })] })); openModal('share'); };
 $('shareNative').onclick = async () => { const r = window.__lastRun; try { await navigator.share({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })], text: shareText(r) }); } catch (e) { if (e.name !== 'AbortError') toast('Sharing not available — try Save image'); } };
@@ -1027,7 +1066,7 @@ $('shareCopy').onclick = async () => { const t = shareText(window.__lastRun); tr
 function chalLink() { const r = window.__lastRun, nm = $('chalName').value.trim().slice(0, 20); try { localStorage.setItem('ff_name', nm); } catch (e) {}
   return SITE + '?c=' + b64e({ s: r.ans.map(a => a.p), sc: r.score, t: r.ans.map(a => a.t || 'x').join(''), n: nm, k: r.kos || 0 }); }
 const chalMsg = () => { const r = window.__lastRun; return `⚔ Beat my ${r.score} pts on Final Form — same 7 prompts:`; };
-$('chalBtn').onclick = () => { const r = window.__lastRun; if (!r) return; try { $('chalName').value = localStorage.getItem('ff_name') || ''; } catch (e) {}
+$('chalBtn').onclick = () => { const r = window.__lastRun; if (!r) return; track('challenge_opened', { mode: r.mode, score: r.score }); try { $('chalName').value = localStorage.getItem('ff_name') || ''; } catch (e) {}
   $('chalScore').textContent = r.score; $('chalLink').value = chalLink(); $('chalNative').hidden = !navigator.share; openModal('chal'); };
 $('chalName').oninput = () => { $('chalLink').value = chalLink(); };
 $('chalLink').onfocus = () => $('chalLink').select();
