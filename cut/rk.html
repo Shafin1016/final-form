@@ -29,7 +29,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 </head>
 <body>
 <h1>ROCK</h1><div class="sub">A rank · ability preview</div>
-<div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html" class="on">A · Rock</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<div class="nav"><a href="index.html">S · Final Form</a><a href="a.html" class="on">A · Rock</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -350,7 +350,7 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
-function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
+function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); if (__q && __q.skipped) finalStinger(t - __q.skipped); } requestAnimationFrame(frame); }
 // ---- pacing: the game can ask for just part of an attack, faster ("quick"), or trim its end card ----
 // play message: { ff: 'play', pace: { from, fromOff, to, toOff, speed, minSp } }, names are keys of the page's T.
 // from/to are timeline marks; speed scales playback. In speedAt, values under .2 are the hit-stop freeze and .2–1 is
@@ -362,7 +362,7 @@ function __paceStart(k) {
   if (!k) return;
   const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
   if (from > 0 && window.__at) window.__at(from);
-  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow, skip: k.skip || null }; speedMul = k.speed || 1;
 }
 
 // ---- Fight Broadcast look: the shared arena backdrop and the closing card every attack ends on ----
@@ -419,6 +419,25 @@ function broadcastCard(s, L, rarity, name, dmg) {
     ctx.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('+' + n, bx + 60, y + 66); ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('POINTS', bx + 60, y + 88); }
   ctx.restore();
 }
+
+// ---- pacing: optional skip, to drop a stretch of an attack (pace.skip = [fromMark, fromOff, toMark, toOff]) ----
+// Called by each page's step loop right after time advances. Events inside the skipped stretch still fire once,
+// so the state they set (who is where, what is gone) stays consistent; their particles are cleared.
+function __paceSkip() {
+  if (!__q || !__q.skip || __q.skipped) return;
+  const [fm, fo, tm, to] = __q.skip, a = (T[fm] ?? 0) + (fo || 0), b = (T[tm] ?? 0) + (to || 0);
+  if (t < a) return;
+  __q.skipped = b; const jump = b - t; t = b; realT += jump;
+  try { parts.length = 0; ghosts.length = 0; streaks.length = 0; ripples.length = 0; } catch (e) { }
+}
+// The Mythic's broadcast stinger over the cut: a hot-pink slam, FINAL FORM and K.O., for ~0.9 s after a skip lands.
+function finalStinger(k) { if (k < 0 || k > .9) return;
+  const a = k < .12 ? k / .12 : k > .7 ? 1 - (k - .7) / .2 : 1, sl = 1 - Math.pow(1 - Math.min(1, k / .18), 3);
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = a;
+  ctx.fillStyle = BC.hot; ctx.fillRect(0, H / 2 - 92, W * sl, 184); ctx.fillStyle = BC.black; ctx.fillRect(W - W * sl, H / 2 + 60, W, 26);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = BC.black; ctx.font = '900 132px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('FINAL FORM', W / 2 + (1 - sl) * -300, H / 2 - 12);
+  ctx.fillStyle = BC.sig; ctx.font = '700 16px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('MYTHIC  ·  K.O.  ·  SIGNAL LOST', W / 2, H / 2 + 73);
+  ctx.restore(); }
 // </engine>
 const W = 960, H = 540, G = 438;
 const cv = document.getElementById('c'); const DPR = window.EMBED ? Math.min(1.5, Math.max(.75, (devicePixelRatio || 1) * Math.min(1, (innerWidth || (screen && screen.width) || 960) / 960))) : Math.min(2, devicePixelRatio || 1);
@@ -797,7 +816,7 @@ function reset() { hush(); sfired = []; dmg = []; tails.forEach(r => r.ok = fals
 function step(dt) {
   const sp = playing ? __qsp(speedAt(t)) * speedMul : speedMul;
   const sdt = dt * sp;
-  if (playing) { realT += dt * speedMul; t += sdt; EVENTS.forEach((e, i) => { if (!fired[i] && t >= e[0]) { fired[i] = 1; e[1](st); } });  if (t > T.end + 1 || (__q && t >= __q.to)) playing = false; }
+  if (playing) { realT += dt * speedMul; t += sdt; __paceSkip(); EVENTS.forEach((e, i) => { if (!fired[i] && t >= e[0]) { fired[i] = 1; e[1](st); } });  if (t > T.end + 1 || (__q && t >= __q.to)) playing = false; }
   now += sdt;
   for (const p of parts) { p.life -= sdt; p.vy += p.g * sdt; if (p.drag) { p.vx *= Math.exp(-p.drag * sdt); p.vy *= Math.exp(-p.drag * sdt); } p.x += p.vx * sdt; p.y += p.vy * sdt; } parts = parts.filter(p => p.life > 0);
   for (const s of shards) { s.life -= sdt; s.vy += 280 * sdt; s.x += s.vx * sdt; s.y += s.vy * sdt; s.r += s.vr * sdt; s.vx *= Math.exp(-.7 * sdt); if (s.y > G && s.vy > 0) { s.y = G; s.vy *= -.25; s.vx *= .6; s.vr *= .5; } } shards = shards.filter(s => s.life > 0);

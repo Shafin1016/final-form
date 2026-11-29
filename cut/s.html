@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Silver Instinct · Stick Preview</title>
+<title>Final Form · Stick Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,8 +28,8 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>SILVER INSTINCT</h1><div class="sub">S rank · stick style preview · v3</div>
-<div class="nav"><a href="index.html" class="on">S · Silver Instinct</a><a href="a.html">A · Rock</a><a href="a2.html">A · Radiant Cannon</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
+<h1>FINAL FORM</h1><div class="sub">S rank · stick style preview · v3</div>
+<div class="nav"><a href="index.html" class="on">S · Final Form</a><a href="a.html">A · Rock</a><a href="a2.html">A · Radiant Cannon</a><a href="b.html">B · Blackout</a><a href="c.html">C · Instant Replay</a><a href="#d">D · Random (Wipe Cut / Freeze Frame)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
@@ -350,7 +350,7 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
-function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
+function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); if (__q && __q.skipped) finalStinger(t - __q.skipped); } requestAnimationFrame(frame); }
 // ---- pacing: the game can ask for just part of an attack, faster ("quick"), or trim its end card ----
 // play message: { ff: 'play', pace: { from, fromOff, to, toOff, speed, minSp } }, names are keys of the page's T.
 // from/to are timeline marks; speed scales playback. In speedAt, values under .2 are the hit-stop freeze and .2–1 is
@@ -362,7 +362,7 @@ function __paceStart(k) {
   if (!k) return;
   const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
   if (from > 0 && window.__at) window.__at(from);
-  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+  __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow, skip: k.skip || null }; speedMul = k.speed || 1;
 }
 
 // ---- Fight Broadcast look: the shared arena backdrop and the closing card every attack ends on ----
@@ -419,11 +419,30 @@ function broadcastCard(s, L, rarity, name, dmg) {
     ctx.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('+' + n, bx + 60, y + 66); ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('POINTS', bx + 60, y + 88); }
   ctx.restore();
 }
+
+// ---- pacing: optional skip, to drop a stretch of an attack (pace.skip = [fromMark, fromOff, toMark, toOff]) ----
+// Called by each page's step loop right after time advances. Events inside the skipped stretch still fire once,
+// so the state they set (who is where, what is gone) stays consistent; their particles are cleared.
+function __paceSkip() {
+  if (!__q || !__q.skip || __q.skipped) return;
+  const [fm, fo, tm, to] = __q.skip, a = (T[fm] ?? 0) + (fo || 0), b = (T[tm] ?? 0) + (to || 0);
+  if (t < a) return;
+  __q.skipped = b; const jump = b - t; t = b; realT += jump;
+  try { parts.length = 0; ghosts.length = 0; streaks.length = 0; ripples.length = 0; } catch (e) { }
+}
+// The Mythic's broadcast stinger over the cut: a hot-pink slam, FINAL FORM and K.O., for ~0.9 s after a skip lands.
+function finalStinger(k) { if (k < 0 || k > .9) return;
+  const a = k < .12 ? k / .12 : k > .7 ? 1 - (k - .7) / .2 : 1, sl = 1 - Math.pow(1 - Math.min(1, k / .18), 3);
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = a;
+  ctx.fillStyle = BC.hot; ctx.fillRect(0, H / 2 - 92, W * sl, 184); ctx.fillStyle = BC.black; ctx.fillRect(W - W * sl, H / 2 + 60, W, 26);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = BC.black; ctx.font = '900 132px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('FINAL FORM', W / 2 + (1 - sl) * -300, H / 2 - 12);
+  ctx.fillStyle = BC.sig; ctx.font = '700 16px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('MYTHIC  ·  K.O.  ·  SIGNAL LOST', W / 2, H / 2 + 73);
+  ctx.restore(); }
 // </engine>
 const W = 960, H = 540, G = 438;
 const cv = document.getElementById('c'); const DPR = window.EMBED ? Math.min(1.5, Math.max(.75, (devicePixelRatio || 1) * Math.min(1, (innerWidth || (screen && screen.width) || 960) / 960))) : Math.min(2, devicePixelRatio || 1);
 cv.width = W * DPR; cv.height = H * DPR; const ctx = cv.getContext('2d');
-/* ===== Silver Instinct rework: still frames for approval (not used by the game) ===== */
+/* ===== Final Form rework: still frames for approval (not used by the game) ===== */
 const SR = (sd => () => (sd = (sd * 16807) % 2147483647) / 2147483647);
 function stars(g, sd) { const r = SR(sd); g.fillStyle = '#020306'; g.fillRect(0, 0, W, H);
   const neb = g.createRadialGradient(W * .3, H * .35, 20, W * .3, H * .35, 520); neb.addColorStop(0, 'rgba(60,70,110,.18)'); neb.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = neb; g.fillRect(0, 0, W, H);
@@ -467,11 +486,11 @@ function settleScarf(J, f, w, gr) { tails.forEach(t => t.ok = false); wind = w; 
   const sc = s / HS; tails[0].len = 9.5 * sc; tails[1].len = 9 * sc; tails[0].w0 = 15 * sc; tails[0].w1 = 5 * sc; tails[1].w0 = 12 * sc; tails[1].w1 = 4 * sc;
   for (let i = 0; i < 500; i++) { stepRibbon(tails[0], bx, by, f, 1 / 60, 0); stepRibbon(tails[1], bx, by + 3 * sc, f, 1 / 60, 1.7); } }
 function silverAura(g, J, trail) { const s = J.s, c = [(J.hip[0] + J.neck[0]) / 2, (J.hip[1] + J.neck[1]) / 2], r = SR(77);
-  g.save(); const AR = 150 * s, halo = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], AR); halo.addColorStop(0, 'rgba(230,236,255,.7)'); halo.addColorStop(.35, 'rgba(190,202,255,.32)'); halo.addColorStop(1, 'rgba(180,192,255,0)'); g.fillStyle = halo; g.beginPath(); g.arc(c[0], c[1], AR, 0, 7); g.fill();
+  g.save(); const AR = 150 * s, halo = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], AR); halo.addColorStop(0, 'rgba(255,128,166,.7)'); halo.addColorStop(.35, 'rgba(255,79,122,.32)'); halo.addColorStop(1, 'rgba(255,79,122,0)'); g.fillStyle = halo; g.beginPath(); g.arc(c[0], c[1], AR, 0, 7); g.fill();
   // the silver form: soft wisps rising off the body
   g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { const x = c[0] + (r() - .5) * (trail ? 60 : 30) * s, y = c[1] + (r() - .2) * (trail ? 20 : 46) * s, L = (34 + r() * 40) * s * (trail ? 1.8 : 1), bend = (r() - .5) * 24 * s;
-    if (trail) { const gr2 = g.createLinearGradient(x, y, x - L, y + bend); gr2.addColorStop(0, 'rgba(230,236,255,.45)'); gr2.addColorStop(1, 'rgba(230,236,255,0)'); g.strokeStyle = gr2; g.lineWidth = (4 + r() * 6) * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - L * .5, y - bend, x - L, y + bend); g.stroke(); continue; }
-    const gr = g.createLinearGradient(x, y, x + bend, y - L); gr.addColorStop(0, 'rgba(230,236,255,.4)'); gr.addColorStop(1, 'rgba(230,236,255,0)'); g.strokeStyle = gr; g.lineWidth = (5 + r() * 6) * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - bend, y - L * .5, x + bend, y - L); g.stroke(); }
+    if (trail) { const gr2 = g.createLinearGradient(x, y, x - L, y + bend); gr2.addColorStop(0, 'rgba(255,128,166,.45)'); gr2.addColorStop(1, 'rgba(255,128,166,0)'); g.strokeStyle = gr2; g.lineWidth = (4 + r() * 6) * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - L * .5, y - bend, x - L, y + bend); g.stroke(); continue; }
+    const gr = g.createLinearGradient(x, y, x + bend, y - L); gr.addColorStop(0, 'rgba(255,128,166,.4)'); gr.addColorStop(1, 'rgba(255,128,166,0)'); g.strokeStyle = gr; g.lineWidth = (5 + r() * 6) * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - bend, y - L * .5, x + bend, y - L); g.stroke(); }
   g.globalCompositeOperation = 'source-over';
   g.shadowColor = 'rgba(214,224,255,1)'; g.shadowBlur = 30; g.globalAlpha = .5; drawHero(g, J, { flat: '#c9d3ff', ex: 9 * s }); g.globalAlpha = .6; drawHero(g, J, { flat: '#dfe6ff', ex: 5 * s }); g.shadowBlur = 10; g.globalAlpha = .85; drawHero(g, J, { flat: '#f1f4ff', ex: 2.2 * s }); g.restore(); }
 function hero(g, J, f, glow, trail) { if (glow) silverAura(g, J, trail);
@@ -905,7 +924,7 @@ const EVENTS = [
   [0, () => { cut(3.3, HX + 8, 304); camTo(3.75, HX + 6, 298, .55); }],
   [.75, () => { cam.z *= 1.05; ripples.push({ follow: 'chest', r: 36, life: .5, max: .5, ry: 1, w: .8 }); }],
   [T0.eyes, st => { st.glintT = T0.eyes; }],
-  [T0.burst, st => { st.burst = 1; st.impWho = 'hero'; impact = .09; impX = HX; impY = G - 110; flash = .5; flashC = '#eef2ff'; shake = 14; cut(1.55, HX + 40, G - 150); camTo(1, W / 2, H / 2 - 10, 2.4);
+  [T0.burst, st => { st.burst = 1; st.impWho = 'hero'; impact = .09; impX = HX; impY = G - 110; flash = .5; flashC = '#ffffff'; shake = 14; cut(1.55, HX + 40, G - 150); camTo(1, W / 2, H / 2 - 10, 2.4);
       ripples.push({ x: HX, y: G, r: 470, life: 1.2, max: 1.2, ry: .08, w: 2 }); ripples.push({ follow: 'chest', r: 230, life: .75, max: .75, ry: 1, w: 2.4 }); ripples.push({ follow: 'chest', r: 140, life: .55, max: .55, ry: 1, w: 1.2 });
       spawn(190, () => { const a = rand(0, 6.283), v = rand(140, 680); return { x: HX + rand(-8, 8), y: G - 110 + rand(-34, 34), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .75 - 30, drag: 2.4, life: rand(.8, 1.8), s: rand(.9, 2.3), c: pick(['#ffffff', '#ffffff', '#e4eaff', '#c9d2ff']), twinkle: rnd() < .45 }; });
       for (let i = 0; i < 14; i++) streaks.push({ x: HX + rand(-200, 120), y: G - rand(10, 260), len: rand(80, 200), dir: pick([-1, 1]), life: .3, max: .3 }); }],
@@ -921,12 +940,12 @@ const EVENTS = [
   [T.touch, st => { st.touched = true; ripples.push({ follow: 'touch', r: 46, life: .55, max: .55, ry: 1, w: 1.5 }); }],
   [T.crack, st => { st.crackT = T.crack; }],
   [T.wind, () => { camTo(1.12, (RX + BEHIND) / 2 - 30, G - 150, 2); }],
-  [T.fire, st => { st.fired = 1; flash = .7; flashC = '#dbe6ff'; shake = 18; cut(1.16, (RX + BEHIND) / 2 - 60, G - 150); camTo(1, W / 2, H / 2, 1.1); }],
+  [T.fire, st => { st.fired = 1; flash = .7; flashC = '#ff4f7a'; shake = 18; cut(1.16, (RX + BEHIND) / 2 - 60, G - 150); camTo(1, W / 2, H / 2, 1.1); }],
   [T.shatter, st => { st.gone = true; flash = .45; flashC = '#ffffff'; shake = 14;
       const J = st.rJ; if (J) { for (const [a, b] of SEGS(J)) for (let k = 0; k < 3; k++) { const p = [lerp(a[0], b[0], k / 3), lerp(a[1], b[1], k / 3)], q = [lerp(a[0], b[0], (k + 1) / 3), lerp(a[1], b[1], (k + 1) / 3)]; shards.push({ x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, dx: (q[0] - p[0]) / 2, dy: (q[1] - p[1]) / 2, vx: rand(-760, -180), vy: rand(-260, 80), r: 0, vr: rand(-7, 7), life: rand(1.3, 2.4), max: 2.4 }); }
         shards.push({ x: J.head[0], y: J.head[1], head: true, rad: 11 * J.s, vx: rand(-620, -420), vy: rand(-220, -120), r: 0, vr: 2, life: 2.4, max: 2.4 }); }
       spawn(110, () => ({ x: (st.rJ ? st.rJ.sh[0] : RX) + rand(-80, 80), y: G - rand(40, 240), vx: rand(-520, -60), vy: rand(-90, 40), life: rand(1, 2.6), s: rand(1, 2.2), c: pick(['#ffffff', '#dfe7ff', '#bccdff']), drag: .5, twinkle: true })); }],
-  [T.shatter + .1, () => { flash = .25; flashC = '#c9d6ff'; }],
+  [T.shatter + .1, () => { flash = .25; flashC = '#ffd400'; }],
   [T.home - .12, st => { st.homeStreak = true; }],
 ];
 
@@ -970,7 +989,7 @@ function reset() { hush(); if (typeof st === 'object') st.beamTop = null; sfired
 function step(dt) {
   const sp = playing ? __qsp(speedAt(t)) * speedMul : speedMul;
   const sdt = dt * sp;
-  if (playing) { realT += dt * speedMul; t += sdt; EVENTS.forEach((e, i) => { if (!fired[i] && t >= e[0]) { fired[i] = 1; e[1](st); } });  if (t > T.end + 1 || (__q && t >= __q.to)) playing = false; }
+  if (playing) { realT += dt * speedMul; t += sdt; __paceSkip(); EVENTS.forEach((e, i) => { if (!fired[i] && t >= e[0]) { fired[i] = 1; e[1](st); } });  if (t > T.end + 1 || (__q && t >= __q.to)) playing = false; }
   now += sdt;
   for (const p of parts) { p.life -= sdt; p.vy += p.g * sdt; if (p.drag) { p.vx *= Math.exp(-p.drag * sdt); p.vy *= Math.exp(-p.drag * sdt); } p.x += p.vx * sdt; p.y += p.vy * sdt; } parts = parts.filter(p => p.life > 0);
   for (const s of shards) { s.life -= sdt; s.vy += 280 * sdt; s.x += s.vx * sdt; s.y += s.vy * sdt; s.r += s.vr * sdt; s.vx *= Math.exp(-.7 * sdt); if (s.y > G && s.vy > 0) { s.y = G; s.vy *= -.25; s.vx *= .6; s.vr *= .5; } } shards = shards.filter(s => s.life > 0);
@@ -1087,7 +1106,7 @@ function render(sdt) {
   ctx.drawImage(vig, 0, 0, W, H);
   const lb = t > 0 && t < T.home + .6 ? clamp(prog(t, 0, .55)) * (t > T.home ? 1 - prog(t, T.home, T.home + .6) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 48 * lb); ctx.fillRect(0, H - 48 * lb, W, 48 * lb); }
   koCard();
-  if (t > T.glyph) endCard(t - T.glyph, 'S', 'MYTHIC', 'SILVER INSTINCT', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff');
+  if (t > T.glyph) endCard(t - T.glyph, 'S', 'MYTHIC', 'FINAL FORM', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff');
   overlays();
 }
 function koCard() {
@@ -1098,7 +1117,7 @@ function koCard() {
   const gr = ctx.createLinearGradient(0, cy - 120, 0, cy + 120); gr.addColorStop(0, 'rgba(4,8,20,0)'); gr.addColorStop(.5, 'rgba(4,8,20,.42)'); gr.addColorStop(1, 'rgba(4,8,20,0)'); ctx.fillStyle = gr; ctx.fillRect(0, cy - 120, W, 240);
   const lw = (W / 2 - 40) * E.o(clamp((s - .08) / .5)); ctx.strokeStyle = 'rgba(200,216,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - lw, cy - 96); ctx.lineTo(cx + lw, cy - 96); ctx.moveTo(cx - lw, cy + 96); ctx.lineTo(cx + lw, cy + 96); ctx.stroke();
   ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const sp = lerp(40, 18, slam) + 30 * E.i(out), font = '700 190px "Shippori Mincho B1", Georgia, serif';
+  const sp = lerp(40, 18, slam) + 30 * E.i(out), font = '900 210px "Big Shoulders Display", Impact, sans-serif';
   const word = (dx, dy, fill, stroke) => { ctx.font = font; const ws = [...'K.O.'].map(c => ctx.measureText(c).width), tot = ws.reduce((x, y) => x + y, 0) + sp * 3; let x = -tot / 2; ctx.textAlign = 'left'; [...'K.O.'].forEach((c, i) => { if (fill) { ctx.fillStyle = fill; ctx.fillText(c, x + dx, dy); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.strokeText(c, x + dx, dy); } x += ws[i] + sp; }); };
   ctx.globalAlpha = a * .7; word(7, 6, '#2c55e0'); ctx.globalAlpha = a; word(0, 0, '#f4f7ff', 'rgba(20,30,70,.5)');
   if (s < .3) { ctx.globalAlpha = a * (1 - s / .3) * .8; word(0, 0, '#ffffff'); }
@@ -1106,11 +1125,11 @@ function koCard() {
 function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  { const a0 = T0.burst + 1.05, a1 = T.vanish - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'SILVER INSTINCT', 'S RANK  ·  MYTHIC', '#dfe8ff', '#f2f1ec', '#dfe8ff', 48); } }
+  { const a0 = T0.burst + 1.05, a1 = T.vanish - .1; if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'FINAL FORM', 'S RANK  ·  MYTHIC', '#dfe8ff', '#f2f1ec', '#dfe8ff', 48); } }
   const tc = T0.burst + .06;
   if (t > tc && t < tc + .92) { const k = t - tc, a = clamp(k / .16) * (1 - prog(t, tc + .7, tc + .92)); ctx.save(); ctx.globalAlpha = a;
     const gr = ctx.createLinearGradient(0, 78, 0, 196); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 78, W, 118);
-    const tot = spaced('SILVER INSTINCT', W / 2, 128, '600 48px "Shippori Mincho B1", Georgia, serif', lerp(30, 10, E.o(clamp(k / .55))), '#f3f6ff');
+    const tot = spaced('FINAL FORM', W / 2, 128, '900 66px "Big Shoulders Display", Impact, sans-serif', lerp(30, 10, E.o(clamp(k / .55))), '#f3f6ff');
     const lw = 120 * E.o(clamp((k - .1) / .5)); ctx.strokeStyle = 'rgba(220,228,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W / 2 - tot / 2 - 24 - lw, 130); ctx.lineTo(W / 2 - tot / 2 - 24, 130); ctx.moveTo(W / 2 + tot / 2 + 24, 130); ctx.lineTo(W / 2 + tot / 2 + 24 + lw, 130); ctx.stroke();
     ctx.globalAlpha = a * clamp((k - .2) / .3); spaced('S  RANK   ·   THE RAREST ANSWER', W / 2, 168, '600 12px Inter, sans-serif', 4.5, '#dfe6ff'); ctx.restore(); }
   const c0 = STRIKES[3].w - .15, c1 = STRIKES[5].s + .6;
@@ -1121,7 +1140,7 @@ function overlays() {
     ctx.restore(); }
 }
 
-/* ================= SILVER INSTINCT: the planet-buster sequence =================
+/* ================= FINAL FORM: the planet-buster sequence =================
    Spliced into the original cutscene right where the beam used to charge (T.wind). Times below are seconds after TS. */
 const TS = T.wind;
 const Q = {
@@ -1322,7 +1341,7 @@ function shotReturn(sdt, u) { const g = ctx; g.save(); g.setTransform(DPR, 0, 0,
   g.drawImage(vig, 0, 0, W, H);
   RIVAL_KIND = kind0; g.restore();
   flashOver(g, u < Q.land ? 1 - prog(u, Q.wipe, Q.wipe + .12) : .45 * (1 - prog(u, Q.land + .07, Q.land + .3)));
-  if (t > T.glyph) { RIVAL_KIND = nextKind(); endCard(t - T.glyph, 'S', 'MYTHIC', 'SILVER INSTINCT', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff'); RIVAL_KIND = kind0; }
+  if (t > T.glyph) { RIVAL_KIND = nextKind(); endCard(t - T.glyph, 'S', 'MYTHIC', 'FINAL FORM', 'K O   D E A L T   ·   0   T A K E N', '#dfe8ff'); RIVAL_KIND = kind0; }
 }
 
 // ---------- the director ----------

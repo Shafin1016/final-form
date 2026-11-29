@@ -2,7 +2,7 @@
 
 All rival lines were switched off on 27 Nov 2026. They are kept here so they can be restored.
 To bring them back, paste the lists into `FOE_LINES` and `COUNTER_LINES` in `index.html`
-(and `FOE_LINES_SI` in `si-preview.html` for the Silver Instinct cutscene).
+(and `FOE_LINES_SI` in `si-preview.html` for the Final Form cutscene).
 
 ## Entrance lines (`FOE_LINES`): said when a rival steps in
 

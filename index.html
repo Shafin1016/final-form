@@ -513,7 +513,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 /* ================= CONFIG ================= */
 const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 20, counterDmg: 20 };
 const TIERS = {
-  S: { name: 'Mythic', col: '#ff4f7a', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
+  S: { name: 'Mythic', col: '#ff4f7a', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Final Form' } },
   A: { name: 'Legendary', col: '#ffd400', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
   B: { name: 'Epic', col: '#a77bff', pts: 50, taken: 0, cuts: ['b'], abil: { b: 'Blackout' } },
   C: { name: 'Rare', col: '#18c3b5', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Instant Replay' } },
@@ -523,7 +523,8 @@ const TIERS = {
 const ORDER = ['S', 'A', 'B', 'C', 'D', 'E'];
 // How long each attack is allowed to take. Common and Uncommon hits (and a miss) play only their core exchange,
 // a little faster, with a short hit-stop, so a round keeps moving; the rarer the answer, the more of the cinema
-// you see. Rare attacks drop the closing card, and play faster once you've seen them. Damage and counters are
+// you see. Rare attacks drop the closing card, and play faster once you've seen them. Final Form (S) skips its
+// old space detour: the broadcast cuts straight from the launch to the landing with a K.O. stinger. Damage and counters are
 // unchanged: this is presentation only. Names are timeline marks inside each cutscene page (its T table).
 const PACE = {
   e: { from: 'charge', fromOff: .6, to: 'kneel', toOff: .05, speed: 1.15, minSp: .3, noSlow: true, quick: true },   // Spark Fist ~1 s
@@ -534,7 +535,7 @@ const PACE = {
   c: { from: 'walk', fromOff: 1.6, to: 'glyph', toOff: .9, speed: 1.2, again: 1.4 },
   b: { to: 'glyph', toOff: .9, speed: 1.15, again: 1.35 },
   a: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
-  s: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
+  s: { skip: ['wind', .5, 'wind', 10.65], to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
 };
 function paceFor(id) { const p = PACE[id]; if (!p) return null; let seen = 0; try { const o = JSON.parse(localStorage.getItem('ff_seen') || '{}'); seen = o[id] || 0; o[id] = seen + 1; localStorage.setItem('ff_seen', JSON.stringify(o)); } catch (e) { }
   return seen && p.again ? { ...p, speed: p.again } : p; }
@@ -664,7 +665,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611290800';
+const CUT_V = '202611290900';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -841,7 +842,7 @@ async function resolve(ans, why, raw) {
     // K.O. banner, and the next rival only appears by leaping in
     G.emptyStage = tier === 'S'; if (tier !== 'S') await playCut('k', null, dead.id);
     G.emptyStage = true; G.rvN++; showBackdrop();
-    // Silver Instinct's own scene already ends with the next rival leaping in, so it skips the banner and the entrance
+    // Final Form's own scene already ends with the next rival leaping in, so it skips the banner and the entrance
     if (cut !== 's') await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
     G.emptyStage = false; if (!FAST && cut !== 's') { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
   if (G.hp <= 0) { await banner('DEFEATED', 'Your HP hit zero'); }
