@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Final Form · Daily anime & video game trivia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&family=Chivo+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07080b;--panel:#0e1016;--panel2:#13161e;--ink:#ecebe6;--muted:#8a8984;--dim:#5d5c58;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
   --S:#dfe8ff;--A:#ffc94d;--B:#b98cff;--C:#6aa8ff;--D:#7fd18b;--E:#b9bec7;--X:#ff5a4a;--hp:#7fd18b;--rv:#ff5a4a}
@@ -210,6 +210,185 @@ button{font-family:inherit;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:8}
 .modal.on{display:flex}
 .modal .card{max-width:520px;width:100%}
+/* ===================== FIGHT BROADCAST THEME =====================
+   The game presented as a live tournament broadcast: hard flat colour, square TV-graphics shapes, condensed
+   headline type, mono numerals. Cobalt + signal yellow carry the brand; hot pink is reserved for Mythic.
+   This layer sits after the base styles and owns the look; the base keeps layout and behaviour. */
+:root{--bg:#0d0e11;--panel:#16171b;--panel2:#16171b;--ink:#f3f1ea;--muted:#b4b1a8;--dim:#8c8981;--line:#2b2c31;--line2:#3a3b41;
+  --cobalt:#1f3cff;--sig:#ffd400;--hot:#ff4f7a;--paper:#f3f1ea;--black:#0b0b0d;
+  --S:#ff4f7a;--A:#ffd400;--B:#a77bff;--C:#18c3b5;--D:#6f86ff;--E:#b9b6ad;--X:#ff4f4f;--hp:#f3f1ea;--rv:#ff4f7a;
+  --head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ui:"Inter Tight",Inter,system-ui,sans-serif;--num:"Chivo Mono",ui-monospace,Menlo,monospace}
+html,body{font-family:var(--ui)}
+body{background:var(--bg)}
+.wrap{max-width:1040px;padding:14px max(14px,env(safe-area-inset-left,0px)) 60px}
+/* top bar: network bug on the left, controls on the right */
+.top{margin-bottom:12px;flex-wrap:wrap}
+.brand{align-items:center;gap:10px}
+.brand h1{font:900 28px/1 var(--head);letter-spacing:.01em;text-transform:uppercase}
+.brand span{font:700 11px var(--num);letter-spacing:.08em;color:var(--ink);background:var(--black);border:1px solid var(--line2);padding:5px 8px;display:inline-flex;align-items:center;gap:7px}
+.brand span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.iconbtn{border-radius:0;border:1px solid var(--line2);background:var(--black);font:700 11px var(--num);letter-spacing:.06em;padding:0 12px;min-height:40px}
+.iconbtn:hover{border-color:var(--sig);color:var(--sig)}
+.btn{border-radius:0;font:900 17px/1 var(--head);letter-spacing:.04em;padding:15px 24px}
+.btn.main{background:var(--sig);color:var(--black);box-shadow:none}
+.btn.main:hover{background:#ffe14d}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--sig);color:var(--sig)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- home: the match card ---------- */
+.hero{border-radius:0;box-shadow:none;border:0;outline:3px solid var(--black)}
+.hero .shade{background:linear-gradient(100deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.7) 38%,rgba(11,11,13,0) 62%)}
+.hero .copy{inset:0;padding:clamp(18px,3vw,30px);align-items:stretch;justify-content:space-between;flex-direction:column;flex-wrap:nowrap}
+.hero h2{font:900 clamp(52px,9.4vw,108px)/.82 var(--head);letter-spacing:0;text-transform:uppercase;text-shadow:none;color:var(--paper)}
+.hero h2::after{content:"YOU  vs  ONI BRUTE";display:block;width:max-content;margin-top:14px;font:700 13px var(--num);letter-spacing:.06em;background:var(--black);color:var(--paper);padding:6px 10px;white-space:pre}
+.hero p{font:500 15px/1.5 var(--ui);color:#e4e1d9;max-width:400px;margin-top:14px}
+.hero p b{color:var(--sig)}
+.cta{flex-direction:row;align-items:flex-end;flex-wrap:wrap;gap:10px;min-width:0}
+.cta .btn{min-width:200px}
+.cta .btn.main{font-size:26px;padding:16px 26px}
+.cta>div{flex-basis:100%}
+.loadline{font:700 11px var(--num);letter-spacing:.06em;color:var(--paper);text-align:left}
+.loadbar{height:3px;border-radius:0;background:rgba(255,255,255,.15);max-width:420px}.loadbar i{background:var(--sig)}
+.card{background:var(--panel);border:0;border-top:4px solid var(--sig);border-radius:0;padding:18px}
+.card h3{font:700 11px var(--num);letter-spacing:.1em;color:var(--sig)}
+.card p{font-size:14px;color:#d9d6ce}
+.card p b{color:var(--paper)}
+.lrow{font-size:13px}
+.lrow b{font:900 20px var(--head)}
+.lrow .nm{color:var(--paper)}.lrow .nm small{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.lrow .pt{font:700 12px var(--num)}.lrow .pt .back{font-size:11px;color:#ff8f8f}
+.movesLink{font:700 12px var(--num);letter-spacing:.04em;color:var(--sig)}
+.rk{border-radius:0;border:0;background:var(--black);border-left:4px solid var(--line2)}
+.rk b{font:900 18px var(--head);letter-spacing:.04em}
+.rk span{font:500 12px var(--num)}
+
+/* ---------- the fight: broadcast HUD over the stage ---------- */
+.stage{border-radius:0;box-shadow:none;outline:3px solid var(--black)}
+.hud{padding:0;gap:0;background:none;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.bar{background:var(--black);padding:8px 12px 9px;gap:6px}
+.bar .who{font:700 12px var(--num);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bar .who em{color:var(--paper);font-weight:500}
+.hpo{width:100%;max-width:none;height:12px;border-radius:0;background:#2d2e33;box-shadow:none;transform:skewX(-16deg)}
+.bar.r .hpo{transform:skewX(16deg)}
+.hpo i.fill{background:var(--paper)}
+.bar.r .hpo i.fill{background:var(--hot)}
+.hpo i.lag{background:var(--sig)}
+.score{background:var(--sig);color:var(--black);padding:6px 16px 7px;min-width:86px}
+.score b{font:900 32px/1 var(--head);text-shadow:none;font-variant-numeric:tabular-nums}
+.score span{font:700 10px var(--num);letter-spacing:.06em;color:var(--black)}
+.float{font:900 44px var(--head);text-shadow:3px 3px 0 var(--black)}
+.float.hurt{color:var(--hot);font-size:48px}
+.float.mythT{font-size:56px}
+.banner{top:46%;border:0;border-radius:0;background:var(--sig);color:var(--black);padding:10px 28px 12px;transform:translate(-50%,-50%) skewX(-12deg) scale(.9);transition:opacity .15s,transform .25s cubic-bezier(.2,1.5,.4,1);box-shadow:8px 8px 0 var(--black)}
+.banner.on{transform:translate(-50%,-50%) skewX(-12deg) scale(1)}
+.banner b{font:900 clamp(34px,6vw,64px)/1 var(--head);letter-spacing:.01em;text-transform:uppercase;transform:skewX(12deg)}
+.banner span{display:block;font:700 12px var(--num);letter-spacing:.04em;color:var(--black);transform:skewX(12deg);margin-top:4px}
+.skip{border-radius:0;background:var(--black);border:1px solid var(--line2);font:700 12px var(--num);letter-spacing:.04em;padding:0 14px;min-height:40px;bottom:12px;right:12px}
+.say{border-radius:0;font:800 clamp(14px,1.9vw,19px)/1.25 var(--ui);box-shadow:6px 6px 0 var(--black)}
+.say small{font:700 11px var(--num);letter-spacing:.04em;color:var(--hot)}
+.stage.countered::after{background:linear-gradient(90deg,rgba(255,79,122,.5),rgba(255,79,122,0) 70%)}
+
+/* ---------- the round panel: paper card with a black chyron ---------- */
+.panel{margin-top:0;border:0;border-radius:0;background:var(--paper);color:var(--black);padding:0 0 18px}
+.timer{height:8px;background:#dedbd2;position:relative}
+.timer i{background:var(--cobalt)}
+.timer.low i{background:var(--hot)}
+#askView,.reveal,.track{padding-left:clamp(14px,2.4vw,22px);padding-right:clamp(14px,2.4vw,22px)}
+.meta{background:var(--black);color:var(--paper);font:700 12px var(--num);letter-spacing:.04em;padding:9px 12px;margin:0 calc(-1 * clamp(14px,2.4vw,22px));gap:12px}
+.pips i{height:6px;width:16px;border-radius:0;background:#3a3b41}.pips i.on{background:var(--sig)}
+.chip{border:0;border-radius:0;background:var(--sig);color:var(--black);padding:3px 8px}
+.q{font:900 clamp(30px,4.6vw,48px)/.98 var(--head);text-transform:uppercase;letter-spacing:.005em;margin:16px 0 14px;color:var(--black)}
+.ansrow input{background:#fff;border:3px solid var(--black);border-radius:0;color:var(--black);font:600 19px var(--ui);padding:14px 14px}
+.ansrow input::placeholder{color:#76736b}
+.ansrow input:focus{border-color:var(--cobalt);box-shadow:none;outline:none}
+.ansrow .btn.main{background:var(--black);color:var(--sig);font-size:26px;padding:0 22px}
+.fb{font:600 14px var(--ui);color:#3d3b36}.fb.bad{color:#c4103e}.fb.chk{color:var(--black)}
+.fb.chk::before{border-color:rgba(0,0,0,.25);border-top-color:var(--black)}
+.strikes{font:700 12px var(--num);letter-spacing:.04em;color:#3d3b36}
+.strikes i{border-radius:0;width:11px;height:11px;border-color:#8d8a82;transform:skewX(-14deg)}.strikes i.x{background:var(--hot);border-color:var(--hot)}
+.tleft{font:900 28px/1 var(--head);color:var(--black)}.tleft.low{color:#c4103e}
+.misses{color:#3d3b36;font-size:13px}.misses s{color:#c4103e}
+.claim{border-radius:0;border-color:#8d8a82;color:var(--black)}
+.sugbox{border-radius:0;background:var(--black);color:var(--paper);border:0;box-shadow:none}
+.sugbox small{font:700 11px var(--num);letter-spacing:.06em;color:var(--sig)}
+.sugbox b{font:900 clamp(26px,3.4vw,34px)/1.05 var(--head);text-transform:uppercase}
+.sugbox kbd{border-radius:0;background:rgba(0,0,0,.18)}
+.sugbox .btn.ghost{font:600 14px var(--ui);text-transform:none;border-color:var(--paper)}
+/* round-by-round tiles */
+.track{gap:5px;margin-top:16px}
+.track span{border-radius:0;border:2px dashed #c9c5bb;font:700 14px var(--num);color:#8d8a82;height:34px}
+.track span.cur{border:3px solid var(--black);color:var(--black)}
+.track span.done{border:0;color:var(--black)}
+/* reveal: a lower-third */
+.reveal{gap:14px;margin-top:16px}
+.tierbig{border-radius:0;width:72px;height:72px;font:900 50px/1 var(--head);color:var(--black);transform:skewX(-8deg)}
+.reveal .t1{font:700 12px var(--num);letter-spacing:.04em;color:#3d3b36}
+.reveal .t2{font:900 clamp(30px,4vw,40px)/1 var(--head);text-transform:uppercase;color:var(--black)}
+.reveal .t3{font:600 14px var(--ui);color:#3d3b36}
+.reveal .btn.main{background:var(--black);color:var(--sig)}
+.mini{font:600 12px var(--num);color:var(--muted)}
+.tc{border-radius:0;font:900 16px var(--head)}
+
+/* Mythic: hot pink "breaking news", not a rainbow. One sweep when it appears, then still. */
+.myth{background:var(--hot)!important;background-size:auto!important;animation:none;color:var(--black)!important;box-shadow:6px 6px 0 var(--black)}
+.myth::after{animation:none;display:none}
+.mythT{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--hot)!important;-webkit-text-fill-color:currentColor;animation:none;filter:none}
+.tierbig.myth{transform:skewX(-8deg) scale(1.06);box-shadow:6px 6px 0 var(--black)}
+.reveal.myth-on::before{content:"MYTHIC · BREAKING";position:absolute;left:0;right:0;top:-12px;height:22px;background:var(--hot);color:var(--black);font:700 12px/22px var(--num);letter-spacing:.06em;padding-left:clamp(14px,2.4vw,22px)}
+.spark{display:none}
+
+/* ---------- results: post-match graphics ---------- */
+#results>.card:first-child{background:var(--cobalt);border-top:0;color:var(--paper)}
+.res-head{font:700 12px var(--num);letter-spacing:.04em;color:var(--paper)}
+.bigscore{font:900 clamp(80px,13vw,140px)/.86 var(--head);background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--paper);letter-spacing:0}
+.res-sub{font:500 15px/1.55 var(--ui);color:#eceaf9}.res-sub b{color:var(--sig)}
+.nextrank{border-radius:0;height:8px;background:rgba(0,0,0,.3)}
+#results .mini{color:#eceaf9}
+.medal .shine,.medal .spark{display:none}
+.medal.platinum .disc{animation:none}
+.rname{font:900 22px var(--head);letter-spacing:.06em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sig)}
+.recap td{border-top:1px solid var(--line)}
+.recap td.n{font:700 12px var(--num)}
+.recap .qq{color:var(--paper)}.recap .qq small{font-size:12px}
+.recap .pp{font:700 13px var(--num)}.recap .pct{font-size:11px}
+.rare{font-size:12px}
+.abtog,.ab-chip,.ab-q{border-radius:0}
+.abtog{font:700 11px var(--num)}
+.ab-it .sh{font-size:11px}.ab-it .pt{font:700 12px var(--num)}
+.ab-foot{font-size:12px}
+.chal{border-radius:0;border:0;border-left:6px solid var(--sig);background:var(--black);backdrop-filter:none}
+.chal small{font:700 11px var(--num);letter-spacing:.06em;color:var(--sig)}
+.chal .ct{font:900 22px/1.1 var(--head);text-transform:uppercase}
+.chal .chips span{border-radius:0;font:900 16px var(--head)}
+.share-prev{border-radius:0}
+.linkrow input,.field input,.rep{border-radius:0}
+.field{font:700 11px var(--num);letter-spacing:.06em}
+.toast{border-radius:0;background:var(--sig);color:var(--black);font:700 13px var(--num);box-shadow:5px 5px 0 var(--black)}
+.foot{color:var(--dim);font-size:12px}
+.modal .card{border-top:6px solid var(--sig)}
+.modal .card p{font-size:15px;line-height:1.55}
+
+/* ---------- phones: stack the match card instead of overlaying it ---------- */
+@media (max-width:700px){
+  .brand h1{font-size:24px}
+  .top>div:last-child{gap:6px!important}
+  .iconbtn{padding:0 10px;font-size:11px}
+  .hero{aspect-ratio:auto;overflow:visible;background:var(--cobalt)}
+  #heroStage{position:relative!important;inset:auto!important;aspect-ratio:16/9}
+  .hero .shade{display:none}
+  .hero .copy{position:relative;inset:auto;padding:16px}
+  .hero h2{font-size:64px}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{min-width:0;width:100%}
+  .hud .bar{padding:6px 8px}
+  .bar .who{font-size:11px;gap:5px}
+  .score{min-width:64px;padding:5px 10px}
+  .score b{font-size:26px}
+  .ansrow .btn.main{font-size:22px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){.banner{transition:opacity .15s}.screen.on{animation:none}}
 </style>
 </head>
 <body>
@@ -328,12 +507,12 @@ button{font-family:inherit;cursor:pointer}
 /* ================= CONFIG ================= */
 const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 20, counterDmg: 20 };
 const TIERS = {
-  S: { name: 'Mythic', col: '#dfe8ff', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
-  A: { name: 'Legendary', col: '#ffc94d', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
-  B: { name: 'Epic', col: '#b98cff', pts: 50, taken: 0, cuts: ['b'], abil: { b: 'Malicious Fate' } },
-  C: { name: 'Rare', col: '#6aa8ff', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Phantom Rush' } },
-  D: { name: 'Uncommon', col: '#7fd18b', pts: 25, taken: 10, counter: true, cuts: ['d', 'd2'], abil: { d: 'Black Crescent', d2: 'Spiral Orb' } },
-  E: { name: 'Common', col: '#b9bec7', pts: 20, taken: 15, counter: true, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
+  S: { name: 'Mythic', col: '#ff4f7a', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
+  A: { name: 'Legendary', col: '#ffd400', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
+  B: { name: 'Epic', col: '#a77bff', pts: 50, taken: 0, cuts: ['b'], abil: { b: 'Malicious Fate' } },
+  C: { name: 'Rare', col: '#18c3b5', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Phantom Rush' } },
+  D: { name: 'Uncommon', col: '#6f86ff', pts: 25, taken: 10, counter: true, cuts: ['d', 'd2'], abil: { d: 'Black Crescent', d2: 'Spiral Orb' } },
+  E: { name: 'Common', col: '#b9b6ad', pts: 20, taken: 15, counter: true, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
 };
 const ORDER = ['S', 'A', 'B', 'C', 'D', 'E'];
 // How long each attack is allowed to take. Common and Uncommon hits (and a miss) play only their core exchange,
