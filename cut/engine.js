@@ -299,14 +299,16 @@ function sndLabel() { const b = document.getElementById('snd'); if (!b) return; 
 function spaced(str, x, y, font, sp, col) { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; const ws = [...str].map(c => ctx.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (str.length - 1); let cx = x - tot / 2; [...str].forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; }); return tot; }
 
 function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
-  ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  const tf = '600 22px "Shippori Mincho B1", Georgia, serif', rf = '600 10px Inter, sans-serif', ts = 4, rs = 3;
-  const wOf = (str, font, sp) => { ctx.font = font; return [...str].reduce((w, c) => w + ctx.measureText(c).width, 0) + sp * (str.length - 1); };
-  const padL = 18, padR = 22, tw = wOf(title, tf, ts), rw = wOf(rank, rf, rs), bw = padL + Math.max(tw, rw) + padR, bh = 56, x = 40, y = H - lbPx - 16 - bh, slide = (1 - Math.min(1, a * 1.4)) * -16;
-  ctx.translate(slide, 0); ctx.fillStyle = 'rgba(8,9,12,.62)'; ctx.fillRect(x, y, bw, bh); ctx.fillStyle = accent; ctx.fillRect(x, y, 3, bh);
-  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
-  const draw = (str, font, sp, col, yy) => { ctx.font = font; ctx.fillStyle = col; let cx = x + padL; for (const c of str) { ctx.fillText(c, cx, yy); cx += ctx.measureText(c).width + sp; } };
-  draw(title, tf, ts, titleCol, y + 22); draw(rank, rf, rs, rankCol, y + 42);
+  // the attack's name as a broadcast caption: a black skewed bar, a tier-coloured tab, condensed title, mono rank line
+  const L = String(rank).trim()[0], col = BC.tier[L] || BC.paper;
+  ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.2); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = '900 30px "Big Shoulders Display", Impact, sans-serif'; const tw = ctx.measureText(title).width;
+  ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; const rk = String(rank).replace(/ {2,}/g, '  '), rw = ctx.measureText(rk).width;
+  const bw = 34 + Math.max(tw, rw) + 26, bh = 62, x = 36, y = H - lbPx - 18 - bh, slide = (1 - Math.min(1, a * 1.5)) * -40;
+  ctx.translate(slide, 0);
+  ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -.18, 1, 0, 0); ctx.fillStyle = BC.black; ctx.fillRect(0, 0, bw, bh); ctx.fillStyle = col; ctx.fillRect(0, 0, 10, bh); ctx.restore();
+  ctx.fillStyle = BC.paper; ctx.font = '900 30px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText(title, x + 24, y + 33);
+  ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
 function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
@@ -322,4 +324,59 @@ function __paceStart(k) {
   const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
   if (from > 0 && window.__at) window.__at(from);
   __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+}
+
+// ---- Fight Broadcast look: the shared arena backdrop and the closing card every attack ends on ----
+// Colours match the game's interface: cobalt and signal yellow, a black stage floor, hot pink only for Mythic.
+const BC = { cobalt: '#1f3cff', sig: '#ffd400', hot: '#ff4f7a', paper: '#f3f1ea', black: '#0b0b0d',
+  tier: { S: '#ff4f7a', A: '#ffd400', B: '#a77bff', C: '#18c3b5', D: '#6f86ff', E: '#b9b6ad', '✕': '#ff4f4f' } };
+try { for (const f of ['900 40px "Big Shoulders Display"', '700 14px "Chivo Mono"']) document.fonts.load(f); } catch (e) { }
+// the arena: cobalt left, a yellow slab on the right with halftone, a black floor with a yellow lip and stage lines
+function broadcastBg() {
+  const c = document.createElement('canvas'); c.width = (W + 160) * DPR; c.height = (H + 160) * DPR;
+  const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 80 * DPR, 80 * DPR);
+  g.fillStyle = BC.cobalt; g.fillRect(-80, -80, W + 160, G + 80);
+  const slab = () => { g.beginPath(); g.moveTo(600, -80); g.lineTo(W + 80, -80); g.lineTo(W + 80, G); g.lineTo(430, G); g.closePath(); };
+  g.fillStyle = BC.sig; slab(); g.fill();
+  // halftone: dots grow toward the right edge, clipped to the slab (print-broadcast texture, not a gradient)
+  g.save(); slab(); g.clip(); g.fillStyle = 'rgba(0,0,0,.16)';
+  for (let y = -70, row = 0; y < G; y += 13, row++) for (let x = 420 + (row % 2) * 6.5; x < W + 80; x += 13) { const r = .7 + 3 * Math.max(0, (x - 430) / (W - 430)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.restore();
+  // a faint cobalt-side scanline band, the "studio" wall
+  g.fillStyle = 'rgba(255,255,255,.06)'; for (let y = -60; y < G - 40; y += 6) g.fillRect(-80, y, 520, 2);
+  // stage floor
+  g.fillStyle = BC.black; g.fillRect(-80, G, W + 160, H - G + 80);
+  g.fillStyle = BC.sig; g.fillRect(-80, G, W + 160, 3);
+  g.strokeStyle = 'rgba(243,241,234,.07)'; g.lineWidth = 1;
+  for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(W / 2 + i * 34, G + 3); g.lineTo(W / 2 + i * 150, H + 80); g.stroke(); }
+  for (const y of [G + 24, G + 58, G + 104]) { g.beginPath(); g.moveTo(-80, y); g.lineTo(W + 80, y); g.stroke(); }
+  return c;
+}
+// "2 0   D E A L T" → "20 DEALT"; text that isn't letter-spaced ("SPARK FIST") is left alone
+function unspace(s) { s = String(s); const words = s.split(/ {3}/); if (!words.every(w => w.split(' ').every(ch => [...ch].length <= 1))) return s;
+  return words.map(w => w.replace(/ /g, '')).join(' '); }
+// The closing card: a broadcast lower-third that slams in, not a big letter on a glow.
+// s = seconds since the card started; L = tier letter (or ✕ for a miss).
+function broadcastCard(s, L, rarity, name, dmg) {
+  const col = BC.tier[L] || BC.paper, mythic = L === 'S', E3 = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const k = E3(s / .22), k2 = E3((s - .08) / .25);
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalAlpha = .16 * k; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  const y = H - 168, bw = 640, x0 = -bw + (bw + 40) * k;
+  if (mythic) { ctx.fillStyle = BC.hot; ctx.fillRect(0, y - 40, W * k, 30); ctx.fillStyle = BC.black; ctx.font = '700 15px "Chivo Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle'; ctx.fillText('MYTHIC ANSWER  ·  BREAKING', 24 + (1 - k) * -200, y - 25); }
+  // black band, skewed
+  ctx.save(); ctx.translate(x0, y); ctx.transform(1, 0, -.2, 1, 0, 0); ctx.fillStyle = BC.black; ctx.fillRect(0, 0, bw, 112); ctx.fillStyle = col; ctx.fillRect(bw - 8, 0, 8, 112); ctx.restore();
+  // tier tile
+  ctx.save(); ctx.translate(x0 + 18, y - 14); ctx.transform(1, 0, -.14, 1, 0, 0); ctx.fillStyle = col; ctx.fillRect(0, 0, 120, 140); ctx.restore();
+  ctx.fillStyle = BC.black; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 118px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText(L, x0 + 70, y + 62);
+  // text block
+  ctx.textAlign = 'left'; ctx.globalAlpha = k2; const tx = x0 + 160;
+  ctx.font = '700 15px "Chivo Mono", ui-monospace, monospace'; ctx.fillStyle = col; ctx.textBaseline = 'alphabetic'; ctx.fillText(unspace(rarity), tx, y + 30);
+  ctx.font = '900 50px "Big Shoulders Display", Impact, sans-serif'; ctx.fillStyle = BC.paper; ctx.fillText(unspace(name), tx, y + 76);
+  ctx.font = '700 14px "Chivo Mono", ui-monospace, monospace'; ctx.fillStyle = 'rgba(243,241,234,.8)'; ctx.fillText(unspace(dmg), tx, y + 100);
+  // points box
+  if (window.__pts != null && s > .15) { const n = Math.round(window.__pts * E3((s - .15) / .35)), bx = Math.min(W - 150, x0 + bw - 40);
+    ctx.globalAlpha = E3((s - .15) / .15); ctx.fillStyle = BC.sig; ctx.fillRect(bx, y + 14, 120, 84); ctx.fillStyle = BC.black; ctx.textAlign = 'center';
+    ctx.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('+' + n, bx + 60, y + 66); ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('POINTS', bx + 60, y + 88); }
+  ctx.restore();
 }

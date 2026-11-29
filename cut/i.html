@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rival Entrance · Enemy Counter · Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Chivo+Mono:wght@700&family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#ecebe6;--muted:#7d7c78;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box}
@@ -339,14 +339,16 @@ function sndLabel() { const b = document.getElementById('snd'); if (!b) return; 
 function spaced(str, x, y, font, sp, col) { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; const ws = [...str].map(c => ctx.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (str.length - 1); let cx = x - tot / 2; [...str].forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; }); return tot; }
 
 function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
-  ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  const tf = '600 22px "Shippori Mincho B1", Georgia, serif', rf = '600 10px Inter, sans-serif', ts = 4, rs = 3;
-  const wOf = (str, font, sp) => { ctx.font = font; return [...str].reduce((w, c) => w + ctx.measureText(c).width, 0) + sp * (str.length - 1); };
-  const padL = 18, padR = 22, tw = wOf(title, tf, ts), rw = wOf(rank, rf, rs), bw = padL + Math.max(tw, rw) + padR, bh = 56, x = 40, y = H - lbPx - 16 - bh, slide = (1 - Math.min(1, a * 1.4)) * -16;
-  ctx.translate(slide, 0); ctx.fillStyle = 'rgba(8,9,12,.62)'; ctx.fillRect(x, y, bw, bh); ctx.fillStyle = accent; ctx.fillRect(x, y, 3, bh);
-  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
-  const draw = (str, font, sp, col, yy) => { ctx.font = font; ctx.fillStyle = col; let cx = x + padL; for (const c of str) { ctx.fillText(c, cx, yy); cx += ctx.measureText(c).width + sp; } };
-  draw(title, tf, ts, titleCol, y + 22); draw(rank, rf, rs, rankCol, y + 42);
+  // the attack's name as a broadcast caption: a black skewed bar, a tier-coloured tab, condensed title, mono rank line
+  const L = String(rank).trim()[0], col = BC.tier[L] || BC.paper;
+  ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.2); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = '900 30px "Big Shoulders Display", Impact, sans-serif'; const tw = ctx.measureText(title).width;
+  ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; const rk = String(rank).replace(/ {2,}/g, '  '), rw = ctx.measureText(rk).width;
+  const bw = 34 + Math.max(tw, rw) + 26, bh = 62, x = 36, y = H - lbPx - 18 - bh, slide = (1 - Math.min(1, a * 1.5)) * -40;
+  ctx.translate(slide, 0);
+  ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -.18, 1, 0, 0); ctx.fillStyle = BC.black; ctx.fillRect(0, 0, bw, bh); ctx.fillStyle = col; ctx.fillRect(0, 0, 10, bh); ctx.restore();
+  ctx.fillStyle = BC.paper; ctx.font = '900 30px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText(title, x + 24, y + 33);
+  ctx.fillStyle = col; ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText(rk, x + 22, y + 51);
   ctx.restore(); }
 
 function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
@@ -362,6 +364,61 @@ function __paceStart(k) {
   const from = k.from ? (T[k.from] ?? 0) + (k.fromOff || 0) : 0, to = k.to ? (T[k.to] ?? T.end) + (k.toOff || 0) : T.end + 1;
   if (from > 0 && window.__at) window.__at(from);
   __q = { to, minSp: k.minSp ?? 0, noSlow: !!k.noSlow }; speedMul = k.speed || 1;
+}
+
+// ---- Fight Broadcast look: the shared arena backdrop and the closing card every attack ends on ----
+// Colours match the game's interface: cobalt and signal yellow, a black stage floor, hot pink only for Mythic.
+const BC = { cobalt: '#1f3cff', sig: '#ffd400', hot: '#ff4f7a', paper: '#f3f1ea', black: '#0b0b0d',
+  tier: { S: '#ff4f7a', A: '#ffd400', B: '#a77bff', C: '#18c3b5', D: '#6f86ff', E: '#b9b6ad', '✕': '#ff4f4f' } };
+try { for (const f of ['900 40px "Big Shoulders Display"', '700 14px "Chivo Mono"']) document.fonts.load(f); } catch (e) { }
+// the arena: cobalt left, a yellow slab on the right with halftone, a black floor with a yellow lip and stage lines
+function broadcastBg() {
+  const c = document.createElement('canvas'); c.width = (W + 160) * DPR; c.height = (H + 160) * DPR;
+  const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 80 * DPR, 80 * DPR);
+  g.fillStyle = BC.cobalt; g.fillRect(-80, -80, W + 160, G + 80);
+  const slab = () => { g.beginPath(); g.moveTo(600, -80); g.lineTo(W + 80, -80); g.lineTo(W + 80, G); g.lineTo(430, G); g.closePath(); };
+  g.fillStyle = BC.sig; slab(); g.fill();
+  // halftone: dots grow toward the right edge, clipped to the slab (print-broadcast texture, not a gradient)
+  g.save(); slab(); g.clip(); g.fillStyle = 'rgba(0,0,0,.16)';
+  for (let y = -70, row = 0; y < G; y += 13, row++) for (let x = 420 + (row % 2) * 6.5; x < W + 80; x += 13) { const r = .7 + 3 * Math.max(0, (x - 430) / (W - 430)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.restore();
+  // a faint cobalt-side scanline band, the "studio" wall
+  g.fillStyle = 'rgba(255,255,255,.06)'; for (let y = -60; y < G - 40; y += 6) g.fillRect(-80, y, 520, 2);
+  // stage floor
+  g.fillStyle = BC.black; g.fillRect(-80, G, W + 160, H - G + 80);
+  g.fillStyle = BC.sig; g.fillRect(-80, G, W + 160, 3);
+  g.strokeStyle = 'rgba(243,241,234,.07)'; g.lineWidth = 1;
+  for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(W / 2 + i * 34, G + 3); g.lineTo(W / 2 + i * 150, H + 80); g.stroke(); }
+  for (const y of [G + 24, G + 58, G + 104]) { g.beginPath(); g.moveTo(-80, y); g.lineTo(W + 80, y); g.stroke(); }
+  return c;
+}
+// "2 0   D E A L T" → "20 DEALT"; text that isn't letter-spaced ("SPARK FIST") is left alone
+function unspace(s) { s = String(s); const words = s.split(/ {3}/); if (!words.every(w => w.split(' ').every(ch => [...ch].length <= 1))) return s;
+  return words.map(w => w.replace(/ /g, '')).join(' '); }
+// The closing card: a broadcast lower-third that slams in, not a big letter on a glow.
+// s = seconds since the card started; L = tier letter (or ✕ for a miss).
+function broadcastCard(s, L, rarity, name, dmg) {
+  const col = BC.tier[L] || BC.paper, mythic = L === 'S', E3 = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const k = E3(s / .22), k2 = E3((s - .08) / .25);
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalAlpha = .16 * k; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  const y = H - 168, bw = 640, x0 = -bw + (bw + 40) * k;
+  if (mythic) { ctx.fillStyle = BC.hot; ctx.fillRect(0, y - 40, W * k, 30); ctx.fillStyle = BC.black; ctx.font = '700 15px "Chivo Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle'; ctx.fillText('MYTHIC ANSWER  ·  BREAKING', 24 + (1 - k) * -200, y - 25); }
+  // black band, skewed
+  ctx.save(); ctx.translate(x0, y); ctx.transform(1, 0, -.2, 1, 0, 0); ctx.fillStyle = BC.black; ctx.fillRect(0, 0, bw, 112); ctx.fillStyle = col; ctx.fillRect(bw - 8, 0, 8, 112); ctx.restore();
+  // tier tile
+  ctx.save(); ctx.translate(x0 + 18, y - 14); ctx.transform(1, 0, -.14, 1, 0, 0); ctx.fillStyle = col; ctx.fillRect(0, 0, 120, 140); ctx.restore();
+  ctx.fillStyle = BC.black; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 118px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText(L, x0 + 70, y + 62);
+  // text block
+  ctx.textAlign = 'left'; ctx.globalAlpha = k2; const tx = x0 + 160;
+  ctx.font = '700 15px "Chivo Mono", ui-monospace, monospace'; ctx.fillStyle = col; ctx.textBaseline = 'alphabetic'; ctx.fillText(unspace(rarity), tx, y + 30);
+  ctx.font = '900 50px "Big Shoulders Display", Impact, sans-serif'; ctx.fillStyle = BC.paper; ctx.fillText(unspace(name), tx, y + 76);
+  ctx.font = '700 14px "Chivo Mono", ui-monospace, monospace'; ctx.fillStyle = 'rgba(243,241,234,.8)'; ctx.fillText(unspace(dmg), tx, y + 100);
+  // points box
+  if (window.__pts != null && s > .15) { const n = Math.round(window.__pts * E3((s - .15) / .35)), bx = Math.min(W - 150, x0 + bw - 40);
+    ctx.globalAlpha = E3((s - .15) / .15); ctx.fillStyle = BC.sig; ctx.fillRect(bx, y + 14, 120, 84); ctx.fillStyle = BC.black; ctx.textAlign = 'center';
+    ctx.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; ctx.fillText('+' + n, bx + 60, y + 66); ctx.font = '700 12px "Chivo Mono", ui-monospace, monospace'; ctx.fillText('POINTS', bx + 60, y + 88); }
+  ctx.restore();
 }
 // </engine>
 const W = 960, H = 540, G = 438;
@@ -658,29 +715,13 @@ const SND = [
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */
-const bg = (() => { const c = document.createElement('canvas'); c.width = (W + 160) * DPR; c.height = (H + 160) * DPR; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 80 * DPR, 80 * DPR);
-  const sky = g.createLinearGradient(0, -80, 0, G); sky.addColorStop(0, '#4c5157'); sky.addColorStop(.55, '#7b8087'); sky.addColorStop(1, '#a3a7ac'); g.fillStyle = sky; g.fillRect(-80, -80, W + 160, G + 80);
-  // pale sun through overcast
-  const m = g.createRadialGradient(660, 140, 20, 660, 140, 260); m.addColorStop(0, 'rgba(235,238,242,.55)'); m.addColorStop(.25, 'rgba(225,229,234,.18)'); m.addColorStop(1, 'rgba(225,229,234,0)'); g.fillStyle = m; g.fillRect(300, -100, 760, 520);
-  g.fillStyle = 'rgba(238,240,244,.75)'; g.beginPath(); g.arc(660, 140, 34, 0, 7); g.fill();
-  seed = 11; // drifting cloud bands
-  for (let i = 0; i < 14; i++) { const y = rand(-40, G - 120), x = rand(-80, W), w = rand(200, 520); g.save(); g.translate(x + w / 2, y); g.scale(w / 72, 1); const cg = g.createRadialGradient(0, 0, 0, 0, 0, 36); cg.addColorStop(0, `rgba(208,212,217,${rand(.08, .18)})`); cg.addColorStop(1, 'rgba(208,212,217,0)'); g.fillStyle = cg; g.fillRect(-36, -36, 72, 72); g.restore(); }
-  const ridge = (base, amp, f1, ph, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(-80, G); for (let x = -80; x <= W + 80; x += 4) g.lineTo(x, G - base - amp * (Math.sin(x * f1 + ph) * .6 + Math.sin(x * f1 * 2.7 + ph * 2) * .4)); g.lineTo(W + 80, G); g.fill(); };
-  ridge(70, 34, .006, 1.2, 'rgba(118,123,130,.7)'); ridge(34, 16, .012, 3.1, 'rgba(96,101,108,.85)');
-  const fog = g.createLinearGradient(0, G - 90, 0, G + 4); fog.addColorStop(0, 'rgba(170,174,180,0)'); fog.addColorStop(1, 'rgba(176,180,186,.85)'); g.fillStyle = fog; g.fillRect(-80, G - 90, W + 160, 94);
-  // wet stone ground
-  const gr = g.createLinearGradient(0, G, 0, H + 80); gr.addColorStop(0, '#6a6f75'); gr.addColorStop(.35, '#45494e'); gr.addColorStop(1, '#1e2023'); g.fillStyle = gr; g.fillRect(-80, G, W + 160, H - G + 80);
-  g.fillStyle = 'rgba(215,219,224,.55)'; g.fillRect(-80, G, W + 160, 1);
-  g.strokeStyle = 'rgba(25,27,30,.35)'; g.lineWidth = 1; for (let i = 0; i < 26; i++) { const x = rand(-80, W + 80), y = G + rand(8, 100), l = rand(20, 80); g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .5, y + rand(-3, 3)); g.lineTo(x + l, y + rand(-4, 4)); g.stroke(); }
-  for (let i = 0; i < 22; i++) { const x = rand(-60, W + 60), y = G + rand(2, 70), r = rand(2, 6) * (1 + (y - G) / 60); g.fillStyle = '#2c2f33'; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x - r * .4, y - r * .9); g.lineTo(x + r * .7, y - r * .6); g.lineTo(x + r, y); g.closePath(); g.fill(); g.fillStyle = 'rgba(160,165,170,.35)'; g.beginPath(); g.moveTo(x - r * .4, y - r * .9); g.lineTo(x + r * .7, y - r * .6); g.lineTo(x + r * .2, y - r * .3); g.closePath(); g.fill(); }
-  for (let i = 0; i < 10; i++) { const y = G + 4 + i * 5, w = 54 - i * 4; g.fillStyle = `rgba(235,238,242,${.2 - i * .016})`; g.fillRect(660 - w / 2, y, w, 1); }
-  return c; })();
-const vig = (() => { const VD = window.EMBED ? Math.min(DPR, .5) : DPR; const c = document.createElement('canvas'); c.width = W * VD; c.height = H * VD; const g = c.getContext('2d'); g.scale(VD, VD); const r = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, H * 1.05); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.66)'); g.fillStyle = r; g.fillRect(0, 0, W, H); return c; })();
+const bg = broadcastBg();
+const vig = (() => { const VD = window.EMBED ? Math.min(DPR, .5) : DPR; const c = document.createElement('canvas'); c.width = W * VD; c.height = H * VD; const g = c.getContext('2d'); g.scale(VD, VD); const r = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, H * 1.05); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.26)'); g.fillStyle = r; g.fillRect(0, 0, W, H); return c; })();
 
 const PAL = { amber: { col: '#e3a24f', back: '#a06a2a', lid: '#2a1606' }, ink: { col: '#1c1e27', back: '#12131a', rim: '#7d86a3', lid: '#e8ecff' }, cobalt: { col: '#4f72ea', back: '#3048a4', lid: '#0c1230' } };
 const HERO = { col: '#17181d', back: '#0c0c10', lid: '#9aa3b8', w: 5.0 }, RIVAL = { col: '#b13a33', back: '#76231f', w: 5.4, fists: true };
-const SCARFS = { teal: ['#24a9a1', '#167169'], crimson: ['#c8283c', '#7e1424'], royal: ['#3a5fe0', '#22389a'], white: ['#e9ecf4', '#9da3b4'], violet: ['#7b4fd8', '#4a2c94'] };
-const [SCARF, SCARF_D] = SCARFS[new URLSearchParams(location.search).get('scarf')] || SCARFS.royal;
+const SCARFS = { hot: ['#ff4f7a', '#b8244b'], teal: ['#24a9a1', '#167169'], crimson: ['#c8283c', '#7e1424'], royal: ['#3a5fe0', '#22389a'], white: ['#e9ecf4', '#9da3b4'], violet: ['#7b4fd8', '#4a2c94'] };
+const [SCARF, SCARF_D] = SCARFS[new URLSearchParams(location.search).get('scarf')] || SCARFS.hot;
 
 /* ================= LOOP ================= */
 let t = 0, playing = false, st = {}, fired = [], speedMul = 1;
@@ -766,19 +807,7 @@ function render(sdt) {
   if (t > T.glyph) endCard(t - T.glyph, '✕', 'MISSED', 'ENEMY COUNTER', '0   D E A L T   ·   2 0   T A K E N', '#ff5a4a');
   overlays();
 }
-function endCard(s, L, rarity, name, dmg, col) {
-  const [r, g2, b] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16)), rc = al => `rgba(${r},${g2},${b},${al})`, a = clamp(s / .4), mythic = L === 'S';
-  const sp = str => [...str].join(' ').replace(/   /g, '   ');
-  ctx.save(); ctx.globalAlpha = a * .7; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a; ctx.translate(W / 2, H / 2 - 24);
-  const gl = ctx.createRadialGradient(0, 10, 0, 0, 10, 230); gl.addColorStop(0, rc(mythic ? .32 : .2)); gl.addColorStop(1, rc(0)); ctx.fillStyle = gl; ctx.fillRect(-260, -230, 520, 480);
-  const sc = lerp(1.1, 1, E.o(clamp(s / .6))); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '700 136px "Shippori Mincho B1", Georgia, serif'; let lf = '#f2f1ec';
-  if (mythic) { const sx = lerp(-260, 260, (s * .55) % 1.6 / 1.6); const sh = ctx.createLinearGradient(sx - 90, -70, sx + 90, 70); sh.addColorStop(0, '#dfe5f2'); sh.addColorStop(.5, '#ffffff'); sh.addColorStop(1, '#dfe5f2'); lf = sh; }
-  ctx.fillStyle = lf; ctx.fillText(L, 0, 0);
-  const lw = 130 * E.o(clamp((s - .15) / .5)); ctx.strokeStyle = rc(.65); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-85 - lw, 4); ctx.lineTo(-85, 4); ctx.moveTo(85, 4); ctx.lineTo(85 + lw, 4); ctx.stroke();
-  ctx.font = '700 12px Inter, sans-serif'; let rf = col; if (mythic) { const sx = lerp(-160, 160, (s * .7) % 1.4 / 1.4), gg = ctx.createLinearGradient(sx - 40, 0, sx + 40, 0); gg.addColorStop(0, col); gg.addColorStop(.5, '#ffffff'); gg.addColorStop(1, col); rf = gg; } ctx.fillStyle = rf; ctx.fillText(sp(rarity), 0, 72);
-  ctx.font = '500 15px Inter, sans-serif'; ctx.fillStyle = '#e9e6df'; ctx.fillText(sp(name), 0, 112);
-  ctx.font = '500 11px Inter, sans-serif'; ctx.fillStyle = rc(.92); ctx.fillText(dmg, 0, 136); if (window.__pts != null && s > .5) { const n = Math.round(window.__pts * E.o(clamp((s - .55) / .55))); ctx.globalAlpha = a * clamp((s - .5) / .2); ctx.font = '800 44px Inter, sans-serif'; const pg = ctx.createLinearGradient(-70, 160, 70, 200); pg.addColorStop(0, '#ffffff'); pg.addColorStop(.5, col); pg.addColorStop(1, '#ffffff'); ctx.fillStyle = pg; ctx.fillText('+' + n, 0, 184); ctx.font = '600 10px Inter, sans-serif'; ctx.fillStyle = 'rgba(233,230,223,.75)'; ctx.fillText('P O I N T S', 0, 214); } ctx.restore(); }
+function endCard(s, L, rarity, name, dmg) { broadcastCard(s, L, rarity, name, dmg); }
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a0 = T.roar - .1, a1 = T.jab;
