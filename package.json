@@ -5,7 +5,9 @@
   "scripts": {
     "build:server": "node tools/build-server-data.mjs",
     "check:server": "node tools/build-server-data.mjs --check",
-    "test": "node tools/build-server-data.mjs --check && bun test tests/",
+    "build:cuts": "node tools/build-cuts.mjs",
+    "check:cuts": "node tools/build-cuts.mjs --check",
+    "test": "node tools/build-server-data.mjs --check && node tools/build-cuts.mjs --check && bun test tests/",
     "test:sql": "bash tests/sql.test.sh",
     "test:browser": "python3 tests/browser_test.py",
     "bench": "bun tests/bench.ts",
