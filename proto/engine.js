@@ -192,7 +192,7 @@
     a.from = { ...a.cur }; a.to = { ...tgt }; a.p0 = this.t; a.pd = Math.max(.0001, dur); a.pe = EASE[ease] || EASE.out; a.name = name;
   };
   EP.stop = function (s) { this.hitstop = Math.max(this.hitstop, this.reduce ? s * .5 : s); };
-  EP.shake = function (v) { if (!this.reduce) this.cam.trauma = clamp(this.cam.trauma + v); this.cam.kick += v * .06; };
+  EP.shake = function (v) { if (!this.reduce) this.cam.trauma = clamp(this.cam.trauma + v); if (!this.reduce) this.cam.kick += v * .06; };
   EP.invert = function (s) { this.post.inv = this.reduce ? 0 : Math.max(this.post.inv, s); if (this.reduce) this.post.flash = Math.max(this.post.flash, .35); };
   EP.flash = function (a = .8, col) { this.post.flash = this.reduce ? a * .4 : a; if (col) this.post.flashCol = col; else this.post.flashCol = [255, 250, 240]; };
   EP.sfx = function (n, ...a) { if (!this.silent) root.FFAudio && root.FFAudio.play(n, ...a); };

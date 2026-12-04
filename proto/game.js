@@ -116,7 +116,7 @@
 
   async function resolve(ans, why) {
     if (G.locked) return; G.locked = true; cancelAnimationFrame(timer); $('ans').blur();
-    tension(0); E.tween(E, { tension: 0 }, .3, 'out');
+    if (G.stalk) { G.stalk = false; E.pose(E.foe, 'idle', .4, 'io'); E.pose(E.hero, 'idle', .35, 'io'); } E.tween(E, { tension: 0 }, .4, 'out');
     const p = G.prompts[G.round], tier = ans ? dynTier(p, ans) : null, out = outcome(tier, G.rv), T = tier && TIERS[tier];
     G.res[G.round] = { tier, name: ans ? ans.name : null, src: p.src || p.cat, pts: out.pts, dealt: out.dealt, taken: tier ? out.taken : CFG.missDmg };
     // the seal
@@ -137,7 +137,7 @@
     if (out.counter) { await wait(120); await run('foe', { dmg: out.taken, rate: 1.25 }); G.hp -= out.taken; }
     shown = { hp: G.hp, rv: Math.max(0, G.rv) }; bars();
     if (G.rv <= 0) {
-      G.kos++; await run('ko', { quiet: tier === 'S' }); G.rvN++; G.rv = CFG.rivalHP; E.setFoe('oni'); $('rvName').textContent = foe(G.rvN).name;
+      G.kos++; await run('ko', { quiet: tier === 'S' }); G.rvN++; G.rv = CFG.rivalHP; E.setFoe('oni'); $('rvName').textContent = foe(0).name + ' ' + ['II', 'III', 'IV', 'V', 'VI', 'VII'][Math.min(G.rvN, 6) - 1];
       shown.rv = G.rv; bars(); await run('enter');
     }
     if (big) cine(false);

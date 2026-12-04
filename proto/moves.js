@@ -108,7 +108,7 @@
     // stillness, then one hairline across the whole world
     tl.at(3.5, () => { E.slash(-200, 300, 1160, 268, 3, RED, { draw: .14, life: 1.2 }); E.sfx('slash'); });
     // the split snaps open inside the hit-stop, so it is set directly rather than tweened
-    tl.at(3.72, () => { E.post.splitY = 284; E.post.splitA = -1.9; E.post.split = 22; E.sfx('boom'); E.shake(1);
+    tl.at(3.72, () => { E.post.splitY = 284; E.post.splitA = -1.9; E.post.split = E.reduce ? 8 : 22; E.sfx('boom'); E.shake(1);
       E.hit(F, { dmg: o.dmg, kb: 30, stop: .22, shake: 1, w: 3, col: RED, flashCol: RED, dropCol: RED, drops: 70, dspd: 900, big: true, sfx: false });
       const c = chestOf(E, F); E.splash(c[0], c[1], 40, { kind: 'leaf', col: GOLD, speed: 650, g: 60, drag: 1.4, size: 4.5, spread: 6.3 }); });
     tl.at(4.15, () => E.tween(E.post, { split: 0 }, .35, 'io'));
