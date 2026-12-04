@@ -1,0 +1,40 @@
+# Final Form — project context
+
+Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
+
+## Status (2026-12-04)
+- `main` @ `86dbc01` is the latest stable version. All seven stages are merged (PRs #3–#14); the last was #14, Stage 7 hardening.
+- No open PRs. Every remote branch is merged into `main`.
+- Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
+
+## Layout
+- `index.html`: the game (home, HUD, round panel, reveal, results). `ff-core.js` holds the shared logic. `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
+- `prompts*.js`, `seed.js`: the prompt and answer bank. `prompts-auto.js` is written by the nightly job.
+- `cut/`: cutscenes on one shared engine (`cut/engine.js`). `moves.html` and the `*-preview.html` pages are previews.
+- `supabase/functions/ff/`: backend (answer validation with Gemma, shared answer store, rate limits). `_shared/` holds the generated bank.
+- `admin/review.html`: reviewer page for answers the AI was unsure about.
+- `tools/`: build, check, expansion and nightly scripts. `tests/`: Bun tests plus Python browser tests.
+- `docs/AI_VALIDATION.md`: backend setup and operations. Its "not merged" note is out of date; that work is on `main`.
+
+## Commands
+- `npm test`: data and cutscene checks, then `bun test tests/`. This is what CI runs (`.github/workflows/test.yml`).
+- `npm run test:local`: full local suite (unit, SQL and browser). See below.
+- `npm run dev`: local dev server (Bun). `npm run test:browser`: Python browser tests alone (needs `npm run dev` running and `CHROME` set).
+- `npm run build:server` / `build:cuts`: regenerate the derived data after editing prompts or cutscenes.
+
+## Local test setup (dev Mac, already done; don't repeat)
+- Installed: Bun 1.4.5 and PostgreSQL 17 (Homebrew, not a background service), plus Python Playwright with its headless Chromium (`~/Library/Caches/ms-playwright/`).
+- **`npm run test:local`** runs everything. `bash tools/local-test.sh unit|sql|browser` runs one part.
+  - **sql:** uses the test cluster at `~/ff-pgtest` on port 5499 (socket in `/tmp`, user `postgres`, trust auth) and creates it if missing. Starts Postgres only if it isn't running, and stops it afterwards only if the script started it. Sets `LC_ALL=en_US.UTF-8`, without which Postgres won't start on this Mac.
+  - **Roles:** `tests/sql.test.sh` creates `anon`, `authenticated` and `service_role` (with BYPASSRLS, as on Supabase) in the local cluster only, and drops its throwaway database afterwards. Production permissions live in the Supabase migration and are untouched.
+  - **browser:** finds the newest Playwright Chromium (or `$CHROME`, or Google Chrome), starts `tests/dev-server.ts` on :8790 if it isn't up, and stops it afterwards.
+  - Overrides: `FF_PGDATA`, `FF_PGPORT`, `CHROME`.
+- CI doesn't use this script. It runs `npm test`'s steps plus `sql.test.sh` against a Postgres 16 service container (`.github/workflows/test.yml`).
+
+## Automation and services
+- `.github/workflows/nightly.yml`: every day at 07:23 UTC, re-checks unsure answers, writes new prompts and redeploys the function. Needs the `GEMINI_API_KEY`, `FF_ADMIN_TOKEN` and `SUPABASE_ACCESS_TOKEN` secrets.
+- Analytics: opt-in PostHog, loaded only after consent.
+
+## Conventions
+- One feature branch per piece of work (`claude/<name>`), a PR into `main`, merged with a merge commit after CI passes.
+- Requires Node 20+ and Bun.
