@@ -83,7 +83,7 @@ def main():
     ff('-framerate', '24', '-i', f'{out}/motion/%03d.png', *enc, f'{out}/motion-only.mp4')
     # comparison: Current, New direction, Motion only, Motion only at half speed; each with its caption, one second of black between
     src = os.environ.get('CURRENT_SRC') or (glob.glob(os.path.expanduser('~/Desktop/Screen Recording 2026-12-04 at 12.38.47*.mov')) or [None])[0]
-    start = os.environ.get('CURRENT_START', '7.6')
+    start = os.environ.get('CURRENT_START', '7.2')
     crop = os.environ.get('CURRENT_CROP', 'min(iw\,ih*16/9):min(ih\,iw*9/16)')   # centre 16:9; the game fills the recorded window
     parts = []
     if src:
