@@ -3,7 +3,8 @@
 Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
 
 ## Status (2026-12-04)
-- `main` @ `86dbc01` is the latest stable version. All seven stages are merged (PRs #3–#14); the last was #14, Stage 7 hardening.
+- `main` @ `6eb9ff4` is the latest stable version (PRs #3–#15 merged; #15 added `npm run test:local`).
+- Working rules: `CLAUDE.md`.
 - No open PRs. Every remote branch is merged into `main`.
 - Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
 
