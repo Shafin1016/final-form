@@ -21,8 +21,9 @@
     const h = app.clientHeight, cine = app.classList.contains('cine') || app.classList.contains('lab');
     const hud = app.classList.contains('home') ? 0 : $('hud').offsetHeight + 8, deck = cine ? 0 : $('deck').offsetHeight + 16;
     app.style.setProperty('--hudH', hud + 'px'); app.style.setProperty('--deckH', deck + 'px');
-    const w = app.clientWidth, lab = app.classList.contains('lab') && w > 640;
-    return { top: hud / h, bot: (lab ? 0 : deck / h), r: lab ? 330 / w : 0 };
+    const w = app.clientWidth, lab = app.classList.contains('lab');
+    // the lab is a side panel on wide screens and a bottom sheet (56%) on phones
+    return { top: hud / h, bot: lab ? (w > 640 ? 0 : .56) : deck / h, r: lab && w > 640 ? 330 / w : 0 };
   }
   function reframe(dur = .45) { const v = frame(); if (dur) E.tween(E.view, v, dur, 'io'); else Object.assign(E.view, v); }
   const setVH = () => { app.style.setProperty('--vh', (window.visualViewport ? visualViewport.height : innerHeight) + 'px'); E.resize(); reframe(0); };
@@ -117,7 +118,7 @@
     if (out.counter) { await wait(120); await run('foe', { dmg: out.taken, rate: 1.25 }); G.hp -= out.taken; }
     shown = { hp: G.hp, rv: Math.max(0, G.rv) }; bars();
     if (G.rv <= 0) {
-      G.kos++; await run('ko'); G.rvN++; G.rv = CFG.rivalHP; E.setFoe(foe(G.rvN).id); $('rvName').textContent = foe(G.rvN).name;
+      G.kos++; await run('ko', { quiet: tier === 'S' }); G.rvN++; G.rv = CFG.rivalHP; E.setFoe(foe(G.rvN).id); $('rvName').textContent = foe(G.rvN).name;
       shown.rv = G.rv; bars(); await run('enter');
     }
     if (big) cine(false);
@@ -147,7 +148,7 @@
   $('labTiers').innerHTML = ORDER.map(k => `<button data-m="${k}" style="--c:${TIERS[k].ink}" class="t"><i></i><span><b>${TIERS[k].name}</b><small>${TIERS[k].move}</small></span></button>`).join('');
   $('labFoe').innerHTML = `<button data-a="foe">Rival attacks</button><button data-a="ko">K.O. + next rival</button>` + FOES.map(f => `<button data-f="${f.id}">${f.name}</button>`).join('');
   $('labSpeed').innerHTML = [1, .5, .25, .1].map(s => `<button data-s="${s}" class="${s === 1 ? 'on' : ''}">${s}×</button>`).join('');
-  $('labOpt').innerHTML = `<button data-o="step" class="on">Poses on 15s</button><button data-o="snd" class="on">Sound</button><button data-o="rm" class="${E.reduce ? 'on' : ''}">Reduced motion</button><button data-o="ui">Show game panel</button>`;
+  $('labOpt').innerHTML = `<button data-o="step" class="on">Poses on 15s</button><button data-o="snd" class="on">Sound</button><button data-o="rm" class="${E.reduce ? 'on' : ''}">Reduced motion</button>`;
   let busy = false;
   async function labPlay(name, extra = {}) {
     if (busy) return; busy = true; A.unlock(); E.paused = false; $('scrubT').textContent = 'live'; $('scrub').value = 0;
@@ -166,7 +167,6 @@
     else if (b.dataset.o === 'step') { E.step = E.step ? 0 : 1 / 15; b.classList.toggle('on', !!E.step); }
     else if (b.dataset.o === 'snd') { A.on = !A.on; b.classList.toggle('on', A.on); }
     else if (b.dataset.o === 'rm') { E.reduce = !E.reduce; b.classList.toggle('on', E.reduce); }
-    else if (b.dataset.o === 'ui') { app.classList.toggle('cine'); reframe(); }
   });
   $('scrub').addEventListener('input', () => {
     if (!lastRun) return; const r = lastRun; E.freezeAt(M[r.name], 0, { ...r.o, foe: r.foe }); const d = E.lastDur || 1, t = +$('scrub').value * d;

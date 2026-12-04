@@ -128,9 +128,10 @@
   };
 
   // K.O.: the rival sinks to a knee and blows away as ink
-  M.ko = (E, tl) => {
+  // o.quiet: after Final Form the rival is already cut in two; skip the kneel and the K.O. card so its title stands
+  M.ko = (E, tl, o = {}) => {
     const F = E.foe;
-    tl.at(0, () => { E.pose(F, 'kneel', .25, 'out'); E.sfx('ko'); E.emit('title', { text: 'K.O.' }); });
+    tl.at(0, () => { if (o.quiet) return; E.pose(F, 'kneel', .25, 'out'); E.sfx('ko'); E.emit('title', { text: 'K.O.' }); });
     tl.at(.2, () => { E.tween(E.hero, { x: HOME, y: 0 }, .5, 'io'); E.pose(E.hero, 'tall', .4, 'io'); });
     for (let i = 0; i < 16; i++) tl.at(.55 + i * .05, () => { const J = E.joints(F), ks = ['head', 'chest', 'hip', 'hF', 'hB', 'kF', 'kB', 'eF']; for (const k2 of ks.slice(0, 3 + (i % 4))) { const p = J[k2]; E.splash(p[0], p[1], 2, { ang: -40, spread: 1.2, speed: 220, g: -160, drag: .6, stain: false, size: 3.6 }); } });
     tl.at(.6, () => E.tween(F, { alpha: 0 }, .8, 'in'));

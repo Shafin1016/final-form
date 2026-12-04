@@ -194,7 +194,8 @@
   // replay a script from the top to time t with fixed steps, then hold (the lab's freeze/scrub)
   EP.freezeAt = function (script, t, opts = {}) {
     this.reset(opts.foe); this.paused = false; this.silent = true; if (opts.pre) opts.pre(this); this.play(script, { ...opts, rate: 1 });
-    for (let s = 0; s < t; s += 1 / 60) this.update(1 / 60);
+    // step until the timeline itself reaches t (hit-stops don't eat into it), capped in case it ends first
+    for (let n = 0; this.tl && this.tl.t < t && n < 2000; n++) this.update(1 / 60);
     this.silent = false; this.paused = true;
   };
   EP.tween = function (o, to, dur, ease = 'out', delay = 0) {

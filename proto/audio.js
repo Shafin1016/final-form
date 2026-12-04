@@ -7,7 +7,7 @@
   function unlock() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    ac = new C(); NB = noiseBuf();
+    ac = new C(); if (ac.state === 'suspended') ac.resume(); NB = noiseBuf();
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
     master = ac.createGain(); master.gain.value = .8; master.connect(comp);
     // short generated room for the big moments
@@ -54,6 +54,6 @@
     ko() { const t = ac.currentTime; tone(t, 'sine', 60, 30, 1.2, 1, .5); for (const [i, n] of [0, 7, 12].entries()) tone(t + .15 + i * .09, 'triangle', hz(n - 12), hz(n - 12), 1, .12, .6); },
     gong() { const t = ac.currentTime; for (const [f, g] of [[98, .5], [196, .2], [293, .12], [415, .08]]) tone(t, 'sine', f, f * .98, 2.4, g, .6, .01); },
   };
-  const api = { unlock, get on() { return on; }, set on(v) { on = v; }, play(name, ...a) { if (ok() && S[name]) try { S[name](...a); } catch (e) { } } };
+  const api = { unlock, get on() { return on; }, set on(v) { on = v; }, play(name, ...a) { if (ok() && S[name]) try { S[name](...a); } catch (e) { console.warn('sound', name, e); } } };
   root.FFAudio = api;
 })(window);
