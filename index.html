@@ -239,7 +239,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 /* ---------- home: the match card ---------- */
 .hero{border-radius:0;box-shadow:none;border:0;outline:3px solid var(--black)}
-.hero .shade{background:linear-gradient(100deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.7) 38%,rgba(11,11,13,0) 62%)}
+.hero .shade{background:linear-gradient(100deg,rgba(11,11,13,.86) 0 44%,rgba(11,11,13,0) 44.1%)}
 .hero .copy{inset:0;padding:clamp(18px,3vw,30px);align-items:stretch;justify-content:space-between;flex-direction:column;flex-wrap:nowrap}
 .hero h2{font:900 clamp(52px,9.4vw,108px)/.82 var(--head);letter-spacing:0;text-transform:uppercase;text-shadow:none;color:var(--paper)}
 .hero h2::after{content:"YOU  vs  ONI BRUTE";display:block;width:max-content;margin-top:14px;font:700 13px var(--num);letter-spacing:.06em;background:var(--black);color:var(--paper);padding:6px 10px;white-space:pre}
@@ -319,6 +319,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sugbox kbd{border-radius:0;background:rgba(0,0,0,.18)}
 .sugbox .btn.ghost{font:600 14px var(--ui);text-transform:none;border-color:var(--paper)}
 /* streak chip, next-daily countdown, analytics notice */
+.brand .streak[hidden]{display:none}
+.brand h1,.brand span{white-space:nowrap}
+.brand span.streak{border:0;background:var(--hot);color:var(--black)}
+.brand span.streak::before{display:none}
 .streak{font:700 11px var(--num);letter-spacing:.06em;text-transform:uppercase;background:var(--hot);color:var(--black);padding:6px 8px}
 .nextmatch{margin-top:14px;font:700 13px var(--num);letter-spacing:.04em;color:var(--sig)}
 .consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:560px;margin:0 auto;background:var(--black);color:var(--paper);border-left:6px solid var(--sig);padding:14px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
@@ -367,7 +371,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .medal .ring{border-radius:0;inset:14px;box-shadow:none}
 .medal .glyph svg{filter:none}
 .medal.platinum .disc{animation:none}
-.rname{font:900 22px var(--head);letter-spacing:.06em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sig)}
+.rname{font:900 22px var(--head);letter-spacing:.06em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--paper)}
 .recap td{border-top:1px solid var(--line)}
 .recap td.n{font:700 12px var(--num)}
 .recap .qq{color:var(--paper)}.recap .qq small{font-size:12px}
@@ -490,7 +494,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
     <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
     <div class="card" style="margin-top:12px"><h3>Your rounds</h3><table class="recap" id="recap"></table></div>
-    <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice run</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn">Copy report for the developer</button></div>
+    <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice run</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn" hidden>Copy report for the developer</button></div>
     <div class="nextmatch" id="nextMatch"></div>
     <div class="foot" id="foot"></div>
   </section>
@@ -709,7 +713,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611291100';
+const CUT_V = '202611291500';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -725,14 +729,16 @@ $('sndBtn').onclick = () => { soundOn = !soundOn; localStorage.setItem('ff_sound
 
 /* ================= CUTSCENES (embedded, preloaded) ================= */
 const CUT_IDS = ['x', 'i', 'k', 's', 'a', 'b', 'c', 'd', 'd2', 'e', 'e2'];
+// what most rounds need gates the Play button; the four rare cinematics load right after, in the background
+const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
 const frames = {}, cutSrc = {}, ready = {}, audioIn = {};
 let activeCut = null, cutResolve = null, cutGuard = 0, CUR = null;
-function loadProgress() { const n = CUT_IDS.filter(i => audioIn[i]).length, r = CUT_IDS.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (CUT_IDS.length * 2) * 100) + '%';
-  const ok = r === CUT_IDS.length && (n >= CUT_IDS.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= CUT_IDS.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${CUT_IDS.length}` : `Preparing cutscenes · ${n}/${CUT_IDS.length}`; if (ok || loadTimedOut) enableStart(); }
+function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (C.length * 2) * 100) + '%';
+  const ok = r === C.length && (n >= C.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= C.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${C.length}` : `Preparing cutscenes · ${n}/${C.length}`; if (ok || loadTimedOut) enableStart(); }
 let loadTimedOut = false; setTimeout(() => { loadTimedOut = true; loadProgress(); }, 20000);
-function enableStart() { $('playDaily').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
-function mountCuts() { const st = $('stage');
-  for (const id of CUT_IDS) { const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
+function enableStart() { if (!enableStart.later) { enableStart.later = 1; setTimeout(() => mountCuts(LATER_IDS), 200); } $('playDaily').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
+function mountCuts(ids = CORE_IDS) { const st = $('stage');
+  for (const id of ids) { if (frames[id]) continue; const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
 addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
   if (m.ff === 'ready') { ready[m.id] = 1; if (m.id !== 'x') setTimeout(() => { if (!activeCut || activeCut !== m.id) post(m.id, { ff: 'warm' }); }, 1500 + CUT_IDS.indexOf(m.id) * 350); if (m.id === 'x') { if (activeCut) post('x', { ff: 'still', t: .3, rival: curFoe() }); else showBackdrop(); } loadProgress(); }
   else if (m.ff === 'seek') { const el = AUDS[m.id]; if (el && m.id === activeCut && !el.paused) { try { el.currentTime = m.t; } catch (e) { } } }
@@ -743,11 +749,13 @@ function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); }
 function curFoe() { return foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
 function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; if ($('home').classList.contains('on')) { if (f.parentNode !== hs) { hs.appendChild(f); post('x', { ff: 'still', t: .3, rival: curFoe() }); } f.classList.add('vis'); } else if (f.parentNode !== $('stage')) { $('stage').insertBefore(f, $('stage').firstChild); post('x', { ff: 'still', t: .3, rival: curFoe() }); } }
-function playCut(id, pts, rival) { return new Promise(res => { if (FAST || !frames[id]) return res();
+async function waitCut(id, ms = 6000) { if (!frames[id]) mountCuts([id]); const t0 = performance.now(); while (!ready[id] && performance.now() - t0 < ms) await wait(100); return !!ready[id]; }
+function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival) : undefined);
+  return new Promise(res => { if (FAST || !frames[id]) return res();
   const rv = rival || curFoe(), ak = id === 'k' ? 'k_' + rv : id;
   placeHero(); activeCut = id; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null; CUR = el;
   const pace = paceFor(id); if (el) { try { el.playbackRate = pace ? pace.speed : 1; el.preservesPitch = el.webkitPreservesPitch = true; } catch (e) { } }
-    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k].classList.toggle('vis', k === id); }, 50);
+    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
@@ -759,6 +767,7 @@ function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutG
 $('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut: activeCut }); post(activeCut, { ff: 'stop' }); } };
 
 /* ================= HOME ================= */
+if (Q.has('debug')) $('reportBtn').hidden = false;
 $('dayLabel').textContent = `Daily #${DAYNO} · ${today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; showStreak();
 { const c = consentOf(); $('phToggle').textContent = c === 'yes' ? 'on · turn off' : 'off · turn on'; if (c === 'yes') loadPH(); else if (!c && !Q.has('fast')) $('consent').hidden = false; }
 $('consentYes').onclick = () => setConsent('yes'); $('consentNo').onclick = () => setConsent('no'); $('phToggle').onclick = () => setConsent(consentOf() === 'yes' ? 'no' : 'yes');
@@ -980,7 +989,7 @@ function renderResults(run, all, where) {
   const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(run.score / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
   const pct = n > 1 ? Math.round(clamp((below + Math.max(0, same - 1) / 2) / (n - 1)) * 100) : null;
   const hits = run.ans.filter(a => a.t).length, best = run.ans.reduce((b, a) => a.t && (!b || ORDER.indexOf(a.t) < ORDER.indexOf(b)) ? a.t : b, null);
-  $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? `<br>You beat <b>${pct}%</b> of ${n - 1} other run${n - 1 === 1 ? '' : 's'}.` : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
+  $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : `<br>You beat <b>${pct}%</b> of ${n - 1} other run${n - 1 === 1 ? '' : 's'}.`) : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((run.score - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${next.min - run.score} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
@@ -1000,10 +1009,10 @@ function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill=
 function drawHist(binsIn, mine) { const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 190; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
   const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb); const top = Math.max(1, ...bins), pl = 8, pr = 8, pb = 26, pt = 14, bw = (W - pl - pr) / nb;
   const X = s => pl + s / MAX * (W - pl - pr);
-  RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX); const gr = g.createLinearGradient(0, pt, 0, H - pb); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, ['rgba(201,134,82,.12)', 'rgba(200,208,218,.1)', 'rgba(232,181,62,.12)', 'rgba(159,208,255,.13)'][i]); g.fillStyle = gr; g.fillRect(x0, pt, x1 - x0, H - pb - pt);
-    g.fillStyle = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'][i]; g.font = '700 9px Inter'; g.textBaseline = 'top'; g.fillText(r.name.toUpperCase(), x0 + 6, H - pb + 8); });
+  RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX); g.fillStyle = i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,0)'; g.fillRect(x0, pt, x1 - x0, H - pb - pt);
+    g.fillStyle = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'][i]; g.font = '700 11px "Chivo Mono", monospace'; g.textBaseline = 'top'; g.fillText(r.name.toUpperCase(), x0 + 6, H - pb + 8); });
   const mb = Math.min(nb - 1, Math.floor(mine / BIN));
-  bins.forEach((v, i) => { if (!v) return; const h = (H - pb - pt - 10) * v / top, x = pl + i * bw + 1.5; g.fillStyle = i === mb ? '#ffffff' : 'rgba(236,235,230,.32)'; g.beginPath(); g.roundRect ? g.roundRect(x, H - pb - h, bw - 3, h, 3) : g.rect(x, H - pb - h, bw - 3, h); g.fill(); });
+  bins.forEach((v, i) => { if (!v) return; const h = (H - pb - pt - 10) * v / top, x = pl + i * bw + 1.5; g.fillStyle = i === mb ? '#ffd400' : '#3d4152'; g.fillRect(x, H - pb - h, bw - 3, h); });
   g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(pl, H - pb + .5); g.lineTo(W - pr, H - pb + .5); g.stroke();
   const mx = X(mine); g.strokeStyle = '#fff'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(mx, pt); g.lineTo(mx, H - pb); g.stroke(); g.setLineDash([]); g.fillStyle = '#fff'; g.font = '800 10px Inter'; g.textAlign = mx > W - 60 ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (mx > W - 60 ? -6 : 6), pt); g.textAlign = 'left'; }
 $('reportBtn').onclick = openReport; $('myRepBtn').onclick = openReport; $('repClose').onclick = () => $('repModal').classList.remove('on');
