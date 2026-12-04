@@ -161,8 +161,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* ---------- lab ---------- */
 .labp{position:absolute;right:0;top:0;bottom:0;width:min(330px,100%);background:rgba(20,17,16,.95);color:var(--bone);padding:18px 18px 24px;overflow:auto;transform:translateX(102%);transition:transform .4s var(--out);font-size:13px;z-index:5}
 #app.lab .labp{transform:none}
-.labp h3{font:400 20px var(--display);margin:0 0 4px;color:#fff}
-.labp h4{font-size:12px;font-weight:900;color:var(--mute);margin:16px 0 8px}
+.labp h2{font:400 20px var(--display);margin:0 0 4px;color:#fff}
+.labp h3{font-size:12px;font-weight:900;color:var(--mute);margin:16px 0 8px}
 .labp .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .labp button{border:0;background:rgba(255,255,255,.08);color:var(--bone);padding:9px 10px;text-align:left;font-size:13px;display:flex;align-items:center;gap:8px;transition:background .15s}
 .labp button:hover{background:rgba(255,255,255,.15)}
@@ -272,13 +272,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <button class="labbtn" id="bLab2">Lab</button>
   <aside class="labp" id="lab" aria-label="Animation lab">
     <button class="x" id="labX">Close</button>
-    <h3>Animation lab</h3>
+    <h2>Animation lab</h2>
     <div class="fx">Test fixtures. These buttons force a rarity tier and use fixed damage. Nothing is scored or saved.</div>
-    <h4>Attacks by rarity</h4><div class="g" id="labTiers"></div>
-    <h4>Rival</h4><div class="g" id="labFoe"></div>
-    <h4>Speed</h4><div class="g" id="labSpeed" style="grid-template-columns:repeat(4,1fr)"></div>
-    <h4>Scrub the last sequence</h4><input type="range" id="scrub" min="0" max="1" step=".005" value="0" aria-label="Scrub timeline"><div class="ro"><span id="scrubT">live</span><span id="fps"></span></div>
-    <h4>Options</h4><div class="g" id="labOpt"></div>
+    <h3>Attacks by rarity</h3><div class="g" id="labTiers"></div>
+    <h3>Rival</h3><div class="g" id="labFoe"></div>
+    <h3>Speed</h3><div class="g" id="labSpeed" style="grid-template-columns:repeat(4,1fr)"></div>
+    <h3>Scrub the last sequence</h3><input type="range" id="scrub" min="0" max="1" step=".005" value="0" aria-label="Scrub timeline"><div class="ro"><span id="scrubT">live</span><span id="fps"></span></div>
+    <h3>Options</h3><div class="g" id="labOpt"></div>
   </aside>
 </div>
 <script src="../ff-core.js"></script>
