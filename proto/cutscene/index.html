@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Form · Mythic cutscene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#eae2d1;--ink:#14110e;--red:#d23a2a}
+  html,body{margin:0;background:#0d0b09;color:var(--paper);font:500 14px "Zen Kaku Gothic New",system-ui,sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  h1{font:400 20px "Dela Gothic One",system-ui;margin:0 0 10px;letter-spacing:.02em}
+  canvas{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  button{font:inherit;color:inherit;background:#221d18;border:1px solid #3a322a;border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
+  button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  input[type=range]{flex:1;min-width:160px;accent-color:var(--red)}
+  #read{font-variant-numeric:tabular-nums;opacity:.8;min-width:220px}
+  #board{width:100%;background:#fff;margin-top:12px;display:none}
+  p{opacity:.75;max-width:70ch}
+  kbd{font:inherit;border:1px solid #3a322a;border-radius:4px;padding:0 5px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mythic · Ukenagashi</h1>
+  <canvas id="cv" width="960" height="540" aria-label="Cutscene preview. Click or press Space to replay."></canvas>
+  <div class="bar">
+    <button id="play">Replay</button>
+    <button id="mStyled" class="on">New direction</button><button id="mMotion">Motion only</button>
+    <button id="sp1" class="on">1×</button><button id="sp2">½×</button>
+    <button id="snd" class="on">Sound</button>
+    <input id="scrub" type="range" min="0" max="93" value="0" aria-label="Frame">
+    <span id="read"></span>
+    <button id="bBoard">Pose board</button>
+  </div>
+  <p><kbd>Space</kbd> replay · <kbd>M</kbd> motion only · <kbd>S</kbd> half speed · <kbd>←</kbd><kbd>→</kbd> step a frame. 24 fps, every frame is an authored drawing held for its exposure.</p>
+  <canvas id="board"></canvas>
+</main>
+<script src="../engine.js"></script>
+<script src="../arena.js"></script>
+<script src="rig.js"></script>
+<script src="scene.js"></script>
+<script src="player.js"></script>
+<script>
+(() => {
+  const C = window.FFCut, cv = document.getElementById('cv'), c = cv.getContext('2d'), $ = id => document.getElementById(id);
+  const st = { f: 0, mode: 'styled', rate: 1, playing: false, t0: 0, snd: true, ac: null };
+  $('scrub').max = C.N - 1; const warn = C.check(); if (warn.length) console.warn('pose reach:', warn);
+  function draw(f) { st.f = f; const F = st.mode === 'motion' ? C.drawMotion(c, f) : C.drawStyled(c, f); $('scrub').value = f; $('read').textContent = `f${String(f).padStart(2, '0')} / ${C.N - 1} · ${F.hk} / ${F.ok}`; }
+  function play() {
+    st.playing = true; st.t0 = performance.now();
+    if (st.snd && st.mode === 'styled') { st.ac = st.ac || new AudioContext(); st.ac.resume(); C.mixer(st.ac).schedule(st.ac.currentTime + .03, st.rate); }
+  }
+  function tick(now) {
+    if (st.playing) { const f = Math.floor((now - st.t0) / 1000 * C.FPS * st.rate); if (f >= C.N) { st.playing = false; draw(C.N - 1); } else if (f !== st.f) draw(f); }
+    requestAnimationFrame(tick);
+  }
+  const seg = (ids, on) => ids.forEach(id => $(id).classList.toggle('on', id === on));
+  const mode = m => { st.mode = m; seg(['mStyled', 'mMotion'], m === 'motion' ? 'mMotion' : 'mStyled'); draw(st.f); };
+  const rate = r => { st.rate = r; seg(['sp1', 'sp2'], r === 1 ? 'sp1' : 'sp2'); };
+  $('play').onclick = cv.onclick = play;
+  $('mStyled').onclick = () => mode('styled'); $('mMotion').onclick = () => mode('motion');
+  $('sp1').onclick = () => rate(1); $('sp2').onclick = () => rate(.5);
+  $('snd').onclick = () => { st.snd = !st.snd; $('snd').classList.toggle('on', st.snd); };
+  $('scrub').oninput = e => { st.playing = false; draw(+e.target.value); };
+  $('bBoard').onclick = () => { const b = $('board'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; C.board(b.getContext('2d')); };
+  addEventListener('keydown', e => {
+    if (e.key === ' ') { e.preventDefault(); play(); }
+    else if (e.key === 'm' || e.key === 'M') mode(st.mode === 'motion' ? 'styled' : 'motion');
+    else if (e.key === 's' || e.key === 'S') rate(st.rate === 1 ? .5 : 1);
+    else if (e.key === 'ArrowRight') { st.playing = false; draw(Math.min(C.N - 1, st.f + 1)); }
+    else if (e.key === 'ArrowLeft') { st.playing = false; draw(Math.max(0, st.f - 1)); }
+  });
+  const q = new URLSearchParams(location.search);
+  if (q.get('mode') === 'motion') mode('motion');
+  document.fonts.ready.then(() => { draw(+q.get('f') || 0); if (q.has('board')) $('bBoard').click(); requestAnimationFrame(tick); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+{
+ "fps": 24,
+ "frames": [
+  {
+   "f": 0,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 1,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 2,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 3,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 4,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 5,
+   "hero": "ready",
+   "oni": "guard",
+   "stop": false
+  },
+  {
+   "f": 6,
+   "hero": "ready",
+   "oni": "lift1",
+   "stop": false
+  },
+  {
+   "f": 7,
+   "hero": "ready",
+   "oni": "lift1",
+   "stop": false
+  },
+  {
+   "f": 8,
+   "hero": "ready",
+   "oni": "lift1",
+   "stop": false
+  },
+  {
+   "f": 9,
+   "hero": "ready",
+   "oni": "plant1",
+   "stop": false
+  },
+  {
+   "f": 10,
+   "hero": "ready",
+   "oni": "plant1",
+   "stop": false
+  },
+  {
+   "f": 11,
+   "hero": "ready",
+   "oni": "plant1",
+   "stop": false
+  },
+  {
+   "f": 12,
+   "hero": "ready",
+   "oni": "push1",
+   "stop": false
+  },
+  {
+   "f": 13,
+   "hero": "ready",
+   "oni": "push1",
+   "stop": false
+  },
+  {
+   "f": 14,
+   "hero": "ready",
+   "oni": "pass",
+   "stop": false
+  },
+  {
+   "f": 15,
+   "hero": "ready",
+   "oni": "pass",
+   "stop": false
+  },
+  {
+   "f": 16,
+   "hero": "grip",
+   "oni": "plant2",
+   "stop": false
+  },
+  {
+   "f": 17,
+   "hero": "grip",
+   "oni": "plant2",
+   "stop": false
+  },
+  {
+   "f": 18,
+   "hero": "grip",
+   "oni": "plant2",
+   "stop": false
+  },
+  {
+   "f": 19,
+   "hero": "grip",
+   "oni": "wind",
+   "stop": false
+  },
+  {
+   "f": 20,
+   "hero": "grip",
+   "oni": "wind",
+   "stop": false
+  },
+  {
+   "f": 21,
+   "hero": "grip",
+   "oni": "hangA",
+   "stop": false
+  },
+  {
+   "f": 22,
+   "hero": "grip",
+   "oni": "hangA",
+   "stop": false
+  },
+  {
+   "f": 23,
+   "hero": "sink",
+   "oni": "hangB",
+   "stop": false
+  },
+  {
+   "f": 24,
+   "hero": "sink",
+   "oni": "hangB",
+   "stop": false
+  },
+  {
+   "f": 25,
+   "hero": "sink",
+   "oni": "hangA",
+   "stop": false
+  },
+  {
+   "f": 26,
+   "hero": "sink",
+   "oni": "hangA",
+   "stop": false
+  },
+  {
+   "f": 27,
+   "hero": "drawUp",
+   "oni": "swing",
+   "stop": false
+  },
+  {
+   "f": 28,
+   "hero": "guard",
+   "oni": "smear",
+   "stop": false
+  },
+  {
+   "f": 29,
+   "hero": "clash",
+   "oni": "clash",
+   "stop": true
+  },
+  {
+   "f": 30,
+   "hero": "clash",
+   "oni": "clash",
+   "stop": true
+  },
+  {
+   "f": 31,
+   "hero": "clash",
+   "oni": "clash",
+   "stop": true
+  },
+  {
+   "f": 32,
+   "hero": "deflect",
+   "oni": "slide",
+   "stop": false
+  },
+  {
+   "f": 33,
+   "hero": "shed",
+   "oni": "smash",
+   "stop": false
+  },
+  {
+   "f": 34,
+   "hero": "shed",
+   "oni": "smash",
+   "stop": false
+  },
+  {
+   "f": 35,
+   "hero": "shed",
+   "oni": "smash",
+   "stop": false
+  },
+  {
+   "f": 36,
+   "hero": "raise",
+   "oni": "realize",
+   "stop": false
+  },
+  {
+   "f": 37,
+   "hero": "raise",
+   "oni": "realize",
+   "stop": false
+  },
+  {
+   "f": 38,
+   "hero": "peak",
+   "oni": "realize",
+   "stop": false
+  },
+  {
+   "f": 39,
+   "hero": "peak",
+   "oni": "realize",
+   "stop": false
+  },
+  {
+   "f": 40,
+   "hero": "cutA",
+   "oni": "realize",
+   "stop": false
+  },
+  {
+   "f": 41,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 42,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 43,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 44,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 45,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 46,
+   "hero": "contact",
+   "oni": "hit",
+   "stop": true
+  },
+  {
+   "f": 47,
+   "hero": "through",
+   "oni": "driven",
+   "stop": false
+  },
+  {
+   "f": 48,
+   "hero": "through",
+   "oni": "driven",
+   "stop": false
+  },
+  {
+   "f": 49,
+   "hero": "back",
+   "oni": "driven",
+   "stop": false
+  },
+  {
+   "f": 50,
+   "hero": "back",
+   "oni": "driven",
+   "stop": false
+  },
+  {
+   "f": 51,
+   "hero": "zanshin",
+   "oni": "fall",
+   "stop": false
+  },
+  {
+   "f": 52,
+   "hero": "zanshin",
+   "oni": "fall",
+   "stop": false
+  },
+  {
+   "f": 53,
+   "hero": "zanshin",
+   "oni": "land",
+   "stop": false
+  },
+  {
+   "f": 54,
+   "hero": "zanshin",
+   "oni": "bounce",
+   "stop": false
+  },
+  {
+   "f": 55,
+   "hero": "zanshin",
+   "oni": "bounce",
+   "stop": false
+  },
+  {
+   "f": 56,
+   "hero": "zanshin",
+   "oni": "settle",
+   "stop": false
+  },
+  {
+   "f": 57,
+   "hero": "chiburi",
+   "oni": "settle",
+   "stop": false
+  },
+  {
+   "f": 58,
+   "hero": "chiburi",
+   "oni": "settle",
+   "stop": false
+  },
+  {
+   "f": 59,
+   "hero": "chiburi",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 60,
+   "hero": "chiburi",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 61,
+   "hero": "chiburi",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 62,
+   "hero": "chiburi",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 63,
+   "hero": "noto1",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 64,
+   "hero": "noto1",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 65,
+   "hero": "noto1",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 66,
+   "hero": "noto1",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 67,
+   "hero": "noto2",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 68,
+   "hero": "noto2",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 69,
+   "hero": "click",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 70,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 71,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 72,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 73,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 74,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 75,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 76,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 77,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 78,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 79,
+   "hero": "stand",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 80,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 81,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 82,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 83,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 84,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 85,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 86,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 87,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 88,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 89,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 90,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 91,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 92,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  },
+  {
+   "f": 93,
+   "hero": "turn",
+   "oni": "still",
+   "stop": false
+  }
+ ],
+ "note": "fighters/NNN.png are transparent 960x540 frames, one per 1/24 s; each frame names the authored key on screen and whether it is inside a hit-stop."
+}
