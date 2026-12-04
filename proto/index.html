@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Final Form — prototype</title>
+<meta name="theme-color" content="#eae2d1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eae2d1;--paper2:#e1d7c3;--ink:#16130f;--ink2:#4a4239;--mute:#8a7f6f;--red:#d93a2b;--gold:#d6a01e;
+  --S:#e5382b;--A:#d6a01e;--B:#7b48d8;--C:#0e9a80;--D:#3456c8;--E:#77736b;
+  --display:"Shippori Mincho B1",Georgia,serif;--ui:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --out:cubic-bezier(.23,1,.32,1);--snap:cubic-bezier(.16,1,.3,1);
+  --vh:100dvh;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app{position:relative;height:var(--vh);overflow:hidden;display:block}
+/* the stage canvas fills the app; the panel lies over its lower part and the camera frames what's left */
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) clamp(14px,3vw,32px) 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;pointer-events:none;transition:opacity .3s,transform .4s var(--out)}
+.side{display:grid;gap:6px;min-width:0}
+.side.r{justify-items:end;text-align:right}
+.who{display:flex;gap:8px;align-items:baseline;white-space:nowrap;font-size:13px;color:var(--ink2);font-weight:700}
+.who b{font-family:var(--display);font-size:17px;color:var(--ink);font-weight:800}
+.who .n{font-variant-numeric:tabular-nums;font-weight:500}
+.bar{position:relative;width:100%;max-width:300px;height:12px;background:rgba(22,19,15,.12);clip-path:polygon(1.5% 0,100% 8%,98.5% 100%,0 88%)}
+.bar i{position:absolute;inset:0;transform-origin:left;transition:transform .5s var(--out)}
+.bar .lag{background:#fff7e6;transition:transform .7s .35s var(--out)}
+.bar .fill{background:var(--ink)}
+.side:first-child .fill{background:var(--red)}
+.side.r .bar i{transform-origin:right}
+.bar.hit{animation:barhit .3s}
+@keyframes barhit{20%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.mid{display:grid;justify-items:center;gap:6px;padding-top:2px}
+.score{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;transition:transform .2s var(--snap)}
+.score.bump{transform:scale(1.25)}
+.pips{display:flex;gap:4px}
+.pips i{width:12px;height:12px;border:1.5px solid rgba(22,19,15,.3);display:grid;place-items:center;font-style:normal;font:800 8px var(--display);color:var(--paper)}
+.pips i.now{border-color:var(--ink)}
+.pips i.done{border:0;transform:rotate(-6deg)}
+#app.home .hud,#app.lab .hud .mid{opacity:0}
+
+/* ---------- stage overlays ---------- */
+.callout{position:absolute;left:clamp(14px,3vw,32px);top:calc(var(--hudH,70px) + 8px);display:flex;align-items:stretch;opacity:0;transform:translateX(-24px);pointer-events:none}
+.callout.on{animation:callin 1.3s var(--out) forwards}
+.callout .chip{width:8px;background:var(--c)}
+.callout .txt{padding:6px 14px 7px;background:var(--ink);color:var(--paper)}
+.callout b{display:block;font:800 clamp(20px,3.2vw,30px)/1.05 var(--display)}
+.callout small{font-size:12px;color:color-mix(in srgb,var(--c) 70%,#fff)}
+@keyframes callin{0%{opacity:0;transform:translateX(-24px)}12%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateX(10px)}}
+.title{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;bottom:var(--deckH,40%)}
+.title span{font:800 clamp(54px,11vw,120px)/1 var(--display);color:var(--ink);-webkit-text-stroke:0;text-shadow:0 0 0 transparent;opacity:0;position:relative}
+.title span::after{content:"";position:absolute;left:4%;right:4%;bottom:-.08em;height:.09em;background:var(--red);transform:scaleX(0);transform-origin:left}
+.title.on span{animation:stamp 1.6s var(--snap) forwards}
+.title.on span::after{animation:under .5s .18s var(--out) forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(1.6)}10%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.02)}}
+@keyframes under{to{transform:scaleX(1)}}
+
+/* ---------- the panel (bottom deck) ---------- */
+.deck{position:absolute;left:0;right:0;bottom:0;background:var(--paper);padding:0 clamp(16px,4vw,40px) max(18px,env(safe-area-inset-bottom));transition:transform .45s var(--out)}
+.deck::before{content:"";position:absolute;left:0;right:0;top:-18px;height:19px;background:var(--paper);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 19' preserveAspectRatio='none'%3E%3Cpath d='M0 19V9l14-2 9 3 17-4 11 3 16-5 13 4 10-2 19 3 12-4 15 2 9-3 21 4 10-2 14 3 18-5 11 3 16-1 9 3 15-4 17 2 12-3 10 4 18-3 12 2 14-4 11 3 19-2 13 4V19z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 19' preserveAspectRatio='none'%3E%3Cpath d='M0 19V9l14-2 9 3 17-4 11 3 16-5 13 4 10-2 19 3 12-4 15 2 9-3 21 4 10-2 14 3 18-5 11 3 16-1 9 3 15-4 17 2 12-3 10 4 18-3 12 2 14-4 11 3 19-2 13 4V19z'/%3E%3C/svg%3E") 0 0/100% 100%}
+#app.cine .deck{transform:translateY(calc(100% + 24px))}
+#app.cine .hud{opacity:.0;transform:translateY(-12px)}
+#app.lab .deck{transform:translateY(calc(100% + 24px))}
+.inner{max-width:720px;margin:0 auto;position:relative}
+.view{display:none}
+.view.on{display:block;animation:viewin .35s var(--out)}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}}
+
+/* fuse: the round timer, a brush line burning toward the left */
+.fuse{position:relative;height:6px;margin:4px 0 16px;background:rgba(22,19,15,.1)}
+.fuse i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--f,1))}
+.fuse b{position:absolute;top:50%;left:calc(var(--f,1) * 100%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#ff9a3c;box-shadow:0 0 10px 3px rgba(255,120,40,.7);opacity:var(--ember,0)}
+.fuse.low i{background:var(--red)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--ink2)}
+.meta em{font-style:normal;color:var(--mute)}
+.strikes{display:flex;gap:6px}
+.strikes i{width:16px;height:16px;position:relative;opacity:.22}
+.strikes i::before,.strikes i::after{content:"";position:absolute;left:-1px;right:-1px;top:7px;height:3px;background:var(--ink);border-radius:2px;transform:rotate(45deg)}
+.strikes i::after{transform:rotate(-45deg)}
+.strikes i.x{opacity:1;animation:xin .3s var(--snap)}
+.strikes i.x::before,.strikes i.x::after{background:var(--red)}
+@keyframes xin{from{transform:scale(1.8)}}
+.q{font:800 clamp(23px,3.6vw,34px)/1.18 var(--display);margin:8px 0 18px;text-wrap:balance;letter-spacing:-.005em}
+.form{display:flex;gap:10px;align-items:stretch}
+.ans{flex:1;min-width:0;font:700 clamp(19px,2.6vw,24px) var(--ui);color:var(--ink);background:transparent;border:0;border-bottom:2.5px solid var(--ink);padding:8px 2px 9px;outline:none;border-radius:0}
+.ans::placeholder{color:rgba(22,19,15,.5)}
+.ans:focus{border-bottom-color:var(--red)}
+.ans.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+.btn{border:0;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;padding:0 22px;min-height:50px;transition:transform .12s var(--out),background .2s;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:scale(.96)}
+.btn kbd{font:500 13px var(--ui);opacity:.8}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.red{background:var(--red)}
+@media (hover:hover){.btn:hover{background:#2c2620}.btn.red:hover{background:#c22f21}.btn.ghost:hover{background:rgba(22,19,15,.06)}}
+.note{min-height:22px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.note .sug{display:inline-flex;gap:10px;align-items:center}
+.note .sug button{border:0;background:none;padding:2px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* reveal: a seal stamped onto the page */
+.reveal{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:6px 0 4px}
+.seal{width:88px;height:88px;background:var(--c);color:var(--paper);display:grid;place-items:center;position:relative;transform:rotate(-5deg);font:800 50px/1 var(--display)}
+.seal::before{content:"";position:absolute;inset:6px;border:2px solid rgba(255,250,240,.75)}
+.seal.miss{background:var(--ink)}
+.seal.go{animation:sealin .42s var(--snap)}
+@keyframes sealin{0%{transform:rotate(-14deg) scale(2.3);opacity:0}55%{transform:rotate(-5deg) scale(.94);opacity:1}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+.seal.S{background:linear-gradient(135deg,#e5382b,#b31f1a 60%,#d6a01e)}
+.rv small{display:block;font-size:13px;font-weight:700;color:var(--c)}
+.rv b{display:block;font:800 clamp(24px,3.4vw,32px)/1.1 var(--display);margin:2px 0 4px}
+.rv span{font-size:14px;color:var(--ink2)}
+.deck.thud{animation:thud .26s}
+@keyframes thud{30%{transform:translateY(3px)}}
+
+/* home */
+.home h1{font:800 clamp(52px,10vw,96px)/.9 var(--display);margin:6px 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:.25em}
+.home h1 .hanko{width:.62em;height:.62em;background:var(--red);transform:rotate(-6deg);flex:none;position:relative}
+.home h1 .hanko::before{content:"";position:absolute;inset:.06em;border:2px solid rgba(255,245,230,.8)}
+.home h1 .hanko::after{content:"";position:absolute;left:28%;right:28%;top:24%;bottom:24%;border:3px solid rgba(255,245,230,.9);border-radius:50%;border-right-color:transparent;transform:rotate(-30deg)}
+.home p{font-size:16px;line-height:1.5;color:var(--ink2);max-width:46ch;margin:0 0 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{border:0;background:none;padding:10px 6px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(22,19,15,.3)}
+.tiers{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--mute)}
+.tiers span{display:inline-flex;align-items:center;gap:6px}
+.tiers i{width:9px;height:9px;background:var(--c);transform:rotate(-6deg)}
+
+/* results */
+.res h2{font:800 clamp(40px,7vw,64px)/1 var(--display);margin:4px 0 6px;display:flex;align-items:baseline;gap:14px}
+.res h2 small{font:700 15px var(--ui);color:var(--ink2)}
+.seals{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.seals i{width:42px;height:42px;display:grid;place-items:center;background:var(--c);color:var(--paper);font:800 22px var(--display);font-style:normal;transform:rotate(-5deg);opacity:0;animation:sealin .4s var(--snap) forwards}
+.seals i.x{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(22,19,15,.35)}
+
+/* ---------- lab ---------- */
+.labp{position:absolute;right:0;top:0;bottom:0;width:min(330px,100%);background:rgba(22,19,15,.94);color:#efe6d4;padding:18px 18px 24px;overflow:auto;transform:translateX(102%);transition:transform .4s var(--out);font-size:13px;z-index:5}
+#app.lab .labp{transform:none}
+.labp h3{font:800 20px var(--display);margin:0 0 2px;color:#fff}
+.labp h4{font-size:12px;font-weight:700;color:#a89c88;margin:16px 0 8px}
+.labp .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.labp button{border:0;background:rgba(255,255,255,.08);color:#efe6d4;padding:9px 10px;text-align:left;font-size:13px;display:flex;align-items:center;gap:8px;transition:background .15s}
+.labp button:hover{background:rgba(255,255,255,.15)}
+.labp button.on{background:#efe6d4;color:var(--ink)}
+.labp button i{width:10px;height:10px;background:var(--c);flex:none;transform:rotate(-6deg)}
+.labp .t b{display:block;font-weight:700}
+.labp .t small{opacity:.6}
+.labp input[type=range]{width:100%;accent-color:#e5382b}
+.labp .ro{font-variant-numeric:tabular-nums;opacity:.7;margin-top:6px;display:flex;justify-content:space-between}
+.labp .x{position:absolute;right:12px;top:12px;padding:6px 10px}
+.labbtn{position:absolute;right:12px;bottom:12px;z-index:4;border:0;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;padding:8px 12px;opacity:.75}
+#app.lab .labbtn,#app:not(.home) .labbtn{display:none}
+@media (max-width:640px){
+  .labp{top:auto;height:56%;width:100%;transform:translateY(102%)}
+  .reveal{grid-template-columns:auto 1fr;gap:16px}
+  .reveal .btn{grid-column:1/-1}
+  .seal{width:72px;height:72px;font-size:40px}
+  .bar{height:10px}
+  .who b{font-size:14px}
+  .hud{gap:10px}
+  .pips i{width:10px;height:10px}
+  .score{font-size:24px}
+  .q{margin:4px 0 14px}
+}
+@media (prefers-reduced-motion:reduce){.view.on,.seal.go,.seals i,.callout.on,.title.on span{animation-duration:.01s}.seals i{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app" class="home">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hud" id="hud">
+    <div class="side"><div class="who"><b>You</b><span class="n" id="hpN">100</span></div><div class="bar" id="hpBar"><i class="lag"></i><i class="fill"></i></div></div>
+    <div class="mid"><div class="score" id="score">0</div><div class="pips" id="pips"></div></div>
+    <div class="side r"><div class="who"><span class="n" id="rvN">200</span><b id="rvName">Oni Brute</b></div><div class="bar" id="rvBar"><i class="lag"></i><i class="fill"></i></div></div>
+  </div>
+  <div class="callout" id="callout"><div class="chip"></div><div class="txt"><b></b><small></small></div></div>
+  <div class="title" id="title"><span></span></div>
+
+  <section class="deck" id="deck">
+    <div class="inner">
+      <div class="view home on" id="vHome">
+        <h1><span class="hanko" aria-hidden="true"></span>Final Form</h1>
+        <p>Every answer is an attack. Name what everyone names and you'll land a jab. Name what nobody does and the world splits in two.</p>
+        <div class="row">
+          <button class="btn red" id="bDaily">Daily duel <kbd id="dayNo"></kbd></button>
+          <button class="btn ghost" id="bPractice">Practice</button>
+          <button class="link" id="bLab">Animation lab</button>
+        </div>
+        <div class="tiers" id="tierKey"></div>
+      </div>
+
+      <div class="view" id="vRound">
+        <div class="fuse" id="fuse"><i></i><b></b></div>
+        <div class="meta"><span id="meta"></span><span class="strikes" id="strikes" aria-label="wrong guesses"><i></i><i></i><i></i></span></div>
+        <div class="q" id="q"></div>
+        <form class="form" id="form" autocomplete="off">
+          <input class="ans" id="ans" placeholder="Type an answer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">
+          <button class="btn" type="submit">Strike <kbd>↵</kbd></button>
+        </form>
+        <div class="note" id="note" aria-live="polite"></div>
+      </div>
+
+      <div class="view" id="vReveal">
+        <div class="reveal">
+          <div class="seal" id="seal"></div>
+          <div class="rv" id="rv"><small></small><b></b><span></span></div>
+          <button class="btn" id="bNext" style="visibility:hidden">Next <kbd>↵</kbd></button>
+        </div>
+      </div>
+
+      <div class="view res" id="vRes">
+        <h2><span id="rank"></span><small id="resSub"></small></h2>
+        <div class="seals" id="seals"></div>
+        <div class="row"><button class="btn red" id="bShare">Copy result</button><button class="btn ghost" id="bAgain">Back to title</button><span class="note" id="shareNote"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <button class="labbtn" id="bLab2">Lab</button>
+  <aside class="labp" id="lab" aria-label="Animation lab">
+    <button class="x" id="labX">Close</button>
+    <h3>Animation lab</h3>
+    <div style="opacity:.65">Trigger any attack. Slow it down, or scrub to a frame.</div>
+    <h4>Attacks by rarity</h4><div class="g" id="labTiers"></div>
+    <h4>Rival</h4><div class="g" id="labFoe"></div>
+    <h4>Speed</h4><div class="g" id="labSpeed" style="grid-template-columns:repeat(4,1fr)"></div>
+    <h4>Scrub the last attack</h4><input type="range" id="scrub" min="0" max="1" step=".005" value="0"><div class="ro"><span id="scrubT">live</span><span id="fps"></span></div>
+    <h4>Options</h4><div class="g" id="labOpt"></div>
+  </aside>
+</div>
+<script src="../ff-core.js"></script>
+<script src="../prompts.js"></script>
+<script src="../prompts2.js"></script>
+<script src="../prompts3.js"></script>
+<script src="rules.js"></script>
+<script src="audio.js"></script>
+<script src="engine.js"></script>
+<script src="moves.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
