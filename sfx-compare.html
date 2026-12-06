@@ -47,6 +47,13 @@ frames.forEach(f => f.addEventListener('load', () => {
   const s = d.createElement('style');
   s.textContent = 'body{padding:0!important;margin:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}h1,.sub,.nav,.note,#rivalNav{display:none!important}.stage{max-width:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}';
   d.head.appendChild(s);
+  // each preview builds its soundtrack for a few seconds after loading; Safari only lets sound start inside the click
+  // itself, so hold the Play button back until the sound exists
+  const go = d.getElementById('go'), w = f.contentWindow;
+  if (go && w.__aud && !w.__aud.src) {
+    const label = go.textContent; go.disabled = true; go.style.opacity = .55; go.textContent = 'Loading sound…';
+    const t = setInterval(() => { if (w.__aud.src) { clearInterval(t); go.disabled = false; go.style.opacity = ''; go.textContent = label; } }, 150);
+  }
   d.addEventListener('click', () => frames.forEach(o => { if (o !== f && o.contentWindow.__aud) { try { o.contentWindow.__aud.pause(); } catch (e) { } } }), true);
 }));
 </script>
