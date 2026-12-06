@@ -340,6 +340,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="prompts2.js"></script>
 <script src="prompts3.js"></script>
 <script src="prompts-auto.js"></script>
+<script src="daily-sets.js"></script>
 <script src="seed.js"></script>
 <script>
 (() => {
@@ -437,7 +438,10 @@ const AUTO = PROMPTS.filter(p => p.day != null);
 const HARD_OLD = hardOf(POOLS_OLD), HARD = hardOf(POOLS);
 const deepLevelOn = day => 5 + (day % 3);
 // daily: each pool walks through its prompts in a fixed order, so nothing repeats until that pool has been used up
-function dailySet(day) { const set = dailyBase(day); for (const p of AUTO) if (p.day === day && p.lvl >= 1 && p.lvl <= 7 && (day < RETIRE_FROM || dealt(p))) set[p.lvl - 1] = p; return set; }
+// planned sets of 7 (daily-sets.js, built by tools/build-sets.mjs); a day the plan doesn't cover, or that names a prompt
+// this page doesn't know, falls back to the per-level rotation
+function plannedSet(day) { const F = window.FF_SETS, ids = F && F.sets[day - F.from]; if (!ids || day < F.from) return null; const set = ids.map(id => PROMPTS.find(p => p.id === id)); return set.length === 7 && set.every(Boolean) ? set : null; }
+function dailySet(day) { const set = plannedSet(day) || dailyBase(day); for (const p of AUTO) if (p.day === day && p.lvl >= 1 && p.lvl <= 7 && (day < RETIRE_FROM || dealt(p))) set[p.lvl - 1] = p; return set; }
 function dailyBase(day) { const old = day < RETIRE_FROM, PL = old ? POOLS_OLD : POOLS, HD = old ? HARD_OLD : HARD;
   return PL.map((pool, i) => { const lvl = i + 1; if (lvl < 5) return pool[(day + i * 3) % pool.length];
   const k = lvl - 5, h = HD[k], deepDays = day > k ? Math.floor((day - k - 1) / 3) + 1 : 0, openDays = day - deepDays;
