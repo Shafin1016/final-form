@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       ids: { description: 'Prompt ids, comma-separated (or "open" for every open-ended prompt, "all" for every prompt)', required: true }
-      per: { description: 'New answers to ask for, per prompt', required: false, default: '40' }
+      per: { description: 'New answers to ask for, per prompt', required: false, default: '25' }
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,6 @@ jobs:
           PER: ${{ inputs.per }}
         run: |
           case "$IDS" in all) sel="--all" ;; open) sel="--open" ;; *) sel="--ids $IDS" ;; esac
-          node tools/expand-bank.mjs $sel --per "$PER" --concurrency 2 --out expansions/proposal.json
+          node tools/expand-bank.mjs $sel --per "$PER" --concurrency 1 --out expansions/proposal.json
       - uses: actions/upload-artifact@v4
         with: { name: expansion-proposal, path: expansions/ }
