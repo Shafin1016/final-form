@@ -639,9 +639,16 @@ function claimBtn(p, raw, label) { const b = document.createElement('button'); b
 // soft notice: no miss counted, timer keeps going
 function notice(text) { $('fb').className = 'fb'; $('fb').textContent = text; $('ans').select(); }
 // If the answer checker isn't answering, stop asking: no spinner, unknown answers are plain misses (the pre-AI game).
-// Checked when a game starts (GET /health) and switched off after 2 failed checks in a row; retried next game.
-let AI_DOWN = false, aiFails = 0;
-async function aiHealth() { if (!API || CONF.aiCheck === false) return; try { const h = await api('/health', undefined, 5000); AI_DOWN = !(h && h.ok && h.ai); aiFails = 0; } catch (e) { AI_DOWN = true; console.warn('answer checker unreachable', e); } }
+// Checked when a game starts (GET /health) and paused after 2 failed checks in a row. While a game is on,
+// /health is asked again every minute and checking comes back as soon as it answers, so a provider blip costs a minute, not the game.
+let AI_DOWN = false, aiFails = 0, aiRetryT = 0;
+function aiPause() { AI_DOWN = true; clearTimeout(aiRetryT); if (G && !G.over) aiRetryT = setTimeout(aiHealth, CONF.aiRetryMs || 60000); }
+async function aiHealth() { if (!API || CONF.aiCheck === false) return; clearTimeout(aiRetryT);
+  try { const h = await api('/health', undefined, 5000); if (h && h.ok && h.ai) { AI_DOWN = false; aiFails = 0; } else aiPause(); } catch (e) { aiPause(); console.warn('answer checker unreachable', e); } }
+// a quick failure (a model error, a dropped connection) is retried once straight away, with the clock paused;
+// not a timeout (the player would wait twice) and not when the server says it is busy or switched off
+const AI_RETRYABLE = r => !['timeout', 'rate', 'ai-off', 'ai-rate-limited'].includes(r.reason);
+async function aiAsk(p, raw) { try { return await api('/validate', { p: p.id, raw, player: PLAYER }, CONF.validateTimeoutMs || 4500); } catch (e) { return { status: 'unavailable', reason: e && e.name === 'AbortError' ? 'timeout' : 'network' }; } }
 aiHealth();
 async function aiCheck(p, raw) {
   const g = G, round = G.round, left = G.timeLeft ? G.timeLeft() : CFG.time * 1000;
@@ -649,9 +656,10 @@ async function aiCheck(p, raw) {
   G.checking = true; G.aiN = (G.aiN || 0) + 1; cancelAnimationFrame(timerRAF); G.timeLeft = () => left;
   $('ansForm').classList.add('chk'); $('ans').readOnly = true; $('fb').className = 'fb chk'; $('fb').textContent = `Checking “${raw}”…`;
   const t0 = performance.now(); let r;
-  try { r = await api('/validate', { p: p.id, raw, player: PLAYER }, CONF.validateTimeoutMs || 4500); } catch (e) { r = { status: 'unavailable', reason: e && e.name === 'AbortError' ? 'timeout' : 'network' }; }
+  r = await aiAsk(p, raw);
+  if (r.status === 'unavailable' && AI_RETRYABLE(r)) { (G.aiErr = G.aiErr || []).push((r.reason || 'unknown') + '-retried'); await wait(400); r = await aiAsk(p, raw); }
   (window.__aiLog = window.__aiLog || []).push({ p: p.id, raw, status: r.status, source: r.source, reason: r.reason, ms: Math.round(performance.now() - t0) });
-  if (r.status === 'unavailable') { aiFails++; (G.aiErr = G.aiErr || []).push(r.reason || 'unknown'); if (aiFails >= 2) AI_DOWN = true; } else aiFails = 0;
+  if (r.status === 'unavailable') { aiFails++; (G.aiErr = G.aiErr || []).push(r.reason || 'unknown'); if (aiFails >= 2) aiPause(); } else aiFails = 0;
   if (G !== g || G.round !== round || G.locked) return;          // round already ended (shouldn't happen: timer is paused)
   G.checking = false; $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
   if (r.status === 'valid' && r.answer && r.answer.key) {
@@ -662,7 +670,7 @@ async function aiCheck(p, raw) {
   if (r.status === 'invalid') return miss(p, raw, { none: true });
   if (r.status === 'ambiguous') return miss(p, raw, { ambiguous: true });
   if (r.status === 'uncertain') { (G.unsure = G.unsure || []).push({ p: p.id, raw }); return notice(`We couldn't confirm “${raw}” yet — it's been sent for review. No miss counted.`); }
-  notice(AI_DOWN ? `Couldn't check “${raw}” — no miss counted. Answer checking is offline, so only listed answers count for the rest of this game.` : `Couldn't check “${raw}” right now — no miss counted. Try another answer.`); }
+  notice(AI_DOWN ? `Couldn't check “${raw}” — no miss counted. Answer checking is offline for now, so only listed answers count until it's back (we'll try again in a minute).` : `Couldn't check “${raw}” right now — no miss counted. Try another answer.`); }
 async function resolve(ans, why, raw) {
   if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug();
   const p = G.prompts[G.round], tier = ans ? dynTier(p, ans) : null, T = tier ? TIERS[tier] : null;
