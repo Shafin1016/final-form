@@ -117,8 +117,9 @@
     const nS = mythicSlots(n), nA = n < 8 ? 0 : Math.max(1, Math.round(n * 0.08)), m = n - nS - nA, W = QUOTA.reduce((a, q) => a + q[1], 0); let i = 0;
     QUOTA.forEach(([t, q], j) => { const take = j === QUOTA.length - 1 ? m - i : Math.min(m - i, Math.max(t === 'E' && m ? 1 : 0, Math.round(m * q / W))); for (let k = 0; k < take; k++) sorted[i + k].tier = t; i += Math.max(0, take); });
     for (; i < n; i++) sorted[i].tier = i >= n - nS ? 'S' : 'A';
-    // never call something rare when a real share of players gives it
-    for (const r of sorted) { if (r.sh != null && r.tier === 'S' && r.sh >= 0.005) r.tier = 'A'; if (r.sh != null && r.tier === 'A' && r.sh >= 0.02) r.tier = 'B'; map.set(r.key, r.tier); }
+    // never call something rare when a real share of players gives it, except the single rarest answer:
+    // every prompt keeps one Mythic, whatever its share
+    for (const r of sorted) { if (r.sh != null && r.tier === 'S' && r.sh >= 0.005 && r !== sorted[n - 1]) r.tier = 'A'; if (r.sh != null && r.tier === 'A' && r.sh >= 0.02) r.tier = 'B'; map.set(r.key, r.tier); }
     return { map, sorted };
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }
