@@ -2,26 +2,26 @@
 
 Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
 
-## Status (2026-12-04)
-- `claude/restore-classic` (2026-12-06) brings back the pre-broadcast interface and old roster with the polished clips (Silver Instinct, Rock, Malicious Fate + Everlasting Space sharing Epic, Phantom Rush, Moon Fang, Spiral Orb, Spark Fist, Steam Jet). The streak, countdown, opt-in analytics, first-round guide and staged cutscene loading are kept. The broadcast look stays in git history (PRs #3–#12).
+## Status (2026-12-06)
+- `claude/ink-redesign`: the approved ink prototype (`proto/`) integrated into the game. A single canvas engine replaces the `cut/` iframe cutscenes and the old stage UI. Backend, scoring, balance, challenges and storage are unchanged. A PR is open and waits for the user's release approval before merging.
+- Follow-ups: K.O. finisher polish, hero two-value redesign, idle life, Mythic palette, separating Epic from Legendary, counter variety, OG tags, favicon, privacy page.
 - Working rules: `CLAUDE.md`.
-- No open PRs. Every remote branch is merged into `main`.
 - Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
 
 ## Layout
-- `index.html`: the game (home, HUD, round panel, reveal, results). `ff-core.js` holds the shared logic. `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
+- `index.html`: the game (home, HUD, round panel, reveal, results, share card). `ff-core.js` holds the shared logic.
+- `game/`: the ink engine. `engine.js` is the canvas timeline (hit-stop, tweens, framing, `freezeAt` for stills). `arena.js` and `fighters.js` draw the scene. `moves.js` holds one move per tier plus `foe`, `ko` and `enter`. `audio.js` is the Web Audio synth. Test hooks: `?fast`, `?set=`, `window.__ff` (`play`, `move`, `E`). `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
 - `prompts*.js`, `seed.js`: the prompt and answer bank. `prompts-auto.js` is written by the nightly job.
-- `cut/`: standalone cutscene pages (`?embed=1&id=` in the game), sound pre-rendered to `cut/snd/<id>.mp3`. `moves.html` and the `*-preview.html` pages are previews.
 - `supabase/functions/ff/`: backend (answer validation with Gemma, shared answer store, rate limits). `_shared/` holds the generated bank.
 - `admin/review.html`: reviewer page for answers the AI was unsure about.
 - `tools/`: build, check, expansion and nightly scripts. `tests/`: Bun tests plus Python browser tests.
 - `docs/AI_VALIDATION.md`: backend setup and operations. Its "not merged" note is out of date; that work is on `main`.
 
 ## Commands
-- `npm test`: data and cutscene checks, then `bun test tests/`. This is what CI runs (`.github/workflows/test.yml`).
+- `npm test`: data checks, then `bun test tests/`. This is what CI runs (`.github/workflows/test.yml`).
 - `npm run test:local`: full local suite (unit, SQL and browser). See below.
 - `npm run dev`: local dev server (Bun). `npm run test:browser`: Python browser tests alone (needs `npm run dev` running and `CHROME` set).
-- `npm run build:server`: regenerate the derived data after editing prompts. After changing a cutscene's timing, re-render its sound via the page's `__renderAudio` hook.
+- `npm run build:server`: regenerate the derived data after editing prompts.
 
 ## Local test setup (dev Mac, already done; don't repeat)
 - Installed: Bun 1.4.5 and PostgreSQL 17 (Homebrew, not a background service), plus Python Playwright with its headless Chromium (`~/Library/Caches/ms-playwright/`).

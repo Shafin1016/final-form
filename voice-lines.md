@@ -1,8 +1,8 @@
 # Final Form — rival voice lines (archived)
 
 All rival lines were switched off on 27 Nov 2026. They are kept here so they can be restored.
-To bring them back, paste the lists into `FOE_LINES` and `COUNTER_LINES` in `index.html`
-(and `FOE_LINES_SI` in `si-preview.html` for the Silver Instinct cutscene).
+The speech-bubble code went with the old cutscenes in the ink redesign (Dec 2026); bringing them back means
+adding a bubble to the new stage in `index.html`. The three rival lists predate the single numbered Oni.
 
 ## Entrance lines (`FOE_LINES`): said when a rival steps in
 
