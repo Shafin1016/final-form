@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ROOT, loadBank, PROMPT_FILES } from './lib.mjs';
+import { ROOT, loadBank, PROMPT_FILES, AUTO_FILE } from './lib.mjs';
+import { readAuto, writeAuto } from './nightly.mjs';
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 
 const args = process.argv.slice(2), file = args.find(a => !a.startsWith('--'));
@@ -23,12 +24,16 @@ const snapshot = bank => panel.flatMap(({ id, xs }) => { const p = bank.prompts.
 const snap0 = new Map(snapshot(before));
 
 const texts = Object.fromEntries(PROMPT_FILES.map(f => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]));
+const hasAuto = fs.existsSync(path.join(ROOT, AUTO_FILE)), auto = readAuto(); let autoTouched = false;
 let added = 0, aliased = 0; const planned = [];
 for (const pr of prop.prompts || []) {
   const p = before.prompts.find(q => q.id === pr.id); if (!p) { console.warn('skip unknown prompt', pr.id); continue; }
-  const f = PROMPT_FILES.find(x => texts[x].includes(`id: '${pr.id}'`)); if (!f) continue;
-  let t = texts[f]; const at = t.indexOf(`id: '${pr.id}'`), aStart = t.indexOf('a: `', at) + 4, aEnd = t.indexOf('`', aStart);
-  let block = t.slice(aStart, aEnd);
+  // hand-written prompts live as text in prompts*.js; AI-written ones as JSON objects in the auto file
+  const f = PROMPT_FILES.find(x => texts[x].includes(`id: '${pr.id}'`)), autoP = !f && auto.find(q => q.id === pr.id);
+  if (!f && !autoP) continue;
+  let t, aStart, aEnd, block;
+  if (f) { t = texts[f]; const at = t.indexOf(`id: '${pr.id}'`); aStart = t.indexOf('a: `', at) + 4; aEnd = t.indexOf('`', aStart); block = t.slice(aStart, aEnd); }
+  else block = autoP.a;
   // new spellings for answers already in the bank
   for (const a of pr.aliases || []) {
     if (a.accept !== true) continue;
@@ -47,7 +52,7 @@ for (const pr of prop.prompts || []) {
     newLines.push(`${tier} ${name}${als.length ? ' | ' + als.join(' | ') : ''}`); added++; planned.push(`${pr.id}: + ${newLines[newLines.length - 1]}`);
   }
   if (newLines.length) block = block.replace(/\s*$/, '') + '\n' + newLines.join('\n');
-  texts[f] = t.slice(0, aStart) + block + t.slice(aEnd);
+  if (f) texts[f] = t.slice(0, aStart) + block + t.slice(aEnd); else { autoP.a = block; autoTouched = true; }
 }
 console.log(planned.join('\n') || '(nothing accepted)');
 console.log(`\n${added} new answers, ${aliased} new aliases`);
@@ -58,6 +63,7 @@ const tmp = fs.mkdtempSync(path.join(ROOT, '.apply-'));
 try {
   fs.copyFileSync(path.join(ROOT, 'ff-core.js'), path.join(tmp, 'ff-core.js'));
   for (const f of PROMPT_FILES) fs.writeFileSync(path.join(tmp, f), texts[f]);
+  if (hasAuto) { fs.copyFileSync(path.join(ROOT, AUTO_FILE), path.join(tmp, AUTO_FILE)); writeAuto(auto, tmp); }
   const out = execFileSync(process.execPath, ['--input-type=module', '-e', `import { loadBank } from ${JSON.stringify(path.join(TOOLS, 'lib.mjs'))}; const b = loadBank(); console.log(JSON.stringify({ n: b.prompts.length }));`], { env: { ...process.env, FF_ROOT: tmp } }).toString();
   if (JSON.parse(out).n !== before.prompts.length) throw new Error('prompt count changed');
   var ORIG_ROOT = process.env.FF_ROOT; process.env.FF_ROOT = tmp;
@@ -69,5 +75,6 @@ const changed = snapshot(after).filter(([k, v]) => snap0.get(k) && snap0.get(k) 
 if (changed.length) { console.error('\nthese previously-accepted panel answers would now mean something else — nothing written:'); for (const [k, v] of changed) console.error(`  ${k}: ${snap0.get(k)} -> ${v}`); process.exit(1); }
 const gained = snapshot(after).filter(([k, v]) => !snap0.get(k) && v).length;
 for (const f of PROMPT_FILES) fs.writeFileSync(path.join(ROOT, f), texts[f]);
+if (autoTouched) writeAuto(auto);
 execFileSync(process.execPath, [path.join(TOOLS, 'build-server-data.mjs')], { stdio: 'inherit' });
 console.log(`written. ${gained} previously-rejected panel answers are now accepted. Review with: git diff ${PROMPT_FILES.join(' ')}`);
