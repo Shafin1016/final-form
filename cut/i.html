@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -573,10 +574,12 @@ const EVENTS = [
       spawn(40, () => ({ x: RX + rand(-70, 70), y: G - 2, vx: rand(-420, 420), vy: rand(-260, -60), g: 700, life: rand(.5, 1.1), s: rand(3, 7), c: pick(['rgba(150,154,160,.55)', 'rgba(110,114,120,.5)']) }));
       spawn(26, () => ({ x: RX + rand(-60, 60), y: G - rand(2, 10), vx: rand(-300, 300), vy: rand(-420, -140), g: 900, life: rand(.7, 1.3), s: rand(2.5, 5.5), c: pick(['#26282c', '#3e4146', '#55595f'])})); }],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.0 });
+// ink score: the rival drops in and lands on a thud and drum
 const SND = [
-  [0, () => { FX.whoosh(0, .7, 1300, 200, .6, { p0: .8, p1: 0 }); }],
-  [T.land - .03, () => { FX.stomp(0, .75); FX.sub(0, 58, 30, 1.1, .45, 3); FX.debris(.02, .6, .6); FX.rumble(.02, .8, .25); }],
-  [T.land + .35, () => { FX.growl(0, .8, .45); }],
+  [0, () => FX.whoosh(0, .7, 1300, 200, .6, { p0: .8, p1: 0 })],
+  [T.land - .03, () => { IFX.thud(0, 1); IFX.taiko(0, .9); FX.debris(.02, .6, .6); }],
+  [T.land + .35, () => FX.growl(0, .8, .45)],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */

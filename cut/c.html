@@ -33,6 +33,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -696,21 +697,24 @@ const EVENTS = [
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.3)],
 ];
 const STEPS = []; for (let tt = T.walk + .15; tt < T.meet; tt += 1 / (STEP * 2)) STEPS.push(tt);
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// ink score: steps and menace as before; drums when each fighter takes a stand, ink hits for the exchange and the barrage,
+// then the finisher lands with a boom and rings out into the seal
 const SND = [
   [0, () => FX.drone(0, 9.5, .05)],
   [T.walk, () => FX.menace(0, (T.meet - T.walk) / speedMul + .1, .55)],
   ...STEPS.map((s2, i) => [s2, () => FX.step(0, .55 + i * .05)]),
   [T.meet + .05, () => FX.heartbeat(.05, .9)],
-  [T.stand, () => { FX.braam(0, .5, 1.8); FX.whoosh(0, .6, 200, 2400, .45, { p0: -.3, p1: .1 }); FX.bell(.15, 880, .05, 1.6); }],
-  [T.rstand, () => { FX.braam(0, .45, 1.8); FX.whoosh(0, .6, 200, 2400, .4, { p0: .3, p1: -.1 }); FX.bell(.15, 659, .05, 1.6); }],
-  ...HIT_H.map(h => [h, () => { FX.hit(0, .75, { pan: -.4 }); }]), ...HIT_R.map(h => [h, () => FX.hit(0, .7, { pan: .4 })]),
-  ...PUNCHES.map((q, i) => [q, () => { FX.thud(0, .9 + (i % 3) * .15, -.25); FX.thud(.018, .9, .25); FX.slice(.008, .35, (i % 2) - .5); if (i % 3 === 0) FX.sub(0, 95, 50, .09, .4, 2.5); }]),
-  [T.barrage, () => { FX.whoosh(0, (T.wind - T.barrage) / speedMul, 600, 2400, .6, { p0: -.2, p1: .4 }); FX.rumble(0, (T.wind - T.barrage) / speedMul, .4); }],
-  [T.wind, () => { FX.hit(0, 1.1, { pan: .4 }); FX.glass(.02, .5, .7); FX.whoosh(.15, .3, 2500, 400, .5, { p0: .2, p1: -.3 }); }],
-  [T.final, () => { FX.hit(0, 2.1); FX.hit(.03, 1.3); FX.braam(0, .7, 1.6); FX.debris(.03, .6); FX.whoosh(.02, .8, 2800, 220, .5, { p0: .3, p1: .9 }); }],
-  [T.land, () => { FX.stomp(0, .9); FX.skid(.02, .7, .45); }],
-  
-  [T.glyph, () => { FX.sub(0, 50, 38, 2, .2, 2); FX.bell(0, 146.8, .08, 3); }],
+  [T.stand, () => { IFX.taiko(0, .8); IFX.whoosh(0, .7, 1.2, -.3); FX.bell(.15, 880, .05, 1.6); }],
+  [T.rstand, () => { IFX.taiko(0, .7); IFX.whoosh(0, .6, 1.2, .3); FX.bell(.15, 659, .05, 1.6); }],
+  ...HIT_H.map(h => [h, () => IFX.hit(0, .55, .8)]), ...HIT_R.map(h => [h, () => IFX.hit(0, .5, .8)]),
+  ...PUNCHES.map((q, i) => [q, () => { IFX.hit(0, .4 + (i % 3) * .08, .6); IFX.swish(0, .35, (i % 2) - .5); if (i % 3 === 0) IFX.taiko(0, .35); }]),
+  [T.barrage, () => { FX.rumble(0, (T.wind - T.barrage) / speedMul, .4); IFX.riser(0, .5, (T.wind - T.barrage) / speedMul); }],
+  [T.wind, () => { IFX.hit(0, .8, 1.2); IFX.whoosh(.15, .6, 1.5, .2); }],
+  [T.final, () => { IFX.hit(0, 1, 2.4); IFX.boom(0, .7); IFX.taiko(0, 1); IFX.slash(0, .7, .3); }],
+  [T.final + .25, () => IFX.ring(0, 'C', 1)],
+  [T.land, () => { IFX.thud(0, .8); FX.skid(.02, .7, .35); }],
+  [T.glyph, () => { IFX.stamp(0, 'C', .9); IFX.gong(.05, .5); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */

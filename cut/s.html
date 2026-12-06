@@ -33,6 +33,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -856,26 +857,29 @@ const EVENTS = [
 
 /* ================= SOUND CUES (anim time → sound) ================= */
 const SAVG = 1;
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.3 });
+// ink score: the awakening keeps its heartbeat, bell and growl; the dodges whoosh, the smash and the beam land as the
+// heaviest ink hits with a boom, and the shatter rings out into the Mythic seal, gong and shimmer
 const SND = [
   [0, () => { FX.drone(0, 16, .1); FX.heartbeat(.02, 1); }],
   [T0.slit, () => FX.scrape(0, .9)],
-  [.45, () => FX.riser(0, (T0.eyes - .45) / speedMul / BASE / SAVG, .5)],
+  [.45, () => IFX.riser(0, .7, (T0.eyes - .45) / speedMul / BASE / SAVG)],
   [.75, () => FX.heartbeat(0, .9)],
   [T0.eyes, () => FX.bell(0, 1318.5, .05, 1.2)],
-  [T0.burst, () => { FX.braam(0, 1, 2.1); FX.hit(0, 1); FX.whoosh(0, .9, 3000, 200, .45, { p0: 0, p1: 0 }); }],
+  [T0.burst, () => { FX.braam(0, .8, 2.1); IFX.boom(0, .7); IFX.whoosh(0, .8, 2); }],
   [1.37, () => FX.growl(0, .75, .5)],
-  [1.7, () => { FX.stomp(0, .9); FX.whoosh(0, .35, 300, 1500, .45, { p0: .7, p1: -.2 }); }],
-  ...STRIKES.map(s => [s.s - (s.quick ? .06 : .12), () => { if (s.quick) FX.whoosh(0, .2, 500, 2200, .7, { p0: .4, p1: -.4 }); else { FX.whoosh(0, .42, 180, 1400, 1.25, { p0: .6, p1: -.6 }); FX.whoosh(.05, .3, 900, 3200, .35, { p0: .3, p1: -.7 }); FX.sub(.12, 60, 40, .3, .45, 2); } FX.slip(.1, 1); }]),
-  [SMASH.w, () => { FX.growl(0, .5, .42); FX.riser(0, .28 / speedMul / BASE / SAVG, .28); }],
-  [T.vanish, () => FX.whoosh(0, .18, 3000, 600, .45, { p0: -.3, p1: .6 })],
-  [SMASH.s, () => { FX.hit(0, 1.3); FX.debris(.03, .9); FX.sub(0, 50, 26, 1.8, .7, 3); }],
+  [1.7, () => { IFX.thud(0, .9); IFX.whoosh(0, .6, 1.2, .5); }],
+  ...STRIKES.map(s => [s.s - (s.quick ? .06 : .12), () => { if (s.quick) IFX.swish(0, .7, .3); else { IFX.whoosh(0, 1, 1.6, .4); IFX.taiko(.12, .4); } FX.slip(.1, 1); }]),
+  [SMASH.w, () => { FX.growl(0, .5, .42); IFX.riser(0, .5, .28 / speedMul / BASE / SAVG); }],
+  [T.vanish, () => IFX.swish(0, .7, -.3)],
+  [SMASH.s, () => { IFX.hit(0, 1, 2); IFX.taiko(0, .8); FX.debris(.03, .9); }],
   [T.appear - .05, () => { FX.suck(0, .22, .3); FX.muffle(.05, 420, .3); FX.eerie(.1, 1.35 / speedMul / BASE / SAVG, .9); }],
   [T.touch, () => FX.bell(0, 196, .3, 4)],
   [T.wind, () => FX.charge(0, (T.fire - T.wind) / speedMul / BASE / SAVG, .45)],
-  [T.fire, () => { FX.muffle(0, 18000, .04); FX.beam(0, 1.25 / speedMul / BASE / SAVG, 1); }],
-  [T.shatter, () => { FX.glass(0, .85); FX.sub(0, 48, 26, 2, .6, 2.5); }],
-  [T.home - .12, () => FX.whoosh(0, .25, 2500, 500, .32, { p0: -.6, p1: .4 })],
-  [T.glyph, () => { FX.sub(0, 44, 34, 3, .55, 2); FX.bell(0, 73.42, .22, 5); FX.braam(0, .15, 3); }],
+  [T.fire, () => { FX.muffle(0, 18000, .04); FX.beam(0, 1.25 / speedMul / BASE / SAVG, .8); IFX.hit(0, 1, 3); IFX.boom(0, 1); }],
+  [T.shatter, () => { FX.glass(0, .85); IFX.ring(0, 'S', 1); }],
+  [T.home - .12, () => IFX.whoosh(0, .6, 1.2, -.4)],
+  [T.glyph, () => { FX.sub(0, 44, 34, 3, .4, 2); IFX.stamp(0, 'S', 1); IFX.gong(.05, .8); IFX.shimmer(.2, .8); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */

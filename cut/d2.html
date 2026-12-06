@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -643,14 +644,16 @@ const EVENTS = [
       ripples.push({ x: c[0], y: c[1], r: 150, life: .5, max: .5, ry: 1, w: 3, col: '#9fd0ff' }); }],
   [T.recover - .3, () => camTo(1.02, 560, H / 2 - 6, 1.2)],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// ink score: the orb keeps its spin; the dash whooshes in, the slam and pop land as ink hits and ring into the seal
 const SND = [
   [0, () => FX.drone(0, 6.5, .06)],
   [T.orb, () => FX.spin(0, (T.slam - T.orb) / speedMul, .42)],
-  [T.dash, () => FX.whoosh(0, .2, 300, 3000, .9, { p0: -.7, p1: .4 })],
-  [T.slam, () => { FX.hit(0, .9); FX.spin(.02, ((T.pop - T.slam) / .45) / speedMul, .45, 420, 1000); }],
-  [T.pop, () => { FX.hit(0, 1.3); FX.whoosh(0, .7, 2800, 260, .45, { p0: .2, p1: .8 }); FX.debris(.02, .4); }],
-  [T.pop + .05, () => FX.skid(0, 1.0, .4)],
-  [T.glyph, () => { FX.sub(0, 50, 38, 2, .18, 2); FX.bell(0, 123.5, .08, 3); }],
+  [T.dash, () => IFX.whoosh(0, 1, 1.3, -.4)],
+  [T.slam, () => { IFX.hit(0, .8, 1); FX.spin(.02, ((T.pop - T.slam) / .45) / speedMul, .45, 420, 1000); }],
+  [T.pop, () => { IFX.hit(0, 1, 1.5); IFX.taiko(0, .8); IFX.ring(.04, 'D', .9); }],
+  [T.pop + .05, () => FX.skid(0, 1.0, .3)],
+  [T.glyph, () => { IFX.stamp(0, 'D', .9); IFX.gong(.05, .45); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */

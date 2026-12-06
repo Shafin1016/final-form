@@ -11,7 +11,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 ## Layout
 - `index.html`: the game (home, HUD, round panel, reveal, results). `ff-core.js` holds the shared logic. `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
 - `prompts*.js`, `seed.js`: the prompt and answer bank. `prompts-auto.js` is written by the nightly job.
-- `cut/`: standalone cutscene pages (`?embed=1&id=` in the game), sound pre-rendered to `cut/snd/<id>.mp3`. `moves.html` and the `*-preview.html` pages are previews.
+- `cut/`: standalone cutscene pages (`?embed=1&id=` in the game), sound pre-rendered to `cut/snd/<id>.mp3`. Impacts use the shared ink sound kit `cut/inkfx.js` (whooshes, weighted hits, taiko, ringing tails, seal and gong), with each page's own atmosphere layered on top. To re-record a clip: run `__renderAudio()` on its page, convert the raw 16-bit stereo 44.1 kHz audio to a 128k mp3, trim it to the old length, then bump `CUT_V` in `index.html`. `moves.html` and the `*-preview.html` pages are previews.
 - `supabase/functions/ff/`: backend (answer validation with Gemma, shared answer store, rate limits). `_shared/` holds the generated bank.
 - `admin/review.html`: reviewer page for answers the AI was unsure about.
 - `tools/`: build, check, expansion and nightly scripts. `tests/`: Bun tests plus Python browser tests.

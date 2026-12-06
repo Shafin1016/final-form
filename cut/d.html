@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -635,17 +636,19 @@ const EVENTS = [
   [T.recover - .3, () => camTo(1.02, 560, H / 2 - 6, 1.3)],
   [T.unmake, st => { st.unmade = 1; }],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// ink score: the draw scrapes, a riser into the swing, a weighted hit with a drum, and a ring that fades into the seal
 const SND = [
   [0, () => FX.drone(0, 7.5, .08)],
-  [T.draw, () => { FX.scrape(0, .8); FX.whoosh(0, .25, 3000, 900, .25, { p0: -.4, p1: -.2 }); }],
-  [T.raise, () => { FX.riser(0, (T.swing - T.raise) / speedMul, .22); FX.growl(0, (T.swing - T.raise) / speedMul + .1, .13); }],
-  [T.swing, () => { FX.whoosh(0, .45, 150, 1900, 1.2, { p0: -.6, p1: 0 }); FX.sub(.02, 72, 40, .7, .5, 2.5); }],
-  [T.launch, () => { FX.whoosh(0, ((T.hit - T.launch) / .9) / speedMul + .15, 350, 1400, .85, { p0: -.6, p1: .6 }); FX.braam(0, .25, 1.2); }],
-  [T.hit, () => { FX.hit(0, 1.35); FX.debris(.02, .7); FX.zap(0, .35, .6); FX.whoosh(.02, .7, 2800, 260, .45, { p0: .3, p1: .8 }); }],
-  [T.hit + .06, () => FX.skid(0, 1.3, .5)],
-  [T.flick, () => FX.whoosh(0, .16, 1200, 3500, .35, { p0: -.4, p1: -.2 })],
-  [T.unmake, () => { FX.suck(0, .35, .18); FX.bell(.3, 1760, .03, .5); }],
-  [T.glyph, () => { FX.sub(0, 50, 38, 2, .18, 2); FX.bell(0, 123.5, .08, 3); }],
+  [T.draw, () => { FX.scrape(0, .8); IFX.swish(0, .5, -.4); }],
+  [T.raise, () => { IFX.riser(0, .6, (T.swing - T.raise) / speedMul); FX.growl(0, (T.swing - T.raise) / speedMul + .1, .13); }],
+  [T.swing, () => { IFX.whoosh(0, 1, 1.6, -.4); IFX.taiko(.02, .5); }],
+  [T.launch, () => FX.whoosh(0, ((T.hit - T.launch) / .9) / speedMul + .15, 350, 1400, .6, { p0: -.6, p1: .6 })],
+  [T.hit, () => { IFX.hit(0, 1, 1.4); IFX.taiko(0, .8); FX.zap(0, .35, .4); IFX.ring(.04, 'D', .9); }],
+  [T.hit + .06, () => FX.skid(0, 1.1, .35)],
+  [T.flick, () => IFX.swish(0, .5, -.3)],
+  [T.unmake, () => { FX.suck(0, .35, .18); IFX.shimmer(.2, .5, .6); }],
+  [T.glyph, () => { IFX.stamp(0, 'D', .9); IFX.gong(.05, .45); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */

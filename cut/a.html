@@ -33,6 +33,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1518,32 +1519,34 @@ setTimeout(() => { try { valleyCache(); render(0); } catch (e) { console.error(e
 window.__rk = u => { const J = heroStage(u), R = v => v.map(n => Math.round(n * 10) / 10); return { hip: R(J.hip), F: R(J.ftF), B: R(J.ftB), hF: R(J.hF) }; };
 
 // ---------- sound ----------
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
 const at = (u, fn) => SND.push([u, fn]);
-at(0, () => { FX.stomp(.04, .3); FX.growl(ROAR, .45, .7); });
-at(RDASH, () => { FX.whoosh(0, Q.kick - RDASH, 200, 1400, .7, { p0: .6, p1: -.1 }); FX.stomp(.1, .45); FX.stomp(.22, .55); });
-at(.44, () => FX.stomp(0, .38)); at(.6, () => FX.stomp(0, .3));
+at(0, () => { IFX.thud(.04, .35); FX.growl(ROAR, .45, .7); });
+at(RDASH, () => { FX.whoosh(0, Q.kick - RDASH, 200, 1400, .7, { p0: .6, p1: -.1 }); IFX.thud(.1, .45); IFX.thud(.22, .55); });
+at(.44, () => IFX.thud(0, .38)); at(.6, () => IFX.thud(0, .3));
 at(.66, () => FX.suck(0, .09, .32));
-at(Q.kick, () => { FX.hit(0, 1.6); FX.hit(.02, 1.0); FX.sub(0, 60, 26, 1.2, .9, 3); FX.debris(.03, .45, .8); FX.zap(0, .3, .25); FX.glass(.02, .2, .8); });
-at(Q.kick + KSTOP, () => FX.whoosh(0, .75, 300, 3400, 1.0, { p0: 0, p1: 0 }));
-at(1.22, () => FX.stomp(0, .4)); at(1.9, () => FX.stomp(0, .35));
-at(CH0 - .08, () => { FX.charge(0, Q.close - CH0 + .1, .42); FX.rumble(.1, Q.close - CH0, .4); FX.riser(.4, Q.close - CH0 - .4, .32); FX.crackle(.3, 1.2, .3); });
+at(Q.kick, () => { IFX.hit(0, 1, 2.2); IFX.taiko(0, .9); FX.debris(.03, .45, .8); FX.glass(.02, .2, .8); });
+at(Q.kick + KSTOP, () => IFX.whoosh(0, 1, 2));
+at(1.22, () => IFX.thud(0, .4)); at(1.9, () => IFX.thud(0, .35));
+at(CH0 - .08, () => { FX.charge(0, Q.close - CH0 + .1, .42); FX.rumble(.1, Q.close - CH0, .4); IFX.riser(.4, .6, Q.close - CH0 - .4); FX.crackle(.3, 1.2, .3); });
 BEATC.forEach((b, i) => at(b, () => FX.heartbeat(0, .45 + .12 * i)));
-at(2.72, () => FX.whoosh(0, .2, 300, 1800, .45, { p0: -.3, p1: .3 }));
-at(3.04, () => FX.whoosh(0, .18, 400, 3600, .7, { p0: 0, p1: 0 }));
-at(Q.close, () => { FX.braam(0, .5, 1.2); FX.zap(0, .4, .25); });
-BEATS2.forEach((b, i) => at(b, () => { FX.heartbeat(0, .7 + .15 * i); FX.sub(0, 52, 30, .4, .35 + .1 * i, 2); }));
-at(BEATS2[2] + .02, () => { FX.snap(0, .7); FX.duck(.12, .12, .25); });
+at(2.72, () => IFX.swish(0, .6));
+at(3.04, () => IFX.whoosh(0, .8, 1.6));
+at(Q.close, () => { FX.braam(0, .5, 1.2); IFX.taiko(0, .8); });
+BEATS2.forEach((b, i) => at(b, () => { FX.heartbeat(0, .7 + .15 * i); IFX.taiko(0, .3 + .15 * i); }));
+at(BEATS2[2] + .02, () => { IFX.hit(0, .6, .6); FX.duck(.12, .12, .25); });
 at(Q.fall, () => { FX.duck(0, 1, .05); FX.whoosh(0, Q.dash - Q.fall, 2600, 300, .9, { p0: 0, p1: 0 }); });
 at(Q.dash, () => { FX.hiss(0, .05, .7); FX.duck(.05, .04, .008); });
-at(Q.punch, () => { FX.duck(0, 1, .004); FX.hit(0, 2.3); FX.hit(.015, 1.5); FX.sub(0, 70, 20, 2.6, 1.1, 3); FX.braam(0, .7, 2.0); });
-at(Q.punch + PSTOP + .01, () => { FX.snap(0, 1); FX.whoosh(0, .4, 3200, 500, .9, { p0: -.4, p1: .4 }); FX.debris(.02, .5, .8); });
+at(Q.punch, () => { FX.duck(0, 1, .004); IFX.hit(0, 1, 3); IFX.boom(0, 1); IFX.taiko(0, 1); FX.braam(0, .5, 2.0); });
+at(Q.punch + PSTOP + .01, () => { IFX.slash(0, .8); IFX.whoosh(0, .9, 2); FX.debris(.02, .5, .8); });
 at(Q.valley, () => { FX.rumble(0, 1.2, .8); FX.crackle(0, 1.0, .5); FX.debris(.05, .9, 1.1); FX.glass(.05, .3, .9); });
-at(Q.valley + .1, () => { FX.hit(0, 1.5); FX.sub(0, 40, 22, 1.8, .9, 3); });
-at(Q.vShock, () => { FX.riser(0, Q.vHit - Q.vShock, .55); FX.whoosh(.1, Q.vHit - Q.vShock - .1, 300, 2600, .7, { p0: 0, p1: 0 }); });
-at(Q.vHit, () => { FX.muffle(0, 18000, .05); FX.hit(0, 2.2); FX.hit(.02, 1.4); FX.debris(0, 1.4, 2); FX.rumble(0, 1.4, 1.1); FX.sub(0, 42, 18, 2.0, 1.1, 3); FX.whoosh(0, 1.1, 1800, 200, 1, { p0: -.6, p1: .6 }); FX.glass(.05, .4, 1.2); });
+at(Q.valley + .1, () => { IFX.hit(0, .9, 1.8); IFX.taiko(0, .7); });
+at(Q.vShock, () => { IFX.riser(0, .8, Q.vHit - Q.vShock); FX.whoosh(.1, Q.vHit - Q.vShock - .1, 300, 2600, .7, { p0: 0, p1: 0 }); });
+at(Q.vHit, () => { FX.muffle(0, 18000, .05); IFX.hit(0, 1, 3); IFX.boom(0, 1); FX.debris(0, 1.4, 2); FX.rumble(0, 1.4, 1.1); FX.glass(.05, .4, 1.2); });
+at(Q.vHit + .3, () => IFX.ring(0, 'A', 1));
 at(Q.white - .2, () => FX.muffle(0, 380, .35));
 at(Q.down, () => { FX.muffle(0, 18000, 1.2); FX.whoosh(0, 1.6, 500, 200, .25, { p0: -.5, p1: .5 }); FX.crackle(.2, 1.4, .15); });
-at(Q.glyph, () => FX.bell(0, 146.83, .18, 3));
+at(Q.glyph, () => { IFX.stamp(0, 'A', 1); IFX.gong(.05, .7); });
 SND.sort((a, b) => a[0] - b[0]);
 let last = 0;
 function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
