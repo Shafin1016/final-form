@@ -93,13 +93,10 @@ describe('"Did you mean …?" suggestions', () => {
   });
 });
 
-test('every prompt keeps one Mythic: the rarest answer stays S even when 0.5%+ of players give it', () => {
+test('every prompt has exactly one Mythic: its rarest answer, whatever its share', () => {
   const list = (shares: number[]) => shares.map((sh, i) => ({ key: 'k' + i, sh, hand: 'C' }));
-  const t = C.rankTiers(list([.24, .2, .1, .08, .05, .04, .03, .02, .007]));
-  expect(t.map.get('k8')).toBe('S');
-  expect([...t.map.values()].filter((v: string) => v === 'S').length).toBe(1);
-  // a second Mythic slot (60+ answers) is still demoted when it is common enough
-  const big = list(Array.from({ length: 70 }, (_, i) => i === 68 ? .006 : i === 69 ? .007 : .9 / 68));
-  const bt = C.rankTiers(big); expect(bt.map.get('k68')).toBe('S'); expect(bt.map.get('k69')).toBe('A');
-  for (const p of PROMPTS) { const r = C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh: .01, hand: a.tier }))); expect([...r.map.values()]).toContain('S'); }
+  const S = (t: any) => [...t.map.entries()].filter(([, v]: any) => v === 'S').map(([k]: any) => k);
+  expect(S(C.rankTiers(list([.24, .2, .1, .08, .05, .04, .03, .02, .007])))).toEqual(['k8']);
+  expect(S(C.rankTiers(list(Array.from({ length: 70 }, (_, i) => i === 69 ? .004 : i === 68 ? .006 : .9 / 68))))).toEqual(['k69']);
+  for (const p of PROMPTS) for (const sh of [null, .01]) expect(S(C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh, hand: a.tier })))).length).toBe(1);
 });

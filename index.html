@@ -491,7 +491,8 @@ function tierTable(p) { const pn = EFF.pn[p.id] || 0, live = pn >= MIN_SAMPLE, c
   c = { ck, eff: EFF, live, ...r }; TT.set(p.id, c); return c; }
 function dynTier(p, ans) { const c = tierTable(p); let t = c.map.get(ans.key);
   if (!t) { t = ans.tier || window.FFCore.UNREVIEWED_CAP;   // an answer added later (AI-checked): slot it in by its share
-    if (c.live) { const sh = shareOf(p.id, ans.key) || 0, hit = c.sorted.find(r => r.sh <= sh); t = hit ? hit.tier : 'A'; } }
+    if (c.live) { const sh = shareOf(p.id, ans.key) || 0, hit = c.sorted.find(r => r.sh <= sh); t = hit ? hit.tier : 'A'; }
+    if (t === 'S') t = 'A'; }   // the prompt's one Mythic is its rarest listed answer; a later addition tops out at Legendary
   // answers no person has reviewed yet (AI-validated) never score above the cap, so "nobody has said it yet" can't mean Mythic
   return capTier(ans, t); }
 
@@ -566,7 +567,7 @@ $('dayLabel').textContent = `Daily #${DAYNO} · ${today.toLocaleDateString(undef
 { const c = consentOf(); $('phToggle').textContent = c === 'yes' ? 'on · turn off' : 'off · turn on'; if (c === 'yes') loadPH(); else if (!c && !Q.has('fast')) $('consent').hidden = false; }
 $('consentYes').onclick = () => setConsent('yes'); $('consentNo').onclick = () => setConsent('no'); $('phToggle').onclick = () => setConsent(consentOf() === 'yes' ? 'no' : 'yes');
 $('playDaily').textContent = localStorage.getItem('ff_daily_' + DAY) ? `Replay daily #${DAYNO}` : `Play daily #${DAYNO}`;
-$('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k], ab = Object.values(T.abil).join(' / '); return `<div class="lrow"><b class="${MYT(k)}" style="color:${T.col}">${k}</b><span class="nm"><span class="${MYT(k)}">${T.name}</span><small>${({ S: 'rarest 1–2 answers', A: 'next-rarest ~8%', B: 'rare ~14%', C: 'middle ~20%', D: 'popular ~25%', E: 'most popular ~30%' })[k]} · ${ab}</small></span><span class="pt${MYT(k)}" style="color:${T.col}">${k === 'S' ? 'K.O.' : T.pts + ' dmg'}<span class="back">${T.taken ? `you take −${T.taken} HP` : 'no hit back'}</span></span></div>`; }).join('') + `<div class="lrow"><b style="color:var(--X)">✕</b><span class="nm">Miss<small>3 wrong guesses or time out · Enemy Counter</small></span><span class="pt" style="color:var(--X)">0 dmg<span class="back">rival hits −${CFG.missDmg} HP</span></span></div>`;
+$('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k], ab = Object.values(T.abil).join(' / '); return `<div class="lrow"><b class="${MYT(k)}" style="color:${T.col}">${k}</b><span class="nm"><span class="${MYT(k)}">${T.name}</span><small>${({ S: 'the single rarest answer', A: 'next-rarest ~8%', B: 'rare ~14%', C: 'middle ~20%', D: 'popular ~25%', E: 'most popular ~30%' })[k]} · ${ab}</small></span><span class="pt${MYT(k)}" style="color:${T.col}">${k === 'S' ? 'K.O.' : T.pts + ' dmg'}<span class="back">${T.taken ? `you take −${T.taken} HP` : 'no hit back'}</span></span></div>`; }).join('') + `<div class="lrow"><b style="color:var(--X)">✕</b><span class="nm">Miss<small>3 wrong guesses or time out · Enemy Counter</small></span><span class="pt" style="color:var(--X)">0 dmg<span class="back">rival hits −${CFG.missDmg} HP</span></span></div>`;
 $('rankList').innerHTML = RANKS.map((r, i) => `<div class="rk"><b style="background:${r.t};-webkit-background-clip:text;background-clip:text;color:transparent">${r.name}</b><span>${i < RANKS.length - 1 ? `${r.min}–${RANKS[i + 1].min - 1}` : `${r.min}+`} pts</span></div>`).join('');
 const show = id => { for (const s of ['home', 'play', 'results']) $(s).classList.toggle('on', s === id); placeHero(); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('howBtn').onclick = () => $('howModal').classList.add('on'); $('howClose').onclick = () => $('howModal').classList.remove('on');
