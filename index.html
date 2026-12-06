@@ -622,6 +622,7 @@ $('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k]; return `<div class=
 $('rankList').innerHTML = RANKS.map((r, i) => `<div class="rk" style="--c:${r.col}"><b>${r.name}</b><span>${i < RANKS.length - 1 ? `${r.min}–${RANKS[i + 1].min - 1}` : `${r.min}+`} pts</span></div>`).join('');
 function show(id) { for (const s of ['home', 'play', 'results']) $(s).classList.toggle('on', s === id);
   app.classList.toggle('home', id === 'home'); app.classList.toggle('res', id === 'results'); app.classList.remove('cine'); $('deck').scrollTop = 0;
+  if (!consentOf() && !Q.has('fast')) $('consent').hidden = id === 'play';
   requestAnimationFrame(() => reframe(.35)); }
 $('howBtn').onclick = () => $('howModal').classList.add('on'); $('howClose').onclick = () => $('howModal').classList.remove('on');
 for (const m of ['howModal', 'repModal']) $(m).onclick = e => { if (e.target === $(m)) $(m).classList.remove('on'); };
