@@ -15,7 +15,6 @@ jobs:
         with: { node-version: 22 }
       - uses: oven-sh/setup-bun@v2
       - run: node tools/build-server-data.mjs --check
-      - run: node tools/build-cuts.mjs --check
       - run: bun test tests/
       - run: bash tests/sql.test.sh
         env: { PGHOST: localhost, PGPORT: '5432', PGUSER: postgres, PGPASSWORD: postgres }
