@@ -178,7 +178,7 @@ A Chespin` },
 
 { id: 'death-note', lvl: 1, cat: 'Anime', src: 'Death Note', q: 'Name a character from Death Note', a: `
 E Light Yagami | light | kira | yagami light
-E L | l lawliet | ryuzaki | lawliet
+E L | l lawliet | ryuzaki | lawliet | Ryuuzaki | Hideki Ryuga | Eraldo Coil | Deneuve
 D Ryuk
 D Misa Amane | misa
 C Near | nate river
@@ -186,7 +186,7 @@ C Mello | mihael keehl
 C Rem
 B Soichiro Yagami | soichiro
 B Touta Matsuda | matsuda | tota matsuda
-B Teru Mikami | mikami
+B Teru Mikami | mikami | X-Kira | Mikami Teru
 B Watari | quillsh wammy
 B Kiyomi Takada | takada
 A Sayu Yagami | sayu
@@ -205,7 +205,30 @@ S Gelus
 B Hirokazu Ide | ide
 B Matt | mail jeevas
 A Roger Ruvie | roger
-S Beyond Birthday | bb` },
+S Beyond Birthday | bb | Rue Ryuzaki
+A Aiber | Tierry Morello | Thierry Morello | Eiber
+A Wedy | Merrie Kenwood | Mary Kenwood | Wedie
+A Hitoshi Demegawa | Demegawa | Director Demegawa
+A Lind L. Tailor | Lind L. Taylor | Lind L Taylor
+A Takuo Shibuimaru | Shibutaku | Shibuimaru Takuo
+A Kiichiro Osoreda | Osoreda Kiichiro | Osoreda
+A Reiji Namikawa | Namikawa Reiji | Namikawa
+A Shingo Mido | Mido Shingo | Mido
+A Takeshi Ooi | Takeshi Oi | Ooi Takeshi | Ooi
+A Suguru Shimura | Shimura Suguru | Shimura
+A Masahiko Kida | Kida Masahiko | Kida
+A Eiichi Takahashi | Takahashi Eiichi | Takahashi
+A Arayoshi Hatori | Hatori Arayoshi | Hatori
+A Armonia Justin Beyondormason | Justin | Armonia J. Justin Beyondormason | Justin the Jewel Skeleton
+A Midora | Meadra
+A Taro Kagami | Kagami Taro
+A Rod Ross | Rod Los
+A Kal Snydar | Jack Neylon | Kal Snyder
+A David Hoope | President Hoope
+A King of Death | Shinigami King | Death King
+A Gook | Guk
+A Deridovely | Dellidublly
+A Steve Mason | Director Mason | Mason` },
 
 { id: 'sailor-moon', lvl: 1, cat: 'Anime', src: 'Sailor Moon', q: 'Name a Sailor Guardian from Sailor Moon', a: `
 E Sailor Moon | usagi tsukino | usagi | serena
@@ -397,20 +420,20 @@ C Monkey D. Luffy | luffy | straw hat luffy
 C Buggy | buggy the clown` },
 
 { id: 'sonic-chars', lvl: 2, cat: 'Video games', src: 'Sonic the Hedgehog', q: 'Name a character from the Sonic the Hedgehog games', a: `
-E Sonic | sonic the hedgehog
-E Tails | miles prower | miles tails prower
-E Knuckles
+E Sonic | sonic the hedgehog | Modern Sonic | Classic Sonic | Super Sonic
+E Tails | miles prower | miles tails prower | Classic Tails
+E Knuckles | Knuckles the Echidna
 D Shadow | shadow the hedgehog
-D Dr. Eggman | eggman | robotnik | dr robotnik | doctor eggman | ivo robotnik
-D Amy Rose | amy
+D Dr. Eggman | eggman | robotnik | dr robotnik | doctor eggman | ivo robotnik | Doctor Robotnik | Dr. Ivo Robotnik
+D Amy Rose | amy | Rosy the Rascal
 C Silver | silver the hedgehog
 C Rouge | rouge the bat
 C Metal Sonic
 C Blaze | blaze the cat
 C Cream | cream the rabbit
 C Big the Cat | big
-B Espio
-B Vector
+B Espio | Espio the Chameleon
+B Vector | Vector the Crocodile
 B Charmy | charmy bee
 B E-123 Omega | omega
 B Chaos
@@ -425,11 +448,11 @@ B Tikal
 B Cheese
 B Orbot
 B Cubot
-B Mephiles
+B Mephiles | Mephiles the Dark
 B Black Doom
 B Sage
 B Zavok
-A Fang | nack | fang the sniper
+A Fang | nack | fang the sniper | Fang the Hunter | Nack the Weasel
 A Bean | bean the dynamite
 A Bark | bark the polar bear
 A Marine | marine the raccoon
@@ -448,7 +471,25 @@ A Lyric
 S Pachacamac
 S Heavy King
 S Mecha Knuckles
-S Tails Doll` },
+S Tails Doll
+A Omochao
+A Vanilla the Rabbit | Vanilla
+A Honey the Cat | Honey
+A Princess Elise | Elise | Princess Elise the Third | Princess Elise III
+A Biolizard | Finalhazard | The Finalhazard
+A Solaris
+A Iblis | Flames of Disaster | The Flames of Disaster
+A Dark Gaia | Perfect Dark Gaia
+A Time Eater
+A Shahra | Shahra the Ring Genie | Genie of the Ring
+A Erazor Djinn | Erazor | Alf Layla wa-Layla
+A Merlina | Merlina the Wizard | Dark Queen
+A Caliburn | Sacred Sword Caliburn | Excalibur
+A Professor Pickle | Prof. Pickle | Pickle
+A Trip the Sungazer | Trip
+A The End | Supreme End
+A Shade the Echidna | Shade
+A Commander | Abraham Tower | GUN Commander | G.U.N. Commander` },
 
 /* ───────────── LEVEL 3 ───────────── */
 { id: 'uchiha', lvl: 3, cat: 'Anime', src: 'Naruto', q: 'Name a member of the Uchiha clan', a: `

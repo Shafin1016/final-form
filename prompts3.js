@@ -561,17 +561,17 @@ A Ippon Again!
 B Birdie Wing` },
 
 { id: 'fighting-games', lvl: 5, open: true, cat: 'Video games', src: 'Any series', q: 'Name a fighting game', a: `
-E Street Fighter | street fighter ii | street fighter 2 | street fighter 6 | sf6 | street fighter v | street fighter iv | sf2 | street fighter iii | street fighter alpha | sf | third strike | street fighter iii third strike
-E Super Smash Bros. | smash bros | smash | super smash bros ultimate | smash ultimate | super smash bros melee | melee | super smash bros brawl | brawl
+E Street Fighter | street fighter ii | street fighter 2 | street fighter 6 | sf6 | street fighter v | street fighter iv | sf2 | street fighter iii | street fighter alpha | sf | third strike | street fighter iii third strike | SFII | SFV | SF3 | 3rd Strike
+E Super Smash Bros. | smash bros | smash | super smash bros ultimate | smash ultimate | super smash bros melee | melee | super smash bros brawl | brawl | SSB | SSBM | SSBU | Smash Melee | Dairantou Smash Brothers
 E Mortal Kombat | mk | mortal kombat 11 | mortal kombat 1 | mk11 | mk1 | mortal kombat x | mkx
 E Tekken | tekken 8 | tekken 7 | tekken 3
-D Guilty Gear | guilty gear strive | ggst | guilty gear xrd
+D Guilty Gear | guilty gear strive | ggst | guilty gear xrd | GG | GGXrd | Guilty Gear XX | GGXX | Guilty Gear Accent Core
 D Dragon Ball FighterZ | fighterz | dbfz
 D Soulcalibur | soul calibur | soulcalibur vi | soul blade
 D Marvel vs. Capcom | mvc | marvel vs capcom 2 | marvel vs capcom 3 | umvc3 | mvc2 | mvc3 | marvel vs capcom infinite
 D Injustice | injustice gods among us | injustice 2
 D Dead or Alive | doa
-D The King of Fighters | king of fighters | kof | kof xv
+D The King of Fighters | king of fighters | kof | kof xv | The King of Fighters XV | KOF 98 | KOF 2002
 C BlazBlue
 C Killer Instinct
 C Virtua Fighter
@@ -581,15 +581,15 @@ C Dragon Ball Xenoverse | xenoverse
 C Brawlhalla
 C MultiVersus
 C Naruto: Ultimate Ninja Storm | ultimate ninja storm | naruto storm | naruto ultimate ninja
-C Samurai Shodown
-C Fatal Fury | garou | garou mark of the wolves | fatal fury city of the wolves
+C Samurai Shodown | SamSho | Samurai Spirits
+C Fatal Fury | garou | garou mark of the wolves | fatal fury city of the wolves | Garou Densetsu | Mark of the Wolves | City of the Wolves
 C Skullgirls
 C Darkstalkers | vampire savior
 C Persona 4 Arena | p4 arena | persona 4 arena ultimax
 C Granblue Fantasy Versus | gbvs | granblue versus
 C Pokkén Tournament | pokken
 C Rivals of Aether
-C Under Night In-Birth | under night
+C Under Night In-Birth | under night | UNI | UNIST | UNICLR | UNIEL | UNI2
 C Melty Blood
 C JoJo's Bizarre Adventure: All-Star Battle | all star battle | jojo all star battle
 C Jump Force
@@ -647,7 +647,32 @@ A Idol Showdown
 A Hunter x Hunter: Nen x Impact | nen impact
 A Rumble Roses
 B WWE 2K | wwe
-B Super Dragon Ball Z` },
+B Super Dragon Ball Z
+A Tatsunoko vs. Capcom: Ultimate All-Stars | Tatsunoko vs Capcom | TvC | Tatsunoko vs. Capcom: Cross Generation of Heroes | Tvc: Ultimate All-Stars
+A Sonic the Fighters | Sonic Championship | Sonic the Fighters arcade
+A Fighting Vipers | Fighting Vipers 2 | FV
+A Power Instinct | Gouketsuji Ichizoku | Matrimelee | Shin Gouketsuji Ichizoku
+A The Rumble Fish | The Rumble Fish 2 | TRF
+A Breakers | Breakers Revenge
+A Super Gem Fighter Mini Mix | Pocket Fighter
+A Shaq Fu | Shaq Fu: A Legend Reborn
+A Pit-Fighter
+A Fist of the North Star | Hokuto no Ken | Hokuto no Ken: Shinpan no Sousousei Gouken no Retsuden
+A Jump Super Stars | Jump Ultimate Stars | JSS | JUS
+A SNK Heroines: Tag Team Frenzy | SNK Heroines
+A Blade Strangers
+A Nitroplus Blasterz: Heroines Infinite Duel | Nitroplus Blasterz | Nitoblaster
+A Aquapazza: Aquaplus Dream Match | Aquapazza | AquaPazza
+A Million Arthur: Arcana Blood | Arcana Blood | MAAB
+A Chaos Code | Chaos Code: New Sign of Catastrophe
+A Koihime Enbu | Koihime Musou fighting game | Koihime Enbu RyoRaiRai
+A Vanguard Princess | Vanguard Princess: Senkou no Rondo
+A Joy Mech Fight | Joy Mecha Fight
+A Urban Champion
+A Shrek SuperSlam | SuperSlam
+A Digimon Rumble Arena | Digimon Tamers: Battle Evolution | Digimon Rumble Arena 2 | Digimon All-Star Rumble
+A Battle Fantasia
+A Asuka 120% | Asuka 120% Burning Fest | Asuka 120% LimitOver | Asuka 120% Special` },
 
 /* ───────────── LEVEL 6 ───────────── */
 { id: 'white-hair', lvl: 6, open: true, cat: 'Anime + games', src: 'Any series', q: 'Name an anime or video game character with white or silver hair', a: `
