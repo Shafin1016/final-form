@@ -502,7 +502,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202612061200';
+const CUT_V = '202612062000';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -529,11 +529,18 @@ function enableStart() { if (!enableStart.later) { enableStart.later = 1; setTim
 function mountCuts(ids = CORE_IDS) { const st = $('stage');
   for (const id of ids) { if (frames[id]) continue; const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
 addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
-  if (m.ff === 'ready') { ready[m.id] = 1; if (m.id !== 'x') setTimeout(() => { if (!activeCut || activeCut !== m.id) post(m.id, { ff: 'warm' }); }, 1500 + CUT_IDS.indexOf(m.id) * 350); if (m.id === 'x') { if (activeCut) post('x', { ff: 'still', t: .3, rival: curFoe() }); else showBackdrop(); } loadProgress(); }
+  if (m.ff === 'ready') { ready[m.id] = 1; warmNext(); if (m.id === 'x') { if (activeCut) post('x', { ff: 'still', t: .3, rival: curFoe() }); else showBackdrop(); } loadProgress(); }
   else if (m.ff === 'seek') { const el = AUDS[m.id]; if (el && m.id === activeCut && !el.paused) { try { el.currentTime = m.t; } catch (e) { } } }
   else if (m.ff === 'audio') { if (m.url && m.id === 'k') { cutSrc.k = m.url; for (const r of ['oni', 'warden', 'hollow']) cutAudio('k_' + r, m.url.replace(/k\.mp3$/, `k_${r}.mp3`)); }
     else if (m.url) { cutSrc[m.id] = m.url; cutAudio(m.id, m.url); } else if (m.buf) cutSrc[m.id] = URL.createObjectURL(new Blob([m.buf], { type: 'audio/wav' })); audioIn[m.id] = 1; loadProgress(); }
+  else if (m.ff === 'warmed') { warmed[m.id] = 1; if (warmingId === m.id) warmingId = null; if (warmFirst === m.id) warmFirst = null; warmNext(); }
   else if (m.ff === 'done') { if (m.id === activeCut) finishCut(); } });
+// warm the clips one at a time, the most common attacks first, while the player is on the menu or reading a prompt.
+// x is the live backdrop, so it never warms. A clip that is about to play jumps the queue (see resolve).
+const warmed = {}, WARM_ORDER = ['e', 'e2', 'd', 'd2', 'i', 'c', 'k', 'b', 'b2', 'a', 's']; let warmingId = null, warmFirst = null;
+function warmNext() { if (warmingId || activeCut || FAST) return; const id = [warmFirst, ...WARM_ORDER].find(k => k && ready[k] && !warmed[k] && k !== activeCut); if (!id) return; warmingId = id; post(id, { ff: 'warm' });
+  setTimeout(() => { if (warmingId === id) { warmingId = null; warmNext(); } }, 8000); }
+function prewarm(id) { if (FAST || warmed[id]) return; warmFirst = id; if (!warmingId) warmNext(); }
 function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); } catch (e) { } }
 function curFoe() { return foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
@@ -550,7 +557,7 @@ function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[i
   else go();
   $('skipBtn').classList.add('on'); $('hud').classList.add('hide');
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
-function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) CUR.pause(); } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
+function finishCut() { const id = activeCut; activeCut = null; if (id) warmed[id] = 1; if (warmFirst === id) warmFirst = null; setTimeout(warmNext, 300); clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) CUR.pause(); } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
 $('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut: activeCut }); post(activeCut, { ff: 'stop' }); } };
 
@@ -673,7 +680,7 @@ async function aiCheck(p, raw) {
 async function resolve(ans, why, raw) {
   if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug();
   const p = G.prompts[G.round], tier = ans ? dynTier(p, ans) : null, T = tier ? TIERS[tier] : null;
-  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : 'x', abil = tier ? T.abil[cut] : 'Enemy Counter';
+  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : 'x'; prewarm(cut); const cut0 = performance.now(), abil = tier ? T.abil[cut] : 'Enemy Counter';
   const pts = tier ? T.pts : 0, dealt = tier ? (tier === 'S' ? G.rv : T.pts) : 0, taken = tier ? T.taken : CFG.missDmg;
   // reveal panel
   $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier);
@@ -684,6 +691,8 @@ async function resolve(ans, why, raw) {
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
+  // cover-up: a clip that hasn't been warmed yet finishes warming behind the reveal card (at most .7 s more)
+  while (!FAST && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
   await playCut(cut, pts);
   // apply results after the cutscene
   G.score += pts; G.hp -= taken; G.rv -= dealt; $('scoreTxt').textContent = G.score; setHP();
