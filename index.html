@@ -170,7 +170,8 @@ button{font-family:inherit;cursor:pointer}
 .res-sub b{color:#fff}
 .nextrank{margin-top:12px;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;max-width:360px}
 .nextrank i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.hist{width:100%;height:190px;display:block}
+.hist{width:100%;height:210px;display:block}
+.histpct{margin-top:10px;font:700 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:#9fd0ff}.histpct b{color:#fff;font-weight:800}.histpct:empty{display:none}
 .recap{width:100%;border-collapse:collapse;font-size:13px}
 .recap td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:middle}
 .recap td.n{font:700 11px Inter;color:var(--muted);width:24px}
@@ -301,7 +302,7 @@ button{font-family:inherit;cursor:pointer}
         </div>
       </div>
     </div>
-    <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
+    <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div class="histpct" id="histPct"></div><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
     <div class="card" style="margin-top:12px"><h3>Your rounds</h3><table class="recap" id="recap"></table></div>
     <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice run</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn" hidden>Copy report for the developer</button></div>
     <div class="nextmatch" id="nextMatch"></div>
@@ -773,11 +774,12 @@ function renderResults(run, all, where) {
   const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(run.score / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
   const pct = n > 1 ? Math.round(clamp((below + Math.max(0, same - 1) / 2) / (n - 1)) * 100) : null;
   const hits = run.ans.filter(a => a.t).length, best = run.ans.reduce((b, a) => a.t && (!b || ORDER.indexOf(a.t) < ORDER.indexOf(b)) ? a.t : b, null);
-  $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : `<br>You beat <b>${pct}%</b> of ${n - 1} other run${n - 1 === 1 ? '' : 's'}.`) : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
+  $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : '') : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((run.score - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${next.min - run.score} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
   $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, run.score);
+  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}` : '';
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
   $('recap').innerHTML = run.ans.map((a, i) => { const p = P(a.p), T = a.t ? TIERS[a.t] : null, tot = S.pn[a.p] || 0, cnt = a.a ? ((S.ans[a.p] || {})[a.a] || 0) : 0;
@@ -790,15 +792,48 @@ function renderResults(run, all, where) {
 }
 function countUp(el, to) { const t0 = performance.now(), d = 1300; const f = () => { const k = Math.min(1, (performance.now() - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; f(); }
 function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 14 L60 38 L86 40 L66 57 L72 83 L50 69 L28 83 L34 57 L14 40 L40 38 Z" fill="${c}" fill-opacity=".85"/><path d="M50 22 L57.5 40 L77 41.5 L62 54 L66.5 73.5 L50 63 L33.5 73.5 L38 54 L23 41.5 L42.5 40 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>${RANKS.indexOf(r) >= 2 ? `<circle cx="50" cy="50" r="44" stroke="${c}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 4"/>` : ''}</svg>`; }
-function drawHist(binsIn, mine) { const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 190; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
-  const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb); const top = Math.max(1, ...bins), pl = 8, pr = 8, pb = 26, pt = 14, bw = (W - pl - pr) / nb;
-  const X = s => pl + s / MAX * (W - pl - pr);
-  RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX); const gr = g.createLinearGradient(0, pt, 0, H - pb); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, ['rgba(201,134,82,.12)', 'rgba(200,208,218,.1)', 'rgba(232,181,62,.12)', 'rgba(159,208,255,.13)'][i]); g.fillStyle = gr; g.fillRect(x0, pt, x1 - x0, H - pb - pt);
-    g.fillStyle = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'][i]; g.font = '700 9px Inter'; g.textBaseline = 'top'; g.fillText(r.name.toUpperCase(), x0 + 6, H - pb + 8); });
-  const mb = Math.min(nb - 1, Math.floor(mine / BIN));
-  bins.forEach((v, i) => { if (!v) return; const h = (H - pb - pt - 10) * v / top, x = pl + i * bw + 1.5; g.fillStyle = i === mb ? '#ffffff' : 'rgba(236,235,230,.32)'; g.beginPath(); g.roundRect ? g.roundRect(x, H - pb - h, bw - 3, h, 3) : g.rect(x, H - pb - h, bw - 3, h); g.fill(); });
-  g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(pl, H - pb + .5); g.lineTo(W - pr, H - pb + .5); g.stroke();
-  const mx = X(mine); g.strokeStyle = '#fff'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(mx, pt); g.lineTo(mx, H - pb); g.stroke(); g.setLineDash([]); g.fillStyle = '#fff'; g.font = '800 10px Inter'; g.textAlign = mx > W - 60 ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (mx > W - 60 ? -6 : 6), pt); g.textAlign = 'left'; }
+// where you stand: the score spread as a smooth curve. The part of the field you beat is lit in the rank colours,
+// the rest stays dark, and a marker drops onto the curve at your score. It draws in left to right once.
+let histRAF = 0;
+function drawHist(binsIn, mine) { cancelAnimationFrame(histRAF);
+  const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 210; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb), pl = 10, pr = 10, pb = 40, pt = 22, base = H - pb, X = sc => pl + sc / MAX * (W - pl - pr);
+  // smooth the bins into a density: one point every few pixels, gaussian kernel over the bin centres
+  const N = Math.max(60, Math.round((W - pl - pr) / 3)), sig = BIN * 1.1, ys = [];
+  for (let k = 0; k <= N; k++) { const sc = k / N * MAX; let v = 0; for (let b = 0; b < nb; b++) if (bins[b]) { const d = (sc - (b + .5) * BIN) / sig; v += bins[b] * Math.exp(-d * d / 2); } ys.push(v); }
+  const top = Math.max(1e-9, ...ys), Y = v => base - (base - pt - 8) * v / top, px = k => pl + k / N * (W - pl - pr), yAt = sc => Y(ys[Math.round(clamp(sc / MAX) * N)]);
+  const COL = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'], mx = X(Math.min(mine, MAX)), empty = !bins.some(Boolean);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || FAST, t0 = performance.now();
+  const frame = () => { const k = still ? 1 : clamp((performance.now() - t0) / 1100), e = 1 - Math.pow(1 - k, 3), xr = pl + (W - pl - pr) * e;
+    g.clearRect(0, 0, W, H);
+    // faint grid, axis ticks and rank names along the bottom
+    g.strokeStyle = 'rgba(255,255,255,.06)'; g.setLineDash([2, 4]); for (const f of [.33, .66]) { g.beginPath(); g.moveTo(pl, pt + (base - pt) * f); g.lineTo(W - pr, pt + (base - pt) * f); g.stroke(); } g.setLineDash([]);
+    g.font = '600 9px Inter'; g.textBaseline = 'top'; g.fillStyle = 'rgba(236,235,230,.35)';
+    for (let sc = 0; sc <= MAX; sc += 100) { const x = X(sc); g.textAlign = sc === 0 ? 'left' : sc === MAX ? 'right' : 'center'; g.fillText(sc, x, base + 6); }
+    g.textAlign = 'left'; g.font = '700 9px Inter'; RANKS.forEach((r, i) => { g.fillStyle = COL[i]; g.globalAlpha = .75; g.fillText(r.name.toUpperCase(), X(r.min) + (i ? 4 : 0), base + 22); }); g.globalAlpha = 1;
+    if (!empty) {
+      const path = () => { g.beginPath(); g.moveTo(pl, base); for (let k = 0; k <= N; k++) g.lineTo(px(k), Y(ys[k])); g.lineTo(W - pr, base); g.closePath(); };
+      g.save(); g.beginPath(); g.rect(0, 0, xr, H); g.clip();
+      // the field you beat: rank colours, bright at the curve and fading to the floor
+      g.save(); path(); g.clip(); g.beginPath(); g.rect(pl, 0, mx - pl, H); g.clip();
+      RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX), gr = g.createLinearGradient(0, pt, 0, base); gr.addColorStop(0, COL[i] + 'cc'); gr.addColorStop(1, COL[i] + '22'); g.fillStyle = gr; g.fillRect(x0, 0, x1 - x0, H); });
+      g.restore();
+      // the field still ahead of you
+      g.save(); path(); g.clip(); g.fillStyle = 'rgba(236,235,230,.07)'; g.fillRect(mx, 0, W, H); g.restore();
+      // the curve itself, in the colour of the rank under it
+      const lg = g.createLinearGradient(pl, 0, W - pr, 0); RANKS.forEach((r, i) => { const a = X(r.min) / W, b = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX) / W; lg.addColorStop(clamp(a), COL[i]); lg.addColorStop(clamp(b - .001), COL[i]); });
+      g.beginPath(); for (let k = 0; k <= N; k++) k ? g.lineTo(px(k), Y(ys[k])) : g.moveTo(px(k), Y(ys[k])); g.strokeStyle = lg; g.lineWidth = 2; g.shadowColor = 'rgba(255,220,150,.35)'; g.shadowBlur = 8; g.stroke(); g.shadowBlur = 0;
+      g.restore();
+    }
+    g.strokeStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.moveTo(pl, base + .5); g.lineTo(W - pr, base + .5); g.stroke();
+    // your marker: drops in once the sweep passes it
+    const m = still ? 1 : clamp(((performance.now() - t0) / 1100 - (mx - pl) / (W - pl - pr)) / .3), cy = empty ? base - 30 : yAt(mine);
+    if (m > 0) { const top0 = pt - 4, yy = top0 + (cy - top0) * (1 - Math.pow(1 - m, 3));
+      g.strokeStyle = '#ff6a5a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, base); g.lineTo(mx, Math.max(yy, top0)); g.stroke();
+      g.fillStyle = '#ff6a5a'; g.shadowColor = '#ff6a5a'; g.shadowBlur = 10; g.beginPath(); g.arc(mx, yy, 4.5, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(mx, yy, 1.8, 0, 7); g.fill();
+      g.globalAlpha = m; g.fillStyle = '#ff6a5a'; g.font = '800 10px Inter'; g.textBaseline = 'bottom'; const right = mx > W - 70; g.textAlign = right ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (right ? -9 : 9), Math.max(pt + 10, yy - 6)); g.globalAlpha = 1; g.textAlign = 'left'; }
+    if (k < 1 || m < 1) histRAF = requestAnimationFrame(frame); };
+  frame(); }
 $('reportBtn').onclick = openReport; $('myRepBtn').onclick = openReport; $('repClose').onclick = () => $('repModal').classList.remove('on');
 $('repCopy').onclick = async () => { const t = $('repTxt'); try { await navigator.clipboard.writeText(t.value); toast('Report copied'); } catch (e) { t.select(); document.execCommand('copy'); toast('Report copied'); } };
 /* ================= SHARE + CHALLENGE ================= */
