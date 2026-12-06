@@ -92,3 +92,14 @@ describe('"Did you mean …?" suggestions', () => {
     expect(C.match(P('op-strawhats'), 'Frankie').none).toBe(true);
   });
 });
+
+test('every prompt keeps one Mythic: the rarest answer stays S even when 0.5%+ of players give it', () => {
+  const list = (shares: number[]) => shares.map((sh, i) => ({ key: 'k' + i, sh, hand: 'C' }));
+  const t = C.rankTiers(list([.24, .2, .1, .08, .05, .04, .03, .02, .007]));
+  expect(t.map.get('k8')).toBe('S');
+  expect([...t.map.values()].filter((v: string) => v === 'S').length).toBe(1);
+  // a second Mythic slot (60+ answers) is still demoted when it is common enough
+  const big = list(Array.from({ length: 70 }, (_, i) => i === 68 ? .006 : i === 69 ? .007 : .9 / 68));
+  const bt = C.rankTiers(big); expect(bt.map.get('k68')).toBe('S'); expect(bt.map.get('k69')).toBe('A');
+  for (const p of PROMPTS) { const r = C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh: .01, hand: a.tier }))); expect([...r.map.values()]).toContain('S'); }
+});
