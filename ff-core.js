@@ -110,16 +110,15 @@
   // the list, so every prompt is a pyramid (lots of Common/Uncommon, a few Legendary, 1-3 Mythic).
   // list: [{ key, sh: share of players 0..1 (null before a prompt has enough plays), hand: hand-written tier }]
   const QUOTA = [['E', 0.30], ['D', 0.25], ['C', 0.20], ['B', 0.14]];
-  function mythicSlots(n) { return n < 4 ? 0 : n < 60 ? 1 : 2; }
+  function mythicSlots(n) { return n < 2 ? 0 : 1; }   // exactly one Mythic per prompt: its rarest answer
   function rankTiers(list) {
     const ord = 'EDCBAS', n = list.length, map = new Map();
     const sorted = list.slice().sort((x, y) => ((y.sh == null ? -1 : y.sh) - (x.sh == null ? -1 : x.sh)) || ord.indexOf(x.hand) - ord.indexOf(y.hand) || (x.key < y.key ? -1 : 1));
     const nS = mythicSlots(n), nA = n < 8 ? 0 : Math.max(1, Math.round(n * 0.08)), m = n - nS - nA, W = QUOTA.reduce((a, q) => a + q[1], 0); let i = 0;
     QUOTA.forEach(([t, q], j) => { const take = j === QUOTA.length - 1 ? m - i : Math.min(m - i, Math.max(t === 'E' && m ? 1 : 0, Math.round(m * q / W))); for (let k = 0; k < take; k++) sorted[i + k].tier = t; i += Math.max(0, take); });
     for (; i < n; i++) sorted[i].tier = i >= n - nS ? 'S' : 'A';
-    // never call something rare when a real share of players gives it, except the single rarest answer:
-    // every prompt keeps one Mythic, whatever its share
-    for (const r of sorted) { if (r.sh != null && r.tier === 'S' && r.sh >= 0.005 && r !== sorted[n - 1]) r.tier = 'A'; if (r.sh != null && r.tier === 'A' && r.sh >= 0.02) r.tier = 'B'; map.set(r.key, r.tier); }
+    // never call something Legendary when a real share of players gives it; the one Mythic (the rarest answer) always stays
+    for (const r of sorted) { if (r.sh != null && r.tier === 'A' && r.sh >= 0.02) r.tier = 'B'; map.set(r.key, r.tier); }
     return { map, sorted };
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }
