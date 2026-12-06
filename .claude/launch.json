@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev", "runtimeExecutable": "bun", "runtimeArgs": ["tests/dev-server.ts"], "port": 8790 }
+    { "name": "dev", "runtimeExecutable": "bun", "runtimeArgs": ["tests/dev-server.ts"], "port": 8790 },
+    { "name": "live", "runtimeExecutable": "env", "runtimeArgs": ["PORT=8791", "bun", "/Users/shafin/final-form-live/tests/dev-server.ts"], "port": 8791 }
   ]
 }
