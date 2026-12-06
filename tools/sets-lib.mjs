@@ -23,3 +23,26 @@ export function problems(set, deepRound) {
   const deep = [4, 5, 6].filter(i => !set[i].open); if (deep.length !== 1 || (deepRound && deep[0] !== deepRound - 1)) out.push(`rounds 5–7 need exactly one single-franchise prompt${deepRound ? ` (round ${deepRound})` : ''}`);
   set.forEach((p, i) => { if (p.lvl !== i + 1) out.push(`round ${i + 1} has a level ${p.lvl} prompt`); if (p.answers.length < MIN_ANSWERS) out.push(`${p.id} has only ${p.answers.length} answers`); });
   return out; }
+
+// ---- category dailies (anime only, games only) ----
+// "Anime + games" prompts belong to both categories
+export const CATS = ['anime', 'games'];
+export const inCat = (p, cat) => cat === 'anime' ? /^anime( \+ games)?$/i.test(p.cat) : /^(video games|anime \+ games)$/i.test(p.cat);
+// A category bank is too small for one prompt per exact level, so a round may take a prompt one level either side,
+// as long as the run never gets easier. banned = ids already dealt that day in another daily (never in two at once).
+// strict adds the softer rules: at most 4 "name a character" prompts and at least one open prompt in rounds 5–7.
+export function catProblems(set, cat, banned = new Set(), strict = true) {
+  const out = [];
+  if (set.length !== 7) out.push(`${set.length} prompts (want 7)`);
+  set.forEach((p, i) => {
+    if (!inCat(p, cat)) out.push(`${p.id} is not in the ${cat} category`);
+    if (Math.abs(p.lvl - (i + 1)) > 1) out.push(`round ${i + 1} has a level ${p.lvl} prompt`);
+    if (i && p.lvl < set[i - 1].lvl) out.push(`round ${i + 1} is easier than round ${i}`);
+    if (p.answers.length < MIN_ANSWERS) out.push(`${p.id} has only ${p.answers.length} answers`);
+    if (banned.has(p.id)) out.push(`${p.id} is already in another daily that day`); });
+  if (new Set(set.map(p => p.id)).size !== set.length) out.push('a prompt appears twice');
+  const fams = set.map(family).filter(Boolean); if (new Set(fams).size !== fams.length) out.push('a franchise appears twice');
+  if (strict) {
+    if (set.filter(p => shape(p) === 'who').length > 4) out.push('more than 4 "name a character" prompts');
+    if (set.length === 7 && ![4, 5, 6].some(i => set[i].open)) out.push('rounds 5–7 need at least one open prompt'); }
+  return out; }

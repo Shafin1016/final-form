@@ -1519,7 +1519,8 @@ setTimeout(() => { try { valleyCache(); render(0); } catch (e) { console.error(e
 window.__rk = u => { const J = heroStage(u), R = v => v.map(n => Math.round(n * 10) / 10); return { hip: R(J.hip), F: R(J.ftF), B: R(J.ftB), hF: R(J.hF) }; };
 
 // ---------- sound ----------
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
 const at = (u, fn) => SND.push([u, fn]);
 at(0, () => { IFX.thud(.04, .35); FX.growl(ROAR, .45, .7); });
 at(RDASH, () => { FX.whoosh(0, Q.kick - RDASH, 200, 1400, .7, { p0: .6, p1: -.1 }); IFX.thud(.1, .45); IFX.thud(.22, .55); });

@@ -3,7 +3,7 @@ import { test, expect } from 'bun:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBank } from '../tools/lib.mjs';
-import { problems, family, isGame } from '../tools/sets-lib.mjs';
+import { problems, family, isGame, CATS, inCat, catProblems } from '../tools/sets-lib.mjs';
 
 const ROOT = path.resolve(import.meta.dir, '..');
 const w: any = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'daily-sets.js'), 'utf8'))(w);
@@ -22,4 +22,27 @@ test('the rules catch a bad set', () => {
   const fam = [...byId.values()].find((p: any) => p.lvl === 2 && family(p) && family(p) === family(good[0]));
   if (fam) expect(problems([good[0], fam, ...good.slice(2)], 0).join()).toContain('franchise');
   expect(isGame(good[0]) || !isGame(good[0])).toBe(true);
+});
+
+// anime-only and games-only dailies (FF_SETS.cats)
+const setOn = (x: any, d: number) => x.sets[d - x.from] || [];
+test('both category dailies cover the same days as the main daily', () => {
+  for (const c of CATS) { expect(F.cats[c].from).toBe(F.from); expect(F.cats[c].sets.length).toBe(F.sets.length); }
+});
+test('every category set stays in its category, ramps up and passes the rules', () => {
+  for (const c of CATS) F.cats[c].sets.forEach((ids: string[], k: number) => { const d = F.cats[c].from + k, set = ids.map(id => byId.get(id));
+    expect(set.every(Boolean)).toBe(true);
+    const banned = new Set<string>(setOn(F, d)); if (c === 'games') for (const id of setOn(F.cats.anime, d)) banned.add(id);
+    expect(catProblems(set, c, banned, false)).toEqual([]); });
+});
+test('no prompt is in two dailies on the same day', () => {
+  F.sets.forEach((ids: string[], k: number) => { const d = F.from + k, all = [...ids, ...setOn(F.cats.anime, d), ...setOn(F.cats.games, d)];
+    expect(new Set(all).size).toBe(all.length); });
+});
+test('no category set is dealt twice', () => { for (const c of CATS) expect(new Set(F.cats[c].sets.map((s: string[]) => s.join())).size).toBe(F.cats[c].sets.length); });
+test('category rules catch a bad set', () => {
+  const anime = F.cats.anime.sets[0].map((id: string) => byId.get(id)), game = [...byId.values()].find((p: any) => isGame(p) && !inCat(p, 'anime'));
+  expect(catProblems([game, ...anime.slice(1)], 'anime').join()).toContain('not in the anime category');
+  expect(catProblems([...anime].reverse(), 'anime').join()).toContain('easier');
+  expect(catProblems(anime, 'anime', new Set([anime[0].id])).join()).toContain('another daily');
 });

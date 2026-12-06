@@ -643,7 +643,8 @@ const EVENTS = [
   [T.snap + .12, () => camTo(1.35, STRIKE_X - 10, G - 115, 2)],
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.4)],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.9 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.9 }) : new Proxy({}, { get: () => () => { } });
 // ink score: a whoosh into the jab, a weighted hit with a drum under it, and a ring that lets the hit fade out
 const SND = [
   [0, () => FX.drone(0, 7, .06)],
