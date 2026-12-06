@@ -741,11 +741,22 @@ const start = () => { reset(); playing = true; realT = 0; AUD.muted = !soundOn; 
 
 if (window.EMBED) { const ID = new URLSearchParams(location.search).get('id'); window.__freeze = true; let watch = 0, live = false; window.__realT = () => realT;
   const done = () => { clearInterval(watch); if (!live) return; live = false; AUD.paused = true; window.__freeze = true; parent.postMessage({ ff: 'done', id: ID }, '*'); };
+  // warm-up: play the whole clip once, unseen, in small slices of idle time, so every effect has been drawn before the
+  // player sees it (the first draw of a new effect is what stalls). A real play request cuts it short.
+  let warming = false;
+  const warm = () => { if (live || warming || !window.__at) return; warming = true; const was = window.__freeze; window.__freeze = true; reset(); playing = true;
+    const END = (window.__T && window.__T.end) || 30; let n = 0;
+    const next = () => window.requestIdleCallback ? requestIdleCallback(slice, { timeout: 250 }) : setTimeout(slice, 16);
+    const slice = () => { if (live) { warming = false; return; }
+      try { let sdt = 0; for (let k = 0; k < 4 && playing && t < END; k++) sdt = step(1 / 60); render(sdt); n++; } catch (e) { n = 1e9; }
+      if (playing && t < END && n < 6000) return next();
+      warming = false; playing = false; try { window.__at(0); } catch (e) { } playing = false; window.__freeze = was; parent.postMessage({ ff: 'warmed', id: ID }, '*'); };
+    next(); };
   addEventListener('message', e => { const m = e.data || {}; if (!m.ff) return;
     if (m.rival && window.__setRival) window.__setRival(m.rival);
     if (m.ff === 'play') { window.__pts = m.pts; AUD.currentTime = 0; AUD.paused = true; if (window.__at) { try { window.__at(0); } catch (e) { } } window.__freeze = false; live = true; start(); clearInterval(watch); watch = setInterval(() => { if (!playing) done(); }, 100); }
     else if (m.ff === 'clock') { AUD.currentTime = m.t; AUD.paused = !!m.paused; if (!m.paused && playing && realT - m.t > .2 && performance.now() - (window.__lastSeek || 0) > 600) { window.__lastSeek = performance.now(); parent.postMessage({ ff: 'seek', id: ID, t: realT }, '*'); } }
-    else if (m.ff === 'warm') { if (!live && window.__at) { const was = window.__freeze; window.__freeze = true; try { window.__at(1.2); window.__at(0); } catch (e) { } window.__freeze = was; } }
+    else if (m.ff === 'warm') { warm(); }
     else if (m.ff === 'stop') { playing = false; done(); }
     else if (m.ff === 'still') { live = false; clearInterval(watch); window.__pts = null; window.__freeze = true; if (window.__at) window.__at(m.t || 0); } });
   parent.postMessage({ ff: 'ready', id: ID }, '*'); }
