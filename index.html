@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Final Form · Daily anime & video game trivia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&family=Chivo+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07080b;--panel:#0e1016;--panel2:#13161e;--ink:#ecebe6;--muted:#8a8984;--dim:#5d5c58;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
   --S:#dfe8ff;--A:#ffc94d;--B:#b98cff;--C:#6aa8ff;--D:#7fd18b;--E:#b9bec7;--X:#ff5a4a;--hp:#7fd18b;--rv:#ff5a4a}
 *{box-sizing:border-box}
+/* streak chip, next-daily countdown, analytics notice, first-round guide */
+.brand .streak[hidden]{display:none}
+.brand span.streak{color:#0a0a0c;background:var(--A);border-radius:999px;padding:4px 9px;letter-spacing:.14em}
+.nextmatch{margin-top:14px;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:560px;margin:0 auto;background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--ink);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.consent[hidden]{display:none}
+.consent p{margin:0 0 12px;font:500 14px/1.5 Inter}.consent b{color:var(--A)}
+.consent-btns{display:flex;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);font:600 13px Inter;text-decoration:underline;cursor:pointer}
+.coach{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;padding:14px 16px 16px;margin:0 0 14px}
+.coach[hidden]{display:none}
+.coach b{display:block;font:600 10px Inter;letter-spacing:.22em;color:var(--A);text-transform:uppercase;margin-bottom:6px}
+.coach ol{margin:0 0 12px;padding-left:20px;font:500 14px/1.55 Inter;color:var(--ink)}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -15%,#151927,#07080b 60%) fixed}
 button{font-family:inherit;cursor:pointer}
@@ -210,208 +223,6 @@ button{font-family:inherit;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:8}
 .modal.on{display:flex}
 .modal .card{max-width:520px;width:100%}
-/* ===================== FIGHT BROADCAST THEME =====================
-   The game presented as a live tournament broadcast: hard flat colour, square TV-graphics shapes, condensed
-   headline type, mono numerals. Cobalt + signal yellow carry the brand; hot pink is reserved for Mythic.
-   This layer sits after the base styles and owns the look; the base keeps layout and behaviour. */
-:root{--bg:#0d0e11;--panel:#16171b;--panel2:#16171b;--ink:#f3f1ea;--muted:#b4b1a8;--dim:#8c8981;--line:#2b2c31;--line2:#3a3b41;
-  --cobalt:#1f3cff;--sig:#ffd400;--hot:#ff4f7a;--paper:#f3f1ea;--black:#0b0b0d;
-  --S:#ff4f7a;--A:#ffd400;--B:#a77bff;--C:#18c3b5;--D:#6f86ff;--E:#b9b6ad;--X:#ff4f4f;--hp:#f3f1ea;--rv:#ff4f7a;
-  --head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ui:"Inter Tight",Inter,system-ui,sans-serif;--num:"Chivo Mono",ui-monospace,Menlo,monospace}
-html,body{font-family:var(--ui)}
-body{background:var(--bg)}
-.wrap{max-width:1040px;padding:14px max(14px,env(safe-area-inset-left,0px)) 60px}
-/* top bar: network bug on the left, controls on the right */
-.top{margin-bottom:12px;flex-wrap:wrap}
-.brand{align-items:center;gap:10px}
-.brand h1{font:900 28px/1 var(--head);letter-spacing:.01em;text-transform:uppercase}
-.brand span{font:700 11px var(--num);letter-spacing:.08em;color:var(--ink);background:var(--black);border:1px solid var(--line2);padding:5px 8px;display:inline-flex;align-items:center;gap:7px}
-.brand span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot)}
-.iconbtn{border-radius:0;border:1px solid var(--line2);background:var(--black);font:700 11px var(--num);letter-spacing:.06em;padding:0 12px;min-height:40px}
-.iconbtn:hover{border-color:var(--sig);color:var(--sig)}
-.btn{border-radius:0;font:900 17px/1 var(--head);letter-spacing:.04em;padding:15px 24px}
-.btn.main{background:var(--sig);color:var(--black);box-shadow:none}
-.btn.main:hover{background:#ffe14d}
-.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--sig);color:var(--sig)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
-@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-/* ---------- home: the match card ---------- */
-.hero{border-radius:0;box-shadow:none;border:0;outline:3px solid var(--black)}
-.hero .shade{background:linear-gradient(100deg,rgba(11,11,13,.86) 0 44%,rgba(11,11,13,0) 44.1%)}
-.hero .copy{inset:0;padding:clamp(18px,3vw,30px);align-items:stretch;justify-content:space-between;flex-direction:column;flex-wrap:nowrap}
-.hero h2{font:900 clamp(52px,9.4vw,108px)/.82 var(--head);letter-spacing:0;text-transform:uppercase;text-shadow:none;color:var(--paper)}
-.hero h2::after{content:"YOU  vs  ONI BRUTE";display:block;width:max-content;margin-top:14px;font:700 13px var(--num);letter-spacing:.06em;background:var(--black);color:var(--paper);padding:6px 10px;white-space:pre}
-.hero p{font:500 15px/1.5 var(--ui);color:#e4e1d9;max-width:400px;margin-top:14px}
-.hero p b{color:var(--sig)}
-.cta{flex-direction:row;align-items:flex-end;flex-wrap:wrap;gap:10px;min-width:0}
-.cta .btn{min-width:200px}
-.cta .btn.main{font-size:26px;padding:16px 26px}
-.cta>div{flex-basis:100%}
-.loadline{font:700 11px var(--num);letter-spacing:.06em;color:var(--paper);text-align:left}
-.loadbar{height:3px;border-radius:0;background:rgba(255,255,255,.15);max-width:420px}.loadbar i{background:var(--sig)}
-.card{background:var(--panel);border:0;border-top:4px solid var(--sig);border-radius:0;padding:18px}
-.card h3{font:700 11px var(--num);letter-spacing:.1em;color:var(--sig)}
-.card p{font-size:14px;color:#d9d6ce}
-.card p b{color:var(--paper)}
-.lrow{font-size:13px}
-.lrow b{font:900 20px var(--head)}
-.lrow .nm{color:var(--paper)}.lrow .nm small{font-size:11px;color:var(--muted);letter-spacing:.02em}
-.lrow .pt{font:700 12px var(--num)}.lrow .pt .back{font-size:11px;color:#ff8f8f}
-.movesLink{font:700 12px var(--num);letter-spacing:.04em;color:var(--sig)}
-.rk{border-radius:0;border:0;background:var(--black);border-left:4px solid var(--line2)}
-.rk b{font:900 18px var(--head);letter-spacing:.04em}
-.rk span{font:500 12px var(--num)}
-
-/* ---------- the fight: broadcast HUD over the stage ---------- */
-.stage{border-radius:0;box-shadow:none;outline:3px solid var(--black)}
-.hud{padding:0;gap:0;background:none;grid-template-columns:1fr auto 1fr;align-items:stretch}
-.bar{background:var(--black);padding:8px 12px 9px;gap:6px}
-.bar .who{font:700 12px var(--num);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bar .who em{color:var(--paper);font-weight:500}
-.hpo{width:100%;max-width:none;height:12px;border-radius:0;background:#2d2e33;box-shadow:none;transform:skewX(-16deg)}
-.bar.r .hpo{transform:skewX(16deg)}
-.hpo i.fill{background:var(--paper)}
-.bar.r .hpo i.fill{background:var(--hot)}
-.hpo i.lag{background:var(--sig)}
-.score{background:var(--sig);color:var(--black);padding:6px 16px 7px;min-width:86px}
-.score b{font:900 32px/1 var(--head);text-shadow:none;font-variant-numeric:tabular-nums}
-.score span{font:700 11px var(--num);letter-spacing:.04em;color:var(--black)}
-.float{font:900 44px var(--head);text-shadow:3px 3px 0 var(--black)}
-.float.hurt{color:var(--hot);font-size:48px;left:20%;top:66%}
-.float{top:96px}
-.float.mythT{font-size:56px}
-.banner{top:46%;border:0;border-radius:0;background:var(--sig);color:var(--black);padding:10px 28px 12px;transform:translate(-50%,-50%) skewX(-12deg) scale(.9);transition:opacity .15s,transform .25s cubic-bezier(.2,1.5,.4,1);box-shadow:8px 8px 0 var(--black)}
-.banner.on{transform:translate(-50%,-50%) skewX(-12deg) scale(1)}
-.banner b{font:900 clamp(34px,6vw,64px)/1 var(--head);letter-spacing:.01em;text-transform:uppercase;transform:skewX(12deg)}
-.banner span{display:block;font:700 12px var(--num);letter-spacing:.04em;color:var(--black);transform:skewX(12deg);margin-top:4px}
-.skip{border-radius:0;background:var(--black);border:1px solid var(--line2);font:700 12px var(--num);letter-spacing:.04em;padding:0 14px;min-height:40px;bottom:12px;right:12px}
-.say{border-radius:0;font:800 clamp(14px,1.9vw,19px)/1.25 var(--ui);box-shadow:6px 6px 0 var(--black)}
-.say small{font:700 11px var(--num);letter-spacing:.04em;color:var(--hot)}
-.stage.countered::after{background:linear-gradient(90deg,rgba(255,79,122,.5),rgba(255,79,122,0) 70%)}
-
-/* ---------- the round panel: paper card with a black chyron ---------- */
-.panel{margin-top:0;border:0;border-radius:0;background:var(--paper);color:var(--black);padding:0 0 18px}
-.timer{height:8px;background:#dedbd2;position:relative}
-.timer i{background:var(--cobalt)}
-.timer.low i{background:var(--hot)}
-#askView,.reveal,.track{padding-left:clamp(14px,2.4vw,22px);padding-right:clamp(14px,2.4vw,22px)}
-.meta{background:var(--black);color:var(--paper);font:700 12px var(--num);letter-spacing:.04em;padding:9px 12px;margin:0 calc(-1 * clamp(14px,2.4vw,22px));gap:12px}
-.pips i{height:6px;width:16px;border-radius:0;background:#3a3b41}.pips i.on{background:var(--sig)}
-.chip{border:0;border-radius:0;background:var(--sig);color:var(--black);padding:3px 8px}
-.q{font:900 clamp(30px,4.6vw,48px)/.98 var(--head);text-transform:uppercase;letter-spacing:.005em;margin:16px 0 14px;color:var(--black)}
-.ansrow input{background:#fff;border:3px solid var(--black);border-radius:0;color:var(--black);font:600 19px var(--ui);padding:14px 14px}
-.ansrow input::placeholder{color:#76736b}
-.ansrow input:focus{border-color:var(--cobalt);box-shadow:none;outline:none}
-.ansrow .btn.main{background:var(--black);color:var(--sig);font-size:26px;padding:0 22px}
-.fb{font:600 14px var(--ui);color:#3d3b36}.fb.bad{color:#c4103e}.fb.chk{color:var(--black)}
-.fb.chk{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:var(--paper);padding:5px 10px;font:700 12px var(--num);letter-spacing:.03em}
-.fb.chk::before{content:'REVIEW';border:0;border-radius:0;animation:none;width:auto;height:auto;margin:0;background:var(--sig);color:var(--black);padding:1px 6px;vertical-align:0}
-.strikes{font:700 12px var(--num);letter-spacing:.04em;color:#3d3b36}
-.strikes i{border-radius:0;width:11px;height:11px;border-color:#8d8a82;transform:skewX(-14deg)}.strikes i.x{background:var(--hot);border-color:var(--hot)}
-.tleft{font:900 28px/1 var(--head);color:var(--black)}.tleft.low{color:#c4103e}
-.misses{color:#3d3b36;font-size:13px}.misses s{color:#c4103e}
-.claim{border-radius:0;border-color:#8d8a82;color:var(--black)}
-.sugbox{border-radius:0;background:var(--black);color:var(--paper);border:0;box-shadow:none}
-.sugbox small{font:700 11px var(--num);letter-spacing:.06em;color:var(--sig)}
-.sugbox b{font:900 clamp(26px,3.4vw,34px)/1.05 var(--head);text-transform:uppercase}
-.sugbox kbd{border-radius:0;background:rgba(0,0,0,.18)}
-.sugbox .btn.ghost{font:600 14px var(--ui);text-transform:none;border-color:var(--paper)}
-/* streak chip, next-daily countdown, analytics notice */
-.brand .streak[hidden]{display:none}
-.brand h1,.brand span{white-space:nowrap}
-.brand span.streak{border:0;background:var(--hot);color:var(--black)}
-.brand span.streak::before{display:none}
-.streak{font:700 11px var(--num);letter-spacing:.06em;text-transform:uppercase;background:var(--hot);color:var(--black);padding:6px 8px}
-.nextmatch{margin-top:14px;font:700 13px var(--num);letter-spacing:.04em;color:var(--sig)}
-.consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:560px;margin:0 auto;background:var(--black);color:var(--paper);border-left:6px solid var(--sig);padding:14px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
-.consent p{margin:0 0 12px;font:500 14px/1.5 var(--ui)}.consent b{color:var(--sig)}
-.consent-btns{display:flex;gap:10px;flex-wrap:wrap}.consent .btn{font-size:18px;padding:11px 18px}
-.linkbtn{background:none;border:0;padding:0;color:var(--sig);font:700 13px var(--num);text-decoration:underline;cursor:pointer}
-/* first-round guide */
-.coach{background:var(--black);color:var(--paper);padding:14px 16px 16px;margin:0 0 14px;border-left:6px solid var(--sig)}
-.coach b{display:block;font:700 12px var(--num);letter-spacing:.06em;color:var(--sig);text-transform:uppercase;margin-bottom:6px}
-.coach ol{margin:0 0 12px;padding-left:20px;font:500 15px/1.5 var(--ui)}
-.coach .btn{font-size:20px;padding:12px 18px}
-/* round-by-round tiles */
-.track{gap:5px;margin-top:16px}
-.track span{border-radius:0;border:2px dashed #c9c5bb;font:700 14px var(--num);color:#8d8a82;height:34px}
-.track span.cur{border:3px solid var(--black);color:var(--black)}
-.track span.done{border:0;color:var(--black)}
-/* reveal: a lower-third */
-.reveal{gap:14px;margin-top:16px}
-.tierbig{border-radius:0;width:72px;height:72px;font:900 50px/1 var(--head);color:var(--black);transform:skewX(-8deg)}
-.reveal .t1{font:700 12px var(--num);letter-spacing:.04em;color:#3d3b36}
-.reveal .t2{font:900 clamp(30px,4vw,40px)/1 var(--head);text-transform:uppercase;color:var(--black)}
-.reveal .t3{font:600 14px var(--ui);color:#3d3b36}
-.reveal .btn.main{background:var(--black);color:var(--sig)}
-.mini{font:600 12px var(--num);color:var(--muted)}
-.tc{border-radius:0;font:900 16px var(--head)}
-
-/* Mythic: hot pink "breaking news", not a rainbow. One sweep when it appears, then still. */
-.myth{background:var(--hot)!important;background-size:auto!important;animation:none;color:var(--black)!important;box-shadow:6px 6px 0 var(--black)}
-.myth::after{animation:none;display:none}
-.mythT{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--hot)!important;-webkit-text-fill-color:currentColor;animation:none;filter:none}
-.tierbig.myth{transform:skewX(-8deg) scale(1.06);box-shadow:6px 6px 0 var(--black)}
-.reveal.myth-on::before{content:"MYTHIC · BREAKING";position:absolute;left:0;right:0;top:-12px;height:22px;background:var(--hot);color:var(--black);font:700 12px/22px var(--num);letter-spacing:.06em;padding-left:clamp(14px,2.4vw,22px)}
-.spark{display:none}
-
-/* ---------- results: post-match graphics ---------- */
-#results>.card:first-child{background:var(--cobalt);border-top:0;color:var(--paper)}
-.res-head{font:700 12px var(--num);letter-spacing:.04em;color:var(--paper)}
-.bigscore{font:900 clamp(80px,13vw,140px)/.86 var(--head);background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--paper);letter-spacing:0}
-.res-sub{font:500 15px/1.55 var(--ui);color:#eceaf9}.res-sub b{color:var(--sig)}
-.nextrank{border-radius:0;height:8px;background:rgba(0,0,0,.3)}
-#results .mini{color:#eceaf9}
-.medal .shine,.medal .spark{display:none}
-/* the rank badge: flat and square like the tier tiles, no bevel or glow */
-.medal{filter:none;transform:skewX(-8deg);width:168px;height:168px}
-.medal .disc{border-radius:0;box-shadow:8px 8px 0 var(--black)}
-.medal .ring{border-radius:0;inset:14px;box-shadow:none}
-.medal .glyph svg{filter:none}
-.medal.platinum .disc{animation:none}
-.rname{font:900 22px var(--head);letter-spacing:.06em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--paper)}
-.recap td{border-top:1px solid var(--line)}
-.recap td.n{font:700 12px var(--num)}
-.recap .qq{color:var(--paper)}.recap .qq small{font-size:12px}
-.recap .pp{font:700 13px var(--num)}.recap .pct{font-size:11px}
-.rare{font-size:12px}
-.abtog,.ab-chip,.ab-q{border-radius:0}
-.abtog{font:700 11px var(--num)}
-.ab-it .sh{font-size:11px}.ab-it .pt{font:700 12px var(--num)}
-.ab-foot{font-size:12px}
-.chal{border-radius:0;border:0;border-left:6px solid var(--sig);background:var(--black);backdrop-filter:none}
-.chal small{font:700 11px var(--num);letter-spacing:.06em;color:var(--sig)}
-.chal .ct{font:900 22px/1.1 var(--head);text-transform:uppercase}
-.chal .chips span{border-radius:0;font:900 16px var(--head)}
-.share-prev{border-radius:0}
-.linkrow input,.field input,.rep{border-radius:0}
-.field{font:700 11px var(--num);letter-spacing:.06em}
-.toast{border-radius:0;background:var(--sig);color:var(--black);font:700 13px var(--num);box-shadow:5px 5px 0 var(--black)}
-.foot{color:var(--dim);font-size:12px}
-.modal .card{border-top:6px solid var(--sig)}
-.modal .card p{font-size:15px;line-height:1.55}
-
-/* ---------- phones: stack the match card instead of overlaying it ---------- */
-@media (max-width:700px){
-  .brand h1{font-size:24px}
-  .top>div:last-child{gap:6px!important}
-  .iconbtn{padding:0 10px;font-size:11px}
-  .hero{aspect-ratio:auto;overflow:visible;background:var(--cobalt)}
-  #heroStage{position:relative!important;inset:auto!important;aspect-ratio:16/9}
-  .hero .shade{display:none}
-  .hero .copy{position:relative;inset:auto;padding:16px}
-  .hero h2{font-size:64px}
-  .cta{flex-direction:column;align-items:stretch}
-  .cta .btn{min-width:0;width:100%}
-  .hud .bar{padding:6px 8px}
-  .bar .who{font-size:11px;gap:5px}
-  .score{min-width:64px;padding:5px 10px}
-  .score b{font-size:26px}
-  .ansrow .btn.main{font-size:22px;padding:0 16px}
-}
-@media (prefers-reduced-motion:reduce){.banner{transition:opacity .15s}.screen.on{animation:none}}
 </style>
 </head>
 <body>
@@ -500,10 +311,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   </section>
 </div>
 
-<div class="consent" id="consent" hidden role="dialog" aria-label="Anonymous play statistics">
-  <p><b>Help tune the game?</b> We'd like to count anonymous play statistics: rounds, rarity tiers, timings and scores. Never what you type, never who you are.</p>
-  <div class="consent-btns"><button class="btn main" type="button" id="consentYes">Allow</button><button class="btn ghost" type="button" id="consentNo">No thanks</button></div>
-</div>
 <div class="modal" id="howModal"><div class="card"><h3>How to play</h3>
 <p>You get seven prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
 <p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. Common and Uncommon hits get countered: the rival strikes back for 15 HP after a Common hit and 10 HP after an Uncommon one.</p>
@@ -511,6 +318,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <p style="margin-top:10px">Your score is the total damage you deal. It sets your rank: Bronze, Silver, Gold or Platinum.</p>
 <p style="margin-top:10px;font-size:13px;color:var(--muted)">Anonymous play statistics: <button type="button" class="linkbtn" id="phToggle">off</button></p>
   <div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Anonymous play statistics">
+  <p><b>Help tune the game?</b> We'd like to count anonymous play statistics: rounds, rarity tiers, timings and scores. Never what you type, never who you are.</p>
+  <div class="consent-btns"><button class="btn main" type="button" id="consentYes">Allow</button><button class="btn ghost" type="button" id="consentNo">No thanks</button></div>
+</div>
 <div class="modal" id="repModal"><div class="card"><h3>Your play report</h3>
 <p style="font-size:13px;color:var(--muted)">Every run on this device, with what you typed, rejected guesses and anything you flagged. Copy it and send it to the developer.</p>
 <textarea class="rep" id="repTxt" readonly></textarea>
@@ -534,38 +345,38 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <script src="seed.js"></script>
 <script>
 (() => {
+/* ================= ANALYTICS (opt-in) =================
+   PostHog loads only after the player taps Allow on the notice; the choice is kept in this browser. We send game
+   events only (no autocapture, no session recording, no person profiles), and never the text a player types. */
+const PH = { key: 'phc_pgWD7ZPR46TmDgftXmEDwy59NZVaj5yZeJW2iheS42nv', host: 'https://us.i.posthog.com', js: 'https://us-assets.i.posthog.com/static/array.js' };
+let phOn = false; const phQueue = [];
+const consentOf = () => { try { return localStorage.getItem('ff_consent'); } catch (e) { return null; } };
+function loadPH() { if (phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
+  el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
+  document.head.appendChild(el); }
+function track(e, props) { if (consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
+function setConsent(v) { try { localStorage.setItem('ff_consent', v); } catch (e) { } $('consent').hidden = true; $('phToggle').textContent = v === 'yes' ? 'on · turn off' : 'off · turn on';
+  if (v === 'yes') loadPH(); else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
+
+/* ================= DAILY STREAK ================= */
+function streakRead() { try { return JSON.parse(localStorage.getItem('ff_streak') || '{}'); } catch (e) { return {}; } }
+function streakNow() { const o = streakRead(); return o.last === DAY || o.last === DAY - 1 ? o.n || 0 : 0; }
+function bumpStreak() { const o = streakRead(); if (o.last !== DAY) { o.n = o.last === DAY - 1 ? (o.n || 0) + 1 : 1; o.last = DAY; try { localStorage.setItem('ff_streak', JSON.stringify(o)); } catch (e) { } } return o.n || 1; }
+function showStreak() { const n = streakNow(), c = $('streakChip'); c.hidden = n < 2; c.textContent = `${n}-day streak`; }
+// time until the next daily (local midnight, the same clock the day number uses)
+function untilNext() { const t = new Date(); t.setHours(24, 0, 0, 0); const ms = t - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3); return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':'); }
+
 /* ================= CONFIG ================= */
 const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 20, counterDmg: 20 };
 const TIERS = {
-  S: { name: 'Mythic', col: '#ff4f7a', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Final Form' } },
-  A: { name: 'Legendary', col: '#ffd400', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
-  B: { name: 'Epic', col: '#a77bff', pts: 50, taken: 0, cuts: ['b'], abil: { b: 'Blackout' } },
-  C: { name: 'Rare', col: '#18c3b5', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Instant Replay' } },
-  D: { name: 'Uncommon', col: '#6f86ff', pts: 25, taken: 10, counter: true, cuts: ['d', 'd2'], abil: { d: 'Wipe Cut', d2: 'Freeze Frame' } },
-  E: { name: 'Common', col: '#b9b6ad', pts: 20, taken: 15, counter: true, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
+  S: { name: 'Mythic', col: '#dfe8ff', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
+  A: { name: 'Legendary', col: '#ffc94d', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
+  B: { name: 'Epic', col: '#b98cff', pts: 50, taken: 0, cuts: ['b', 'b2'], abil: { b: 'Malicious Fate', b2: 'Everlasting Space' } },
+  C: { name: 'Rare', col: '#6aa8ff', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Phantom Rush' } },
+  D: { name: 'Uncommon', col: '#7fd18b', pts: 25, taken: 10, counter: true, cuts: ['d', 'd2'], abil: { d: 'Moon Fang', d2: 'Spiral Orb' } },
+  E: { name: 'Common', col: '#b9bec7', pts: 20, taken: 15, counter: true, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
 };
 const ORDER = ['S', 'A', 'B', 'C', 'D', 'E'];
-// How long each attack is allowed to take. Common and Uncommon hits (and a miss) play only their core exchange,
-// a little faster, with a short hit-stop, so a round keeps moving; the rarer the answer, the more of the cinema
-// you see. Rare attacks drop the closing card, and play faster once you've seen them. Final Form (S) skips its
-// old space detour: the broadcast cuts straight from the launch to the landing with a K.O. stinger. Damage and counters are
-// unchanged: this is presentation only. Names are timeline marks inside each cutscene page (its T table).
-const PACE = {
-  e: { from: 'charge', fromOff: .6, to: 'kneel', toOff: .05, speed: 1.15, minSp: .3, noSlow: true, quick: true },   // Spark Fist ~1 s
-  e2: { from: 'pump', fromOff: .9, to: 'kneel', toOff: .1, speed: 1.3, minSp: .3, noSlow: true, quick: true },      // Steam Jet
-  d: { from: 'drawn', fromOff: .5, to: 'flick', toOff: .2, speed: 1.3, minSp: .3, noSlow: true, quick: true },      // Wipe Cut
-  d2: { from: 'orb', fromOff: .7, to: 'pop', toOff: .63, speed: 1.25, minSp: .3, noSlow: true, quick: true },       // Freeze Frame
-  x: { from: 'lunge', fromOff: -.2, to: 'kneel', toOff: .05, speed: 1.15, minSp: .3, noSlow: true, quick: true },   // miss: Enemy Counter
-  c: { from: 'walk', fromOff: 1.6, to: 'glyph', toOff: .9, speed: 1.2, again: 1.4 },
-  b: { to: 'glyph', toOff: .9, speed: 1.15, again: 1.35 },
-  a: { to: 'glyph', toOff: .9, speed: 1.2, again: 1.45 },
-  s: { skip: ['wind', .5, 'wind', 10.65], to: 'glyph', toOff: .9, speed: 1.45, again: 1.7 },
-};
-// reduced motion: every attack plays briefly (its end card is trimmed, playback faster); the engine also drops
-// screen shake and softens flashes inside the cutscenes
-const REDUCE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
-function paceFor(id) { const p0 = PACE[id]; if (!p0) return null; const p = REDUCE ? { ...p0, speed: Math.max(p0.speed || 1, 1.6), again: Math.max(p0.again || 0, 1.8), minSp: Math.max(p0.minSp || 0, .5), noSlow: true } : p0; let seen = 0; try { const o = JSON.parse(localStorage.getItem('ff_seen') || '{}'); seen = o[id] || 0; o[id] = seen + 1; localStorage.setItem('ff_seen', JSON.stringify(o)); } catch (e) { }
-  return seen && p.again ? { ...p, speed: p.again } : p; }
 const MY = k => k === 'S' ? ' myth' : '', MYT = k => k === 'S' ? ' mythT' : '';
 // Mythic reveal: rainbow badge and title, plus sparkles that keep twinkling around the badge
 function mythify(tier) {
@@ -606,27 +417,6 @@ const PROMPTS = window.FF_PROMPTS.map(p => Object.assign({}, p, window.FFCore.pa
 /* ================= DAILY SELECTION ================= */
 const EPOCH = new Date(2026, 10, 17); const today = new Date(); today.setHours(0, 0, 0, 0);
 const DAY = Math.max(0, Math.round((today - EPOCH) / 864e5)), DAYNO = DAY + 1;
-
-/* ================= ANALYTICS (opt-in) =================
-   PostHog loads only after the player taps Allow on the notice; the choice is kept in this browser. We send game
-   events only (no autocapture, no session recording, no person profiles), and never the text a player types. */
-const PH = { key: 'phc_pgWD7ZPR46TmDgftXmEDwy59NZVaj5yZeJW2iheS42nv', host: 'https://us.i.posthog.com', js: 'https://us-assets.i.posthog.com/static/array.js' };
-let phOn = false; const phQueue = [];
-const consentOf = () => { try { return localStorage.getItem('ff_consent'); } catch (e) { return null; } };
-function loadPH() { if (phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
-  el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
-  document.head.appendChild(el); }
-function track(e, props) { if (consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
-function setConsent(v) { try { localStorage.setItem('ff_consent', v); } catch (e) { } $('consent').hidden = true; $('phToggle').textContent = v === 'yes' ? 'on · turn off' : 'off · turn on';
-  if (v === 'yes') loadPH(); else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
-
-/* ================= DAILY STREAK ================= */
-function streakRead() { try { return JSON.parse(localStorage.getItem('ff_streak') || '{}'); } catch (e) { return {}; } }
-function streakNow() { const o = streakRead(); return o.last === DAY || o.last === DAY - 1 ? o.n || 0 : 0; }
-function bumpStreak() { const o = streakRead(); if (o.last !== DAY) { o.n = o.last === DAY - 1 ? (o.n || 0) + 1 : 1; o.last = DAY; try { localStorage.setItem('ff_streak', JSON.stringify(o)); } catch (e) { } } return o.n || 1; }
-function showStreak() { const n = streakNow(), c = $('streakChip'); c.hidden = n < 2; c.textContent = `${n}-day streak`; }
-// time until the next daily (local midnight, the same clock the day number uses)
-function untilNext() { const t = new Date(); t.setHours(24, 0, 0, 0); const ms = t - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3); return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':'); }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const hashStr = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const byHash = (a, b) => hashStr(a.id) - hashStr(b.id);
@@ -713,7 +503,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202611291500';
+const CUT_V = '202612061200';
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -728,11 +518,11 @@ function sndLabel() { $('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound of
 $('sndBtn').onclick = () => { soundOn = !soundOn; localStorage.setItem('ff_sound', soundOn ? 'on' : 'off'); if (!soundOn) { AUDIO.pause(); if (CUR) CUR.pause(); } sndLabel(); }; sndLabel();
 
 /* ================= CUTSCENES (embedded, preloaded) ================= */
-const CUT_IDS = ['x', 'i', 'k', 's', 'a', 'b', 'c', 'd', 'd2', 'e', 'e2'];
-// what most rounds need gates the Play button; the four rare cinematics load right after, in the background
-const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
+const CUT_IDS = ['x', 'i', 'k', 's', 'a', 'b', 'b2', 'c', 'd', 'd2', 'e', 'e2'];
 const frames = {}, cutSrc = {}, ready = {}, audioIn = {};
 let activeCut = null, cutResolve = null, cutGuard = 0, CUR = null;
+// what most rounds need gates the Play button; the rare cinematics load right after, in the background
+const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
 function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (C.length * 2) * 100) + '%';
   const ok = r === C.length && (n >= C.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= C.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${C.length}` : `Preparing cutscenes · ${n}/${C.length}`; if (ok || loadTimedOut) enableStart(); }
 let loadTimedOut = false; setTimeout(() => { loadTimedOut = true; loadProgress(); }, 20000);
@@ -754,15 +544,14 @@ function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[i
   return new Promise(res => { if (FAST || !frames[id]) return res();
   const rv = rival || curFoe(), ak = id === 'k' ? 'k_' + rv : id;
   placeHero(); activeCut = id; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null; CUR = el;
-  const pace = paceFor(id); if (el) { try { el.playbackRate = pace ? pace.speed : 1; el.preservesPitch = el.webkitPreservesPitch = true; } catch (e) { } }
-    const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv, pace }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
+  const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
   else go();
   $('skipBtn').classList.add('on'); $('hud').classList.add('hide');
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
-function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) { CUR.pause(); CUR.playbackRate = 1; } } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
+function finishCut() { const id = activeCut; activeCut = null; clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) CUR.pause(); } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
 $('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut: activeCut }); post(activeCut, { ff: 'stop' }); } };
 
@@ -888,23 +677,21 @@ async function resolve(ans, why, raw) {
   blip(tier ? 'good' : 'bad');
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken: tier && T.counter ? (willCounter ? taken : 0) : taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
-  const quick = !!(PACE[cut] && PACE[cut].quick);
-  await wait(FAST ? 0 : quick ? 300 : 900);
+  await wait(FAST ? 0 : 900);
   await playCut(cut, pts);
   // apply results after the cutscene
   G.score += pts; if (!(tier && T.counter)) G.hp -= taken; G.rv -= dealt; $('scoreTxt').textContent = G.score; setHP();
   if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('pts'); }
   let note = '';
   // weak hits (Common / Uncommon) get answered right away
-  if (tier && T.counter && G.rv > 0) await counterAttack(taken, quick);
+  if (tier && T.counter && G.rv > 0) await counterAttack(taken);
   if (G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
     // the beaten rival dies on screen (Mythic's own scene already blasts him away), the stage stays empty through the
     // K.O. banner, and the next rival only appears by leaping in
     G.emptyStage = tier === 'S'; if (tier !== 'S') await playCut('k', null, dead.id);
     G.emptyStage = true; G.rvN++; showBackdrop();
-    // Final Form's own scene already ends with the next rival leaping in, so it skips the banner and the entrance
-    if (cut !== 's') await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
-    G.emptyStage = false; if (!FAST && cut !== 's') { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
+    await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
+    G.emptyStage = false; if (!FAST) { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
   if (G.hp <= 0) { await banner('DEFEATED', 'Your HP hit zero'); }
   G.round++;
   if (G.round >= CFG.rounds || G.hp <= 0) { $('nextBtn').textContent = 'See results ▸'; } else $('nextBtn').textContent = 'Next prompt ▸';
@@ -920,16 +707,16 @@ function pickLine(id) { const L = FOE_LINES[id]; if (!L || !L.length) return nul
 let sayTimer = 0, sayTok = 0;
 function rivalSay(f, onlyIf = true, text = null) { const line = text || pickLine(f.id); if (!line || !onlyIf || FAST) return Promise.resolve(); clearInterval(sayTimer); const tok = ++sayTok; $('sayWho').textContent = f.name; $('sayTxt').textContent = ''; $('say').classList.add('on');
   return new Promise(res => { const full = '“' + line + '”'; let i = 0; sayTimer = setInterval(() => { i++; $('sayTxt').textContent = full.slice(0, i); if (i >= full.length) { clearInterval(sayTimer); setTimeout(res, 900); setTimeout(() => { if (tok === sayTok) $('say').classList.remove('on'); }, 2600); } }, 38); }); }
-function banner(b, s, ms = 1700) { return new Promise(res => { if (FAST) return res(); $('bannerB').textContent = b; $('bannerS').textContent = s; $('banner').classList.add('on'); setTimeout(() => { $('banner').classList.remove('on'); setTimeout(res, 250); }, ms); }); }
+function banner(b, s) { return new Promise(res => { if (FAST) return res(); $('bannerB').textContent = b; $('bannerS').textContent = s; $('banner').classList.add('on'); setTimeout(() => { $('banner').classList.remove('on'); setTimeout(res, 250); }, 1700); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // rival answers a weak hit: red flash + shake, −20 over the hero, banner, and a taunt
 const COUNTER_LINES = { oni: [], warden: [], hollow: [] };   // switched off for now, see voice-lines.md
 let lastCounter = {};
-async function counterAttack(n, quick = false) { const f = foe(G.rvN), L = COUNTER_LINES[f.id] || COUNTER_LINES.oni; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === lastCounter[f.id]) i = (i + 1) % L.length; lastCounter[f.id] = i;
+async function counterAttack(n) { const f = foe(G.rvN), L = COUNTER_LINES[f.id] || COUNTER_LINES.oni; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === lastCounter[f.id]) i = (i + 1) % L.length; lastCounter[f.id] = i;
   G.hp -= n; if (FAST) { setHP(); return; }
   const st = $('stage'); st.classList.remove('countered'); st.offsetWidth; st.classList.add('countered'); blip('bad');
   const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + n; st.appendChild(fl); setTimeout(() => fl.remove(), 1600); setHP();
-  await Promise.all([banner('COUNTERATTACK', `${f.name} hits back · −${n} HP`, quick ? 650 : 1700), wait(250).then(() => rivalSay(f, true, L[i]))]); st.classList.remove('countered'); }
+  await Promise.all([banner('COUNTERATTACK', `${f.name} hits back · −${n} HP`), wait(250).then(() => rivalSay(f, true, L[i]))]); st.classList.remove('countered'); }
 
 /* ================= ANSWER CLAIMS ("I think this is an answer") ================= */
 function addClaim(pid, raw) { G.claims = G.claims || []; if (!G.claims.some(c => c.p === pid && c.raw === raw)) G.claims.push({ p: pid, raw });
@@ -1009,10 +796,10 @@ function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill=
 function drawHist(binsIn, mine) { const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 190; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
   const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb); const top = Math.max(1, ...bins), pl = 8, pr = 8, pb = 26, pt = 14, bw = (W - pl - pr) / nb;
   const X = s => pl + s / MAX * (W - pl - pr);
-  RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX); g.fillStyle = i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,0)'; g.fillRect(x0, pt, x1 - x0, H - pb - pt);
-    g.fillStyle = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'][i]; g.font = '700 11px "Chivo Mono", monospace'; g.textBaseline = 'top'; g.fillText(r.name.toUpperCase(), x0 + 6, H - pb + 8); });
+  RANKS.forEach((r, i) => { const x0 = X(r.min), x1 = X(RANKS[i + 1] ? RANKS[i + 1].min : MAX); const gr = g.createLinearGradient(0, pt, 0, H - pb); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, ['rgba(201,134,82,.12)', 'rgba(200,208,218,.1)', 'rgba(232,181,62,.12)', 'rgba(159,208,255,.13)'][i]); g.fillStyle = gr; g.fillRect(x0, pt, x1 - x0, H - pb - pt);
+    g.fillStyle = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'][i]; g.font = '700 9px Inter'; g.textBaseline = 'top'; g.fillText(r.name.toUpperCase(), x0 + 6, H - pb + 8); });
   const mb = Math.min(nb - 1, Math.floor(mine / BIN));
-  bins.forEach((v, i) => { if (!v) return; const h = (H - pb - pt - 10) * v / top, x = pl + i * bw + 1.5; g.fillStyle = i === mb ? '#ffd400' : '#3d4152'; g.fillRect(x, H - pb - h, bw - 3, h); });
+  bins.forEach((v, i) => { if (!v) return; const h = (H - pb - pt - 10) * v / top, x = pl + i * bw + 1.5; g.fillStyle = i === mb ? '#ffffff' : 'rgba(236,235,230,.32)'; g.beginPath(); g.roundRect ? g.roundRect(x, H - pb - h, bw - 3, h, 3) : g.rect(x, H - pb - h, bw - 3, h); g.fill(); });
   g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(pl, H - pb + .5); g.lineTo(W - pr, H - pb + .5); g.stroke();
   const mx = X(mine); g.strokeStyle = '#fff'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(mx, pt); g.lineTo(mx, H - pb); g.stroke(); g.setLineDash([]); g.fillStyle = '#fff'; g.font = '800 10px Inter'; g.textAlign = mx > W - 60 ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (mx > W - 60 ? -6 : 6), pt); g.textAlign = 'left'; }
 $('reportBtn').onclick = openReport; $('myRepBtn').onclick = openReport; $('repClose').onclick = () => $('repModal').classList.remove('on');
@@ -1023,42 +810,35 @@ const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platin
 const runLabel = r => r.mode === 'daily' ? `Daily #${r.day + 1}` : r.mode === 'challenge' ? 'Challenge' : 'Practice';
 function shareText(r) { const rk = rankOf(r.score);
   return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
-// 1200x900 result card, a broadcast "final score" graphic: the arena's cobalt and halftone yellow, a network bug,
-// the score huge, the rank as a skewed badge, seven tier tiles, and a black caption strip with the result and site.
+// 1200x900 result card
 async function drawCard(r) {
-  try { await Promise.all([document.fonts.load('900 300px "Big Shoulders Display"'), document.fonts.load('700 24px "Chivo Mono"'), document.fonts.load('700 30px "Inter Tight"')]); } catch (e) {}
+  try { await Promise.all([document.fonts.load('800 60px "Shippori Mincho B1"'), document.fonts.load('800 40px Inter'), document.fonts.load('600 20px Inter')]); } catch (e) {}
   const W = 1200, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), rk = rankOf(r.score), ink = RANK_INK[rk.key] || '#fff';
-  const HEAD = '"Big Shoulders Display", Impact, sans-serif', MONO = '"Chivo Mono", ui-monospace, monospace', UI = '"Inter Tight", Inter, sans-serif';
-  const COB = '#1f3cff', SIG = '#ffd400', HOT = '#ff4f7a', PAPER = '#f3f1ea', BLK = '#0b0b0d';
-  const skewRect = (X, Y, w, h, k, fill) => { x.save(); x.translate(X, Y); x.transform(1, 0, k, 1, 0, 0); x.fillStyle = fill; x.fillRect(0, 0, w, h); x.restore(); };
-  // arena
-  x.fillStyle = COB; x.fillRect(0, 0, W, H);
-  const slab = () => { x.beginPath(); x.moveTo(760, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(520, H); x.closePath(); };
-  x.fillStyle = SIG; slab(); x.fill();
-  x.save(); slab(); x.clip(); x.fillStyle = 'rgba(0,0,0,.14)'; for (let y = 8, row = 0; y < H; y += 18, row++) for (let X = 500 + (row % 2) * 9; X < W; X += 18) { x.beginPath(); x.arc(X, y, 1 + 4.2 * Math.max(0, (X - 520) / (W - 520)), 0, 7); x.fill(); } x.restore();
-  x.fillStyle = 'rgba(255,255,255,.06)'; for (let y = 0; y < H; y += 8) x.fillRect(0, y, 560, 2);
-  // network bug + live chip
-  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-  x.fillStyle = BLK; x.fillRect(56, 52, 372, 92); x.fillStyle = PAPER; x.font = `900 76px ${HEAD}`; x.fillText('FINAL FORM', 78, 126);
-  x.fillStyle = BLK; x.fillRect(56, 160, 372, 46); x.fillStyle = HOT; x.beginPath(); x.arc(84, 183, 8, 0, 7); x.fill();
-  x.fillStyle = PAPER; x.font = `700 24px ${MONO}`; x.fillText(('LIVE · ' + runLabel(r)).toUpperCase(), 104, 192);
-  // score
-  x.font = `900 330px ${HEAD}`; const sc = String(r.score); x.fillStyle = BLK; x.fillText(sc, 72, 560); x.fillStyle = PAPER; x.fillText(sc, 56, 544);
-  const sw = x.measureText(sc).width; x.fillStyle = SIG; x.fillRect(64 + sw + 10, 448, 120, 60); x.fillStyle = BLK; x.font = `700 30px ${MONO}`; x.fillText('DMG', 64 + sw + 32, 489);
-  // rank badge
-  skewRect(860, 120, 270, 150, -.14, BLK); skewRect(872, 132, 246, 126, -.14, ink);
-  x.textAlign = 'center'; x.fillStyle = BLK; x.font = `900 78px ${HEAD}`; x.fillText(rk.name.toUpperCase(), 988, 220); x.font = `700 20px ${MONO}`; x.fillText('RANK', 988, 248);
-  // the seven rounds
-  const n = r.ans.length, sz = 104, gap = 16, x0 = 60;
-  r.ans.forEach((a, i) => { const X = x0 + i * (sz + gap), Y = 610;
-    skewRect(X + 7, Y + 7, sz, sz, -.1, BLK); skewRect(X, Y, sz, sz, -.1, a.t ? TIERS[a.t].col : BLK); if (!a.t) skewRect(X + 4, Y + 4, sz - 8, sz - 8, -.1, BLK);
-    x.fillStyle = a.t ? BLK : HOT; x.font = `900 76px ${HEAD}`; x.fillText(a.t || '✕', X + sz / 2 - 6, Y + sz / 2 + 27);
-    if (a.t === 'S') { x.fillStyle = BLK; x.font = `700 14px ${MONO}`; x.fillText('MYTHIC', X + sz / 2 - 8, Y + sz - 10); } });
-  // caption strip
-  x.fillStyle = BLK; x.fillRect(0, H - 128, W, 128); x.fillStyle = SIG; x.fillRect(0, H - 128, 14, 128);
-  x.textAlign = 'left'; x.fillStyle = PAPER; x.font = `900 52px ${HEAD}`;
-  x.fillText((r.vs ? `VS ${r.vs.n || 'A FRIEND'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'WON' : r.score < r.vs.sc ? 'LOST' : 'TIE'}` : r.kos ? `${r.kos} RIVAL${r.kos > 1 ? 'S' : ''} K.O.'D` : (r.alive ? 'SURVIVED ALL 7 ROUNDS' : 'FELL IN BATTLE')).toUpperCase(), 48, H - 62);
-  x.fillStyle = SIG; x.font = `700 24px ${MONO}`; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') + (r.streak > 1 ? `  ·  ${r.streak}-DAY STREAK` : ''), 48, H - 26);
+  const rr = (X, Y, w, h, rad) => { x.beginPath(); x.moveTo(X + rad, Y); x.arcTo(X + w, Y, X + w, Y + h, rad); x.arcTo(X + w, Y + h, X, Y + h, rad); x.arcTo(X, Y + h, X, Y, rad); x.arcTo(X, Y, X + w, Y, rad); x.closePath(); };
+  const spaced = (t, X, Y, sp) => { const ws = [...t].map(ch => x.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let cx = X - tot / 2; [...t].forEach((ch, i) => { x.fillText(ch, cx + ws[i] / 2, Y); cx += ws[i] + sp; }); };
+  const bg = x.createRadialGradient(W / 2, 0, 50, W / 2, H / 2, 900); bg.addColorStop(0, '#1b1f2b'); bg.addColorStop(1, '#07080b'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  rr(40, 40, W - 80, H - 80, 36); x.fillStyle = 'rgba(19,22,30,.92)'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; x.stroke();
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#ecebe6'; x.font = '800 62px "Shippori Mincho B1", Georgia, serif'; spaced('FINAL FORM', W / 2, 150, 22);
+  x.fillStyle = '#8a8984'; x.font = '600 26px Inter, sans-serif'; spaced(runLabel(r).toUpperCase(), W / 2, 205, 6);
+  // trophy
+  x.save(); x.translate(W / 2, 285); x.strokeStyle = ink; x.lineWidth = 9; x.lineJoin = 'round'; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-34, -42); x.lineTo(34, -42); x.lineTo(30, -2); x.quadraticCurveTo(0, 26, -30, -2); x.closePath(); x.stroke();
+  x.beginPath(); x.moveTo(-34, -30); x.quadraticCurveTo(-62, -30, -56, -8); x.quadraticCurveTo(-50, 8, -28, 6); x.stroke();
+  x.beginPath(); x.moveTo(34, -30); x.quadraticCurveTo(62, -30, 56, -8); x.quadraticCurveTo(50, 8, 28, 6); x.stroke();
+  x.beginPath(); x.moveTo(0, 18); x.lineTo(0, 36); x.stroke(); rr(-24, 36, 48, 16, 6); x.stroke(); x.restore();
+  x.fillStyle = ink; x.font = '800 54px Inter, sans-serif'; spaced(rk.name.toUpperCase(), W / 2, 410, 4);
+  x.fillStyle = '#fff'; x.font = '800 96px Inter, sans-serif'; x.fillText(`${r.score} PTS`, W / 2, 520);
+  // tier chips
+  const n = r.ans.length, sz = 96, gap = 18, x0 = W / 2 - (n * sz + (n - 1) * gap) / 2;
+  r.ans.forEach((a, i) => { const X = x0 + i * (sz + gap), Y = 570; rr(X, Y, sz, sz, 18);
+    if (a.t === 'S') { const g = x.createLinearGradient(X, Y, X + sz, Y + sz); ['#ff7eb6', '#ffb86b', '#fff07a', '#7dffb2', '#6fd8ff', '#a98bff'].forEach((col, j, L) => g.addColorStop(j / (L.length - 1), col)); x.fillStyle = g; x.shadowColor = 'rgba(255,170,230,.8)'; x.shadowBlur = 30; }
+    else x.fillStyle = a.t ? TIERS[a.t].col : '#3b2226';
+    x.fill(); x.shadowBlur = 0; x.fillStyle = a.t ? '#0a0a0c' : '#ff8a7a'; x.font = '800 46px "Shippori Mincho B1", Georgia, serif'; x.fillText(a.t || '✕', X + sz / 2, Y + sz / 2 + 16);
+    if (a.t === 'S') { x.fillStyle = '#fff'; [[X + 10, Y + 14, 7], [X + sz - 12, Y + sz - 16, 6], [X + sz - 16, Y + 12, 4]].forEach(([sx, sy, sr]) => { x.beginPath(); x.moveTo(sx, sy - sr * 2); x.lineTo(sx + sr * .5, sy - sr * .5); x.lineTo(sx + sr * 2, sy); x.lineTo(sx + sr * .5, sy + sr * .5); x.lineTo(sx, sy + sr * 2); x.lineTo(sx - sr * .5, sy + sr * .5); x.lineTo(sx - sr * 2, sy); x.lineTo(sx - sr * .5, sy - sr * .5); x.closePath(); x.fill(); }); } });
+  x.fillStyle = '#ecebe6'; x.font = '700 38px Inter, sans-serif';
+  x.fillText(r.vs ? `vs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'Won' : r.score < r.vs.sc ? 'Lost' : 'Tie'}` : r.kos ? `${r.kos} Rival${r.kos > 1 ? 's' : ''} Defeated` : (r.alive ? 'Survived all 7 rounds' : 'Fell in battle'), W / 2, 740);
+  x.fillStyle = '#5d5c58'; x.font = '600 24px Inter, sans-serif'; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') + (r.streak > 1 ? `  ·  ${r.streak}-DAY STREAK` : ''), W / 2, 805);
   return c;
 }
 let shareBlob = null;

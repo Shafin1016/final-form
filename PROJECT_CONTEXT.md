@@ -3,7 +3,7 @@
 Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
 
 ## Status (2026-12-04)
-- `main` @ `6eb9ff4` is the latest stable version (PRs #3–#15 merged; #15 added `npm run test:local`).
+- `claude/restore-classic` (2026-12-06) brings back the pre-broadcast interface and old roster with the polished clips (Silver Instinct, Rock, Malicious Fate + Everlasting Space sharing Epic, Phantom Rush, Moon Fang, Spiral Orb, Spark Fist, Steam Jet). The streak, countdown, opt-in analytics, first-round guide and staged cutscene loading are kept. The broadcast look stays in git history (PRs #3–#12).
 - Working rules: `CLAUDE.md`.
 - No open PRs. Every remote branch is merged into `main`.
 - Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
@@ -11,7 +11,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 ## Layout
 - `index.html`: the game (home, HUD, round panel, reveal, results). `ff-core.js` holds the shared logic. `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
 - `prompts*.js`, `seed.js`: the prompt and answer bank. `prompts-auto.js` is written by the nightly job.
-- `cut/`: cutscenes on one shared engine (`cut/engine.js`). `moves.html` and the `*-preview.html` pages are previews.
+- `cut/`: standalone cutscene pages (`?embed=1&id=` in the game), sound pre-rendered to `cut/snd/<id>.mp3`. `moves.html` and the `*-preview.html` pages are previews.
 - `supabase/functions/ff/`: backend (answer validation with Gemma, shared answer store, rate limits). `_shared/` holds the generated bank.
 - `admin/review.html`: reviewer page for answers the AI was unsure about.
 - `tools/`: build, check, expansion and nightly scripts. `tests/`: Bun tests plus Python browser tests.
@@ -21,7 +21,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 - `npm test`: data and cutscene checks, then `bun test tests/`. This is what CI runs (`.github/workflows/test.yml`).
 - `npm run test:local`: full local suite (unit, SQL and browser). See below.
 - `npm run dev`: local dev server (Bun). `npm run test:browser`: Python browser tests alone (needs `npm run dev` running and `CHROME` set).
-- `npm run build:server` / `build:cuts`: regenerate the derived data after editing prompts or cutscenes.
+- `npm run build:server`: regenerate the derived data after editing prompts. After changing a cutscene's timing, re-render its sound via the page's `__renderAudio` hook.
 
 ## Local test setup (dev Mac, already done; don't repeat)
 - Installed: Bun 1.4.5 and PostgreSQL 17 (Homebrew, not a background service), plus Python Playwright with its headless Chromium (`~/Library/Caches/ms-playwright/`).
