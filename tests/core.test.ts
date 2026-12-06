@@ -100,3 +100,11 @@ test('every prompt has exactly one Mythic: its rarest answer, whatever its share
   expect(S(C.rankTiers(list(Array.from({ length: 70 }, (_, i) => i === 69 ? .004 : i === 68 ? .006 : .9 / 68))))).toEqual(['k69']);
   for (const p of PROMPTS) for (const sh of [null, .01]) expect(S(C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh, hand: a.tier })))).length).toBe(1);
 });
+
+test('minimum answers: every level keeps enough dealt prompts, and scheduled AI prompts clear the bar', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), MIN = Number((html.match(/const MIN_ANSWERS = (\d+)/) || [])[1]);
+  expect(MIN).toBeGreaterThanOrEqual(10);
+  for (let l = 1; l <= 7; l++) expect(PROMPTS.filter((p: any) => p.lvl === l && p.day == null && p.answers.length >= MIN).length).toBeGreaterThanOrEqual(5);
+  for (const p of PROMPTS.filter((p: any) => p.day != null)) expect(p.answers.length).toBeGreaterThanOrEqual(MIN);
+  expect(Number((fs.readFileSync(path.join(ROOT, 'tools/nightly.mjs'), 'utf8').match(/env\('MIN_ANSWERS', '(\d+)'\)/) || [])[1])).toBeGreaterThanOrEqual(MIN);
+});
