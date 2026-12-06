@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -637,16 +638,18 @@ const EVENTS = [
   [T.kneel, st => { st.kn = 1; dmg.push({ who: 'hero', text: '−15', col: '#ff8a7a', t0: T.kneel + .05 }); camTo(1.3, XA - 10, G - 110, 1.6); }],
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.3)],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.9 });
+// ink score: the pumps and hiss stay; the jet whooshes in, hits with a drum, the blast booms and rings out
 const SND = [
   [0, () => FX.drone(0, 7, .06)],
   ...PUMPS.map((q, i) => [q, () => FX.pump(0, .6 + i * .05)]),
   [T.flush, () => FX.hiss(0, (T.go - T.flush) / speedMul + .3, .28)],
-  [T.go, () => FX.whoosh(0, .12, 600, 4000, .8, { p0: -.6, p1: .4 })],
-  [T.hit, () => { FX.hit(0, 1.1); FX.chop(0, .5); }],
-  [T.boom, () => { FX.boom(0, .9); FX.skid(.02, .8, .35); }],
+  [T.go, () => IFX.whoosh(0, 1, 1.4, -.4)],
+  [T.hit, () => { IFX.hit(0, 1, 1.3); IFX.taiko(0, .7); }],
+  [T.boom, () => { IFX.boom(0, .6); FX.skid(.02, .6, .3); IFX.ring(.05, 'E', .9); }],
   [T.cost, () => FX.hiss(0, 1.8, .35)],
-  [T.kneel, () => { FX.sting(0, 1.4, .35); FX.stomp(.05, .4); }],
-  [T.glyph, () => { FX.sub(0, 50, 38, 2, .18, 2); FX.bell(0, 130.8, .08, 3); }],
+  [T.kneel, () => { IFX.hit(0, .7, .8); IFX.thud(.05, .5); }],
+  [T.glyph, () => { IFX.stamp(0, 'E', .9); IFX.gong(.05, .45); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */
