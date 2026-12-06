@@ -10,14 +10,14 @@
 //          --ids a,b | --all | --open (only open-ended prompts)  --no-verify  --concurrency N  --out FILE
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadBank, fileOf, env } from './lib.mjs';
+import { ROOT, loadBank, fileOf, env, modelConfig, askModel } from './lib.mjs';
 
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : null; };
 const provider = opt('provider') || env('EXPAND_PROVIDER', 'gemini');
 const model = opt('model') || env('EXPAND_MODEL', provider === 'gemini' ? 'gemma-4-31b-it' : 'google/gemma-4-31b-it');
 const base = (opt('base') || env('EXPAND_BASE_URL') || { gemini: 'https://generativelanguage.googleapis.com/v1beta', openrouter: 'https://openrouter.ai/api/v1', openai: 'http://localhost:8000/v1' }[provider]).replace(/\/$/, '');
 const key = env('EXPAND_API_KEY', env('AI_API_KEY'));
-const per = Number(opt('per') || 20), verify = !opt('no-verify'), conc = Number(opt('concurrency') || 3);
+const per = Number(opt('per') || 25), verify = !opt('no-verify'), conc = Number(opt('concurrency') || 1);
 const { core, prompts } = loadBank();
 let todo = opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
 if (!todo.length) { console.error('choose prompts: --ids a,b  or  --all  or  --open'); process.exit(2); }
@@ -29,26 +29,13 @@ Prefer answers real players might type, including obscure-but-correct ones. For 
 Also, for answers already accepted, list useful aliases that are missing ("more_aliases").
 Reply with JSON only: {"new":[{"name":"...","aliases":["..."],"c":0.0-1.0}],"more_aliases":[{"answer":"exact accepted name","aliases":["..."]}]}`;
 
+// the shared model call (tools/lib.mjs): paced for the free tier, retries busy servers and cut-off replies, then the backup model
+const cfg = { ...modelConfig('EXPAND'), provider, model, base, key };
 async function ask(p) {
-  const data = JSON.stringify({ prompt: p.q, topic: `${p.cat} · ${p.src}`, already_accepted: p.answers.map(a => a.name), how_many_new: per });
-  let url, init;
-  if (provider === 'gemini') {
-    url = `${base}/models/${encodeURIComponent(model)}:generateContent`;
-    init = { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: INSTR + '\n\nINPUT:\n' + data }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 8000 } }) };
-  } else {
-    url = `${base}/chat/completions`;
-    init = { method: 'POST', headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: 'Bearer ' + key } : {}) }, body: JSON.stringify({ model, temperature: 0.2, max_tokens: 8000, messages: [{ role: 'system', content: INSTR }, { role: 'user', content: data }] }) };
-  }
-  for (let attempt = 0; ; attempt++) {
-    const r = await fetch(url, init);
-    if (r.status === 429 || r.status >= 500) { if (attempt >= 4) throw new Error('model http ' + r.status); await new Promise(res => setTimeout(res, 2000 * 2 ** attempt)); continue; }
-    if (!r.ok) throw new Error('model http ' + r.status + ': ' + (await r.text()).slice(0, 200));
-    const j = await r.json();
-    const text = provider === 'gemini' ? (j.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('') : String(j.choices?.[0]?.message?.content || '');
-    const body = text.replace(/<think>[\s\S]*?<\/think>/g, ''), a = body.indexOf('{'), b = body.lastIndexOf('}');
-    if (a < 0) throw new Error('no JSON in reply');
-    return JSON.parse(body.slice(a, b + 1));
-  }
+  const data = { prompt: p.q, topic: `${p.cat} · ${p.src}`, already_accepted: p.answers.map(a => a.name), how_many_new: per };
+  const out = await askModel(cfg, INSTR, data, { maxTokens: 16000 });
+  if (!out || typeof out !== 'object') throw new Error('reply was not an object');
+  return out;
 }
 
 // light source check: a Wikipedia or Fandom page whose title matches the candidate
