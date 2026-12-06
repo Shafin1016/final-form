@@ -242,7 +242,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="chal" id="chalBox" hidden><small>⚔ Challenge from <span id="chalFrom">a friend</span></small><div class="ct" id="chalText"></div><div class="chips" id="chalChips"></div><button class="btn main" id="playChal" disabled>Accept challenge</button></div>
         </div>
         <div class="cta">
-          <button class="btn main" id="playDaily" disabled>Play daily #—</button>
+          <button class="btn main" id="playDaily" disabled>Play today's daily</button>
           <button class="btn ghost" id="playPractice" disabled>Practice run</button>
           <div><div class="loadline" id="loadLine">Preparing cutscenes…</div><div class="loadbar"><i id="loadBar"></i></div></div>
         </div>
@@ -293,7 +293,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="res-top">
         <div><div class="medal" id="medal"><div class="disc"></div><div class="ring"></div><div class="glyph" id="medalGlyph"></div><div class="shine"></div></div><div class="rname" id="rankName">Gold</div></div>
         <div>
-          <div class="res-head" id="resHead">Daily #1 · Results</div>
+          <div class="res-head" id="resHead">Results</div>
           <div class="bigscore" id="bigScore">0</div>
           <div class="res-sub" id="resSub"></div><div class="vs" id="vsLine" hidden></div>
           <div class="nextrank"><i id="nextFill"></i></div>
@@ -414,7 +414,10 @@ const PROMPTS = window.FF_PROMPTS.map(p => Object.assign({}, p, window.FFCore.pa
 
 /* ================= DAILY SELECTION ================= */
 const EPOCH = new Date(2026, 10, 17); const today = new Date(); today.setHours(0, 0, 0, 0);
-const DAY = Math.max(0, Math.round((today - EPOCH) / 864e5)), DAYNO = DAY + 1;
+const DAY = Math.max(0, Math.round((today - EPOCH) / 864e5)), DAYNO = DAY + 1;   // DAYNO only feeds analytics; players see the date
+const dayDate = d => { const t = new Date(EPOCH); t.setDate(t.getDate() + d); return t; };
+const dateLabel = d => dayDate(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const dateStamp = d => { const t = dayDate(d); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const hashStr = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const byHash = (a, b) => hashStr(a.id) - hashStr(b.id);
@@ -422,7 +425,7 @@ const byHash = (a, b) => hashStr(a.id) - hashStr(b.id);
 // New AI-written prompts must clear a higher bar (MIN_ANSWERS=30 in tools/nightly.mjs).
 // Thinner prompts stay in the bank (old challenge links and past dailies still open) but stop being dealt from
 // RETIRE_FROM on; days before that keep the exact sets they always had.
-const MIN_ANSWERS = 10, RETIRE_FROM = 20;   // day 20 = Daily #21, Dec 7 2026
+const MIN_ANSWERS = 10, RETIRE_FROM = 20;   // day 20 = Dec 7 2026
 const dealt = p => p.answers.length >= MIN_ANSWERS;
 const poolsOf = keep => Array.from({ length: 7 }, (_, i) => PROMPTS.filter(p => p.lvl === i + 1 && p.day == null && keep(p)).sort(byHash));
 const hardOf = pools => [5, 6, 7].map(l => ({ open: pools[l - 1].filter(p => p.open), deep: pools[l - 1].filter(p => !p.open) }));
@@ -572,10 +575,10 @@ $('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut:
 
 /* ================= HOME ================= */
 if (Q.has('debug')) $('reportBtn').hidden = false;
-$('dayLabel').textContent = `Daily #${DAYNO} · ${today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; showStreak();
+$('dayLabel').textContent = dateLabel(DAY); showStreak();
 { const c = consentOf(); $('phToggle').textContent = c === 'yes' ? 'on · turn off' : 'off · turn on'; if (c === 'yes') loadPH(); else if (!c && !Q.has('fast')) $('consent').hidden = false; }
 $('consentYes').onclick = () => setConsent('yes'); $('consentNo').onclick = () => setConsent('no'); $('phToggle').onclick = () => setConsent(consentOf() === 'yes' ? 'no' : 'yes');
-$('playDaily').textContent = localStorage.getItem('ff_daily_' + DAY) ? `Replay daily #${DAYNO}` : `Play daily #${DAYNO}`;
+$('playDaily').textContent = localStorage.getItem('ff_daily_' + DAY) ? "Replay today's daily" : "Play today's daily";
 $('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k], ab = Object.values(T.abil).join(' / '); return `<div class="lrow"><b class="${MYT(k)}" style="color:${T.col}">${k}</b><span class="nm"><span class="${MYT(k)}">${T.name}</span><small>${({ S: 'the single rarest answer', A: 'next-rarest ~8%', B: 'rare ~14%', C: 'middle ~20%', D: 'popular ~25%', E: 'most popular ~30%' })[k]} · ${ab}</small></span><span class="pt${MYT(k)}" style="color:${T.col}">${k === 'S' ? 'K.O.' : T.pts + ' dmg'}<span class="back">${T.taken ? `you take −${T.taken} HP` : 'no hit back'}</span></span></div>`; }).join('') + `<div class="lrow"><b style="color:var(--X)">✕</b><span class="nm">Miss<small>3 wrong guesses or time out · Enemy Counter</small></span><span class="pt" style="color:var(--X)">0 dmg<span class="back">rival hits −${CFG.missDmg} HP</span></span></div>`;
 $('rankList').innerHTML = RANKS.map((r, i) => `<div class="rk"><b style="background:${r.t};-webkit-background-clip:text;background-clip:text;color:transparent">${r.name}</b><span>${i < RANKS.length - 1 ? `${r.min}–${RANKS[i + 1].min - 1}` : `${r.min}+`} pts</span></div>`).join('');
 const show = id => { for (const s of ['home', 'play', 'results']) $(s).classList.toggle('on', s === id); placeHero(); scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -584,7 +587,7 @@ $('playDaily').onclick = () => { unlockAudio(); startGame('daily'); };
 $('playPractice').onclick = () => { unlockAudio(); startGame('practice'); };
 $('playChal').onclick = () => { unlockAudio(); startGame('challenge'); };
 $('againBtn').onclick = () => { unlockAudio(); startGame('practice'); };
-$('homeBtn').onclick = () => { $('playDaily').textContent = `Replay daily #${DAYNO}`; show('home'); };
+$('homeBtn').onclick = () => { $('playDaily').textContent = "Replay today's daily"; show('home'); };
 
 /* ================= GAME ================= */
 let G = null, timerRAF = 0;
@@ -784,7 +787,7 @@ function renderResults(run, all, where) {
   const md = $('medal'); md.className = 'medal ' + rank.key; md.style.setProperty('--m-c', rank.c); md.style.setProperty('--m-i', rank.i); $('rankName').style.setProperty('--m-t', rank.t); $('rankName').textContent = rank.name;
   $('medalGlyph').innerHTML = medalSVG(rank);
   md.querySelectorAll('.spark').forEach(s => s.remove()); if (ri >= 2) for (let i = 0; i < (ri === 3 ? 7 : 4); i++) { const s = document.createElement('i'); s.className = 'spark'; const a = i / (ri === 3 ? 7 : 4) * 6.283 + .4, rr = 86 + (i % 2) * 14; s.style.left = (95 + Math.cos(a) * rr - 5) + 'px'; s.style.top = (95 + Math.sin(a) * rr - 5) + 'px'; s.style.animationDelay = (i * .37) + 's'; md.appendChild(s); }
-  $('resHead').textContent = (run.mode === 'daily' ? `Daily #${run.day + 1}` : run.mode === 'challenge' ? 'Challenge' : 'Practice run') + (run.alive ? ' · Complete' : ' · Defeated');
+  $('resHead').textContent = (run.mode === 'daily' ? dateLabel(run.day) : run.mode === 'challenge' ? 'Challenge' : 'Practice run') + (run.alive ? ' · Complete' : ' · Defeated');
   const vl = $('vsLine'); vl.hidden = !run.vs;
   if (run.vs) { const who = run.vs.n || 'Your friend', d = run.score - run.vs.sc; vl.innerHTML = ''; vl.append(`vs ${who}: ${run.score} – ${run.vs.sc} · `); const b = document.createElement('b'); b.className = d > 0 ? 'win' : d < 0 ? 'lose' : ''; b.textContent = d > 0 ? 'You win!' : d < 0 ? `${who} wins` : 'Tie!'; vl.append(b); }
   if (!all) countUp($('bigScore'), run.score);
@@ -856,7 +859,7 @@ $('repCopy').onclick = async () => { const t = $('repTxt'); try { await navigato
 /* ================= SHARE + CHALLENGE ================= */
 const EMO = { S: '🌈', A: '🟨', B: '🟪', C: '🟦', D: '🟩', E: '⬜' };
 const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platinum: '#d4e6ff' };
-const runLabel = r => r.mode === 'daily' ? `Daily #${r.day + 1}` : r.mode === 'challenge' ? 'Challenge' : 'Practice';
+const runLabel = r => r.mode === 'daily' ? `Daily · ${dateLabel(r.day)}` : r.mode === 'challenge' ? 'Challenge' : 'Practice';
 function shareText(r) { const rk = rankOf(r.score);
   return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
 // 1200x900 result card
@@ -898,7 +901,7 @@ $('shareBtn').onclick = async () => { const r = window.__lastRun; if (!r) return
   const c = await drawCard(r); $('shareImg').src = c.toDataURL('image/png'); shareBlob = await new Promise(res => c.toBlob(res, 'image/png'));
   $('shareNative').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })] })); openModal('share'); };
 $('shareNative').onclick = async () => { const r = window.__lastRun; try { await navigator.share({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })], text: shareText(r) }); } catch (e) { if (e.name !== 'AbortError') toast('Sharing not available — try Save image'); } };
-$('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('shareImg').src; const r = window.__lastRun; a.download = `final-form-${r.mode === 'daily' ? 'daily-' + (r.day + 1) : r.mode}-${r.score}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+$('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('shareImg').src; const r = window.__lastRun; a.download = `final-form-${r.mode === 'daily' ? 'daily-' + dateStamp(r.day) : r.mode}-${r.score}.png`; document.body.appendChild(a); a.click(); a.remove(); };
 $('shareCopy').onclick = async () => { const t = shareText(window.__lastRun); try { await navigator.clipboard.writeText(t); toast('Result copied'); } catch (e) { toast(t); } };
 // challenge a friend: same 7 prompts, your score to beat
 function chalLink() { const r = window.__lastRun, nm = $('chalName').value.trim().slice(0, 20); try { localStorage.setItem('ff_name', nm); } catch (e) {}
