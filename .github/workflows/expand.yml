@@ -1,0 +1,30 @@
+# Answer-bank expansion on demand: asks Gemma for answers a prompt's list is missing, checks each against
+# Wikipedia / the series' Fandom wiki, and saves a proposal to download (Actions run → Artifacts).
+# Nothing in the game changes until the proposal is reviewed and applied with tools/apply-expansion.mjs.
+# Uses the same GEMINI_API_KEY secret as the nightly job.
+name: expand answers
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: 'Prompt ids, comma-separated (or "open" for every open-ended prompt, "all" for every prompt)', required: true }
+      per: { description: 'New answers to ask for, per prompt', required: false, default: '40' }
+permissions:
+  contents: read
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Ask for missing answers
+        env:
+          EXPAND_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IDS: ${{ inputs.ids }}
+          PER: ${{ inputs.per }}
+        run: |
+          case "$IDS" in all) sel="--all" ;; open) sel="--open" ;; *) sel="--ids $IDS" ;; esac
+          node tools/expand-bank.mjs $sel --per "$PER" --concurrency 2 --out expansions/proposal.json
+      - uses: actions/upload-artifact@v4
+        with: { name: expansion-proposal, path: expansions/ }
