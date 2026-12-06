@@ -33,6 +33,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -619,7 +620,8 @@ const EVENTS = [
   [T.collapse, () => { shake = 4; }],
   [T.gone, () => { flash = .15; flashC = '#ffffff'; }],
 ];
-const SND = [
+// the original score, kept for the old/new comparison (?sfx=classic)
+const SND_CLASSIC = [
   [0, () => FX.drone(0, 8, .07)],
   [T.sign, () => { FX.clap(0, .55); FX.sub(0, 62, 44, .9, .3, 2); FX.muffle(.05, 900, .35); }],
   [T.hands, () => FX.ominous(0, T.expand - T.hands + .4, .2)],
@@ -641,6 +643,32 @@ const SND = [
   [T.collapse, () => { FX.suck(0, .5, .22); FX.rumble(0, .7, .35); }],
   [T.glyph, () => { FX.sub(0, 50, 38, 2, .18, 2); FX.bell(0, 98, .08, 3); }],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp });
+// ink score: taiko on the hand sign, a boom as the domain opens, a slash for every cut with drums driving the bursts,
+// the same breath of silence, then the final cut lands with a boom and rings out into the seal and gong
+const SND_INK = [
+  [0, () => FX.drone(0, 8, .06)],
+  [T.sign, () => { FX.clap(0, .45); IFX.taiko(0, .8); FX.muffle(.05, 900, .35); }],
+  [T.hands, () => { FX.ominous(0, T.expand - T.hands + .4, .16); IFX.riser(0, .6, T.expand - T.hands); }],
+  [T.lock, () => { IFX.thud(0, .7); IFX.swish(0, .5); }],
+  [T.expand, () => { FX.muffle(0, 20000, .05); IFX.boom(0, .75); IFX.whoosh(0, .8, 2); IFX.taiko(0, 1); FX.braam(0, .5, 2.4); }],
+  [T.expand + .45, () => IFX.taiko(0, .7)],
+  [T.rise, () => FX.rumble(0, 1.0, .45)],
+  [T.risen - .3, () => FX.ominous(0, T.beat - T.risen + .5, .25)],
+  // the first cut makes no sound: the world drops out around it
+  [T.beat, () => FX.muffle(0, 160, .06)],
+  [T.cuts - .01, () => { FX.muffle(0, 20000, .01); FX.ominous(0, T.final - T.cuts, .2); }],
+  [T.cuts + .9, () => IFX.riser(0, .7, T.final - T.cuts - .9)],
+  ...CUTS.map(c => [c.t, () => IFX.slash(0, .35 + .4 * c.v, c.body ? .3 * Math.sign(c.ox) : Math.max(-1, Math.min(1, c.wx / 400)))]),
+  ...BURSTS.map((b, i) => [b, () => { const ph = PHASE(i); IFX.hit(0, .35 + .3 * ph, .6 + ph); if (i % 3 === 0) IFX.taiko(0, .4 + .4 * ph); }]),
+  // a breath of silence, then the one clean cut
+  [T.final - .07, () => FX.muffle(0, 120, .02)],
+  [T.final, () => { FX.muffle(0, 20000, .02); IFX.hit(0, 1, 3); IFX.boom(0, 1); IFX.taiko(0, 1); IFX.slash(0, 1, -.2); IFX.slash(.035, .9, .3); }],
+  [T.final + .3, () => IFX.ring(0, 'B', 1)],
+  [T.collapse, () => { IFX.thud(0, .6); FX.rumble(0, .7, .3); }],
+  [T.glyph, () => { IFX.stamp(0, 'B', 1); IFX.gong(.05, .6); IFX.shimmer(.2, .7); }],
+];
+const SND = /[?&]sfx=classic/.test(location.search) ? SND_CLASSIC : SND_INK;
 let sfired = [];
 const DPALS = {
   original: { mul: '#c42a1c', dark: 'rgba(25,3,2,.42)', sun: '#ff3b2a', g0: '#3b0907', g1: '#0c0101', line: 'rgba(255,90,70,.55)', ring: 'rgba(255,80,60,.25)', edge: 'rgba(255,70,50,.9)' },

@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
 <div class="note">Original hero and rival · headphones recommended</div>
+<script src="inkfx.js"></script>
 <script>
 (() => {
 'use strict';
@@ -642,7 +643,8 @@ const EVENTS = [
   [T.snap + .12, () => camTo(1.35, STRIKE_X - 10, G - 115, 2)],
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.4)],
 ];
-const SND = [
+// the original score, kept for the old/new comparison (?sfx=classic)
+const SND_CLASSIC = [
   [0, () => FX.drone(0, 7, .08)],
   [T.charge, () => { FX.charge(0, (T.lunge - T.charge) / speedMul, .42); FX.zap(.15, .75, .35); FX.sub(0, 48, 40, 1, .25, 2); }],
   [T.lunge, () => FX.whoosh(0, .32, 220, 2600, 1.1, { p0: -.7, p1: .5 })],
@@ -653,6 +655,20 @@ const SND = [
   [T.rise, () => FX.zap(0, .6, .12)],
   [T.glyph, () => { FX.sub(0, 50, 38, 2, .28, 2); FX.bell(0, 110, .1, 3); }],
 ];
+const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.9 });
+// ink score: a whoosh into the jab, a weighted hit with a drum under it, and a ring that lets the hit fade out
+const SND_INK = [
+  [0, () => FX.drone(0, 7, .06)],
+  [T.charge, () => { IFX.riser(0, .7, T.lunge - T.charge); IFX.taiko(0, .35); FX.zap(.15, .75, .2); }],
+  [T.lunge, () => IFX.whoosh(0, 1, 1.3, -.3)],
+  [T.hit, () => { IFX.hit(0, 1, 1.4); IFX.taiko(0, .8); FX.zap(0, .25, .5); IFX.ring(.04, 'E', .9); }],
+  [T.hit + .06, () => FX.skid(0, 1.2, .3)],
+  [T.snap, () => { IFX.hit(0, .8, .8); IFX.thud(.02, .7); IFX.swish(0, .6, .3); }],
+  [T.kneel, () => IFX.thud(0, .5)],
+  [T.rise, () => IFX.whoosh(0, .4, .8)],
+  [T.glyph, () => { IFX.stamp(0, 'E', .9); IFX.gong(.05, .45); }],
+];
+const SND = /[?&]sfx=classic/.test(location.search) ? SND_CLASSIC : SND_INK;
 let sfired = [];
 /* ================= BACKGROUND ================= */
 const bg = (() => { const c = document.createElement('canvas'); c.width = (W + 160) * DPR; c.height = (H + 160) * DPR; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 80 * DPR, 80 * DPR);

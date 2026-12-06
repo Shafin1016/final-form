@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Form · sound comparison</title>
+<style>
+  body{margin:0;background:#0b0c10;color:#e9e6df;font:15px/1.5 Inter,system-ui,sans-serif;padding:28px 20px 60px}
+  .wrap{max-width:1500px;margin:0 auto}
+  h1{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 8px}
+  p.lead{color:#a8a59e;margin:0 0 28px;max-width:760px}
+  h2{font-weight:600;font-size:18px;margin:34px 0 4px}
+  h2 small{color:#8c8a84;font-weight:400;font-size:13px;margin-left:10px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+  @media (max-width:900px){.pair{grid-template-columns:1fr}}
+  .cell{background:#12141a;border:1px solid #232631;border-radius:12px;overflow:hidden}
+  .lbl{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a8a59e}
+  .lbl b{color:#e9e6df;letter-spacing:.18em}
+  .cell.new .lbl b{color:#9dffbf}
+  iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .tip{color:#8c8a84;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sound comparison</h1>
+  <p class="lead">Each clip is shown twice with the same picture. <b>Old</b> is the sound in the live game. <b>New</b> uses the ink sound kit: a whoosh into the strike, a weighted hit with a drum under it, and a ringing tail so the moment fades instead of stopping. Press play on one side, then the other. Headphones help.</p>
+
+  <h2>Spark Fist <small>Common · the clip you see most</small></h2>
+  <div class="pair">
+    <div class="cell"><div class="lbl"><b>Old</b><span>live today</span></div><iframe src="cut/e.html?sfx=classic" title="Spark Fist, old sound"></iframe></div>
+    <div class="cell new"><div class="lbl"><b>New</b><span>ink sounds</span></div><iframe src="cut/e.html" title="Spark Fist, new sound"></iframe></div>
+  </div>
+
+  <h2>Malicious Fate <small>Epic · a big moment</small></h2>
+  <div class="pair">
+    <div class="cell"><div class="lbl"><b>Old</b><span>live today</span></div><iframe src="cut/b.html?sfx=classic" title="Malicious Fate, old sound"></iframe></div>
+    <div class="cell new"><div class="lbl"><b>New</b><span>ink sounds</span></div><iframe src="cut/b.html" title="Malicious Fate, new sound"></iframe></div>
+  </div>
+  <p class="tip">Playing one clip stops the others.</p>
+</div>
+<script>
+// show only the stage of each preview page, and let one clip play at a time
+const frames = [...document.querySelectorAll('iframe')];
+frames.forEach(f => f.addEventListener('load', () => {
+  const d = f.contentDocument; if (!d) return;
+  const s = d.createElement('style');
+  s.textContent = 'body{padding:0!important;margin:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}h1,.sub,.nav,.note,#rivalNav{display:none!important}.stage{max-width:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}';
+  d.head.appendChild(s);
+  d.addEventListener('click', () => frames.forEach(o => { if (o !== f && o.contentWindow.__aud) { try { o.contentWindow.__aud.pause(); } catch (e) { } } }), true);
+}));
+</script>
+</body>
+</html>
