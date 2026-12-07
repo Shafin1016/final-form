@@ -1058,4 +1058,1063 @@ A Fire Emblem: Thracia 776 | thracia 776 | thracia | fire emblem 5 | fe5
 S Fire Emblem: Fortune's Weave | fortune's weave | fortunes weave
 S BS Fire Emblem: Archanea Saga | archanea saga | bs fire emblem
 B Fire Emblem Warriors | warriors | fire emblem warriors three hopes` },
+
+/* ───────────── ANIME BATCH (Dec 2026): widens the anime daily's pool ───────────── */
+{ id: 'ash-pokemon', lvl: 1, cat: 'Anime', src: 'Pokémon', q: 'Name a Pokémon that Ash caught or owned in the anime', a: `
+E Pikachu
+E Charizard | charmander | charmeleon
+E Bulbasaur
+E Squirtle
+D Pidgeot | pidgeotto | pidgey
+D Butterfree | caterpie | metapod
+D Greninja | froakie | frogadier | ash greninja
+D Lucario | riolu
+D Infernape | chimchar | monferno
+C Snorlax
+C Muk
+C Kingler
+C Tauros
+C Primeape
+C Heracross
+C Totodile
+C Bayleef | chikorita
+C Lapras
+C Sceptile | treecko | grovyle
+C Gible
+C Torterra | turtwig | grotle
+C Pignite | tepig
+C Talonflame | fletchling | fletchinder
+B Noctowl
+B Donphan | phanpy
+B Cyndaquil | quilava | typhlosion
+B Corphish
+B Swellow | taillow
+B Torkoal
+B Glalie | snorunt
+B Buizel
+B Gliscor | gligar
+B Staraptor | starly | staravia
+B Oshawott
+B Snivy
+B Krookodile | sandile | krokorok
+B Unfezant | pidove | tranquill
+B Hawlucha
+B Goodra | goomy | sliggoo
+B Noivern | noibat
+B Incineroar | litten | torracat
+B Rowlet
+B Lycanroc | rockruff
+B Dragonite | dragonair | dratini
+B Gengar
+A Haunter
+A Scraggy
+A Boldore | roggenrola
+A Leavanny | sewaddle | swadloon
+A Palpitoad | tympole
+A Meltan | melmetal
+A Poipole
+A Sirfetch'd | farfetch'd | sirfetchd | farfetchd
+A Dracovish
+S Aipom` },
+
+{ id: 'naruto-jutsu', lvl: 1, cat: 'Anime', src: 'Naruto', q: 'Name a jutsu or technique from Naruto', a: `
+E Rasengan
+E Shadow Clone Jutsu | shadow clone | kage bunshin | kage bunshin no jutsu | multi shadow clone jutsu
+E Chidori
+E Sharingan
+D Sexy Jutsu | harem jutsu | oiroke no jutsu
+D Fireball Jutsu | great fireball technique | katon goukakyuu no jutsu | fireball | fire style fireball jutsu
+D Amaterasu
+D Rasenshuriken | wind style rasenshuriken | rasen shuriken
+D Susanoo | susano'o | susanoo
+D Rinnegan
+D Sage Mode
+D Tsukuyomi
+D Byakugan
+D Kamui
+C Shadow Possession Jutsu | shadow possession | kagemane no jutsu
+C Eight Gates | eight inner gates | eight gates released formation
+C Gentle Fist | jyuken | juken
+C Summoning Jutsu | summoning | kuchiyose no jutsu
+C Substitution Jutsu | substitution | kawarimi no jutsu | replacement jutsu
+C Transformation Jutsu | transformation | henge no jutsu | henge
+C Edo Tensei | reanimation jutsu | impure world reincarnation | summoning impure world reincarnation
+C Infinite Tsukuyomi
+C Mind Transfer Jutsu | mind transfer | shintenshin no jutsu
+C Kirin
+C Flying Thunder God | flying raijin | hiraishin | flying thunder god technique
+C Lightning Blade | raikiri
+C Planetary Devastation | chibaku tensei
+C Shinra Tensei | almighty push
+C Izanagi
+C Izanami
+B Leaf Hurricane | konoha senpu | leaf whirlwind
+B Front Lotus | primary lotus | omote renge
+B Hidden Lotus | ura renge
+B Night Guy | yagai
+B Morning Peacock | asakujaku
+B Daytime Tiger | hirudora
+B Evening Elephant | sekizo
+B Sand Coffin | sabaku kyu | desert coffin
+B Sand Burial | sabaku soso | desert funeral
+B Eight Trigrams Sixty-Four Palms | 64 palms | sixty four palms | hakke rokujuyon sho
+B Rotation | eight trigrams palm rotation | kaiten | heavenly spin
+B Partial Expansion Jutsu | expansion jutsu | baika no jutsu | human boulder
+B Water Prison Jutsu | water prison
+B Hidden Mist Jutsu | hidden mist | kirigakure no jutsu
+B Fang Over Fang | gatsuga | fang passing fang
+B Dead Demon Consuming Seal | reaper death seal | shiki fujin
+B Curse Mark | cursed seal of heaven | cursed seal
+B Wood Style | mokuton | wood release
+B Kotoamatsukami
+B Big Ball Rasengan | odama rasengan
+B Truth-Seeking Ball | truth seeking orbs | gudodama
+A Water Dragon Jutsu | water dragon bullet | suiryudan no jutsu
+A Phoenix Flower Jutsu | phoenix sage fire | hosenka no jutsu
+A Mangekyo Sharingan | mangekyou sharingan
+A Earth Style Wall | earth release mud wall | doryuheki
+A Thousand Years of Death | sennen goroshi
+A Tailed Beast Bomb | bijudama
+A Puppet Technique | puppet jutsu | chakra threads
+A Insect Jutsu | parasitic insects | kikaichu
+S Sexy Reverse Jutsu | reverse harem jutsu | gyaku harem no jutsu` },
+
+{ id: 'db-attacks', lvl: 1, cat: 'Anime', src: 'Dragon Ball', q: 'Name an attack or technique from Dragon Ball', a: `
+E Kamehameha | kamehame ha
+E Spirit Bomb | genki dama | genkidama
+E Final Flash
+E Instant Transmission | shunkan ido
+D Special Beam Cannon | makankosappo | beam cannon
+D Galick Gun | galic gun | gallic gun
+D Destructo Disc | kienzan
+D Solar Flare | taiyoken
+D Big Bang Attack
+D Fusion Dance | fusion | metamoran fusion
+D Kaioken | kaio ken
+D Final Shine Attack | final shine
+D Death Ball | supernova
+C Masenko
+C Tri-Beam | tri beam | kikoho | tribeam
+C Wolf Fang Fist | rogafufuken
+C Burning Attack
+C Final Kamehameha
+C Dragon Fist | ryuken
+C Big Bang Kamehameha
+C Father-Son Kamehameha | father son kamehameha
+C Ultra Instinct | migatte no gokui
+C Hakai | destruction
+C Hellzone Grenade
+C Death Beam
+C Kiai
+C Afterimage Technique | zanzoken | afterimage
+C Candy Beam | chocolate beam | transfiguration beam
+C Super Ghost Kamikaze Attack | ghost kamikaze attack
+B Dodon Ray | dodonpa
+B Neo Tri-Beam | neo tri beam
+B Eraser Cannon
+B Blaster Shell | blaster meteor
+B Omega Blaster
+B Gigantic Meteor | gigantic omega
+B Spirit Ball
+B Super Explosive Wave | explosive wave
+B Mafuba | evil containment wave | demon sealing wave
+B Instant Kamehameha
+B Super Dragon Fist
+A Kamehameha x10 | 10x kamehameha | ten times kamehameha
+A Fake Moon | power ball
+A Self-Destruct | self destruct
+A Crusher Ball
+A Eye Laser
+S Jan Ken | rock paper scissors | jan ken fist` },
+
+{ id: 'mha-heroes', lvl: 2, cat: 'Anime', src: 'My Hero Academia', q: 'Name a pro hero from My Hero Academia', a: `
+E All Might | toshinori yagi
+E Endeavor | enji todoroki
+E Eraser Head | eraserhead | shota aizawa | aizawa
+D Hawks | keigo takami
+D Best Jeanist | tsunagu hakamata
+D Present Mic | hizashi yamada
+D Mirko | rumi usagiyama
+D Midnight | nemuri kayama
+D Gran Torino | sorahiko torino
+D Sir Nighteye | mirai sasaki | nighteye
+C Fat Gum | taishiro toyomitsu
+C Crust
+C Edgeshot | shinya kamihara
+C Mt. Lady | mount lady | yu takeyama | mt lady
+C Kamui Woods | shinji nishiya
+C Cementoss | ken ishiyama
+C Ryukyu | ryuko tatsuma
+C Gang Orca | kugo sakamata
+C Snipe
+C Thirteen | 13 | anan kurose
+C Recovery Girl | chiyo shuzenji
+C Ectoplasm
+C Power Loader | higari maijima
+C Vlad King | sekijiro kan
+C Death Arms
+B Wash
+B Backdraft
+B Manual
+B Rock Lock
+B Yoroi Musha
+B Uwabami
+B Ingenium | tensei iida
+B Selkie
+B Burnin | moe kamiji
+B Pixie-Bob | pixie bob | ryuko tsuchikawa
+B Mandalay | shino sosaki
+B Tiger | yawara chatora
+B Ragdoll | tomoko shiretoko
+B Native
+B Water Hose
+B Shishido
+A Star and Stripe | star and stripes | cathleen bate
+A Slidin' Go | slidin go
+A Air Jet
+A Gunhead
+A Captain Celebrity
+S Nana Shimura` },
+
+{ id: 'jjk-chars', lvl: 2, cat: 'Anime', src: 'Jujutsu Kaisen', q: 'Name a Jujutsu Kaisen character', a: `
+E Yuji Itadori | yuji | itadori
+E Satoru Gojo | gojo | satoru
+E Ryomen Sukuna | sukuna
+E Megumi Fushiguro | megumi | fushiguro
+D Nobara Kugisaki | nobara | kugisaki
+D Maki Zenin | maki
+D Toge Inumaki | inumaki | toge
+D Panda
+D Kento Nanami | nanami
+D Suguru Geto | geto
+D Toji Fushiguro | toji
+D Mahito
+D Aoi Todo | todo
+C Yuta Okkotsu | yuta | okkotsu
+C Jogo | jogoat
+C Kenjaku
+C Choso
+C Hanami
+C Yuki Tsukumo | yuki
+C Kinji Hakari | hakari
+C Mai Zenin | mai
+C Masamichi Yaga | yaga
+C Shoko Ieiri | shoko
+C Mei Mei | meimei
+C Naoya Zenin | naoya
+C Rika Orimoto | rika
+C Junpei Yoshino | junpei
+C Noritoshi Kamo | kamo
+C Hiromi Higuruma | higuruma
+C Ui Ui
+C Dagon
+C Utahime Iori | utahime
+B Kasumi Miwa | miwa
+B Kokichi Muta | mechamaru | muta
+B Momo Nishimiya | nishimiya
+B Arata Nitta | nitta
+B Akari Nitta
+B Kiyotaka Ijichi | ijichi
+B Takuma Ino | ino
+B Atsuya Kusakabe | kusakabe
+B Naobito Zenin | naobito
+B Ogi Zenin
+B Yoshinobu Gakuganji | gakuganji
+B Hajime Kashimo | kashimo
+B Takaba Fumihiko | takaba
+B Ryu Ishigori | ishigori
+B Uro Takako | uro
+B Charles Bernard
+B Reggie Star
+B Uraume
+B Tengen
+B Eso
+B Kechizu
+B Yorozu
+A Angel | hana kurusu
+A Remi
+A Haruta Shigemo
+A Granny Ogami
+A Kirara Hoshi | kirara
+A Juzo Kumiya
+A Iori Hazenoki
+A Smallpox Deity
+A Daido Hagane
+S Miguel` },
+
+{ id: 'hxh-chars', lvl: 2, cat: 'Anime', src: 'Hunter x Hunter', q: 'Name a Hunter x Hunter character', a: `
+E Gon Freecss | gon
+E Killua Zoldyck | killua
+E Kurapika
+E Leorio Paradinight | leorio
+D Hisoka Morow | hisoka
+D Chrollo Lucilfer | chrollo
+D Meruem
+D Netero | isaac netero | chairman netero
+D Ging Freecss | ging
+D Illumi Zoldyck | illumi
+D Neferpitou | pitou
+C Biscuit Krueger | bisky | biscuit
+C Kite
+C Knuckle Bine | knuckle
+C Shoot McMahon | shoot
+C Morel Mackernasey | morel
+C Komugi
+C Alluka Zoldyck | alluka
+C Wing
+C Zushi
+C Silva Zoldyck | silva
+C Zeno Zoldyck | zeno
+C Feitan
+C Phinks
+C Nobunaga
+C Machi
+C Shizuku
+C Shalnark
+C Pakunoda
+C Uvogin
+C Kalluto Zoldyck | kalluto
+C Shaiapouf | pouf
+C Menthuthuyoupi | youpi
+C Tonpa
+C Pariston Hill | pariston
+C Genthru
+B Mito Freecss | mito | aunt mito
+B Izunavi
+B Bonolenov
+B Franklin
+B Kortopi
+B Neon Nostrade | neon
+B Melody
+B Basho
+B Razor
+B Tsezguerra
+B Palm Siberia | palm
+B Ikalgo
+B Welfin
+B Cheadle Yorkshire | cheadle
+B Gotoh | gotoh
+B Canary
+B Milluki Zoldyck | milluki
+B Kikyo Zoldyck | kikyo
+B Satotz
+B Menchi
+B Buhara
+B Beans
+B Bodoro
+B Pokkle
+B Ponzu
+B Gido
+B Riehlvelt
+B Kastro | castro
+B Hanzo
+B Abengane
+B Mizaistom Nana | mizaistom
+B Botobai Gigante
+A Leol
+A Zazan
+A Colt
+A Cheetu
+A Rammot
+A Bloster
+A Saccho Kobayakawa
+A Pyon
+A Tserriednich Hui Guo Rou | tserriednich
+A Halkenburg Hui Guo Rou | halkenburg
+A Benjamin Hui Guo Rou | benjamin
+A Nasubi Hui Guo Rou | nasubi
+S Beyond Netero` },
+
+{ id: 'fairy-tail', lvl: 2, cat: 'Anime', src: 'Fairy Tail', q: 'Name a member of the Fairy Tail guild', a: `
+E Natsu Dragneel | natsu
+E Lucy Heartfilia | lucy
+E Gray Fullbuster | gray
+E Erza Scarlet | erza
+D Happy
+D Wendy Marvell | wendy
+D Gajeel Redfox | gajeel
+D Makarov Dreyar | makarov | master makarov
+D Juvia Lockser | juvia
+D Mirajane Strauss | mirajane | mira
+D Laxus Dreyar | laxus
+C Levy McGarden | levy
+C Carla | charle | charla
+C Elfman Strauss | elfman
+C Lisanna Strauss | lisanna
+C Cana Alberona | cana
+C Pantherlily | lily | panther lily
+C Gildarts Clive | gildarts
+C Mystogan
+C Mavis Vermillion | mavis | first master
+C Freed Justine | freed | fried
+C Evergreen
+C Bickslow
+C Romeo Conbolt | romeo
+C Macao Conbolt | macao
+C Wakaba Mine | wakaba
+C Jet
+C Droy
+B Alzack Connell | alzack
+B Bisca Mulan | bisca
+B Asuka Connell | asuka
+B Nab Lasaro | nab
+B Max Alors | max
+B Warren Rocko | warren
+B Vijeeter
+B Reedus Jonah | reedus
+B Laki Olietta | laki
+B Kinana
+B Precht Gaebolg | precht | hades
+B Yuri Dreyar | yuri
+S Warrod Sequen | warrod` },
+
+{ id: 'op-devil-fruits', lvl: 3, cat: 'Anime', src: 'One Piece', q: 'Name a Devil Fruit from One Piece', a: `
+E Gomu Gomu no Mi | gum gum fruit | gomu gomu | rubber fruit | hito hito no mi model nika | human human fruit model nika | gum gum
+E Mera Mera no Mi | flame flame fruit | mera mera
+E Yami Yami no Mi | dark dark fruit | yami yami
+D Ope Ope no Mi | op op fruit | ope ope
+D Hana Hana no Mi | flower flower fruit | hana hana
+D Hie Hie no Mi | chilly chilly fruit | ice ice fruit | hie hie
+D Gura Gura no Mi | tremor tremor fruit | quake quake fruit | gura gura
+D Bara Bara no Mi | chop chop fruit | bara bara
+D Hito Hito no Mi | human human fruit | hito hito
+D Suna Suna no Mi | sand sand fruit | suna suna
+D Goro Goro no Mi | rumble rumble fruit | goro goro
+D Pika Pika no Mi | glint glint fruit | light light fruit | pika pika
+D Magu Magu no Mi | magma magma fruit | magu magu
+D Ito Ito no Mi | string string fruit | ito ito
+D Hobi Hobi no Mi | hoby hoby fruit | hobi hobi
+C Yomi Yomi no Mi | revive revive fruit | yomi yomi
+C Mero Mero no Mi | love love fruit | mero mero
+C Moku Moku no Mi | smoke smoke fruit | moku moku
+C Uo Uo no Mi | fish fish fruit model azure dragon | uo uo
+C Tori Tori no Mi | bird bird fruit model phoenix | tori tori
+C Bari Bari no Mi | barrier barrier fruit | bari bari
+C Doku Doku no Mi | venom venom fruit | doku doku
+C Nikyu Nikyu no Mi | paw paw fruit | nikyu nikyu
+C Kage Kage no Mi | shadow shadow fruit | kage kage
+C Soru Soru no Mi | soul soul fruit | soru soru
+C Mochi Mochi no Mi | mochi mochi fruit | mochi
+C Bomu Bomu no Mi | bomb bomb fruit | bomu bomu
+C Neko Neko no Mi | cat cat fruit model leopard | neko neko
+C Ushi Ushi no Mi | ox ox fruit | ushi ushi
+C Ryu Ryu no Mi | dragon dragon fruit model allosaurus | ryu ryu
+C Supa Supa no Mi | dice dice fruit | supa supa
+C Doa Doa no Mi | door door fruit | doa doa
+C Bisu Bisu no Mi | biscuit biscuit fruit | bisu bisu
+C Horo Horo no Mi | hollow hollow fruit | horo horo
+C Nagi Nagi no Mi | calm calm fruit | nagi nagi
+C Gasu Gasu no Mi | gas gas fruit | gasu gasu
+C Zushi Zushi no Mi | press press fruit | zushi zushi
+C Mane Mane no Mi | clone clone fruit | mane mane
+C Ishi Ishi no Mi | stone stone fruit | ishi ishi
+B Sube Sube no Mi | slip slip fruit | sube sube
+B Horu Horu no Mi | hormone hormone fruit | horu horu
+B Kilo Kilo no Mi | kilo kilo fruit
+B Noro Noro no Mi | slow slow fruit | noro noro
+B Doru Doru no Mi | wax wax fruit | doru doru
+B Ori Ori no Mi | bind bind fruit | ori ori
+B Bane Bane no Mi | spring spring fruit | bane bane
+B Sabi Sabi no Mi | rust rust fruit | sabi sabi
+B Toge Toge no Mi | spike spike fruit | toge toge
+B Ame Ame no Mi | syrup syrup fruit | ame ame
+B Juku Juku no Mi | ripe ripe fruit | juku juku
+B Kira Kira no Mi | dia dia fruit | kira kira
+B Woshu Woshu no Mi | wash wash fruit | woshu woshu
+B Beri Beri no Mi | berry berry fruit | beri beri
+B Hira Hira no Mi | ripple ripple fruit | hira hira
+B Shiku Shiku no Mi | sick sick fruit | shiku shiku
+B Sui Sui no Mi | swim swim fruit | sui sui
+B Pamu Pamu no Mi | pop pop fruit | pamu pamu
+B Fuwa Fuwa no Mi | float float fruit | fuwa fuwa
+B Gol Gol no Mi | gold gold fruit | goru goru no mi | goru goru
+B Nui Nui no Mi | stitch stitch fruit | nui nui
+B Netsu Netsu no Mi | heat heat fruit | netsu netsu
+B Kuku Kuku no Mi | cook cook fruit | kuku kuku
+B Pero Pero no Mi | lick lick fruit | pero pero
+B Buku Buku no Mi | book book fruit | buku buku
+B Beta Beta no Mi | stick stick fruit | beta beta
+B Inu Inu no Mi | dog dog fruit | inu inu
+B Zou Zou no Mi | elephant elephant fruit | zou zou
+B Mogu Mogu no Mi | mole mole fruit | mogu mogu
+B Sara Sara no Mi | axolotl fruit | sara sara
+A Choki Choki no Mi | snip snip fruit | choki choki
+A Baku Baku no Mi | munch munch fruit | baku baku
+A Ton Ton no Mi | ton ton fruit
+A Awa Awa no Mi | bubble bubble fruit | awa awa
+A Guru Guru no Mi | spin spin fruit | guru guru
+S Jake Jake no Mi | jacket jacket fruit | jake jake` },
+
+{ id: 'yyh-chars', lvl: 3, cat: 'Anime', src: 'Yu Yu Hakusho', q: 'Name a Yu Yu Hakusho character', a: `
+E Yusuke Urameshi | yusuke | urameshi
+E Kazuma Kuwabara | kuwabara
+E Hiei
+E Kurama | yoko kurama | shuichi minamino
+D Koenma
+D Botan
+D Genkai
+D Younger Toguro | toguro | toguro brothers
+D Keiko Yukimura | keiko
+C Sensui | shinobu sensui
+C Elder Toguro | older toguro
+C Yukina
+C Shizuru Kuwabara | shizuru
+C Puu | pu
+C Raizen
+C Mukuro
+C Yomi
+C Sakyo
+C Jin
+C Chu
+C Touya
+C Suzuki | the beautiful suzuki
+C Rinku
+C Karasu
+C Bui
+C Itsuki
+C King Enma | enma
+B Shishiwakamaru
+B Jorge Saotome | george saotome | ogre
+B Gouki | goki
+B Rando
+B Suzaku
+B Byakko
+B Seiryu
+B Genbu
+B Gonzo Tarukane | tarukane
+B Kaito
+B Kido
+B Yanagisawa | copy master
+B Seaman | mitarai
+B Gamemaster | amanuma
+B Sniper
+B Doctor | kamiya
+B Gourmet | makihara
+B Hokushin
+B Natsume
+B Enki
+A Yatsude
+A Kuro Momotaro | momotaro
+A Gama
+A Roto
+A Risho
+A Shiori Minamino | shiori
+A Atsuko Urameshi | atsuko
+S Kuronue` },
+
+{ id: 'haikyu-karasuno', lvl: 3, cat: 'Anime', src: 'Haikyu!!', q: 'Name a member of the Karasuno volleyball team from Haikyu!! (players, coaches or managers)', a: `
+E Shoyo Hinata | hinata | shoyo
+E Tobio Kageyama | kageyama | tobio
+D Kei Tsukishima | tsukishima | tsukki
+D Yu Nishinoya | nishinoya | noya
+D Daichi Sawamura | daichi | sawamura
+D Koshi Sugawara | sugawara | suga
+D Asahi Azumane | asahi | azumane
+D Ryunosuke Tanaka | tanaka
+C Tadashi Yamaguchi | yamaguchi
+C Kiyoko Shimizu | kiyoko | shimizu
+C Hitoka Yachi | yachi
+C Keishin Ukai | ukai | coach ukai
+C Ittetsu Takeda | takeda
+C Chikara Ennoshita | ennoshita
+B Hisashi Kinoshita | kinoshita
+B Kazuhito Narita | narita
+B Ikkei Ukai | old ukai | coach ukai senior
+S Little Giant | tenma udai | udai` },
+
+{ id: 'ds-demons', lvl: 3, cat: 'Anime', src: 'Demon Slayer', q: 'Name a demon from Demon Slayer', a: `
+E Muzan Kibutsuji | muzan | kibutsuji
+E Nezuko Kamado | nezuko
+E Akaza
+E Douma | doma
+D Kokushibo | michikatsu tsugikuni | michikatsu
+D Rui
+D Gyutaro
+D Daki
+D Enmu
+D Hantengu
+D Gyokko
+C Kaigaku
+C Nakime
+C Tamayo
+C Yushiro
+C Susamaru
+C Yahaba
+C Kyogai
+C Hand Demon
+C Swamp Demon
+C Sekido
+C Karaku
+C Urogi
+C Aizetsu
+C Zohakuten
+B Mother Spider Demon | spider mother | rui's mother
+B Father Spider Demon | spider father | rui's father
+B Son Spider Demon | spider brother | rui's brother
+B Sister Spider Demon | spider sister | rui's sister
+B Mukago
+B Rokuro
+B Wakuraba
+B Kamanue
+S Tanjiro Kamado | demon tanjiro | tanjiro` },
+
+{ id: 'frieren-chars', lvl: 4, cat: 'Anime', src: "Frieren: Beyond Journey's End", q: "Name a character from Frieren: Beyond Journey's End", a: `
+E Frieren
+E Fern
+E Stark
+D Himmel
+D Heiter
+D Eisen
+D Aura | aura the guillotine
+C Sein
+C Flamme
+C Serie
+C Übel | ubel | uebel
+C Land
+C Denken
+C Lawine
+C Kanne
+C Methode
+C Linie
+C Lügner | lugner | luegner
+C Draht
+C Qual
+C Wirbel
+B Genau
+B Richter
+B Laufen
+B Ehre
+B Edel
+B Sense
+B Lernen
+B Kraft
+B Macht | golden macht
+B Solitär | solitar | solitaire
+B Demon King
+B Stolz | stoltz
+S Graf Granat | count granat` },
+
+{ id: 'opm-s-class', lvl: 4, cat: 'Anime', src: 'One Punch Man', q: 'Name an S-Class hero from One Punch Man', a: `
+E Genos | demon cyborg
+E Tatsumaki | tornado of terror | tornado
+E King
+D Silver Fang | bang | bang the silver fang
+D Metal Bat
+D Atomic Samurai | kamikaze
+D Blast
+D Child Emperor | doji
+C Puri-Puri Prisoner | puri puri prisoner | puripuri prisoner
+C Zombieman | zombie man
+C Metal Knight | bofoi
+C Flashy Flash | flash
+C Drive Knight
+C Superalloy Darkshine | darkshine | super alloy darkshine
+C Tanktop Master | tank top master
+B Watchdog Man | watchdog
+S Pig God | god pig` },
+
+{ id: 'jojo-stands', lvl: 4, cat: 'Anime', src: "JoJo's Bizarre Adventure", q: "Name a Stand from JoJo's Bizarre Adventure", a: `
+E Star Platinum | star platinum the world
+E The World | za warudo | za world
+E Killer Queen | bites the dust | killer queen bites the dust
+D Crazy Diamond
+D Gold Experience | golden experience
+D King Crimson
+D Hierophant Green
+D Magician's Red | magicians red
+D Silver Chariot
+D Gold Experience Requiem | golden experience requiem | ger
+D Made in Heaven
+C Hermit Purple
+C The Hand
+C Echoes | echoes act 3 | reverb
+C Heaven's Door | heavens door
+C Sticky Fingers
+C Stone Free
+C Whitesnake | white snake
+C Tusk | tusk act 4
+C Dirty Deeds Done Dirt Cheap | d4c | dirty deeds done dirt cheap love train
+C Sex Pistols
+C Aerosmith
+C Moody Blues
+C Purple Haze
+C Spice Girl
+C Soft & Wet | soft and wet
+C Weather Report
+C The Fool
+C Emperor
+C Justice
+C Anubis
+C Death Thirteen | death 13
+C Wonder of U
+B C-Moon | c moon
+B Foo Fighters | ff
+B Jumpin' Jack Flash | jumping jack flash
+B Diver Down
+B Kraft Work | kraftwork
+B The Grateful Dead | grateful dead
+B Beach Boy
+B Metallica
+B Green Day
+B Man in the Mirror
+B Mr. President | mister president
+B Harvest
+B Highway Star
+B Red Hot Chili Pepper
+B Cinderella
+B Pearl Jam
+B Superfly
+B Bad Company
+B Enigma
+B Achtung Baby
+B Love Deluxe
+B Tower of Gray
+B Wheel of Fortune
+B Yellow Temperance
+B Hanged Man
+B Ebony Devil
+B Osiris
+B Atum
+B Khnum
+B Tohth | thoth
+B Cream
+B Horus
+B Geb
+A Boy II Man | boy 2 man
+A Scary Monsters
+A Ball Breaker
+A Mandom
+A Oasis
+A Clash
+A Talking Head
+A Notorious B.I.G | notorious big
+A Little Feet
+A Baby Face
+A White Album
+A Rolling Stones
+A Bohemian Rhapsody
+A Under World
+A Ratt
+S Lovers` },
+
+{ id: 'ygo-monsters', lvl: 4, cat: 'Anime', src: 'Yu-Gi-Oh!', q: 'Name a monster card used in the Yu-Gi-Oh! anime', a: `
+E Blue-Eyes White Dragon | blue eyes white dragon | blue eyes
+E Dark Magician
+E Exodia | exodia the forbidden one
+D Red-Eyes Black Dragon | red eyes black dragon | red eyes
+D Dark Magician Girl
+D Kuriboh
+D Slifer the Sky Dragon | slifer | osiris
+D Obelisk the Tormentor | obelisk
+D The Winged Dragon of Ra | winged dragon of ra | ra
+D Blue-Eyes Ultimate Dragon | blue eyes ultimate dragon
+C Summoned Skull
+C Celtic Guardian
+C Time Wizard
+C Baby Dragon
+C Black Luster Soldier | black luster soldier envoy of the beginning
+C Gaia the Fierce Knight | gaia
+C Harpie Lady | harpie ladies | harpie lady sisters
+C Jinzo
+C Buster Blader
+C Elemental Hero Neos | neos
+C Elemental Hero Flame Wingman | flame wingman
+C Stardust Dragon
+C Red Dragon Archfiend | red dragon archdemon
+C Number 39: Utopia | utopia | hope | number 39 utopia
+C Odd-Eyes Pendulum Dragon | odd eyes pendulum dragon | odd eyes
+C Decode Talker
+C Cyber End Dragon
+C Black Skull Dragon
+C Thousand Dragon
+C Dark Paladin
+C Barrel Dragon
+B Mystical Elf
+B Man-Eater Bug | man eater bug
+B Magician of Black Chaos
+B Dark Necrofear
+B Mammoth Graveyard
+B Feral Imp
+B Giant Soldier of Stone
+B Silver Fang
+B Flame Swordsman
+B Panther Warrior
+B Toon Mermaid
+B Toon Summoned Skull
+B Gearfried the Iron Knight | gearfried
+B Insect Queen
+B Great Moth | perfectly ultimate great moth
+B Thousand-Eyes Restrict | thousand eyes restrict
+B Big Shield Gardna
+B Cyber Dragon
+B Winged Kuriboh
+B Elemental Hero Avian | avian
+B Elemental Hero Burstinatrix | burstinatrix
+B Elemental Hero Sparkman | sparkman
+B Elemental Hero Clayman | clayman
+B Junk Warrior
+B Black-Winged Dragon | black winged dragon
+B Ancient Fairy Dragon
+B Black Rose Dragon
+B Galaxy-Eyes Photon Dragon | galaxy eyes photon dragon
+B Firewall Dragon
+B Shooting Star Dragon
+A Armed Dragon
+A Vorse Raider
+A Swordstalker
+A Sangan
+A Witch of the Black Forest
+A Sorcerer of Dark Magic
+A Lord of D. | lord of d
+A Malefic Truth Dragon
+A Earthbound Immortal
+S Relinquished` },
+
+{ id: 'anime-cats', lvl: 5, open: true, cat: 'Anime', src: 'Any series', q: 'Name a cat (or cat-like) character from any anime', a: `
+E Meowth
+E Luna
+E Happy
+E Jiji
+D Catbus | nekobus | cat bus
+D Doraemon
+D Artemis
+D Nyanko-sensei | nyanko sensei | madara
+D Jibanyan
+D Yoruichi Shihoin | yoruichi
+C Kirara
+C Carla | charle | charla
+C Pantherlily | lily
+C Baron | baron humbert von gikkingen
+C Muta
+C Kyo Sohma | kyo
+C Diana
+C Chi | chi's sweet home
+C Blair
+C Morgana
+C Persian
+C Litten
+C Sprigatito
+B Tama
+B Neko-Arc | neko arc
+B Black Hanekawa | tsubasa hanekawa | hanekawa
+B Nekomusume | neko musume
+B Hello Kitty
+S Navirou` },
+
+{ id: 'time-anime', lvl: 6, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime built around time travel or a time loop', a: `
+E Steins;Gate | steins gate | steinsgate
+E Re:Zero | re zero | rezero | re zero starting life in another world
+E Tokyo Revengers
+D Erased | boku dake ga inai machi
+D Puella Magi Madoka Magica | madoka magica | madoka
+D The Girl Who Leapt Through Time | girl who leapt through time | toki wo kakeru shoujo
+D Summer Time Rendering | summertime rendering
+D Your Name | kimi no na wa
+D Steins;Gate 0 | steins gate 0 | steins gate zero
+C The Melancholy of Haruhi Suzumiya | haruhi | haruhi suzumiya | endless eight
+C Higurashi: When They Cry | higurashi | higurashi no naku koro ni
+C Orange
+C Doraemon
+C Inuyasha
+C Charlotte
+C The Tatami Galaxy | tatami galaxy | yojouhan shinwa taikei
+C Future Diary | mirai nikki
+C Umineko: When They Cry | umineko | umineko no naku koro ni
+B Sakurada Reset
+B Hello World
+B Ragna Crimson
+B Time Patrol Bon
+A Revisions
+A Tatami Time Machine Blues
+S Time Travel Girl` },
+
+{ id: 'jump-anime', lvl: 6, cat: 'Anime', src: 'Weekly Shonen Jump', q: 'Name a Weekly Shōnen Jump manga that got an anime', a: `
+E One Piece
+E Naruto | naruto shippuden
+E Dragon Ball | dragon ball z | dbz
+E Bleach
+D My Hero Academia | boku no hero academia | mha
+D Demon Slayer | kimetsu no yaiba
+D Jujutsu Kaisen | jjk
+D Hunter x Hunter | hunter hunter | hxh
+D Death Note
+D Yu Yu Hakusho
+D Haikyu!! | haikyu | haikyuu
+D Chainsaw Man
+C JoJo's Bizarre Adventure | jojo | jojos bizarre adventure
+C Slam Dunk
+C Kuroko's Basketball | kuroko no basket | kurokos basketball
+C The Promised Neverland | promised neverland | yakusoku no neverland
+C Yu-Gi-Oh! | yugioh | yu gi oh
+C Gintama
+C Black Clover
+C Dr. Stone | dr stone
+C Fist of the North Star | hokuto no ken
+C Rurouni Kenshin | samurai x
+C Assassination Classroom | ansatsu kyoshitsu
+C Food Wars! | food wars | shokugeki no soma
+C Saint Seiya | knights of the zodiac
+C Sakamoto Days
+C Mashle | mashle magic and muscles
+B Bakuman
+B Toriko
+B Reborn! | katekyo hitman reborn | hitman reborn
+B D.Gray-man | d gray man
+B Eyeshield 21
+B The Prince of Tennis | prince of tennis | tennis no ouji sama
+B Hikaru no Go
+B Shaman King
+B Undead Unluck
+B Dr. Slump
+B City Hunter
+B Captain Tsubasa
+B Kinnikuman | ultimate muscle
+B Nisekoi
+B The Disastrous Life of Saiki K. | saiki k | saiki kusuo no psi nan
+B World Trigger
+B Dragon Quest: The Adventure of Dai | dragon quest dai | dai no daibouken
+B Kimagure Orange Road
+B Cobra
+B Ichigo 100% | ichigo 100
+B To Love-Ru | to love ru
+B Hell Teacher Nube | jigoku sensei nube
+B Kochikame | kochira katsushika ku kameari koen mae hashutsujo
+B Blue Box | ao no hako
+A Black Cat
+A Beelzebub
+A Medaka Box
+A Pyu to Fuku! Jaguar | jaguar
+A Bobobo-bo Bo-bobo | bobobo
+A Ninku
+A Hoshin Engi | soul hunter
+S Magical Taruruuto-kun | taruruto` },
+
+{ id: 'anime-directors', lvl: 7, open: true, cat: 'Anime', src: 'Any studio', q: 'Name an anime director', a: `
+E Hayao Miyazaki | miyazaki
+E Makoto Shinkai | shinkai
+D Hideaki Anno | anno
+D Satoshi Kon
+D Mamoru Hosoda | hosoda
+D Isao Takahata | takahata
+C Mamoru Oshii | oshii
+C Katsuhiro Otomo | otomo
+C Shinichiro Watanabe | watanabe
+C Masaaki Yuasa | yuasa
+C Hiroyuki Imaishi | imaishi
+C Naoko Yamada
+C Goro Miyazaki
+C Tetsuro Araki | araki
+C Yoshiyuki Tomino | tomino
+B Kunihiko Ikuhara | ikuhara
+B Hiromasa Yonebayashi | yonebayashi
+B Kenji Kamiyama | kamiyama
+B Sayo Yamamoto
+B Akiyuki Shinbo | shinbo
+B Rintaro
+B Yoshiaki Kawajiri | kawajiri
+B Osamu Dezaki | dezaki
+B Kazuya Tsurumaki | tsurumaki
+B Haruo Sotozaki | sotozaki
+B Sunghoo Park
+B Shinji Aramaki | aramaki
+B Mari Okada
+B Keiichi Hara
+B Yasuhiro Takemoto
+B Rie Matsumoto
+B Takeshi Koike
+B Yoh Yoshinari
+B Hiroshi Nagahama
+A Kyohei Ishiguro
+A Tatsuyuki Nagai
+A Atsuko Ishizuka
+A Shoji Kawamori | kawamori
+A Ryutaro Nakamura
+S Mitsuo Iso` },
+
+{ id: 'op-arcs', lvl: 7, cat: 'Anime', src: 'One Piece', q: 'Name a story arc from One Piece', a: `
+E Marineford | marineford arc | summit war
+E Wano | wano country | wano kuni
+E Enies Lobby
+D Dressrosa
+D Alabasta | arabasta
+D Whole Cake Island
+D Water 7 | water seven
+D Arlong Park
+D Skypiea
+D Impel Down
+D Egghead | egghead island
+C Thriller Bark
+C Sabaody Archipelago | sabaody
+C Fish-Man Island | fishman island | fish man island
+C Punk Hazard
+C Romance Dawn
+C Baratie
+C Zou
+C Drum Island | drum kingdom
+C Amazon Lily
+C Orange Town
+C Syrup Village
+C Loguetown
+B Jaya
+B Little Garden
+B Whisky Peak
+B Reverse Mountain
+B Long Ring Long Land
+B Post-Enies Lobby | post enies lobby
+B Return to Sabaody
+B Levely | reverie
+B Elbaph
+A Warship Island
+A G-8 | g8 | navarone
+A Ocean's Dream | oceans dream
+A Foxy's Return | foxys return
+A Spa Island
+A Little East Blue
+A Silver Mine
+A Marine Rookie
+S Goat Island` },
+
+{ id: 'hxh-nen', lvl: 7, cat: 'Anime', src: 'Hunter x Hunter', q: 'Name a Nen ability from Hunter x Hunter', a: `
+E Jajanken | rock paper scissors | rock paper scissors jajanken
+E Bungee Gum
+E Godspeed | kanmuru
+D Chain Jail
+D Emperor Time
+D Skill Hunter | bandit's secret | bandits secret
+D Hundred-Type Guanyin Bodhisattva | 100 type guanyin bodhisattva | hyakushiki kannon
+D Zero Hand
+D Texture Surprise
+C Judgment Chain | judgement chain
+C Holy Chain
+C Dowsing Chain
+C Steal Chain
+C Doctor Blythe
+C Terpsichora
+C Magical Esthetician | magical esthetics
+C Big Bang Impact
+C Ripper Cyclotron
+C Little Flower
+C Hakoware | a p r | apr
+C Rising Sun
+C Pain Packer
+C Black Voice
+C Deep Purple | smoky jail
+C Crazy Slots
+C Lightning Palm
+C Thunderbolt | narukami
+C Whirlwind | shippu jinrai
+B Memory Bomb
+B Gallery Fake
+B Double Machine Gun
+B Blinky
+B Dragon Head
+B Dragon Dive
+B Lovely Ghostwriter
+B Beelzebub
+B Spiritual Message
+B Metamorphosis
+B Hide and Seek | scream
+B Countdown
+S Battle Cantabile` },
+
 );
