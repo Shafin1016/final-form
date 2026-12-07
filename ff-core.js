@@ -82,12 +82,17 @@
     for (const [key, ans] of (p.extraKeys || [])) items.push({ ans, key, sorted: key, ts: [key], num: nums([key]) });
     return (p._sug = { n: p.answers.length, items, freq });
   }
-  function suggest(p, raw) {
+  // suggestInfo -> { ans, sure } or null. sure: a plain misspelling of one answer, clear of every other answer
+  // (whole guess within about one slip per five letters, at least 6 letters, and no other answer nearly as close),
+  // which the game counts straight away, like a listed spelling; anything looser is only offered as "Did you mean …?"
+  function suggestInfo(p, raw) {
     const it = toks(raw), k = it.join(''), sk = it.slice().sort().join('');
     if (k.length < 3) return null;
     const short = k.length < 5, ks = it.length === 1 && !/\d/.test(k) ? skel(k) : null;
     const ix = sugIndex(p), nk = nums(it); let best = null, bs = Infinity, tie = false;
-    const take = (ans, sc) => { if (sc < bs - 1e-9) { best = ans; bs = sc; tie = false; } else if (sc < bs + 1e-9 && best && ans.key !== best.key) tie = true; };
+    let second = Infinity, typo = false;
+    const take = (ans, sc, whole) => { if (best && ans.key !== best.key && sc < bs - 1e-9) second = bs; else if (best && ans.key !== best.key) second = Math.min(second, sc);
+      if (sc < bs - 1e-9) { best = ans; bs = sc; tie = false; typo = !!whole; } else if (sc < bs + 1e-9 && best && ans.key !== best.key) tie = true; else if (sc < bs + 1e-9 && whole) typo = true; };
     for (const x of ix.items) {
       if (x.key.length < 3 || x.num !== nk) continue;
       // short names ("Levi", "Eren", "Goku"): only a sound-alike with the same first letter and a similar length
@@ -95,14 +100,15 @@
       if (short) continue;
       for (const [a, b] of [[k, x.key], [sk, x.sorted]]) {          // as typed, and with words in any order
         const L = Math.max(a.length, b.length), tol = Math.min(4, Math.floor(L * 0.3));   // roughly 1 slip per 3–4 letters
-        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0));
+        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0), true);
       }
       // one remembered word with a slip ("Socrattes"), only if that word belongs to a single answer
       if (it.length === 1 && k.length >= x.key.length * 0.45) for (const t of x.ts) if (t.length >= 5 && ix.freq.get(t) === 1) { const d = osa(k, t, 1); if (d <= 1) take(x.ans, 0.3 + d * 0.05); }
     }
-    if (best && !tie) return best;
-    return wordGuess(p, it);
+    if (best && !tie) return { ans: best, sure: typo && k.length >= 6 && bs <= 0.2 && second - bs >= 0.12 };
+    const w = wordGuess(p, it); return w ? { ans: w, sure: false } : null;
   }
+  function suggest(p, raw) { const r = suggestInfo(p, raw); return r ? r.ans : null; }
   // Last chance, for a part of a name or a mangled multi-word answer: every typed word must match a word of the same
   // answer (exactly, as the start of it, or with a slip), and at least one matched word must be distinctive: not a
   // word of the question itself and not shared by many answers. A franchise tag in brackets, "Link (Zelda)", never counts,
@@ -144,5 +150,5 @@
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }
 
-  root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, capTier, UNREVIEWED_CAP, TIER_ORDER };
+  root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, suggestInfo, capTier, UNREVIEWED_CAP, TIER_ORDER };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -190,7 +190,7 @@ button{font-family:inherit;cursor:pointer}
 .tierbig{width:66px;height:66px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 36px "Shippori Mincho B1",serif;color:#0a0a0c;flex:none}
 .reveal .t1{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .reveal .t2{font:700 24px "Shippori Mincho B1",serif;margin:3px 0}
-.reveal .t3{font-size:13px;color:#cfcdc6}
+.reveal .t3{font-size:13px;color:#cfcdc6}.reveal .t2 .typed{font:500 12px Inter;color:var(--muted);margin-left:6px;vertical-align:middle}
 .reveal .grow{flex:1}
 .mini{font:600 11px Inter;color:var(--muted)}
 
@@ -735,15 +735,15 @@ $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.check
   // Enter again on an unchanged guess = take the suggestion
   if (G.sug && G.sug.raw === raw && G.sug.round === G.round) return takeSug();
   const m = match(p, raw);
-  // exactly a listed spelling (any case/punctuation): attack straight away
-  if (m.ans && !m.fuzzy) return resolve(m.ans, null, raw);
-  // anything the game had to correct (typo, extra words, short form) or a near-miss: show the corrected answer first,
-  // no miss, nothing sent anywhere; Enter/click confirms
-  if (m.ans && G.sugSkip !== raw) return offerSug(p, raw, m.ans);
-  if (m.none && G.sugSkip !== raw) { const s = window.FFCore.suggest(p, raw); if (s) return offerSug(p, raw, s); }
+  // a listed spelling, or one the list recognises (small typo, extra words, unique short form): attack straight away,
+  // the way Krillion quietly fixes typos; the reveal shows the answer it counted as
+  if (m.ans) return resolve(m.ans, null, raw);
+  // not on the list: a plain misspelling of one answer counts too; a looser guess (part of a name) is offered as
+  // "Did you mean …?" first, with no miss and nothing sent anywhere; Enter/click confirms
+  if (m.none && G.sugSkip !== raw) { const s = window.FFCore.suggestInfo(p, raw); if (s && s.sure) return resolve(s.ans, null, raw); if (s) return offerSug(p, raw, s.ans); }
   // not on the list: ask the backend (shared validated answers, then the model) before counting a miss
   // the player turned down the correction: judge the guess as typed
-  const mm = m.ans ? { none: true } : m;
+  const mm = m;
   if (mm.none && API && !AI_DOWN && CONF.aiCheck !== false && (G.aiN || 0) < (CONF.aiPerRound || 5)) return aiCheck(p, raw);
   miss(p, raw, mm); };
 function offerSug(p, raw, ans) {
@@ -805,6 +805,7 @@ async function resolve(ans, why, raw) {
   $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier);
   $('rvT1').textContent = tier ? `${T.name} · ${abil}` : (why === 'time' ? "Time's up" : why === 'skip' ? 'Skipped' : 'Out of guesses');
   $('rvT2').textContent = tier ? ans.name : 'No attack';
+  if (tier && raw && window.FFCore.norm(raw) !== window.FFCore.norm(ans.name) && !(ans.alts || []).some(x => window.FFCore.norm(x) === window.FFCore.norm(raw))) $('rvT2').insertAdjacentHTML('beforeend', ` <small class="typed">you typed “${esc(raw)}”</small>`);
   $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`;
   // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
