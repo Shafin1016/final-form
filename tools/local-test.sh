@@ -58,6 +58,7 @@ run_browser() {
     for _ in $(seq 1 40); do curl -s -o /dev/null http://localhost:8790/ && break; sleep 0.25; done
   fi
   CHROME="$chrome" python3 tests/browser_test.py
+  CHROME="$chrome" BASE=http://localhost:8790 python3 tests/practice_test.py
 }
 
 case "$WHAT" in
