@@ -11,6 +11,7 @@
 //   node tools/build-sets.mjs --days 400   ...or another horizon
 //   node tools/build-sets.mjs --top-up 300 only extend once fewer than 300 days are planned (the nightly job runs this)
 //   node tools/build-sets.mjs --check      fail if any stored set breaks the rules or names a missing prompt
+//   node tools/build-sets.mjs --replan-cats-from 23   re-plan only the anime and games dailies from day 23 (Dec 10 2026) on
 //
 // It also plans the anime-only and games-only dailies (FF_SETS.cats) for the same days, after the main daily: each
 // takes 7 prompts of its category on a level ramp (a round may borrow one level either side, never getting easier),
@@ -31,6 +32,9 @@ const pools = [1, 2, 3, 4, 5, 6, 7].map(l => prompts.filter(p => p.lvl === l && 
 export function readSets() { if (!fs.existsSync(FILE)) return { from: FIRST_DAY, sets: [] }; const w = {}; new Function('window', fs.readFileSync(FILE, 'utf8'))(w); return w.FF_SETS; }
 const S = readSets(), deepRoundOn = d => 5 + (d % 3);
 S.cats = S.cats || {}; for (const c of CATS) S.cats[c] = S.cats[c] || { from: FIRST_DAY, sets: [] };
+// --replan-cats-from D: drop the anime and games plans from day D on and plan them again (after new category prompts);
+// days before D stay exactly as they were, so pick D past the day the change goes live
+const replan = arg('replan-cats-from'); if (replan != null) for (const c of CATS) S.cats[c].sets = S.cats[c].sets.slice(0, Math.max(0, Number(replan) - S.cats[c].from));
 const lastDay = x => x.from + x.sets.length - 1, setOn = (x, d) => x.sets[d - x.from] || [];
 // ids a category daily may not use on day d: the main daily's, and for games also the anime daily's
 const catBanned = (c, d) => { const b = new Set(setOn(S, d)); if (c === 'games') for (const id of setOn(S.cats.anime, d)) b.add(id); return b; };
