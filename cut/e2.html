@@ -638,7 +638,8 @@ const EVENTS = [
   [T.kneel, st => { st.kn = 1; dmg.push({ who: 'hero', text: '−15', col: '#ff8a7a', t0: T.kneel + .05 }); camTo(1.3, XA - 10, G - 110, 1.6); }],
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.3)],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.9 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.9 }) : new Proxy({}, { get: () => () => { } });
 // ink score: the pumps and hiss stay; the jet whooshes in, hits with a drum, the blast booms and rings out
 const SND = [
   [0, () => FX.drone(0, 7, .06)],

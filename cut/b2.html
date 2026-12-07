@@ -1016,7 +1016,8 @@ render = sdt => { const u = t; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 setTimeout(() => { try { render(0); } catch (e) { console.error(e); } }, 30);
 
 // ---------- sound ----------
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
 const at = (u, fn) => SND.push([u, fn]);
 at(.02, () => IFX.thud(0, .25));
 at(Q.sign, () => IFX.swish(0, .5, -.3));

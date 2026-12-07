@@ -644,7 +644,8 @@ const EVENTS = [
       ripples.push({ x: c[0], y: c[1], r: 150, life: .5, max: .5, ry: 1, w: 3, col: '#9fd0ff' }); }],
   [T.recover - .3, () => camTo(1.02, 560, H / 2 - 6, 1.2)],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
 // ink score: the orb keeps its spin; the dash whooshes in, the slam and pop land as ink hits and ring into the seal
 const SND = [
   [0, () => FX.drone(0, 6.5, .06)],

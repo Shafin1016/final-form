@@ -574,7 +574,8 @@ const EVENTS = [
       spawn(40, () => ({ x: RX + rand(-70, 70), y: G - 2, vx: rand(-420, 420), vy: rand(-260, -60), g: 700, life: rand(.5, 1.1), s: rand(3, 7), c: pick(['rgba(150,154,160,.55)', 'rgba(110,114,120,.5)']) }));
       spawn(26, () => ({ x: RX + rand(-60, 60), y: G - rand(2, 10), vx: rand(-300, 300), vy: rand(-420, -140), g: 900, life: rand(.7, 1.3), s: rand(2.5, 5.5), c: pick(['#26282c', '#3e4146', '#55595f'])})); }],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.0 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.0 }) : new Proxy({}, { get: () => () => { } });
 // ink score: the rival drops in and lands on a thud and drum
 const SND = [
   [0, () => FX.whoosh(0, .7, 1300, 200, .6, { p0: .8, p1: 0 })],

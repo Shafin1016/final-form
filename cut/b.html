@@ -620,7 +620,8 @@ const EVENTS = [
   [T.collapse, () => { shake = 4; }],
   [T.gone, () => { flash = .15; flashC = '#ffffff'; }],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp }) : new Proxy({}, { get: () => () => { } });
 // ink score: taiko on the hand sign, a boom as the domain opens, a slash for every cut with drums driving the bursts,
 // the same breath of silence, then the final cut lands with a boom and rings out into the seal and gong
 const SND = [

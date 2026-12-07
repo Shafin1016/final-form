@@ -593,7 +593,8 @@ const EVENTS = [
   [T.kneel, () => { shake = 4; camTo(1.25, HX - 120, G - 115, 1.6); }],
   [T.glyph - .3, () => camTo(1.02, W / 2, H / 2 - 6, 1.4)],
 ];
-const IFX = InkFX({ ac: () => AC, when, outp, gain: 1.5 });
+// in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
+const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
 // ink score (a miss: the rival hits back): the roar stays; the lunge and both blows land as ink hits, no seal at the end
 const SND = [
   [0, () => { FX.drone(0, 7, .08); FX.sting(.05, 1.2, .35); }],
