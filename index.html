@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080b;--panel:#0e1016;--panel2:#13161e;--ink:#ecebe6;--muted:#8a8984;--dim:#5d5c58;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+:root{--pa:#f0a07a;--pg:#7fb3ff;--bg:#07080b;--panel:#0e1016;--panel2:#13161e;--ink:#ecebe6;--muted:#8a8984;--dim:#5d5c58;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
   --S:#dfe8ff;--A:#ffc94d;--B:#b98cff;--C:#6aa8ff;--D:#7fd18b;--E:#b9bec7;--X:#ff5a4a;--hp:#7fd18b;--rv:#ff5a4a}
 *{box-sizing:border-box}
 /* streak chip, next-daily countdown, analytics notice, first-round guide */
@@ -61,6 +61,21 @@ button{font-family:inherit;cursor:pointer}
 .loadline{font:600 10px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
 .loadbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.loadbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+/* practice browser: one scrolling strip of numbered sets per kind */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.phead h2{font:800 34px/1 "Shippori Mincho B1",serif;letter-spacing:.06em}.phead p{margin-top:8px;color:var(--muted);font-size:13px;max-width:460px}
+.prow{margin-bottom:22px}
+.prow-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.prow-h h3{font:700 12px Inter;letter-spacing:.2em;text-transform:uppercase}.prow-h span{font-size:12px;color:var(--muted)}
+.parr{margin-left:auto;display:flex;gap:6px}.pa{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font:600 16px Inter;cursor:pointer}.pa:hover{background:rgba(255,255,255,.09)}
+.pstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.pcard{flex:0 0 148px;scroll-snap-align:start;text-align:left;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px);border-color:rgba(255,255,255,.3);outline:none}.pcard:active{transform:translateY(-1px) scale(.98)}
+.pcard small{display:block;font:700 9px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.pcard .pn{display:block;font:800 30px/1.05 "Shippori Mincho B1",serif;margin:4px 0 10px}
+.pbars{display:flex;align-items:flex-end;gap:3px;height:26px}.pbars i{flex:1;border-radius:2px;background:var(--c);opacity:.85}
+.pbest{margin-top:10px;font:600 11px Inter;color:var(--muted);min-height:15px}.pbest b{color:var(--ink)}
+.pcard.played{border-color:rgba(255,255,255,.18)}.pcard .pmedal{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--m)}
+.pkey{display:flex;gap:14px;font-size:11px;color:var(--muted)}.pkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 @media(max-width:760px){.grid3{grid-template-columns:1fr}}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h3{margin:0 0 10px;font:700 10px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -122,6 +137,29 @@ button{font-family:inherit;cursor:pointer}
 .ansrow input{flex:1;min-width:0;background:#08090c;border:1px solid var(--line2);border-radius:12px;padding:15px 16px;color:var(--ink);font:500 17px Inter;outline:none;transition:border-color .2s,box-shadow .2s}
 .ansrow input:focus{border-color:rgba(255,255,255,.4);box-shadow:0 0 0 4px rgba(255,255,255,.05)}
 .ansrow .btn{padding:0 24px}
+.ansrow .idk{padding:0 16px;font-size:12px;color:var(--muted);border-color:var(--line2);white-space:nowrap}
+.ansrow .idk:hover{color:var(--ink)}
+.reveal .could{margin-top:6px;font-size:12px;color:var(--muted)}.reveal .could b{color:#e9e7e1;font-weight:600}
+/* death screen: the stage drains to grey, a red cut crosses it and the title lands */
+.death{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(10,6,8,.35) 0%,rgba(8,4,6,.78) 62%,rgba(70,4,10,.85) 100%);-webkit-backdrop-filter:grayscale(1) brightness(.62);backdrop-filter:grayscale(1) brightness(.62);transition:opacity .45s ease-out}
+.death.on{opacity:1;pointer-events:auto}
+.death .cutline{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-58px;background:linear-gradient(90deg,transparent,#ff3b30 18%,#ffd0c8 50%,#ff3b30 82%,transparent);transform:scaleX(0);box-shadow:0 0 18px #ff3b30}
+.death.on .cutline{animation:dcut .32s .2s cubic-bezier(.2,.9,.2,1) forwards,dfade .6s .9s forwards}
+.death h2{font:800 clamp(34px,7vw,78px)/1 "Shippori Mincho B1",serif;letter-spacing:.2em;color:#f4ede6;text-shadow:0 0 30px rgba(255,40,30,.55),0 4px 0 #3a0508;opacity:0;margin-right:-.2em}
+.death.on h2{animation:dslam .5s .42s cubic-bezier(.2,1.4,.4,1) forwards}
+.death .dsub{font:600 11px Inter;letter-spacing:.22em;text-transform:uppercase;color:#d9b7b2;opacity:0}
+.death .dstats{display:flex;gap:26px;margin-top:6px;opacity:0}
+.death .dstats div{display:flex;flex-direction:column;gap:2px}.death .dstats b{font:700 22px Inter;color:#f4ede6}.death .dstats span{font:600 9px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.death .btn{margin-top:12px;opacity:0}
+.death.on .dsub{animation:dup .4s .95s forwards}.death.on .dstats{animation:dup .4s 1.1s forwards}.death.on .btn{animation:dup .4s 1.35s forwards}
+.stage.quake{animation:dquake .42s .42s}
+@keyframes dcut{to{transform:scaleX(1)}}@keyframes dfade{to{opacity:0}}
+@keyframes dslam{0%{opacity:0;transform:scale(1.6);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes dup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dquake{0%,100%{transform:none}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
+@media (prefers-reduced-motion:reduce){.death.on h2,.death.on .dsub,.death.on .dstats,.death.on .btn{animation:none;opacity:1}.death.on .cutline{animation:none}.stage.quake{animation:none}}
+@media (max-width:620px){.ansrow{flex-wrap:wrap;gap:8px}.ansrow input{flex:1 1 100%}.ansrow .btn{flex:1;padding:13px 10px}.ansrow .idk{flex:0 0 38%;font-size:11px;letter-spacing:.12em}.death .dstats{display:none}.death h2{font-size:34px}.death .dsub{font-size:9px;letter-spacing:.14em;padding:0 14px}.death{gap:8px}.death .btn{margin-top:4px;padding:11px 20px}}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .under{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;min-height:20px}
@@ -152,7 +190,7 @@ button{font-family:inherit;cursor:pointer}
 .tierbig{width:66px;height:66px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 36px "Shippori Mincho B1",serif;color:#0a0a0c;flex:none}
 .reveal .t1{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .reveal .t2{font:700 24px "Shippori Mincho B1",serif;margin:3px 0}
-.reveal .t3{font-size:13px;color:#cfcdc6}
+.reveal .t3{font-size:13px;color:#cfcdc6}.reveal .t2 .typed{font:500 12px Inter;color:var(--muted);margin-left:6px;vertical-align:middle}
 .reveal .grow{flex:1}
 .mini{font:600 11px Inter;color:var(--muted)}
 
@@ -254,13 +292,13 @@ button{font-family:inherit;cursor:pointer}
         <div class="cta">
           <button class="btn main" id="playDaily" disabled>Play today's daily</button>
           <div class="duo"><button class="btn cat" id="playAnime" disabled>Anime daily</button><button class="btn cat" id="playGames" disabled>Games daily</button></div>
-          <button class="btn ghost" id="playPractice" disabled>Practice run</button>
+          <button class="btn ghost" id="playPractice" disabled>Practice sets</button>
           <div><div class="loadline" id="loadLine">Preparing cutscenes…</div><div class="loadbar"><i id="loadBar"></i></div></div>
         </div>
       </div>
     </div>
     <div class="grid3">
-      <div class="card"><h3>How it works</h3><p>Each round gives you one prompt and <b>30 seconds</b>. Type any valid answer. Three answers we don't recognise, or the clock running out, and the rival counterattacks for <b>20 HP</b>. Prompts get harder every round.</p></div>
+      <div class="card"><h3>How it works</h3><p>Each round gives you one prompt and <b>30 seconds</b>. Type any valid answer. Three answers we don't recognise, or the clock running out, and the rival counterattacks for <b>25 HP</b>. Prompts get harder every round.</p></div>
       <div class="card"><h3>Answer rarity → attack</h3><div class="ladder" id="ladder"></div><a class="movesLink" href="moves.html" target="_blank" rel="noopener">All moves &amp; interactions ↗</a></div>
       <div class="card"><h3>Your rank</h3><p style="margin-bottom:12px">Points = damage you deal. Your total decides your rank and where you land among everyone who's played.</p><div class="ranks" id="rankList"></div></div>
     </div>
@@ -277,6 +315,9 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <div class="banner" id="banner"><b id="bannerB">K.O.</b><span id="bannerS">A new rival steps in</span></div>
         <button class="skip" id="skipBtn">Skip ▸</button>
+        <div class="death" id="death" aria-live="assertive"><i class="cutline"></i><h2>DEFEATED</h2><div class="dsub" id="deathSub"></div>
+          <div class="dstats"><div><b id="dScore">0</b><span>Points</span></div><div><b id="dRound">0</b><span>Rounds</span></div><div><b id="dKos">0</b><span>K.O.s</span></div></div>
+          <button class="btn main" id="deathBtn" type="button">See results ▸</button></div>
       </div>
     </div>
     <div class="panel" id="panel">
@@ -285,17 +326,25 @@ button{font-family:inherit;cursor:pointer}
         <div class="meta"><span id="roundTxt">Round 1 / 7</span><span class="pips" id="pips"></span><span class="chip" id="catTxt">Anime</span></div>
         <div class="q" id="qTxt">—</div>
           <div class="coach" id="coach" hidden><b>How it works</b><ol><li>Type anything that fits the prompt. Close spellings count.</li><li>Rarer answers hit harder. Common ones land a quick hit but cost you some HP.</li><li>Three wrong guesses or the 30-second clock, and the rival hits you.</li></ol><button class="btn main" type="button" id="coachOk">Got it, start the clock</button></div>
-        <form class="ansrow" id="ansForm" autocomplete="off"><input id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn main" type="submit">Attack</button></form>
+        <form class="ansrow" id="ansForm" autocomplete="off"><input id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn ghost idk" type="button" id="idkBtn" title="Skip this prompt: the rival counterattacks">I don't know</button><button class="btn main" type="submit">Attack</button></form>
         <div class="sugbox" id="sugBox" role="status" aria-live="polite"><div class="st"><small>Did you mean</small><b id="sugName"></b></div><div class="sa"><button class="btn ghost" type="button" id="sugNo"></button><button class="btn main" type="button" id="sugYes">Use this<kbd>↵</kbd></button></div></div>
         <div class="under"><span class="fb" id="fb">Rarer answers hit harder.</span><span style="display:flex;gap:16px;align-items:center"><span class="strikes" id="strikes">MISSES <i></i><i></i><i></i></span><span class="tleft" id="tleft">30</span></span></div>
       </div>
       <div class="reveal" id="reveal">
         <div class="tierbig" id="rvTier">S</div>
-        <div class="grow"><div class="t1" id="rvT1">Your answer</div><div class="t2" id="rvT2">—</div><div class="t3" id="rvT3">—</div></div>
+        <div class="grow"><div class="t1" id="rvT1">Your answer</div><div class="t2" id="rvT2">—</div><div class="t3" id="rvT3">—</div><div class="could" id="rvCould"></div></div>
         <button class="btn main" id="nextBtn" style="display:none">Next prompt ▸</button>
       </div>
       <div class="track" id="track"></div>
     </div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="screen" id="practice">
+    <div class="phead"><div><h2>Practice</h2><p>Pick any numbered set and play it as often as you like. Practice runs never touch your streak or today's dailies.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="pracRandom">Random set</button><button class="btn ghost" id="pracHome">Home</button></div></div>
+    <div class="pkey" style="margin-bottom:16px"><span><i style="background:var(--pa)"></i>Anime prompt</span><span><i style="background:var(--pg)"></i>Video game prompt</span><span>Bar height = difficulty</span></div>
+    <div id="pracRows"></div>
   </section>
 
   <!-- ============ RESULTS ============ -->
@@ -314,7 +363,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div class="histpct" id="histPct"></div><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
     <div class="card" style="margin-top:12px"><h3>Your rounds</h3><table class="recap" id="recap"></table></div>
-    <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice run</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn" hidden>Copy report for the developer</button></div>
+    <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice sets</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn" hidden>Copy report for the developer</button></div>
     <div class="nextmatch" id="nextMatch"></div>
     <div class="foot" id="foot"></div>
   </section>
@@ -322,8 +371,8 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="modal" id="howModal"><div class="card"><h3>How to play</h3>
 <p>You get seven prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
-<p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. A Common attack trades blows: you lose 15 HP in the exchange.</p>
-<p style="margin-top:10px">Three answers we don't recognise, or the timer running out, and the rival counterattacks. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
+<p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. A Common attack trades blows: you lose 20 HP in the exchange.</p>
+<p style="margin-top:10px">Three answers we don't recognise, the timer running out, or pressing <b>I don't know</b>, and the rival counterattacks for 25 HP. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
 <p style="margin-top:10px">Your score is the total damage you deal. It sets your rank: Bronze, Silver, Gold or Platinum.</p>
 <p style="margin-top:10px;font-size:13px;color:var(--muted)">Anonymous play statistics: <button type="button" class="linkbtn" id="phToggle">off</button></p>
   <div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
@@ -377,14 +426,14 @@ function showStreak() { const n = streakNow(), c = $('streakChip'); c.hidden = n
 function untilNext() { const t = new Date(); t.setHours(24, 0, 0, 0); const ms = t - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3); return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':'); }
 
 /* ================= CONFIG ================= */
-const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 20, counterDmg: 20 };
+const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 25, counterDmg: 20 };
 const TIERS = {
   S: { name: 'Mythic', col: '#dfe8ff', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
   A: { name: 'Legendary', col: '#ffc94d', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
   B: { name: 'Epic', col: '#b98cff', pts: 50, taken: 0, cuts: ['b', 'b2'], abil: { b: 'Malicious Fate', b2: 'Everlasting Space' } },
   C: { name: 'Rare', col: '#6aa8ff', pts: 35, taken: 0, cuts: ['c'], abil: { c: 'Phantom Rush' } },
   D: { name: 'Uncommon', col: '#7fd18b', pts: 25, taken: 0, cuts: ['d', 'd2'], abil: { d: 'Moon Fang', d2: 'Spiral Orb' } },
-  E: { name: 'Common', col: '#b9bec7', pts: 20, taken: 15, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
+  E: { name: 'Common', col: '#b9bec7', pts: 20, taken: 20, cuts: ['e', 'e2'], abil: { e: 'Spark Fist', e2: 'Steam Jet' } },
 };
 const ORDER = ['S', 'A', 'B', 'C', 'D', 'E'];
 const MY = k => k === 'S' ? ' myth' : '', MYT = k => k === 'S' ? ' mythT' : '';
@@ -618,20 +667,41 @@ function dailyLabels() { for (const m in DAILY_MODES) { const D = DAILY_MODES[m]
 dailyLabels();
 $('ladder').innerHTML = ORDER.map(k => { const T = TIERS[k], ab = Object.values(T.abil).join(' / '); return `<div class="lrow"><b class="${MYT(k)}" style="color:${T.col}">${k}</b><span class="nm"><span class="${MYT(k)}">${T.name}</span><small>${({ S: 'the single rarest answer', A: 'next-rarest ~8%', B: 'rare ~14%', C: 'middle ~20%', D: 'popular ~25%', E: 'most popular ~30%' })[k]} · ${ab}</small></span><span class="pt${MYT(k)}" style="color:${T.col}">${k === 'S' ? 'K.O.' : T.pts + ' dmg'}<span class="back">${T.taken ? `you take −${T.taken} HP` : 'no hit back'}</span></span></div>`; }).join('') + `<div class="lrow"><b style="color:var(--X)">✕</b><span class="nm">Miss<small>3 wrong guesses or time out · Enemy Counter</small></span><span class="pt" style="color:var(--X)">0 dmg<span class="back">rival hits −${CFG.missDmg} HP</span></span></div>`;
 $('rankList').innerHTML = RANKS.map((r, i) => `<div class="rk"><b style="background:${r.t};-webkit-background-clip:text;background-clip:text;color:transparent">${r.name}</b><span>${i < RANKS.length - 1 ? `${r.min}–${RANKS[i + 1].min - 1}` : `${r.min}+`} pts</span></div>`).join('');
-const show = id => { for (const s of ['home', 'play', 'results']) $(s).classList.toggle('on', s === id); placeHero(); scrollTo({ top: 0, behavior: 'smooth' }); };
+const show = id => { for (const s of ['home', 'play', 'results', 'practice']) $(s).classList.toggle('on', s === id); placeHero(); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('howBtn').onclick = () => $('howModal').classList.add('on'); $('howClose').onclick = () => $('howModal').classList.remove('on');
 for (const m in DAILY_MODES) $(DAILY_MODES[m].btn).onclick = () => { unlockAudio(); startGame(m); };
-$('playPractice').onclick = () => { unlockAudio(); startGame('practice'); };
+$('playPractice').onclick = () => { unlockAudio(); if (Q.get('set')) startGame('practice'); else openPractice(); };   // a ?set= link plays that set straight away
 $('playChal').onclick = () => { unlockAudio(); startGame('challenge'); };
-$('againBtn').onclick = () => { unlockAudio(); startGame('practice'); };
+$('againBtn').onclick = () => { unlockAudio(); openPractice(G && G.prac); };
+/* ================= PRACTICE SETS ================= */
+// numbered sets from daily-sets.js (FF_SETS.practice); best score per set kept on this device
+const PRAC = [['daily', 'Daily sets', 'Anime and games mixed, like the daily'], ['anime', 'Anime sets', 'Anime only'], ['games', 'Video game sets', 'Video games only']];
+const pracSet = (kind, n) => { const L = window.FF_SETS && FF_SETS.practice && FF_SETS.practice[kind], ids = L && L[n - 1]; const set = ids && ids.map(id => PROMPTS.find(p => p.id === id));
+  return set && set.length === 7 && set.every(Boolean) ? set : null; };
+const pracBest = () => { try { return JSON.parse(localStorage.getItem('ff_prac_best') || '{}'); } catch (e) { return {}; } };
+const pracName = pr => `${PRAC.find(x => x[0] === pr.kind)[1].replace(/s$/, '').replace('Video game', 'Games')} ${pr.n}`;
+function openPractice(focus) {
+  const best = pracBest(), rk = k => RANKS.find(r => r.key === k);
+  $('pracRows').innerHTML = PRAC.map(([kind, title, sub]) => { const L = (window.FF_SETS && FF_SETS.practice && FF_SETS.practice[kind]) || [];
+    const cards = L.map((ids, i) => { const n = i + 1, set = pracSet(kind, n); if (!set) return ''; const b = best[kind + n], r = b && rk(b.rank);
+      const bars = set.map(p => `<i style="--c:var(${/^video games$/i.test(p.cat) ? '--pg' : '--pa'});height:${30 + p.lvl * 10}%"></i>`).join('');
+      return `<button class="pcard${b ? ' played' : ''}" type="button" data-kind="${kind}" data-n="${n}" aria-label="${title.replace(/s$/, '')} ${n}${b ? `, best ${b.score}` : ''}"><small>${title.replace(/ sets$/, '')}</small><span class="pn">${String(n).padStart(2, '0')}</span><span class="pbars">${bars}</span><span class="pbest">${b ? `<span class="pmedal" style="--m:${r ? r.i : '#888'}"></span>Best <b>${b.score}</b>` : 'Not played'}</span></button>`; }).join('');
+    return `<div class="prow"><div class="prow-h"><h3>${title}</h3><span>${sub} · ${L.length} sets</span><div class="parr"><button class="pa" type="button" data-k="${kind}" data-d="-1" aria-label="Scroll back">‹</button><button class="pa" type="button" data-k="${kind}" data-d="1" aria-label="Scroll on">›</button></div></div><div class="pstrip" id="ps-${kind}">${cards}</div></div>`; }).join('');
+  show('practice');
+  if (focus) { const c = $('pracRows').querySelector(`.pcard[data-kind="${focus.kind}"][data-n="${focus.n}"]`); if (c) setTimeout(() => { c.parentElement.scrollLeft = c.offsetLeft - c.parentElement.offsetLeft - 8; c.focus({ preventScroll: true }); }, 60); }
+}
+$('pracRows').addEventListener('click', e => { const a = e.target.closest('.pa'); if (a) { const st = $('ps-' + a.dataset.k); st.scrollBy({ left: Math.sign(+a.dataset.d) * st.clientWidth * 0.8 }); return; }
+  const c = e.target.closest('.pcard'); if (c) { unlockAudio(); startGame('practice', { kind: c.dataset.kind, n: +c.dataset.n }); } });
+$('pracRandom').onclick = () => { unlockAudio(); startGame('practice'); };
+$('pracHome').onclick = () => { dailyLabels(); show('home'); };
 $('homeBtn').onclick = () => { dailyLabels(); show('home'); };
 
 /* ================= GAME ================= */
 let G = null, timerRAF = 0;
-function startGame(mode) {
-  refreshLive(); track('game_started', { mode, day: DAYNO });
+function startGame(mode, prac) {
+  refreshLive(); track('game_started', { mode, day: DAYNO }); $('death').classList.remove('on'); $('stage').classList.remove('quake');
   const r = isDaily(mode) ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
-  G = { mode, prompts: mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : pickSet(r), round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], strikes: 0, kos: 0, over: false };
+  G = { mode, prompts: mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : (prac && pracSet(prac.kind, prac.n)) || pickSet(r), prac: prac && pracSet(prac.kind, prac.n) ? prac : null, round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], strikes: 0, kos: 0, over: false };
   loadExtras(G.prompts); if (AI_DOWN || aiFails) aiHealth();
   setHP(true); $('scoreTxt').textContent = '0'; $('rvName').textContent = foe(0).name; showBackdrop();
   show('play'); placeHero(); drawTrack(); $('askView').style.display = 'none'; $('reveal').classList.remove('on');
@@ -665,15 +735,15 @@ $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.check
   // Enter again on an unchanged guess = take the suggestion
   if (G.sug && G.sug.raw === raw && G.sug.round === G.round) return takeSug();
   const m = match(p, raw);
-  // exactly a listed spelling (any case/punctuation): attack straight away
-  if (m.ans && !m.fuzzy) return resolve(m.ans, null, raw);
-  // anything the game had to correct (typo, extra words, short form) or a near-miss: show the corrected answer first,
-  // no miss, nothing sent anywhere; Enter/click confirms
-  if (m.ans && G.sugSkip !== raw) return offerSug(p, raw, m.ans);
-  if (m.none && G.sugSkip !== raw) { const s = window.FFCore.suggest(p, raw); if (s) return offerSug(p, raw, s); }
+  // a listed spelling, or one the list recognises (small typo, extra words, unique short form): attack straight away,
+  // the way Krillion quietly fixes typos; the reveal shows the answer it counted as
+  if (m.ans) return resolve(m.ans, null, raw);
+  // not on the list: a plain misspelling of one answer counts too; a looser guess (part of a name) is offered as
+  // "Did you mean …?" first, with no miss and nothing sent anywhere; Enter/click confirms
+  if (m.none && G.sugSkip !== raw) { const s = window.FFCore.suggestInfo(p, raw); if (s && s.sure) return resolve(s.ans, null, raw); if (s) return offerSug(p, raw, s.ans); }
   // not on the list: ask the backend (shared validated answers, then the model) before counting a miss
   // the player turned down the correction: judge the guess as typed
-  const mm = m.ans ? { none: true } : m;
+  const mm = m;
   if (mm.none && API && !AI_DOWN && CONF.aiCheck !== false && (G.aiN || 0) < (CONF.aiPerRound || 5)) return aiCheck(p, raw);
   miss(p, raw, mm); };
 function offerSug(p, raw, ans) {
@@ -733,9 +803,12 @@ async function resolve(ans, why, raw) {
   const pts = tier ? T.pts : 0, dealt = tier ? (tier === 'S' ? G.rv : T.pts) : 0, taken = tier ? T.taken : CFG.missDmg;
   // reveal panel
   $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier);
-  $('rvT1').textContent = tier ? `${T.name} · ${abil}` : (why === 'time' ? "Time's up" : 'Out of guesses');
+  $('rvT1').textContent = tier ? `${T.name} · ${abil}` : (why === 'time' ? "Time's up" : why === 'skip' ? 'Skipped' : 'Out of guesses');
   $('rvT2').textContent = tier ? ans.name : 'No attack';
+  if (tier && raw && window.FFCore.norm(raw) !== window.FFCore.norm(ans.name) && !(ans.alts || []).some(x => window.FFCore.norm(x) === window.FFCore.norm(raw))) $('rvT2').insertAdjacentHTML('beforeend', ` <small class="typed">you typed “${esc(raw)}”</small>`);
   $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`;
+  // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
+  $('rvCould').innerHTML = tier ? '' : couldHave(p);
   blip(tier ? 'good' : 'bad');
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
@@ -756,13 +829,30 @@ async function resolve(ans, why, raw) {
     G.emptyStage = true; G.rvN++; showBackdrop();
     await banner('K.O.', `${dead.name} is down · ${foe(G.rvN).name} steps in`); G.rv = CFG.rivalHP; $('rvName').textContent = foe(G.rvN).name; setHP();
     G.emptyStage = false; if (!FAST) { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
-  if (G.hp <= 0) { await banner('DEFEATED', 'Your HP hit zero'); }
   G.round++;
+  if (G.hp <= 0 && !FAST) return showDeath();
   if (G.round >= CFG.rounds || G.hp <= 0) { $('nextBtn').textContent = 'See results ▸'; } else $('nextBtn').textContent = 'Next prompt ▸';
   $('nextBtn').style.display = ''; $('nextBtn').focus();
   if (FAST) $('nextBtn').click();
 }
 $('nextBtn').onclick = () => { $('nextBtn').style.display = 'none'; nextRound(); };
+// "I don't know": end the round now, as if the clock ran out (the rival still counterattacks)
+$('idkBtn').onclick = () => { if (!G || G.locked || G.checking || G.over) return; unlockAudio(); G.sug = null; hideSug(); resolve(null, 'skip'); };
+function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Mythic', by('S')]].filter(x => x[1]);
+  return pick.length ? 'You could have said: ' + pick.map(([l, a]) => `<b>${esc(a.name)}</b> <small>(${l})</small>`).join(' · ') : ''; }
+function showDeath() {
+  const d = $('death'), st = $('stage'), f = foe(G.rvN);
+  $('deathSub').textContent = `${f.name} stands over you · Round ${G.round} of ${CFG.rounds}`;
+  $('dScore').textContent = G.score; $('dRound').textContent = `${G.round}/${CFG.rounds}`; $('dKos').textContent = G.kos;
+  $('askView').style.display = 'none'; $('reveal').classList.remove('on');
+  st.classList.remove('quake'); st.offsetWidth; st.classList.add('quake'); d.classList.add('on'); deathSound(); track('defeated', { mode: G.mode, round: G.round, score: G.score });
+  setTimeout(() => { if (d.classList.contains('on')) $('deathBtn').focus(); }, 1400); }
+$('deathBtn').onclick = () => { $('death').classList.remove('on'); $('stage').classList.remove('quake'); nextRound(); };
+// a low hit and a falling tone under the title slam
+function deathSound() { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .42, o = AC.createOscillator(), g = AC.createGain(), o2 = AC.createOscillator(), g2 = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(95, t0); o.frequency.exponentialRampToValueAtTime(32, t0 + 1.1); g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.5, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.4);
+  o2.type = 'triangle'; o2.frequency.setValueAtTime(330, t0 + .15); o2.frequency.exponentialRampToValueAtTime(110, t0 + 1.6); g2.gain.setValueAtTime(.0001, t0 + .15); g2.gain.exponentialRampToValueAtTime(.07, t0 + .25); g2.gain.exponentialRampToValueAtTime(.0001, t0 + 1.8);
+  o.connect(g).connect(AC.destination); o2.connect(g2).connect(AC.destination); o.start(t0); o.stop(t0 + 1.5); o2.start(t0 + .15); o2.stop(t0 + 1.9); } catch (e) { } }
 // rival lines: shown in a speech bubble when that rival steps in
 // lines are switched off for now; the full set is kept in voice-lines.md (copy them back in here to restore)
 const FOE_LINES = { oni: [], warden: [], hollow: [] };
@@ -796,6 +886,7 @@ async function endGame() {
   G.over = true; const rank = rankOf(G.score);
   const run = { v: 1, ts: Date.now(), day: DAY, ...(G.mode === 'challenge' && CH ? { vs: { n: CH.n, sc: CH.sc } } : {}), mode: G.mode, score: G.score, rank: rank.key, hp: Math.max(0, G.hp), kos: G.kos, alive: G.hp > 0, ans: G.prompts.map((p, i) => { const r = G.res[i], o = { p: p.id, a: r ? r.a : null, t: r ? r.tier : null, pts: r ? r.pts : 0 }; if (r && r.raw && r.tier) o.r = r.raw; if (r && r.sug) o.sug = 1; if (r && r.miss && r.miss.length) o.miss = r.miss; return o; }), claims: (G.claims || []).slice() }; if (G.unsure && G.unsure.length) run.unsure = G.unsure.slice(); if (G.aiErr && G.aiErr.length) run.aiErr = G.aiErr.slice(); if (API) run.check = AI_DOWN ? 'off' : 'on';
   if (Q.get('who')) run.who = Q.get('who');
+  if (G.prac) { run.prac = G.prac; try { const B = pracBest(), k = G.prac.kind + G.prac.n; if (!B[k] || run.score > B[k].score) { B[k] = { score: run.score, rank: run.rank }; localStorage.setItem('ff_prac_best', JSON.stringify(B)); } } catch (e) { } }
   if (isDaily(G.mode)) { try { localStorage.setItem(DAILY_MODES[G.mode].key + DAY, JSON.stringify(run)); } catch (e) { } run.streak = bumpStreak(); } showStreak();
   track('game_finished', { mode: run.mode, day: DAYNO, score: run.score, rank: run.rank, kos: run.kos, alive: run.alive, streak: run.streak || 0, mythics: run.ans.filter(a => a.t === 'S').length, misses: run.ans.filter(a => !a.t).length });
   window.__lastRun = run;
@@ -823,7 +914,7 @@ function renderResults(run, all, where) {
   const md = $('medal'); md.className = 'medal ' + rank.key; md.style.setProperty('--m-c', rank.c); md.style.setProperty('--m-i', rank.i); $('rankName').style.setProperty('--m-t', rank.t); $('rankName').textContent = rank.name;
   $('medalGlyph').innerHTML = medalSVG(rank);
   md.querySelectorAll('.spark').forEach(s => s.remove()); if (ri >= 2) for (let i = 0; i < (ri === 3 ? 7 : 4); i++) { const s = document.createElement('i'); s.className = 'spark'; const a = i / (ri === 3 ? 7 : 4) * 6.283 + .4, rr = 86 + (i % 2) * 14; s.style.left = (95 + Math.cos(a) * rr - 5) + 'px'; s.style.top = (95 + Math.sin(a) * rr - 5) + 'px'; s.style.animationDelay = (i * .37) + 's'; md.appendChild(s); }
-  $('resHead').textContent = (run.mode === 'daily' ? dateLabel(run.day) : isDaily(run.mode) ? `${DAILY_MODES[run.mode].label} · ${dateLabel(run.day)}` : run.mode === 'challenge' ? 'Challenge' : 'Practice run') + (run.alive ? ' · Complete' : ' · Defeated');
+  $('resHead').textContent = (run.mode === 'daily' ? dateLabel(run.day) : isDaily(run.mode) ? `${DAILY_MODES[run.mode].label} · ${dateLabel(run.day)}` : run.mode === 'challenge' ? 'Challenge' : run.prac ? `Practice · ${pracName(run.prac)}` : 'Practice run') + (run.alive ? ' · Complete' : ' · Defeated');
   const vl = $('vsLine'); vl.hidden = !run.vs;
   if (run.vs) { const who = run.vs.n || 'Your friend', d = run.score - run.vs.sc; vl.innerHTML = ''; vl.append(`vs ${who}: ${run.score} – ${run.vs.sc} · `); const b = document.createElement('b'); b.className = d > 0 ? 'win' : d < 0 ? 'lose' : ''; b.textContent = d > 0 ? 'You win!' : d < 0 ? `${who} wins` : 'Tie!'; vl.append(b); }
   if (!all) countUp($('bigScore'), run.score);
@@ -895,7 +986,7 @@ $('repCopy').onclick = async () => { const t = $('repTxt'); try { await navigato
 /* ================= SHARE + CHALLENGE ================= */
 const EMO = { S: '🌈', A: '🟨', B: '🟪', C: '🟦', D: '🟩', E: '⬜' };
 const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platinum: '#d4e6ff' };
-const runLabel = r => isDaily(r.mode) ? `${DAILY_MODES[r.mode].label} · ${dateLabel(r.day)}` : r.mode === 'challenge' ? 'Challenge' : 'Practice';
+const runLabel = r => isDaily(r.mode) ? `${DAILY_MODES[r.mode].label} · ${dateLabel(r.day)}` : r.mode === 'challenge' ? 'Challenge' : r.prac ? `Practice · ${pracName(r.prac)}` : 'Practice';
 function shareText(r) { const rk = rankOf(r.score);
   return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
 // 1200x900 result card

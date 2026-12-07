@@ -81,10 +81,18 @@ describe('"Did you mean …?" suggestions', () => {
     expect(C.match(p, 'Vtek Sokrates').ans).toBeUndefined();
     expect((C.suggest(p, 'Vtek Sokrates') || {}).name).toBe('VTech Socrates');
   });
-  test('rarely suggests anything for the 752 wrong panel guesses (< 2%), and is fast', () => {
+  test('part of a name: a distinctive word offers its answer, a shared one the most popular holder', () => {
+    const p: any = { q: 'Name a ninja', answers: [], keys: new Map() }; Object.assign(p, C.parseAnswers('E Kakashi Hatake\nD Itachi Uchiha\nC Sasuke Uchiha\nB Shisui Uchiha\nB Might Guy (Konoha)\nE Naruto Uzumaki\nD Rock Lee\nC Neji Hyuga\nC Hinata Hyuga\nB Tenten\nA Yamato\nS Kabuto Yakushi'));
+    const s = (r: string) => (C.suggest(p, r) || {}).name || null;
+    expect(s('hatake')).toBe('Kakashi Hatake'); expect(s('hatak')).toBe('Kakashi Hatake'); expect(s('uchiha')).toBe('Itachi Uchiha');
+    expect(s('itachi uchia')).toBe('Itachi Uchiha'); expect(s('ninja')).toBe(null); expect(s('konoha')).toBe(null);   // question words and bracketed tags never count
+    expect(s('uchiah')).toBe(null);                                                                                   // a misspelt shared word picks nobody
+  });
+  // the partial-name guesses above turn a few real wrong guesses into a suggestion the player can still decline
+  test('rarely suggests anything for the 752 wrong panel guesses (< 3.5%), and is fast', () => {
     const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/panel_expected.json'), 'utf8'));
     let n = 0, s = 0; for (const [k, v] of Object.entries(exp)) { if (v !== 'NONE') continue; n++; const [id, raw] = k.split('\t'); if (C.suggest(PROMPTS.find((x: any) => x.id === id), raw)) s++; }
-    expect(n).toBeGreaterThan(700); expect(s / n).toBeLessThan(0.02);
+    expect(n).toBeGreaterThan(700); expect(s / n).toBeLessThan(0.035);
     const big = PROMPTS.reduce((a: any, b: any) => a.answers.length > b.answers.length ? a : b), t = performance.now();
     for (let i = 0; i < 100; i++) C.suggest(big, 'zzqx studio ' + i); expect((performance.now() - t) / 100).toBeLessThan(20);
   });

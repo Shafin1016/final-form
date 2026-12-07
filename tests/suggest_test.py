@@ -1,7 +1,7 @@
 """Browser test for "Did you mean …?" (works with or without a backend).
    python3 -m http.server 8765 &   then   python3 tests/suggest_test.py
-Checks: a near-miss shows the suggestion in quotes with no miss counted; Enter accepts; clicking accepts;
-"No, I meant …" submits the original guess (normal miss); editing the text clears the offer."""
+Checks: a loose guess shows the suggestion in quotes with no miss counted; Enter accepts; clicking accepts;
+"No, I meant …" submits the original guess (normal miss); editing the text clears the offer; a plain typo counts at once."""
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765')
@@ -41,15 +41,14 @@ async def main():
         await pg.fill('#ans', 'Frankie'); await pg.press('#ans', 'Enter'); await pg.wait_for_selector('#sugBox.on', timeout=3000)
         await pg.click('#sugNo'); await pg.wait_for_timeout(200); s = await st()
         ok('"No, I meant …" submits the original guess as typed (a normal miss offline)', s['strikes'] == 1 and not s['res'][2] if len(s['res']) > 2 else s['strikes'] == 1, str(s))
-        # 3b) a typo the game can correct is NOT auto-submitted: it is shown first
-        await pg.fill('#ans', 'Nico Robbin'); await pg.press('#ans', 'Enter'); await pg.wait_for_timeout(150)
-        fb = await pg.text_content('#sugName'); s = await st()
-        ok('corrected typo is shown, not submitted', fb == 'Nico Robin' and len([r for r in s['res'] if r]) == 2, fb)
-        await pg.fill('#ans', ''); await pg.wait_for_timeout(50)
-        ok('clearing the box hides the panel', not await pg.is_visible('#sugBox'))
-        # 4) short name sound-alike on another prompt is covered by unit tests; exact answers are untouched and instant
-        await pg.fill('#ans', 'Nami'); await pg.press('#ans', 'Enter'); await pg.wait_for_function("__ff.state().res[2]", timeout=5000)
-        ok('exact answers unchanged', (await st())['res'][2]['name'] == 'Nami')
+        # 3b) a plain typo the list recognises counts straight away (as in Krillion); the reveal says what was typed
+        await pg.fill('#ans', 'Nico Robbin'); await pg.press('#ans', 'Enter'); await pg.wait_for_function("__ff.state().res[2]", timeout=5000); s = await st()
+        ok('plain typo counts at once, no question', s['res'][2]['name'] == 'Nico Robin' and not await pg.is_visible('#sugBox'), str(s['res'][2]))
+        ok('reveal shows what was typed', 'Nico Robbin' in await pg.text_content('#rvT2'), await pg.text_content('#rvT2'))
+        await nxt(3)
+        # 4) exact answers are untouched and instant
+        await pg.fill('#ans', 'Nami'); await pg.press('#ans', 'Enter'); await pg.wait_for_function("__ff.state().res[3]", timeout=5000)
+        ok('exact answers unchanged', (await st())['res'][3]['name'] == 'Nami')
         ok('no page errors', not errs, '; '.join(errs))
         await b.close()
     print('SUGGEST: all passed' if not fails else 'SUGGEST: FAILED'); sys.exit(1 if fails else 0)

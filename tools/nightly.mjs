@@ -29,7 +29,7 @@ export const SET = {
   candidates: Number(env('CANDIDATES', '3')), minAnswers: Number(env('MIN_ANSWERS', '30')), minVerified: Number(env('MIN_VERIFIED_SHARE', '0.7')),
 };
 const LEVEL_HINT = {
-  1: 'very easy warm-up: almost every fan can name several answers', 2: 'easy', 3: 'medium: casual fans can name a few answers, dedicated fans many',
+  1: 'very easy warm-up, best open to any series (like "Name a gun from any video game") so every player answers from what they play or watch', 2: 'easy, preferably open to any series', 3: 'medium: casual fans can name a few answers, dedicated fans many',
   4: 'medium-hard', 5: 'hard, open to any series', 6: 'hard and open to any anime or video game series: rewards deep, wide knowledge', 7: 'very hard',
 };
 

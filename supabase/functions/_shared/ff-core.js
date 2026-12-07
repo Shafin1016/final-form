@@ -82,12 +82,17 @@
     for (const [key, ans] of (p.extraKeys || [])) items.push({ ans, key, sorted: key, ts: [key], num: nums([key]) });
     return (p._sug = { n: p.answers.length, items, freq });
   }
-  function suggest(p, raw) {
+  // suggestInfo -> { ans, sure } or null. sure: a plain misspelling of one answer, clear of every other answer
+  // (whole guess within about one slip per five letters, at least 6 letters, and no other answer nearly as close),
+  // which the game counts straight away, like a listed spelling; anything looser is only offered as "Did you mean …?"
+  function suggestInfo(p, raw) {
     const it = toks(raw), k = it.join(''), sk = it.slice().sort().join('');
     if (k.length < 3) return null;
     const short = k.length < 5, ks = it.length === 1 && !/\d/.test(k) ? skel(k) : null;
     const ix = sugIndex(p), nk = nums(it); let best = null, bs = Infinity, tie = false;
-    const take = (ans, sc) => { if (sc < bs - 1e-9) { best = ans; bs = sc; tie = false; } else if (sc < bs + 1e-9 && best && ans.key !== best.key) tie = true; };
+    let second = Infinity, typo = false;
+    const take = (ans, sc, whole) => { if (best && ans.key !== best.key && sc < bs - 1e-9) second = bs; else if (best && ans.key !== best.key) second = Math.min(second, sc);
+      if (sc < bs - 1e-9) { best = ans; bs = sc; tie = false; typo = !!whole; } else if (sc < bs + 1e-9 && best && ans.key !== best.key) tie = true; else if (sc < bs + 1e-9 && whole) typo = true; };
     for (const x of ix.items) {
       if (x.key.length < 3 || x.num !== nk) continue;
       // short names ("Levi", "Eren", "Goku"): only a sound-alike with the same first letter and a similar length
@@ -95,12 +100,34 @@
       if (short) continue;
       for (const [a, b] of [[k, x.key], [sk, x.sorted]]) {          // as typed, and with words in any order
         const L = Math.max(a.length, b.length), tol = Math.min(4, Math.floor(L * 0.3));   // roughly 1 slip per 3–4 letters
-        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0));
+        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0), true);
       }
       // one remembered word with a slip ("Socrattes"), only if that word belongs to a single answer
       if (it.length === 1 && k.length >= x.key.length * 0.45) for (const t of x.ts) if (t.length >= 5 && ix.freq.get(t) === 1) { const d = osa(k, t, 1); if (d <= 1) take(x.ans, 0.3 + d * 0.05); }
     }
-    return best && !tie ? best : null;
+    if (best && !tie) return { ans: best, sure: typo && k.length >= 6 && bs <= 0.2 && second - bs >= 0.12 };
+    const w = wordGuess(p, it); return w ? { ans: w, sure: false } : null;
+  }
+  function suggest(p, raw) { const r = suggestInfo(p, raw); return r ? r.ans : null; }
+  // Last chance, for a part of a name or a mangled multi-word answer: every typed word must match a word of the same
+  // answer (exactly, as the start of it, or with a slip), and at least one matched word must be distinctive: not a
+  // word of the question itself and not shared by many answers. A franchise tag in brackets, "Link (Zelda)", never counts,
+  // so typing a series name in an any-series prompt does not hand over one of its characters. When several answers fit equally well, the most
+  // popular one is offered ("Uchiha" -> Sasuke Uchiha); the player still confirms, or declines and checks as typed.
+  const STOP = new Set(['the', 'of', 'and', 'a', 'an', 'no', 'to', 'in', 'on', 'vs', 'x', 'de', 'la', 'le', 'from', 'name', 'any']);
+  const tolw = u => u.length >= 10 ? 2 : u.length >= 5 ? 1 : 0;
+  function wordGuess(p, typed) {
+    const it = typed.filter(t => !STOP.has(t)); if (!it.length || it.join('').length < 4 || it.some(t => t.length < 3)) return null;
+    const ix = sugIndex(p), qw = new Set(toks(p.q)), many = Math.max(2, Math.ceil(p.answers.length * 0.2));
+    if (!ix.words) ix.words = p.answers.map(ans => { const w = new Set(); for (const alt of ans.alts || [ans.name]) for (const t of toks(alt.replace(/\([^)]*\)/g, ' '))) if (t.length >= 3 && !STOP.has(t)) w.add(t); return [...w]; });
+    const nk = nums(it), one = it.length === 1; let best = null, bs = Infinity, tie = false;
+    p.answers.forEach((ans, i) => { const W = ix.words[i]; if (!W || !W.length) return; let sum = 0, distinct = false;
+      for (const t of it) { let bd = 9, bu = null;
+        for (const u of W) { const tl = Math.min(tolw(u), tolw(t)), d = t === u ? 0 : t.length >= 5 && u.startsWith(t) && t.length >= u.length * 0.6 ? 0.5 : osa(t, u, tl); if (d <= Math.max(tl, 0.5) && d < bd) { bd = d; bu = u; } }
+        if (!bu || (one && bd >= 1 && (bu.length < 7 || ix.freq.get(bu) !== 1)) || (one && t.length < 5 && !(bd === 0 && ix.freq.get(bu) === 1 && (ans.alts || []).some(al => toks(al)[0] === bu)))) return; sum += bd; if (bu.length >= 4 && !qw.has(bu) && !qw.has(bu.replace(/s$/, '')) && !qw.has(bu + 's') && (ix.freq.get(bu) || 0) <= many) distinct = true; }
+      if (!distinct || (nk && nums(W) && nk !== nums(W.filter(w => /\d|^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/.test(w))))) return;
+      const sc = 0.4 + sum * 0.05 + (W.length - it.length) * 0.01; if (sc < bs - 1e-9) { best = ans; bs = sc; tie = false; } else if (sc < bs + 1e-9 && sum % 1 !== 0 || sc < bs + 1e-9 && sum >= 1) tie = true; });
+    return tie ? null : best;   // a tie between misspellings never picks; a tie on an exact word goes to the most popular
   }
 
   // rarity safeguard: an answer nobody has reviewed yet can never score above this tier,
@@ -123,5 +150,5 @@
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }
 
-  root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, capTier, UNREVIEWED_CAP, TIER_ORDER };
+  root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, suggestInfo, capTier, UNREVIEWED_CAP, TIER_ORDER };
 })(typeof window !== 'undefined' ? window : globalThis);

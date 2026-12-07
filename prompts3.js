@@ -1735,4 +1735,2078 @@ A Tales of Phantasia
 A Tales of Eternia
 B Mega Man Star Force | ryuusei no rockman` },
 
+/* ───────────── BROAD PROMPTS (Dec 2026): draw on whatever the player plays or watches ───────────── */
+{ id: 'game-guns', lvl: 1, open: true, cat: 'Video games', src: 'Any series', q: 'Name a gun from any video game', a: `
+E AK-47 | ak47 | ak | ak 47
+E Desert Eagle | deagle | desert eagle .50
+E AWP
+E M4A1 | m4 | m4a1-s | m4a1s | m4a4
+E Shotgun | pump shotgun | pump
+E Sniper Rifle | sniper | heavy sniper
+E Ray Gun | raygun
+E Rocket Launcher | rpg | rpg-7 | rocket
+D Vandal
+D Phantom
+D Operator | op
+D Sheriff
+D Glock | glock-18 | glock 18
+D MP5
+D P90
+D Minigun | chaingun
+D Assault Rifle | ar | assault rifle (halo) | ma5b
+D SCAR | scar-h | scar-l
+D Intervention
+D Barrett .50 Cal | barrett | barrett 50 | m82 | m107
+D UMP45 | ump | ump-45
+D M16 | m16a4
+D Thompson | tommy gun | chicago typewriter
+D Needler
+D BFG 9000 | bfg | bfg9000
+D Super Shotgun
+D Portal Gun
+D Gravity Gun
+D Kar98k | kar98 | kar 98
+D Uzi
+D Magnum
+D Spectre
+C Ghost
+C Classic
+C Odin
+C Judge
+C Bulldog
+C Guardian
+C Marshal
+C Stinger
+C Bucky
+C Ares
+C Frenzy
+C Shorty
+C Outlaw
+C USP-S | usp | usps
+C Negev
+C Galil AR | galil
+C FAMAS
+C SSG 08 | scout
+C Nova
+C MAG-7 | mag7
+C MP40
+C ACR
+C AK-74u | ak74u
+C SPAS-12 | spas
+C Model 1887 | 1887
+C M1911 | 1911 | colt
+C Battle Rifle | br | br55
+C Plasma Pistol
+C Spartan Laser
+C DMR
+C Plasma Rifle
+C Lancer
+C Gnasher
+C Mega Buster | buster | x-buster
+C Arm Cannon
+C Plasma Cutter
+C Golden Gun
+C Red9
+C R-99 | r99
+C Wingman
+C Peacekeeper
+C Kraber
+C Flatline
+C R-301 | r301
+C Devotion
+C Spitfire
+C Mozambique
+C EVA-8 | eva8
+C AWM
+C M416
+C AKM
+C Groza
+C Tactical Shotgun
+C Fat Man
+C Hunting Rifle
+C Railgun
+B Havoc
+B Prowler
+B Longbow
+B Triple Take
+B Charge Rifle
+B Hemlok
+B Volt
+B Alternator
+B P2020
+B RE-45 | re45
+B Sentinel
+B G7 Scout | g7
+B 30-30 Repeater | 3030
+B Rampage
+B L-STAR | lstar
+B Nemesis
+B Hammer of Dawn
+B Boltok
+B Longshot
+B Fuel Rod Gun | fuel rod
+B Brute Shotgun
+B Carbine | covenant carbine
+B Beam Rifle
+B Gauss Rifle
+B Unmaker
+B Ballista
+B Dragunov | svd
+B Mosin-Nagant | mosin
+B MP7
+B Vector | kriss vector
+B FN FAL | fal
+B M249 | saw
+B PPSh-41 | ppsh
+B STG 44 | stg44
+B Python
+B Wunderwaffe DG-2 | wunderwaffe
+B Thundergun
+B Freeze Gun | freezegun
+B Splattershot
+B Splat Charger
+B Peacemaker
+B Blue Rose
+B Ebony & Ivory | ebony and ivory
+A Infinity (Borderlands)
+A Conference Call
+A Unkempt Harold
+A Fibber
+A Sledge's Shotgun
+A Cerberus | cerberus (destiny)
+A Gjallarhorn
+A Thorn
+A Ace of Spades
+A Hawkmoon
+A Last Word
+A Vex Mythoclast
+S Silver Ballers` },
+
+{ id: 'online-games', lvl: 1, open: true, cat: 'Video games', src: 'Any series', q: 'Name a video game you can play online with friends', a: `
+E Fortnite
+E Minecraft
+E Call of Duty | cod | call of duty warzone | warzone | black ops | modern warfare
+E Among Us
+E Valorant
+E Roblox
+E Apex Legends | apex
+E League of Legends | lol | league
+D Counter-Strike | cs | csgo | cs2 | counter strike 2 | counter-strike: global offensive
+D Overwatch | overwatch 2
+D Rocket League
+D Grand Theft Auto V | gta | gta 5 | gta v | gta online
+D Fall Guys
+D Destiny 2 | destiny
+D Halo | halo infinite
+D Dota 2 | dota
+D Rainbow Six Siege | r6 | siege | rainbow six
+D PUBG | playerunknown's battlegrounds | pubg battlegrounds
+D Sea of Thieves
+D Lethal Company
+D Phasmophobia
+D Dead by Daylight | dbd
+D Terraria
+D Stardew Valley
+D It Takes Two
+D Mario Kart 8 | mario kart | mario kart 8 deluxe
+D Super Smash Bros. Ultimate | smash | smash bros | smash ultimate
+D Splatoon | splatoon 3
+D Monster Hunter | monster hunter world | monster hunter rise | monster hunter wilds
+D Animal Crossing | animal crossing new horizons
+D Elden Ring
+D World of Warcraft | wow
+D Genshin Impact | genshin
+D Marvel Rivals
+D Helldivers 2 | helldivers
+D Valheim
+D Rust
+D Team Fortress 2 | tf2
+D Left 4 Dead 2 | left 4 dead | l4d2
+D Brawl Stars
+D Clash Royale
+D Pokémon GO | pokemon go
+D Palworld
+D Final Fantasy XIV | ff14 | ffxiv
+D Overcooked | overcooked 2
+D EA Sports FC | fifa | ea fc
+C Warframe
+C Runescape | old school runescape | osrs
+C ARK: Survival Evolved | ark
+C DayZ
+C Borderlands | borderlands 2 | borderlands 3
+C Payday 2 | payday
+C Deep Rock Galactic
+C Battlefield | battlefield 1 | battlefield 4 | battlefield 2042
+C Titanfall 2 | titanfall
+C Diablo IV | diablo 4 | diablo
+C Path of Exile
+C Red Dead Online | red dead redemption 2
+C Don't Starve Together | dont starve together
+C NBA 2K
+C Smite
+C Paladins
+C Gang Beasts
+C Human: Fall Flat | human fall flat
+C Jackbox Party Pack | jackbox
+C Clash of Clans
+C Raft
+C Grounded
+C Party Animals
+C Content Warning
+C R.E.P.O. | repo
+C Peak
+C Hearthstone
+C The Finals
+C Splitgate
+C Chivalry 2 | chivalry
+C For Honor
+C Tom Clancy's The Division | the division | division 2
+C Ghost of Tsushima: Legends
+C Street Fighter 6 | street fighter
+C Tekken 8 | tekken
+C Brawlhalla
+C Rec Room
+C VRChat
+C Gartic Phone
+C Skribbl.io | skribbl
+C Golf With Your Friends
+C Rivals of Aether
+C Deadlock
+C Escape from Tarkov | tarkov
+C Hunt: Showdown | hunt showdown
+C The Forest | sons of the forest
+C 7 Days to Die
+C Project Zomboid
+C Risk of Rain 2 | risk of rain
+C Portal 2
+C A Way Out
+C Split Fiction
+C Unturned
+C Garry's Mod | gmod | garrys mod
+C Mount & Blade | bannerlord
+B Phantasy Star Online 2 | pso2
+B Guild Wars 2
+B The Elder Scrolls Online | eso
+B New World
+B Lost Ark
+B MapleStory
+B Black Desert Online | black desert
+B Albion Online
+B EVE Online | eve
+B Star Wars: Battlefront II | battlefront
+B Dauntless
+B Remnant 2 | remnant
+B Back 4 Blood
+B World War Z
+B Vermintide 2 | warhammer vermintide
+B Darktide
+B Killing Floor 2 | killing floor
+B Insurgency: Sandstorm
+B Squad
+B Hell Let Loose
+B Planetside 2
+B Crab Game
+B Pummel Party
+B Ultimate Chicken Horse
+B Stick Fight
+B Lovers in a Dangerous Spacetime
+B Moving Out
+B Unrailed!
+B Plate Up! | plateup
+B Keep Talking and Nobody Explodes
+B Tabletop Simulator
+B Pico Park
+B Dark Souls
+B Phantasy Star Online
+A Neverwinter Nights
+A Ultima Online
+A EverQuest
+A Diablo II
+A Starcraft
+A Quake III Arena | quake 3
+A Unreal Tournament
+A Halo 2
+S MUD1 | mud` },
+
+{ id: 'game-healing', lvl: 2, open: true, cat: 'Video games', src: 'Any series', q: 'Name a healing item from any video game', a: `
+E Potion | health potion | healing potion
+E Health Pack | medkit | med kit | first aid kit | health kit
+E Estus Flask | estus
+E Phoenix Down
+E Super Mushroom | mushroom
+D Hi-Potion | hi potion | high potion
+D Elixir
+D Green Herb
+D First Aid Spray
+D Stimpak | stimpack
+D Super Potion
+D Max Potion
+D Hyper Potion
+D Full Restore
+D Revive | max revive
+D Oran Berry
+D Sitrus Berry
+D Golden Apple | enchanted golden apple | notch apple
+D Bandage | bandages
+D Recovery Heart | heart
+D Fairy
+D Senzu Bean
+D Chug Jug
+D Slurp Juice
+D Shield Potion | big shield potion | mini shield potion | small shield potion
+D Painkillers | pain pills
+D Flask of Crimson Tears | crimson tears
+D Blood Vial | blood vials
+D E-Tank | energy tank
+C Mixed Herbs
+C Mega Potion
+C Ether
+C Potion of Healing | instant health potion
+C Suspicious Stew | stew | mushroom stew
+C Wall Chicken | pot roast | wall meat
+C Rations | ration
+C Adrenaline Syringe | adrenaline shot | adrenaline
+C Syringe
+C Med Mist
+C Phoenix Kit
+C Shield Cell
+C Shield Battery
+C Red Potion
+C Blue Potion
+C Life Fruit
+C Lesser Healing Potion
+C Medi-Gel | medigel
+C Health Station
+C Maxim Tomato
+C Heart Container
+C Hearty Durian
+C Moomoo Milk
+C Lemonade
+C Soda Pop
+C Fresh Water
+C Energy Root
+C Revival Herb
+B Hi-Ether
+B Megalixir
+B X-Potion
+B Turbo Ether
+B Mega Phoenix
+B Medicinal Herb
+B Divine Blessing
+B Humanity
+B Life Mushroom
+B Nuka-Cola | nuka cola
+B Purified Water
+B Mutfruit
+A Pizza (TMNT) | pizza
+S Lava Cookie` },
+
+{ id: 'game-powerups', lvl: 2, open: true, cat: 'Video games', src: 'Any series', q: 'Name a power-up or item box item from any video game', a: `
+E Super Mushroom | mushroom
+E Fire Flower
+E Super Star | star | starman | invincibility star
+E Blue Shell | spiny shell | spiny blue shell
+E Banana | banana peel
+E Power Pellet
+D 1-Up Mushroom | 1 up | 1up | green mushroom | 1-up
+D Red Shell
+D Green Shell
+D Bullet Bill
+D Lightning | lightning bolt
+D Golden Mushroom
+D Bob-omb | bob omb | bobomb
+D Super Leaf | raccoon leaf
+D Tanooki Suit
+D Cape Feather | feather
+D Mega Mushroom
+D Mini Mushroom
+D Ice Flower
+D Super Bell | cat bell
+D Boo
+D Blooper
+D Super Horn
+D Speed Shoes | power sneakers
+D Shield (Sonic) | shield | bubble shield | flame shield | lightning shield
+D Chaos Emerald | chaos emeralds
+D Heart Container
+D Quad Damage
+D Berserk | berserk pack
+D Soul Sphere | soulsphere
+D Mega Sphere | megasphere
+D Overshield
+D Active Camouflage | active camo | camo
+D Morph Ball
+D Varia Suit
+D Screw Attack
+D Ice Beam
+D Energy Tank | e-tank
+C Propeller Mushroom
+C Penguin Suit
+C Frog Suit
+C Hammer Suit
+C Gold Flower
+C Boomerang Flower
+C Cloud Flower
+C Rock Mushroom
+C Spring Mushroom
+C Bee Mushroom
+C Boo Mushroom
+C Super Acorn
+C Wonder Flower
+C Elephant Fruit
+C Triple Mushroom | triple mushrooms
+C Triple Red Shells
+C Triple Bananas
+C Fake Item Box | fake item block
+C POW Block | pow
+C Crazy Eight
+C Boomerang
+C Aku Aku
+C Wumpa Fruit
+C Nitro
+C TNT
+C Maxim Tomato
+C Invincibility Candy
+C Shine Sprite
+C Morph Ball Bomb | bombs
+C Speed Booster
+C Grapple Beam
+C Wave Beam
+C Plasma Beam
+C Spazer
+C Missile | missiles
+C Super Missile
+C Power Bomb
+C High Jump Boots | hi-jump boots
+C Space Jump
+C Gravity Suit
+C Charge Beam
+C Hookshot
+C Pegasus Boots
+C Power Glove
+C Piece of Heart | heart piece
+C Rush Coil
+C Rush Jet
+C W-Tank
+C M-Tank
+C Mystery Box
+C Juggernog
+C Quick Revive
+C Speed Cola
+C Double Tap
+C Stamin-Up
+C PhD Flopper
+C Deadshot Daiquiri
+C Mule Kick
+C Pack-a-Punch | pack a punch
+C Max Ammo
+C Insta-Kill | insta kill | instakill
+C Double Points
+C Nuke (Zombies) | nuke | kaboom
+C Carpenter
+C Fire Sale
+C Death Machine
+C Red Armor
+C Haste
+C Regeneration
+C Invisibility
+C Flight
+C Invulnerability Sphere | invulnerability
+C Radiation Suit
+B Metal Cap
+B Power Flower
+C Double Cherry
+C Potted Piranha Plant
+S Vanish Cap` },
+
+{ id: 'game-chars-any', lvl: 1, open: true, cat: 'Video games', src: 'Any series', q: 'Name a video game character', a: `
+E Mario
+E Sonic | sonic the hedgehog
+E Link
+E Pikachu
+E Master Chief | john-117 | chief
+E Kratos
+E Lara Croft
+E Steve | minecraft steve
+E Pac-Man | pacman
+D Luigi
+D Princess Peach | peach
+D Bowser
+D Yoshi
+D Donkey Kong | dk
+D Zelda | princess zelda
+D Ganondorf | ganon
+D Kirby
+D Samus Aran | samus
+D Cloud Strife | cloud
+D Sephiroth
+D Solid Snake | snake
+D Ryu
+D Chun-Li | chun li
+D Scorpion
+D Sub-Zero | sub zero
+D Crash Bandicoot | crash
+D Spyro
+D Mega Man | megaman | rockman
+D Tails
+D Knuckles
+D Shadow the Hedgehog | shadow
+D Wario
+D Waluigi
+D Nathan Drake | drake
+D Joel
+D Ellie
+D Arthur Morgan
+D John Marston
+D Geralt of Rivia | geralt
+D Aloy
+D Dante
+D Leon S. Kennedy | leon kennedy | leon
+D Jill Valentine
+D Chris Redfield
+D Albert Wesker | wesker
+D Sora
+D Ezio Auditore | ezio
+D Agent 47
+D Gordon Freeman
+D Doomguy | doom slayer | doom guy
+D Marcus Fenix
+D Tracer
+D Jett
+D Jinx
+D Ahri
+D Creeper
+D Isaac
+D Sans
+D Frisk
+D Madeline
+D The Knight (Hollow Knight) | the knight | hollow knight
+D Hornet
+D Trevor Philips | trevor
+D Franklin Clinton | franklin
+D Michael De Santa
+D CJ | carl johnson
+D Niko Bellic
+D Tommy Vercetti
+D 2B
+D Ratchet
+D Clank
+D Sly Cooper
+D Jak
+D Daxter
+D Rayman
+D Banjo
+D Kazooie
+D Fox McCloud | fox
+D Falco
+D Captain Falcon
+D Ness
+D Olimar
+D Inkling
+D Villager
+D Isabelle
+D Tom Nook
+D Professor Layton
+D Phoenix Wright
+C Bayonetta
+C Joker (Persona 5) | joker | ren amamiya
+C Noctis
+C Tifa Lockhart | tifa
+C Aerith | aeris
+C Lightning
+C Squall
+C Zidane
+C Tidus
+C Yuna
+C Vivi
+C Terra Branford | terra
+C Kefka
+C Raiden
+C Big Boss
+C Revolver Ocelot | ocelot
+C Liquid Snake
+C Ken Masters | ken
+C Guile
+C Akuma
+C M. Bison | bison
+C Cammy
+C Jin Kazama
+C Kazuya Mishima | kazuya
+C Heihachi
+C Liu Kang
+C Raiden (Mortal Kombat)
+C Sonya Blade
+C Kitana
+C Mileena
+C Shao Kahn
+C Terry Bogard
+C Kyo Kusanagi
+C Iori Yagami
+C Alucard
+C Simon Belmont
+C Ryu Hayabusa
+C Pyramid Head
+C James Sunderland
+C Commander Shepard | shepard
+C Garrus
+C Cortana
+C Arbiter
+C GLaDOS
+C Chell
+C Wheatley
+C Alyx Vance
+C Claptrap
+C Handsome Jack
+C Lucio
+C Mercy
+C Reinhardt
+C Genji
+C D.Va | dva
+C Widowmaker
+C Sage
+C Reyna
+C Phoenix
+C Wraith
+C Bloodhound
+C Octane
+C Lifeline
+C Pathfinder
+C Teemo
+C Yasuo
+C Lux
+C Garen
+C Ekko
+C Vi
+C Caitlyn
+C Jhin
+C Pudge
+C Invoker
+C Mae Borowski
+C Ori
+C Cuphead
+C Mugman
+C Shovel Knight
+C Zagreus
+C Hades
+C Monokuma
+C Makoto Naegi
+C Junko Enoshima
+C Kiryu | kazuma kiryu
+C Majima | goro majima
+C Ichiban Kasuga | ichiban
+C Kassandra
+C Bayek
+C Altair
+C Connor
+C Edward Kenway
+C Jin Sakai
+C V (Cyberpunk) | v
+C Johnny Silverhand
+C Batman
+C The Joker (Arkham)
+C Spider-Man | peter parker | miles morales
+C Atreus
+C Freya
+C Zeus
+C Toad
+C Toadette
+C Rosalina
+C Daisy | princess daisy
+C King Boo
+C Bowser Jr.
+C Diddy Kong
+C King K. Rool
+C Dixie Kong
+C Funky Kong
+C Cranky Kong
+C Meta Knight
+C King Dedede
+C Waddle Dee
+C Marth
+C Ike
+C Roy
+C Lucina
+C Byleth
+C Chrom
+C Robin
+C Corrin
+C Pit
+C Palutena
+C Little Mac
+C Mii
+C Dr. Mario
+C Ice Climbers
+C Mr. Game & Watch | game and watch
+C R.O.B. | rob
+C Duck Hunt Dog | duck hunt
+C Lucas
+C Wolf O'Donnell | wolf
+C Slippy Toad | slippy
+C Peppy Hare | peppy
+C Ridley
+C Dark Samus
+C Mewtwo
+C Lucario
+C Charizard
+C Greninja
+C Jigglypuff
+C Eevee
+C Mimikyu
+C Red (Pokémon) | red
+C Blue (Pokémon) | gary
+C Professor Oak
+C Amy Rose | amy
+C Dr. Eggman | eggman | robotnik | dr robotnik
+C Silver the Hedgehog | silver
+C Rouge
+C Cream
+C Big the Cat
+C Metal Sonic
+C Infinite
+C Neo Cortex | cortex
+C Coco Bandicoot | coco
+C Aku Aku
+B Majora
+B Skull Kid
+B Tingle
+B Midna
+B Fi
+B Ghirahim
+B Impa
+B Navi
+B Epona
+B Vaati
+B Sidon
+B Mipha
+B Revali
+B Urbosa
+B Daruk
+B Tetra
+B Beedle
+B Malon
+B Saria
+B Ruto
+B Darunia
+B Nabooru
+B Sheik
+B Dark Link
+B Groose
+B Zant
+B Agahnim
+B Kamek
+B Petey Piranha
+B Lakitu
+B Shy Guy
+B Birdo
+B Koopa Troopa
+B Goomba
+B Chain Chomp
+B Thwomp
+B Dry Bones
+B Hammer Bro
+B Nabbit
+B Pauline
+B Cappy
+B Fawful
+B Geno
+B Mallow
+B Dimentio
+B Count Bleck
+B Tippi
+B Vivian
+B Professor E. Gadd | e gadd
+B Polterpup
+B Captain Toad
+B Wiggler
+A Dr. Andonuts
+A Porky Minch | porky
+A Giygas
+A Flint
+A Claus
+A Kumatora
+A Duster
+A Paula
+A Jeff
+A Poo
+A Mr. Saturn
+A Starman
+S Boney` },
+
+{ id: 'racing-games', lvl: 2, open: true, cat: 'Video games', src: 'Any series', q: 'Name a racing video game', a: `
+E Mario Kart | mario kart 8 | mario kart 8 deluxe | mario kart wii | mario kart world | mario kart 64 | mario kart ds
+E Gran Turismo | gran turismo 7 | gt7
+E Forza Horizon | forza horizon 5 | forza horizon 4 | forza
+E Need for Speed | nfs | need for speed most wanted | need for speed underground
+D Crash Team Racing | ctr | crash team racing nitro-fueled
+D Burnout | burnout paradise | burnout 3
+D F-Zero | f-zero x | f-zero gx
+D Forza Motorsport
+D Diddy Kong Racing
+D Rocket League
+D Wipeout
+D Ridge Racer
+D F1 | f1 24 | f1 23 | f1 2021
+D Dirt | dirt rally | colin mcrae rally
+D Sonic & All-Stars Racing Transformed | sonic racing | team sonic racing | sonic all stars racing
+D Midnight Club | midnight club los angeles
+D Trackmania
+D Asphalt | asphalt 9
+D Hot Wheels Unleashed
+D Cruis'n USA | cruisin usa | cruis'n
+D Daytona USA
+D OutRun | out run
+D Pole Position
+D Crazy Taxi
+D Twisted Metal
+D Excitebike
+D The Crew | the crew motorfest
+C Project Gotham Racing | pgr
+C Initial D Arcade Stage | initial d
+C Split/Second | split second
+C Blur
+C MotorStorm
+C Road Rash
+C San Francisco Rush | rush 2049
+C Beetle Adventure Racing
+C Rad Racer
+C Super Monaco GP
+C Virtua Racing
+C Sega Rally
+C Test Drive | test drive unlimited
+C Juiced
+C Wangan Midnight
+C Tokyo Xtreme Racer
+C Assetto Corsa
+C iRacing
+C Project CARS
+C Grid | race driver grid
+C Gran Turismo Sport
+C Wave Race 64 | wave race
+C Jet Moto
+C Hydro Thunder
+C Extreme-G
+C Star Wars Episode I: Racer | pod racer | star wars racer
+C Speed Racer
+C Kirby Air Ride | kirby air riders
+C Crash Nitro Kart
+C Jak X: Combat Racing | jak x
+C ModNation Racers
+C LittleBigPlanet Karting
+C Sonic R
+C Chocobo Racing
+C Mario Kart: Double Dash!! | double dash
+C Mario Kart: Super Circuit | super circuit
+C Super Mario Kart
+C Excite Truck
+C Uniracers
+C Micro Machines
+C Re-Volt
+C Carmageddon
+C Destruction AllStars
+C FlatOut
+C Wreckfest
+C Mario Kart Tour
+C Horizon Chase Turbo | horizon chase
+C Art of Rally
+C BeamNG.drive | beamng
+C Distance
+C Redout
+C Fast RMX
+C Moto GP | motogp
+C MX vs. ATV | mx vs atv
+C Excitebots
+C ATV Offroad Fury
+C Motocross Madness
+B Lotus Turbo Challenge
+B Top Gear (SNES) | top gear
+B Stunt Race FX
+B Rock n' Roll Racing | rock n roll racing
+B R.C. Pro-Am | rc pro am
+B Super Off Road
+B Night Driver
+B Speed Freaks
+B Diddy Kong Racing DS
+B Wacky Races
+B Penny Racers
+B Choro Q
+B Auto Modellista
+B Pocket Racer
+B Driver | driver san francisco
+B Speed Devils
+B Ridge Racer Type 4 | r4
+B Rollcage
+B Ballistics
+B Hi-Octane
+B Powerdrome
+B Fatal Racing
+B Death Rally
+B Street Racer
+A Monaco GP
+A Speed Race
+A Hang-On | hang on
+S Gran Trak 10` },
+
+{ id: 'horror-games', lvl: 3, open: true, cat: 'Video games', src: 'Any series', q: 'Name a horror video game', a: `
+E Resident Evil | resident evil 2 | resident evil 4 | resident evil 7 | resident evil village | re2 | re4 | biohazard
+E Five Nights at Freddy's | fnaf | five nights at freddys
+E Silent Hill | silent hill 2 | silent hill f
+E Outlast | outlast 2
+D Amnesia: The Dark Descent | amnesia | amnesia the bunker
+D Dead Space
+D Alien: Isolation | alien isolation
+D Phasmophobia
+D Until Dawn
+D The Evil Within
+D Poppy Playtime
+D Bendy and the Ink Machine | bendy
+D Little Nightmares
+D Dead by Daylight | dbd
+D Lethal Company
+D P.T. | pt | silent hills
+D Layers of Fear
+D SOMA
+D Fatal Frame | project zero
+D Alan Wake | alan wake 2
+D Doki Doki Literature Club! | doki doki literature club | ddlc
+D Granny
+D Slender: The Eight Pages | slender | slenderman
+D Hello Neighbor
+D Baldi's Basics | baldis basics
+D The Mortuary Assistant | mortuary assistant
+C Visage
+C Clock Tower
+C Siren | forbidden siren
+C Condemned: Criminal Origins | condemned
+C F.E.A.R. | fear
+C Corpse Party
+C Ib
+C Mad Father
+C The Witch's House | witchs house
+C Yume Nikki
+C Darkwood
+C Inscryption
+C Signalis
+C Iron Lung
+C Mouthwashing
+C Cry of Fear
+C Observer | >observer_
+C The Medium
+C Scorn
+C Sanitarium
+C System Shock | system shock 2
+C Penumbra
+C Call of Cthulhu: Dark Corners of the Earth | call of cthulhu
+C Eternal Darkness | eternal darkness sanity's requiem
+C Haunting Ground
+C Rule of Rose
+C Kuon
+C Fear & Hunger | fear and hunger
+C World of Horror
+C Little Hope
+C Man of Medan
+C House of Ashes
+C The Quarry
+C Dark Pictures Anthology | the dark pictures
+C Detention
+C Devotion
+C The Callisto Protocol | callisto protocol
+C The Forest | sons of the forest
+C Home Sweet Home
+C Daymare: 1998
+C Tormented Souls
+C Song of Horror
+C Maid of Sker
+C The Suicide of Rachel Foster
+C Martha Is Dead
+C Blair Witch
+C MADiSON
+C Content Warning
+C Buckshot Roulette
+C Choo-Choo Charles
+C Garten of Banban | garten of ban ban
+C Ice Scream
+C Evil Nun
+C Spooky's Jump Scare Mansion | spookys house of jump scares
+C Emily Wants to Play
+C Dark Deception
+C The Coffin of Andy and Leyley
+C Sally Face
+B Sweet Home
+B Alone in the Dark
+B Splatterhouse
+B D (1995) | d 1995
+B Enemy Zero
+B Galerians
+B Parasite Eve
+B Dino Crisis
+B Nightmare Creatures
+B Countdown Vampires
+B Echo Night
+B Martian Gothic
+B Illbleed
+B Blue Stinger
+B Carrier
+B Extermination
+B Michigan: Report from Hell
+B Obscure
+B Cold Fear
+B Echo Night: Beyond
+B Clock Tower 3
+B Nanashi no Game
+B Lone Survivor
+B Neverending Nightmares
+B Among the Sleep
+B Daylight
+B Hide and Shriek
+B White Day: A Labyrinth Named School | white day
+B The Coma: Cutting Class | the coma
+A 3D Monster Maze
+S Haunted House` },
+
+{ id: 'shooter-maps', lvl: 4, open: true, cat: 'Video games', src: 'Any series', q: 'Name a map from a multiplayer shooter', a: `
+E Dust II | dust 2 | de_dust2 | dust
+E Nuketown
+E Rust
+E Shipment
+D Terminal
+D Highrise
+D Favela
+D Blood Gulch
+D Lockout
+D Valhalla
+D Ascent
+D Bind
+D Haven
+D Split
+D Icebox
+D Mirage
+D Inferno
+D Nuke
+D Verdansk
+D Erangel
+D Kings Canyon
+D Tilted Towers
+D Facility
+D 2Fort
+D Dustbowl
+D Firing Range
+D Summit
+D Raid
+D Hijacked
+D Crash
+D Crossfire
+D Backlot
+D Killhouse
+D Estate
+D Karachi
+D Skidrow
+D Wasteland
+D Scrapyard
+D Sub Base
+D Invasion
+D House
+D Bank
+D Clubhouse
+D Oregon
+D Kafe Dostoyevsky | kafe
+D Chalet
+D Border
+D Coastline
+D Consulate
+D Villa
+D King's Row | kings row
+D Hanamura
+D Ilios
+D Nepal
+D Dorado
+D Route 66
+D Numbani
+C Breeze
+C Fracture
+C Pearl
+C Lotus
+C Sunset
+C Abyss
+C Train
+C Overpass
+C Ancient
+C Vertigo
+C Office
+C Italy
+C Cache
+C Cobblestone
+C Anubis
+C Miramar
+C Sanhok
+C Vikendi
+C World's Edge | worlds edge
+C Olympus
+C Storm Point
+C Broken Moon
+C Badwater Basin | badwater
+C Well
+C Gravel Pit
+C Granary
+C Upward
+C Hightower
+C Gold Rush
+C The Pit
+C Guardian
+C Sandtrap
+C Construct
+C Last Resort
+C Hang 'Em High | hang em high
+C Zanzibar
+C Headlong
+C Ascension
+C Beaver Creek
+C Prisoner
+C Chill Out
+C Damnation
+C Midship
+C Foundation
+C Narrows
+C Standoff
+C Slums
+C Carrier
+C Hacienda
+C Express
+C Plaza
+C Array
+C WMD
+C Jungle
+C Wake Island
+C Metro | operation metro
+C Operation Locker | locker
+C Caspian Border
+C Siege of Shanghai | shanghai
+C Golmud Railway
+C Strike at Karkand | karkand
+C Gulf of Oman
+C Rebirth Island
+C Al Mazrah
+C Urzikstan
+C Skyscraper
+C Theme Park
+C Outback
+C Kanal
+C Yacht
+C Hereford Base | hereford
+C Emerald Plains
+C Nighthaven Labs
+C Lair
+C Eichenwalde
+C Blizzard World
+C Watchpoint: Gibraltar | gibraltar
+C Hollywood
+C Junkertown
+C Rialto
+C Havana
+C Circuit Royal
+C Midtown
+C Paraíso | paraiso
+C Shambali Monastery
+C Colosseo
+C New Queen Street
+C Esperança | esperanca
+C Busan
+C Lijiang Tower
+C Oasis
+C Antarctic Peninsula
+C Volskaya Industries | volskaya
+C Temple of Anubis
+C Horizon Lunar Colony
+C Paris
+C Hanaoka
+C Throne of Anubis
+B Outskirts
+B Afghan
+B Derail
+B Quarry
+B Underpass
+B Fuel
+B Rundown
+B Wetwork
+B Bloc
+B Broadcast
+B Chinatown
+B Downpour
+B Pipeline
+B Overgrown
+B Countdown
+B Vacant
+B Bog
+B Strike
+B Showdown
+B Ambush
+B District
+B Creek
+B Aftermath
+B Hazard
+B Turbine
+B Yemen
+B Hydro
+A Complex
+A Caves
+A Library
+A Archives
+A Bunker
+A Stack
+S Temple` },
+
+{ id: 'any-anime', lvl: 1, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime', a: `
+E Naruto | naruto shippuden
+E One Piece
+E Dragon Ball Z | dbz | dragon ball | dragon ball super | dragon ball gt
+E Attack on Titan | shingeki no kyojin | aot
+E Death Note
+E Demon Slayer | kimetsu no yaiba
+E Jujutsu Kaisen | jjk
+E My Hero Academia | boku no hero academia | mha
+D Bleach
+D Pokémon | pokemon
+D Hunter x Hunter | hxh
+D Fullmetal Alchemist: Brotherhood | fullmetal alchemist | fma | fmab
+D Chainsaw Man
+D One Punch Man
+D Spy x Family | spy family
+D Tokyo Ghoul
+D Sailor Moon
+D Cowboy Bebop
+D Neon Genesis Evangelion | evangelion | eva
+D JoJo's Bizarre Adventure | jojo | jojos bizarre adventure
+D Haikyu!! | haikyu | haikyuu
+D Black Clover
+D Fairy Tail
+D Sword Art Online | sao
+D Mob Psycho 100 | mob psycho
+D Yu-Gi-Oh! | yugioh
+D Code Geass
+D Steins;Gate | steins gate
+D Spirited Away
+D Your Name | kimi no na wa
+D Solo Leveling
+D Frieren | frieren beyond journey's end | sousou no frieren
+D Blue Lock
+D Dr. Stone | dr stone
+D Vinland Saga
+D Berserk
+D Hellsing | hellsing ultimate
+D Re:Zero | rezero | re zero
+D That Time I Got Reincarnated as a Slime | tensura | slime
+D Konosuba
+D Toradora!
+D Your Lie in April
+D Violet Evergarden
+D Kaguya-sama: Love Is War | kaguya sama
+D Oshi no Ko
+D Dandadan
+D Fire Force
+D Gintama
+D Yu Yu Hakusho
+D Inuyasha
+D Digimon | digimon adventure
+D Cardcaptor Sakura
+D Akira
+D Ghost in the Shell
+D Gurren Lagann | tengen toppa gurren lagann
+D Kill la Kill
+D Cyberpunk: Edgerunners | edgerunners
+D The Promised Neverland | promised neverland
+D Assassination Classroom
+D Food Wars! | food wars | shokugeki no soma
+D Kuroko's Basketball | kuroko no basket
+D Slam Dunk
+D Fruits Basket
+D Ouran High School Host Club | ouran
+D Clannad
+D Made in Abyss
+D Mushoku Tensei
+D Overlord
+D Bungo Stray Dogs
+D Tokyo Revengers
+D Hell's Paradise | jigokuraku
+D Trigun
+D Samurai Champloo
+D Rurouni Kenshin
+D Fist of the North Star | hokuto no ken
+D Doraemon
+D Detective Conan | case closed
+D Bocchi the Rock! | bocchi the rock
+D K-On!
+D Lucky Star
+D Haruhi Suzumiya | the melancholy of haruhi suzumiya
+D Erased
+D Parasyte
+D Psycho-Pass
+D Soul Eater
+D Noragami
+D Blue Exorcist
+D Dororo
+D Devilman Crybaby
+D Akame ga Kill!
+D Danganronpa
+D Wolf Children
+D Princess Mononoke
+D My Neighbor Totoro
+D Howl's Moving Castle
+C Monster
+C Ping Pong the Animation
+C Mushishi
+C Natsume's Book of Friends | natsume yuujinchou
+C Hyouka
+C Anohana
+C Angel Beats!
+C Plastic Memories
+C Kids on the Slope
+C Banana Fish
+C Given
+C Yuri!!! on Ice | yuri on ice
+C Free!
+C Run with the Wind
+C Megalo Box
+C Hajime no Ippo
+C Ashita no Joe
+C Great Teacher Onizuka | gto
+C Golden Kamuy
+C Dorohedoro
+C Beastars
+C Odd Taxi
+C Sonny Boy
+C Paranoia Agent
+C Serial Experiments Lain | lain
+C Texhnolyze
+C Ergo Proxy
+C Wolf's Rain
+C Ghost Hound
+C Kaiba
+C Tatami Galaxy
+C Mononoke
+C Shiki
+C Another
+C Higurashi | higurashi when they cry
+C Elfen Lied
+C Future Diary | mirai nikki
+C Deadman Wonderland
+C Claymore
+C Black Lagoon
+C Baccano!
+C Durarara!!
+C Darker than Black
+C Eureka Seven
+C Gundam | mobile suit gundam
+C Macross
+C Astro Boy
+C Speed Racer
+C Ranma ½ | ranma 1/2 | ranma
+C Urusei Yatsura
+C Maison Ikkoku
+C City Hunter
+C Saint Seiya
+C Captain Tsubasa
+C Kimba the White Lion
+C Lupin the Third | lupin iii
+C Galaxy Express 999
+C Space Battleship Yamato
+C Legend of the Galactic Heroes
+C Nausicaä of the Valley of the Wind | nausicaa
+C Grave of the Fireflies
+C Perfect Blue
+C Paprika
+C Tokyo Godfathers
+C Millennium Actress
+C The Girl Who Leapt Through Time
+C Summer Wars
+C A Silent Voice
+C Weathering with You
+C Suzume
+C Ponyo
+C Kiki's Delivery Service
+C Castle in the Sky
+C Porco Rosso
+C The Boy and the Heron
+C Look Back
+C The Apothecary Diaries
+C Kaiju No. 8
+C Sakamoto Days
+C Wind Breaker
+C Undead Unluck
+C Mashle
+C Zom 100
+C Call of the Night
+C My Dress-Up Darling
+C Horimiya
+C Komi Can't Communicate
+C Nichijou
+C Azumanga Daioh
+C The Disastrous Life of Saiki K. | saiki k
+C Grand Blue
+C Hinamatsuri
+C Asobi Asobase
+C Gugure! Kokkuri-san
+C Aggretsuko
+C Pop Team Epic
+C Kobayashi's Dragon Maid | dragon maid
+C Lycoris Recoil
+C Sk8 the Infinity
+C Akudama Drive
+C Vivy: Fluorite Eye's Song | vivy
+C 86
+B Kemonozume
+B Tekkonkinkreet
+B Mind Game
+B Kino's Journey
+B Haibane Renmei
+B Boogiepop Phantom
+B Witch Hunter Robin
+B Gankutsuou
+B Le Chevalier D'Eon
+B Casshern Sins
+B Gun Frontier
+B Space Dandy
+B Michiko & Hatchin
+B Dennou Coil
+B Mawaru Penguindrum
+B Revolutionary Girl Utena | utena
+B Princess Tutu
+B The Tatami Time Machine Blues
+B The Eccentric Family | uchouten kazoku
+B Shirobako
+B Sangatsu no Lion | march comes in like a lion
+B Barakamon
+B Flying Witch
+B Aria the Animation | aria
+B Yokohama Kaidashi Kikou
+B Wandering Son
+B Bokurano
+B Gakkou Gurashi | school-live
+B Puella Magi Madoka Magica | madoka magica
+B Bakemonogatari | monogatari
+B Nisemonogatari
+B Kara no Kyoukai | the garden of sinners
+B Fate/Zero | fate zero
+B Fate/stay night | fate stay night
+B Higashi no Eden | eden of the east
+B Tsuritama
+B Sarazanmai
+B Wonder Egg Priority
+B Ousama Ranking | ranking of kings
+B Heike Monogatari
+A Angel's Egg
+A Twelve Kingdoms | the twelve kingdoms
+A Genius Party
+A Short Peace
+A Memories
+A Neo Tokyo
+A Robot Carnival
+S Belladonna of Sadness` },
+
+{ id: 'anime-mcs', lvl: 1, open: true, cat: 'Anime', src: 'Any series', q: 'Name the main character of any anime', a: `
+E Naruto Uzumaki | naruto
+E Goku | son goku | kakarot
+E Monkey D. Luffy | luffy
+E Tanjiro Kamado | tanjiro
+E Izuku Midoriya | deku | izuku
+E Eren Yeager | eren | eren jaeger
+E Light Yagami | light | kira
+E Yuji Itadori | yuji | itadori
+D Ichigo Kurosaki | ichigo
+D Gon Freecss | gon
+D Edward Elric | edward | ed elric
+D Saitama
+D Denji
+D Asta
+D Spike Spiegel | spike
+D Shinji Ikari | shinji
+D Usagi Tsukino | sailor moon | usagi | serena
+D Ash Ketchum | ash | satoshi
+D Yugi Muto | yugi
+D Kirito | kazuto kirigaya
+D Lelouch Lamperouge | lelouch | lelouch vi britannia
+D Senku Ishigami | senku
+D Thorfinn
+D Guts
+D Frieren
+D Loid Forger | loid | twilight
+D Anya Forger | anya
+D Shigeo Kageyama | mob
+D Yusuke Urameshi | yusuke
+D Kenshin Himura | kenshin
+D Natsu Dragneel | natsu
+D Subaru Natsuki | subaru
+D Rimuru Tempest | rimuru
+D Rintaro Okabe | okabe
+D Ken Kaneki | kaneki
+D Gintoki Sakata | gintoki
+D Jotaro Kujo | jotaro
+D Giorno Giovanna | giorno
+D Shoyo Hinata | hinata shoyo
+D Sung Jinwoo | jinwoo | sung jin-woo
+D Kagome Higurashi | kagome
+D Inuyasha
+D Vash the Stampede | vash
+D Simon (Gurren Lagann) | simon
+D Ryuko Matoi | ryuko
+D Takemichi Hanagaki | takemichi
+D Emma (The Promised Neverland) | emma
+D Kaguya Shinomiya | kaguya
+D Miyuki Shirogane | shirogane
+D Tetsuya Kuroko | kuroko
+D Yoichi Isagi | isagi
+D Momo Ayase | momo
+D Okarun | ken takakura
+D Shinra Kusakabe | shinra
+D Kafka Hibino | kafka
+D Taro Sakamoto | sakamoto
+D Sakura Kinomoto | sakura kinomoto
+D Tai Kamiya | taichi | tai
+D Jonathan Joestar | jonathan
+D Joseph Joestar | joseph
+D Josuke Higashikata | josuke
+D Hitori Gotoh | bocchi
+D Mash Burnedead | mash
+D Rudeus Greyrat | rudeus
+D Ainz Ooal Gown | ainz | momonga
+D Kazuma Satou | kazuma
+D Violet Evergarden | violet
+D Kosei Arima | kosei
+D Ryuji Takasu | ryuji
+D Tomoya Okazaki | tomoya
+D Tohru Honda | tohru
+D Shoya Ishida
+D Taki Tachibana | taki
+D Mitsuha Miyamizu | mitsuha
+D Chihiro Ogino | chihiro | sen
+D Kiki
+C Alucard (Hellsing) | alucard
+C Kenshiro
+C Seiya
+C Astro Boy | atom
+C Haruhi Suzumiya | haruhi
+C Shinichi Kudo | conan edogawa | conan
+C Ranma Saotome | ranma
+C Atsushi Nakajima | atsushi
+C Riko (Made in Abyss) | riko
+C Ippo Makunouchi | ippo
+C Joe Yabuki | joe
+C Onizuka Eikichi | onizuka
+C Mugen
+C Fuu
+C Maka Albarn | maka
+C Yato
+C Rin Okumura | rin
+C Tatsumi
+C Hyakkimaru
+C Akira Fudo
+C Makoto Naegi
+C Lain Iwakura | lain
+C Kaneda
+C Tetsuo
+C Motoko Kusanagi | major kusanagi
+C Shirou Emiya
+C Kiritsugu Emiya
+C Madoka Kaname | madoka
+C Homura Akemi | homura
+C Araragi Koyomi | araragi
+C Hachiman Hikigaya | hachiman
+C Kyon
+C Sora (No Game No Life)
+C Shiro (No Game No Life)
+C Naofumi Iwatani | naofumi
+C Saiki Kusuo | saiki
+C Shoko Komi | komi
+C Marin Kitagawa | marin
+C Wakana Gojo
+C Kyotaka Ayanokoji | ayanokoji
+C Jinshi
+C Maomao
+C David Martinez | david
+C Nagisa Shiota | nagisa
+C Koro-sensei | korosensei
+C Soma Yukihira | soma
+C Hanamichi Sakuragi | sakuragi
+C Tsubasa Ozora | tsubasa
+C Yuri Katsuki
+C Haruka Nanase | haruka
+C Ash Lynx
+C Eiji Okumura
+C Rei Kiriyama
+B Nausicaä | nausicaa
+B Pazu
+B San (Princess Mononoke) | san
+B Ashitaka
+B Sophie Hatter | sophie
+B Howl
+B Porco Rosso
+B Ponyo
+B Mahito Maki | mahito
+B Kino
+B Utena Tenjou | utena
+B Yoh Asakura | yoh
+B Tsuna Sawada | tsuna
+B Allen Walker | allen
+B Sena Kobayakawa | sena
+B Ryoma Echizen | ryoma
+A Kimba
+A Hikaru Shindo | hikaru
+S Rakka` },
+
+{ id: 'anime-villains-any', lvl: 1, open: true, cat: 'Anime', src: 'Any series', q: 'Name a villain from any anime', a: `
+E Frieza | freeza
+E Madara Uchiha | madara
+E Sukuna | ryomen sukuna
+E Muzan Kibutsuji | muzan
+E Aizen | sosuke aizen
+E Dio Brando | dio
+E Orochimaru
+E Cell
+D Majin Buu | buu | kid buu
+D Meruem
+D Pain | nagato
+D All For One
+D Tomura Shigaraki | shigaraki
+D Father (Fullmetal Alchemist) | father
+D Griffith | femto
+D Makima
+D Johan Liebert | johan
+D Kaido
+D Blackbeard | marshall d teach
+D Doflamingo | donquixote doflamingo
+D Akainu | sakazuki
+D Obito Uchiha | obito | tobi
+D Kaguya Otsutsuki | kaguya
+D Zeref
+D Esdeath
+D Shishio Makoto | shishio
+D Team Rocket | jessie | james | jessie and james
+D Giovanni
+D Mewtwo
+D Queen Beryl
+D Naraku
+D Broly
+D Goku Black | zamasu
+D Overhaul | kai chisaki
+D Stain | hero killer stain
+D Dabi
+D Mahito
+D Kenjaku
+D Envy
+D Pride
+D Lust
+D Yoshikage Kira | kira
+D Diavolo
+D Enrico Pucci | pucci
+D Akaza
+D Douma
+D Kokushibo
+D Zeke Yeager | zeke | beast titan
+D Reiner Braun | reiner
+D Charlotte Linlin | big mom
+D Rob Lucci | lucci
+D Crocodile
+D Arlong
+D Enel | eneru
+D Gecko Moria | moria
+D Majin Vegeta
+D Zabuza Momochi | zabuza
+D Kabuto Yakushi | kabuto
+D Danzo Shimura | danzo
+D Black Zetsu
+D Sasori
+D Deidara
+D Kakuzu
+D Hidan
+D Chrollo Lucilfer | chrollo
+D Illumi Zoldyck | illumi
+D Neferpitou | pitou
+D Shou Tucker | tucker
+D Kimblee | solf j kimblee
+D Ulquiorra
+D Grimmjow
+D Gin Ichimaru | gin
+D Yhwach
+D Kaname Tosen | tosen
+D Jason (Tokyo Ghoul) | yamori
+D Eto
+D Kishou Arima | arima
+D Boros
+D Ragyo Kiryuin | ragyo
+D Lordgenome
+D Gendo Ikari | gendo
+D Kyubey
+D Kars
+B Garlic Jr.
+B Cooler
+B Janemba
+B Hirudegarn
+B Baby (Dragon Ball GT) | baby
+B Omega Shenron
+B Jiren
+B Moro
+B Gas
+B Dr. Gero
+B Babidi
+B Dabura
+B Raditz
+B Nappa
+B King Piccolo
+B Captain Ginyu | ginyu
+B Tao Pai Pai
+B Commander Red | red ribbon army
+B Pilaf | emperor pilaf
+B Psykos
+B Orochi (One Punch Man)
+B Spandam
+B Hody Jones
+B Caesar Clown
+B Imu
+B Saint Jaygarcia Saturn | saturn
+B Kizaru
+B Wapol
+B Don Krieg | krieg
+B Captain Kuro | kuro
+B Buggy
+B Bellamy
+B Foxy
+B Absalom
+B Hogback
+B Trebol
+B Diamante
+B Vergo
+B Monet
+B Katakuri
+B Orochi (One Piece) | kurozumi orochi
+B Kanjuro
+B King (One Piece) | king
+B Queen (One Piece) | queen
+B Jack (One Piece) | jack
+A Shinobu Sensui | sensui
+A Younger Toguro | toguro
+A Sakyo
+A Karasu
+A Rando
+A Shishiwakamaru
+S Gauron` },
+
+{ id: 'anime-sidekicks', lvl: 2, open: true, cat: 'Anime', src: 'Any series', q: 'Name an animal, mascot or creature sidekick from any anime', a: `
+E Pikachu
+E Happy
+E Tony Tony Chopper | chopper
+E Meowth
+E Luna
+D Jiji
+D Totoro
+D Kero | kero-chan | keroberos | cerberus
+D Akamaru
+D Pakkun
+D Gamabunta
+D Kurama | nine-tails | kyuubi | nine tailed fox
+D Kirara
+D Shippo
+D Puar
+D Oolong
+D Pochita
+D Kyubey
+D Nyanko-sensei | nyanko sensei | madara
+D Ein
+D Puck
+D Mokona
+D Carla | charle
+D Pantherlily | lily
+D Artemis
+D Jibanyan
+D Agumon
+D Gabumon
+D Patamon
+D Gomamon
+D Tentomon
+D Palmon
+D Biyomon
+D Gatomon | tailmon
+D Veemon
+D Guilmon
+D Terriermon
+D Renamon
+D Bond (Spy x Family) | bond
+D Catbus
+D Calcifer
+D Teto
+D Yakul
+D Haku (dragon) | haku
+D No-Face | kaonashi
+D Ponyo
+C Icarus (Dragon Ball) | icarus
+C Bubbles (Dragon Ball) | bubbles
+C Gregory
+C Turtle (Dragon Ball) | umigame
+C Hamtaro
+C Doraemon
+C Nanachi
+C Mitty
+C Excalibur (Soul Eater) | excalibur
+C Blair
+C Tama (Sazae-san) | tama
+C Navirou
+B Elizabeth (Gintama) | elizabeth
+B Sadaharu
+B Gamakichi
+B Gamatatsu
+B Katsuyu
+B Manda
+B Enma (Monkey King) | enma
+B Aoda
+B Garuda
+B Kuromaru
+S Tonton` },
+
+{ id: 'school-anime', lvl: 3, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime set mostly at a high school', a: `
+E My Hero Academia | boku no hero academia | mha
+E Haikyu!! | haikyu | haikyuu
+E Kaguya-sama: Love Is War | kaguya sama
+E Assassination Classroom | ansatsu kyoshitsu
+D Toradora!
+D Clannad
+D Your Lie in April | shigatsu wa kimi no uso
+D Ouran High School Host Club | ouran
+D Kuroko's Basketball | kuroko no basket
+D K-On!
+D The Melancholy of Haruhi Suzumiya | haruhi suzumiya | haruhi
+D My Teen Romantic Comedy SNAFU | oregairu
+D Horimiya
+D Komi Can't Communicate | komi san
+D Kakegurui
+D Classroom of the Elite
+D Great Teacher Onizuka | gto
+D Nisekoi
+D The Disastrous Life of Saiki K. | saiki k
+D Kimi ni Todoke | from me to you
+D Blue Box | ao no hako
+D Danganronpa | danganronpa the animation
+D Another
+D Angel Beats!
+D Food Wars! | food wars | shokugeki no soma
+D Hyouka
+D Kill la Kill
+D The Quintessential Quintuplets | quintuplets | gotoubun no hanayome
+D Rascal Does Not Dream of Bunny Girl Senpai | bunny girl senpai
+D Slam Dunk
+D The Prince of Tennis | prince of tennis
+D Daily Lives of High School Boys
+D Cromartie High School
+D Nichijou
+D Azumanga Daioh
+D My Dress-Up Darling
+D Bloom Into You
+D Love Live! | love live school idol project
+D Sound! Euphonium | hibike euphonium
+D Love, Chunibyo & Other Delusions | chuunibyou
+D Medaka Box
+D Beelzebub
+D Lucky Star
+D Bocchi the Rock!
+C Durarara!!
+C Kubo Won't Let Me Be Invisible
+C Tomo-chan Is a Girl!
+C Teasing Master Takagi-san | takagi san
+C Don't Toy with Me, Miss Nagatoro | nagatoro
+C My Love Story!! | ore monogatari
+C Say I Love You
+C Ao Haru Ride | blue spring ride
+C Tsuredure Children
+C Gamers!
+C Monthly Girls' Nozaki-kun | nozaki kun
+C Tanaka-kun Is Always Listless
+C Yamada-kun and the Seven Witches
+C The Pet Girl of Sakurasou | sakurasou
+C ReLIFE
+C Orange
+C Aho Girl
+C Asobi Asobase
+C Yuru Yuri
+C School Rumble
+C Gakkou Gurashi | school-live
+C School Days
+C Highschool of the Dead
+C High School DxD
+C The Irregular at Magic High School | mahouka
+C Infinite Stratos
+C Prison School
+C Baka and Test
+C Kanon
+C Little Busters!
+C Tari Tari
+C Ping Pong the Animation
+C Chihayafuru
+C Daiya no Ace | ace of diamond
+C Yowamushi Pedal
+C Tsurune
+C Skip and Loafer
+C The Dangers in My Heart
+C Wind Breaker
+B True Tears
+B White Album 2
+B Kokoro Connect
+B Kids on the Slope | sakamichi no apollon
+B Tsuki ga Kirei | as the moon so beautiful
+B Just Because!
+B Wandering Son
+B Revolutionary Girl Utena | utena
+B Tamako Market
+A Pani Poni Dash!
+S Kimagure Orange Road` },
+
+{ id: 'anime-films', lvl: 3, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime film', a: `
+E Spirited Away
+E Your Name | kimi no na wa
+E Akira
+E My Neighbor Totoro | totoro
+D Princess Mononoke | mononoke hime
+D Howl's Moving Castle | howls moving castle
+D A Silent Voice | koe no katachi
+D Weathering with You | tenki no ko
+D Suzume | suzume no tojimari
+D Ghost in the Shell
+D Perfect Blue
+D Grave of the Fireflies
+D Kiki's Delivery Service
+D Ponyo
+D Castle in the Sky | laputa
+D Nausicaä of the Valley of the Wind | nausicaa
+D The Boy and the Heron | how do you live
+D Jujutsu Kaisen 0 | jjk 0
+D Demon Slayer: Mugen Train | mugen train
+D Dragon Ball Super: Broly | broly
+D One Piece Film: Red | film red | one piece red
+D Pokémon: The First Movie | mewtwo strikes back
+D The First Slam Dunk
+D Wolf Children
+D Summer Wars
+D The Girl Who Leapt Through Time
+D 5 Centimeters per Second | 5 centimeters per second | byousoku 5 centimeter
+D The End of Evangelion | end of evangelion
+D Paprika
+D Porco Rosso
+D The Wind Rises
+D Look Back
+C Dragon Ball Super: Super Hero | super hero
+C One Piece: Stampede | stampede
+C Demon Slayer: Infinity Castle | infinity castle
+C Chainsaw Man – The Movie: Reze Arc | reze arc
+C Haikyu!! The Dumpster Battle | dumpster battle
+C My Hero Academia: Two Heroes | two heroes
+C My Hero Academia: Heroes Rising | heroes rising
+C Violet Evergarden: The Movie
+C I Want to Eat Your Pancreas
+C The Garden of Words
+C Millennium Actress
+C Tokyo Godfathers
+C Evangelion: 3.0+1.0 Thrice Upon a Time | thrice upon a time | evangelion 3.0+1.0
+C Mirai
+C Belle
+C Whisper of the Heart
+C The Cat Returns
+C Arrietty | the secret world of arrietty
+C When Marnie Was There
+C From Up on Poppy Hill
+C Tales from Earthsea
+C Only Yesterday
+C Pom Poko
+C The Tale of the Princess Kaguya
+C My Neighbors the Yamadas
+C Ocean Waves
+C Josee, the Tiger and the Fish | josee
+C Children of the Sea
+C Lu Over the Wall
+C Mind Game
+C Inu-Oh
+C Redline
+C Ninja Scroll
+C Vampire Hunter D: Bloodlust
+C Metropolis
+C Patlabor 2 | patlabor
+C Cowboy Bebop: The Movie | knockin' on heaven's door
+C Hello World
+C Penguin Highway
+C Words Bubble Up Like Soda Pop
+C Bubble
+C The Anthem of the Heart
+C Her Blue Sky
+C Ride Your Wave
+C Promare
+C Sword of the Stranger
+C Fate/stay night: Heaven's Feel | heaven's feel
+C The Place Promised in Our Early Days
+C Voices of a Distant Star
+C Children Who Chase Lost Voices
+C Belladonna of Sadness
+C Angel's Egg
+C Memories
+C Wings of Honnêamise | royal space force
+C Doraemon: Stand by Me | stand by me doraemon
+C Liz and the Blue Bird
+C Maquia: When the Promised Flower Blooms | maquia
+C Okko's Inn
+C Lupin III: The Castle of Cagliostro | castle of cagliostro
+C Neo Tokyo
+C Robot Carnival
+C Short Peace
+B Nasu: Summer in Andalusia
+B The Night Is Short, Walk On Girl
+B Lupin III: The First
+B Pokémon: The Movie 2000 | the power of one
+B Pokémon 3: The Movie | spell of the unown
+B Digimon: The Movie
+B Yu-Gi-Oh!: The Dark Side of Dimensions | dark side of dimensions
+B Naruto the Movie: Ninja Clash in the Land of Snow
+B The Last: Naruto the Movie | the last naruto
+B Boruto: Naruto the Movie
+B Dragon Ball Z: Resurrection 'F' | resurrection f
+B Dragon Ball Z: Battle of Gods | battle of gods
+B Dragon Ball Z: Fusion Reborn | fusion reborn
+B Bleach: Memories of Nobody
+B One Piece Film: Z | film z
+B One Piece Film: Gold | film gold
+B Sailor Moon R: The Movie
+B Fullmetal Alchemist: The Conqueror of Shamballa | conqueror of shamballa
+B Hunter x Hunter: Phantom Rouge
+B The Deer King
+B Pompo: The Cinéphile | pompo the cinephile
+B Goodbye, Don Glees!
+B Blue Giant
+B Kizumonogatari
+B Sing a Bit of Harmony
+A Hols: Prince of the Sun | hols
+A Panda and the Magic Serpent
+A Barefoot Gen
+A Night on the Galactic Railroad
+A Arion
+A Venus Wars
+S Gauche the Cellist` },
+
+{ id: 'pink-hair', lvl: 4, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime character with pink hair', a: `
+E Sakura Haruno | sakura
+E Zero Two | 002
+E Anya Forger | anya
+E Mitsuri Kanroji | mitsuri
+D Madoka Kaname | madoka
+D Yuno Gasai | yuno
+D Ram (Re:Zero) | ram
+D Natsu Dragneel | natsu
+D Jewelry Bonney | bonney
+D Mina Ashido | mina
+D Hitori Gotoh | bocchi
+D Lacus Clyne | lacus
+D Ichika Nakano | ichika
+D Koby
+D Sailor Chibi Moon | chibiusa | chibi moon
+C Nadeshiko Kagamihara | nadeshiko
+C Lucy (Elfen Lied) | nyu | lucy
+C Momo Belia Deviluke | momo deviluke
+C Lala Satalin Deviluke | lala
+C Yachiru Kusajishi | yachiru
+C Euphemia li Britannia | euphemia | euphie
+C Perona
+C Rebecca (One Piece) | rebecca
+C Shirahoshi
+S Szayelaporro Granz | szayelaporro | szayel` },
 );
