@@ -13,14 +13,21 @@ export function shape(p) { const q = p.q.replace(/^Name (a|an|one of the|one)\s+
   if (/\b(type|region|piece|part|arc|item)s?\b/.test(q)) return 'things';
   if (/game|anime|film|series|console/.test(q)) return 'titles';
   return 'who'; }
-// the rules a set must meet (set = 7 prompts, round 1..7)
-export function problems(set, deepRound) {
+// From this day on, sets mix broad prompts in early: rounds 1–4 of the daily need two open ("any series") prompts,
+// and rounds 1–4 of the anime and games dailies at least one, so nobody is shut out by four niche franchises in a row.
+// Earlier days were planned before the rule and are kept as they were.
+export const MIX_FROM = 23;               // Dec 10 2026
+export const mixOn = d => d >= MIX_FROM;
+const openEarly = set => set.slice(0, 4).filter(p => p && p.open).length;
+// the rules a set must meet (set = 7 prompts, round 1..7); mix: apply the early-mix rule above
+export function problems(set, deepRound, mix = false) {
   const out = [], games = set.filter(isGame).length;
   if (games < 3 || games > 4) out.push(`${games} game prompts (want 3–4)`);
   for (let i = 2; i < 7; i++) if (isGame(set[i]) === isGame(set[i - 1]) && isGame(set[i]) === isGame(set[i - 2])) out.push(`three ${isGame(set[i]) ? 'game' : 'anime'} prompts in a row at round ${i + 1}`);
   const fams = set.map(family).filter(Boolean); if (new Set(fams).size !== fams.length) out.push('a franchise appears twice');
   if (set.filter(p => shape(p) === 'who').length > 4) out.push('more than 4 "name a character" prompts');
   const deep = [4, 5, 6].filter(i => !set[i].open); if (deep.length !== 1 || (deepRound && deep[0] !== deepRound - 1)) out.push(`rounds 5–7 need exactly one single-franchise prompt${deepRound ? ` (round ${deepRound})` : ''}`);
+  if (mix && openEarly(set) < 2) out.push('rounds 1–4 need two open prompts');
   set.forEach((p, i) => { if (p.lvl !== i + 1) out.push(`round ${i + 1} has a level ${p.lvl} prompt`); if (p.answers.length < MIN_ANSWERS) out.push(`${p.id} has only ${p.answers.length} answers`); });
   return out; }
 
@@ -31,7 +38,7 @@ export const inCat = (p, cat) => cat === 'anime' ? /^anime( \+ games)?$/i.test(p
 // A category bank is too small for one prompt per exact level, so a round may take a prompt one level either side,
 // as long as the run never gets easier. banned = ids already dealt that day in another daily (never in two at once).
 // strict adds the softer rules: at most 4 "name a character" prompts and at least one open prompt in rounds 5–7.
-export function catProblems(set, cat, banned = new Set(), strict = true) {
+export function catProblems(set, cat, banned = new Set(), strict = true, mix = false) {
   const out = [];
   if (set.length !== 7) out.push(`${set.length} prompts (want 7)`);
   set.forEach((p, i) => {
@@ -44,5 +51,6 @@ export function catProblems(set, cat, banned = new Set(), strict = true) {
   const fams = set.map(family).filter(Boolean); if (new Set(fams).size !== fams.length) out.push('a franchise appears twice');
   if (strict) {
     if (set.filter(p => shape(p) === 'who').length > 4) out.push('more than 4 "name a character" prompts');
-    if (set.length === 7 && ![4, 5, 6].some(i => set[i].open)) out.push('rounds 5–7 need at least one open prompt'); }
+    if (set.length === 7 && ![4, 5, 6].some(i => set[i].open)) out.push('rounds 5–7 need at least one open prompt');
+    if (mix && openEarly(set) < 1) out.push('rounds 1–4 need an open prompt'); }
   return out; }
