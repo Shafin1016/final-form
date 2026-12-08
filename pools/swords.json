@@ -1,0 +1,1899 @@
+{
+ "id": "swords",
+ "built": "2026-12-08",
+ "partial": true,
+ "answers": [
+  {
+   "key": "yamisukehiro",
+   "name": "Yami Sukehiro",
+   "aliases": [
+    "Yami"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Black Clover",
+    "role": "major",
+    "appears": 170
+   }
+  },
+  {
+   "key": "yato",
+   "name": "Yato",
+   "aliases": [
+    "Yato-gami"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Noragami",
+    "role": "main",
+    "appears": 25
+   }
+  },
+  {
+   "key": "clare",
+   "name": "Clare",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Claymore",
+    "role": "main",
+    "appears": 26
+   }
+  },
+  {
+   "key": "teresa",
+   "name": "Teresa",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Claymore",
+    "role": "major",
+    "appears": 26
+   }
+  },
+  {
+   "key": "blackstar",
+   "name": "Black Star",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Soul Eater",
+    "role": "major",
+    "appears": 51
+   }
+  },
+  {
+   "key": "fujitora",
+   "name": "Fujitora",
+   "aliases": [
+    "Issho"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "major",
+    "appears": 100
+   }
+  },
+  {
+   "key": "cavendish",
+   "name": "Cavendish",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 100
+   }
+  },
+  {
+   "key": "radahn",
+   "name": "Radahn",
+   "aliases": [
+    "Starscourge Radahn"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "godfrey",
+   "name": "Godfrey",
+   "aliases": [
+    "Hoarah Loux"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "dimitri",
+   "name": "Dimitri",
+   "aliases": [
+    "Dimitri Alexandre Blaiddyd"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "edelgard",
+   "name": "Edelgard",
+   "aliases": [
+    "Edelgard von Hresvelg"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "bartz",
+   "name": "Bartz",
+   "aliases": [
+    "Bartz Klauser"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "cyangaramonde",
+   "name": "Cyan Garamonde",
+   "aliases": [
+    "Cyan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "lockecole",
+   "name": "Locke Cole",
+   "aliases": [
+    "Locke"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "sigurd",
+   "name": "Sigurd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "seliph",
+   "name": "Seliph",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "tryndamere",
+   "name": "Tryndamere",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "League of Legends",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "aatrox",
+   "name": "Aatrox",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "League of Legends",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "cliverosfield",
+   "name": "Clive Rosfield",
+   "aliases": [
+    "Clive"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "ramzabeoulve",
+   "name": "Ramza Beoulve",
+   "aliases": [
+    "Ramza"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 3
+   }
+  },
+  {
+   "key": "celeschere",
+   "name": "Celes Chere",
+   "aliases": [
+    "Celes"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "major",
+    "appears": 4
+   }
+  },
+  {
+   "key": "beatrix",
+   "name": "Beatrix",
+   "aliases": [
+    "General Beatrix"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "supporting",
+    "appears": 2
+   }
+  },
+  {
+   "key": "warrioroflight",
+   "name": "Warrior of Light",
+   "aliases": [
+    "WoL"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 6
+   }
+  },
+  {
+   "key": "firion",
+   "name": "Firion",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 5
+   }
+  },
+  {
+   "key": "gabranth",
+   "name": "Gabranth",
+   "aliases": [
+    "Noah van Gabranth",
+    "Judge Magister Gabranth"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "baschfonronsenburg",
+   "name": "Basch fon Ronsenburg",
+   "aliases": [
+    "Basch"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "jackgarland",
+   "name": "Jack Garland",
+   "aliases": [
+    "Jack"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "main",
+    "appears": 2
+   }
+  },
+  {
+   "key": "agriasoaks",
+   "name": "Agrias Oaks",
+   "aliases": [
+    "Agrias"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Final Fantasy",
+    "role": "supporting",
+    "appears": 2
+   }
+  },
+  {
+   "key": "robin",
+   "name": "Robin",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 4
+   }
+  },
+  {
+   "key": "alear",
+   "name": "Alear",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "shez",
+   "name": "Shez",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "xander",
+   "name": "Xander",
+   "aliases": [
+    "Marx"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "felixhugofraldarius",
+   "name": "Felix Hugo Fraldarius",
+   "aliases": [
+    "Felix"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "lonqu",
+   "name": "Lon'qu",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "supporting",
+    "appears": 2
+   }
+  },
+  {
+   "key": "navarre",
+   "name": "Navarre",
+   "aliases": [
+    "Nabarl"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "supporting",
+    "appears": 5
+   }
+  },
+  {
+   "key": "ayra",
+   "name": "Ayra",
+   "aliases": [
+    "Ira"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "supporting",
+    "appears": 3
+   }
+  },
+  {
+   "key": "joshua",
+   "name": "Joshua",
+   "aliases": [
+    "Prince Joshua"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fire Emblem",
+    "role": "supporting",
+    "appears": 2
+   }
+  },
+  {
+   "key": "mythra",
+   "name": "Mythra",
+   "aliases": [
+    "Hikari"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Xenoblade Chronicles",
+    "role": "main",
+    "appears": 2
+   }
+  },
+  {
+   "key": "rex",
+   "name": "Rex",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Xenoblade Chronicles",
+    "role": "main",
+    "appears": 2
+   }
+  },
+  {
+   "key": "dunban",
+   "name": "Dunban",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Xenoblade Chronicles",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "noah",
+   "name": "Noah",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Xenoblade Chronicles",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kamisatoayaka",
+   "name": "Kamisato Ayaka",
+   "aliases": [
+    "Ayaka"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kamisatoayato",
+   "name": "Kamisato Ayato",
+   "aliases": [
+    "Ayato"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "keqing",
+   "name": "Keqing",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "jeangunnhildr",
+   "name": "Jean Gunnhildr",
+   "aliases": [
+    "Jean"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kaeyaalberich",
+   "name": "Kaeya Alberich",
+   "aliases": [
+    "Kaeya"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "xingqiu",
+   "name": "Xingqiu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "bennett",
+   "name": "Bennett",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "albedo",
+   "name": "Albedo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "alhaitham",
+   "name": "Alhaitham",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "furina",
+   "name": "Furina",
+   "aliases": [
+    "Focalors"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "clorinde",
+   "name": "Clorinde",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "dilucragnvindr",
+   "name": "Diluc Ragnvindr",
+   "aliases": [
+    "Diluc"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "eulalawrence",
+   "name": "Eula Lawrence",
+   "aliases": [
+    "Eula"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Genshin Impact",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "jingliu",
+   "name": "Jingliu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Honkai: Star Rail",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "blade",
+   "name": "Blade",
+   "aliases": [
+    "Yingxing"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Honkai: Star Rail",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "yanqing",
+   "name": "Yanqing",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Honkai: Star Rail",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kanametosen",
+   "name": "Kaname Tosen",
+   "aliases": [
+    "Tosen"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 80
+   }
+  },
+  {
+   "key": "sajinkomamura",
+   "name": "Sajin Komamura",
+   "aliases": [
+    "Komamura"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 70
+   }
+  },
+  {
+   "key": "shinjihirako",
+   "name": "Shinji Hirako",
+   "aliases": [
+    "Shinji"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 75
+   }
+  },
+  {
+   "key": "izurukira",
+   "name": "Izuru Kira",
+   "aliases": [
+    "Kira"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "supporting",
+    "appears": 60
+   }
+  },
+  {
+   "key": "shuheihisagi",
+   "name": "Shuhei Hisagi",
+   "aliases": [
+    "Hisagi"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "supporting",
+    "appears": 65
+   }
+  },
+  {
+   "key": "rangikumatsumoto",
+   "name": "Rangiku Matsumoto",
+   "aliases": [
+    "Rangiku"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "supporting",
+    "appears": 85
+   }
+  },
+  {
+   "key": "ulquiorracifer",
+   "name": "Ulquiorra Cifer",
+   "aliases": [
+    "Ulquiorra"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 50
+   }
+  },
+  {
+   "key": "grimmjowjaegerjaquez",
+   "name": "Grimmjow Jaegerjaquez",
+   "aliases": [
+    "Grimmjow"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 60
+   }
+  },
+  {
+   "key": "tierharribel",
+   "name": "Tier Harribel",
+   "aliases": [
+    "Halibel",
+    "Harribel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "retsuunohana",
+   "name": "Retsu Unohana",
+   "aliases": [
+    "Yachiru Unohana",
+    "Unohana"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 55
+   }
+  },
+  {
+   "key": "sanemishinazugawa",
+   "name": "Sanemi Shinazugawa",
+   "aliases": [
+    "Sanemi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Demon Slayer",
+    "role": "major",
+    "appears": 25
+   }
+  },
+  {
+   "key": "obanaiiguro",
+   "name": "Obanai Iguro",
+   "aliases": [
+    "Obanai"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Demon Slayer",
+    "role": "major",
+    "appears": 20
+   }
+  },
+  {
+   "key": "kaigaku",
+   "name": "Kaigaku",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Demon Slayer",
+    "role": "supporting",
+    "appears": 6
+   }
+  },
+  {
+   "key": "kinemon",
+   "name": "Kin'emon",
+   "aliases": [
+    "Foxfire Kin'emon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "major",
+    "appears": 200
+   }
+  },
+  {
+   "key": "tashigi",
+   "name": "Tashigi",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 80
+   }
+  },
+  {
+   "key": "vista",
+   "name": "Vista",
+   "aliases": [
+    "Flower Sword Vista"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "denjiro",
+   "name": "Denjiro",
+   "aliases": [
+    "Kyoshiro"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 70
+   }
+  },
+  {
+   "key": "kikunojo",
+   "name": "Kikunojo",
+   "aliases": [
+    "O-Kiku",
+    "Kiku"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 65
+   }
+  },
+  {
+   "key": "charlottecracker",
+   "name": "Charlotte Cracker",
+   "aliases": [
+    "Cracker"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "mifune",
+   "name": "Mifune",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Naruto",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "chojuro",
+   "name": "Chojuro",
+   "aliases": [
+    "Sixth Mizukage"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Naruto",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "hayategekko",
+   "name": "Hayate Gekko",
+   "aliases": [
+    "Hayate"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Naruto",
+    "role": "minor",
+    "appears": 20
+   }
+  },
+  {
+   "key": "orochimaru",
+   "name": "Orochimaru",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Naruto",
+    "role": "major",
+    "appears": 150
+   }
+  },
+  {
+   "key": "hiei",
+   "name": "Hiei",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Yu Yu Hakusho",
+    "role": "main",
+    "appears": 110
+   }
+  },
+  {
+   "key": "kingbradley",
+   "name": "King Bradley",
+   "aliases": [
+    "Wrath"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Fullmetal Alchemist",
+    "role": "major",
+    "appears": 40
+   }
+  },
+  {
+   "key": "oliviermiraarmstrong",
+   "name": "Olivier Mira Armstrong",
+   "aliases": [
+    "Olivier Armstrong"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fullmetal Alchemist",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "nobunagahazama",
+   "name": "Nobunaga Hazama",
+   "aliases": [
+    "Nobunaga"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hunter x Hunter",
+    "role": "supporting",
+    "appears": 35
+   }
+  },
+  {
+   "key": "feitanportor",
+   "name": "Feitan Portor",
+   "aliases": [
+    "Feitan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hunter x Hunter",
+    "role": "supporting",
+    "appears": 35
+   }
+  },
+  {
+   "key": "askeladd",
+   "name": "Askeladd",
+   "aliases": [
+    "Lucius Artorius Castus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Vinland Saga",
+    "role": "main",
+    "appears": 24
+   }
+  },
+  {
+   "key": "thorfinn",
+   "name": "Thorfinn",
+   "aliases": [
+    "Thorfinn Karlsefni"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Vinland Saga",
+    "role": "main",
+    "appears": 48
+   }
+  },
+  {
+   "key": "rinokumura",
+   "name": "Rin Okumura",
+   "aliases": [
+    "Rin"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Blue Exorcist",
+    "role": "main",
+    "appears": 40
+   }
+  },
+  {
+   "key": "shurakirigakure",
+   "name": "Shura Kirigakure",
+   "aliases": [
+    "Shura"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Blue Exorcist",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "hyakkimaru",
+   "name": "Hyakkimaru",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dororo",
+    "role": "main",
+    "appears": 24
+   }
+  },
+  {
+   "key": "reinhardvanastrea",
+   "name": "Reinhard van Astrea",
+   "aliases": [
+    "Reinhard"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Re:Zero",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "wilhelmvanastrea",
+   "name": "Wilhelm van Astrea",
+   "aliases": [
+    "Wilhelm"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Re:Zero",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "juliusjuukulius",
+   "name": "Julius Juukulius",
+   "aliases": [
+    "Julius"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Re:Zero",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "flashyflash",
+   "name": "Flashy Flash",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One-Punch Man",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "speedosoundsonic",
+   "name": "Speed-o'-Sound Sonic",
+   "aliases": [
+    "Sonic"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "One-Punch Man",
+    "role": "major",
+    "appears": 25
+   }
+  },
+  {
+   "key": "iaian",
+   "name": "Iaian",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One-Punch Man",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "cressalbane",
+   "name": "Cress Albane",
+   "aliases": [
+    "Cless Alvein",
+    "Cless"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tales of",
+    "role": "main",
+    "appears": 3
+   }
+  },
+  {
+   "key": "alphen",
+   "name": "Alphen",
+   "aliases": [
+    "Iron Mask"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tales of",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "flynnscifo",
+   "name": "Flynn Scifo",
+   "aliases": [
+    "Flynn"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tales of",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "kratosaurion",
+   "name": "Kratos Aurion",
+   "aliases": [
+    "Kratos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tales of",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "zeloswilder",
+   "name": "Zelos Wilder",
+   "aliases": [
+    "Zelos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tales of",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "solbadguy",
+   "name": "Sol Badguy",
+   "aliases": [
+    "Frederick Bulsara"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Guilty Gear",
+    "role": "main",
+    "appears": 10
+   }
+  },
+  {
+   "key": "kykiske",
+   "name": "Ky Kiske",
+   "aliases": [
+    "Ky"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Guilty Gear",
+    "role": "main",
+    "appears": 10
+   }
+  },
+  {
+   "key": "baiken",
+   "name": "Baiken",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Guilty Gear",
+    "role": "major",
+    "appears": 8
+   }
+  },
+  {
+   "key": "johnny",
+   "name": "Johnny",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Guilty Gear",
+    "role": "major",
+    "appears": 7
+   }
+  },
+  {
+   "key": "nagoriyuki",
+   "name": "Nagoriyuki",
+   "aliases": [
+    "Nago"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Guilty Gear",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "ragnathebloodedge",
+   "name": "Ragna the Bloodedge",
+   "aliases": [
+    "Ragna",
+    "Grim Reaper"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue",
+    "role": "main",
+    "appears": 6
+   }
+  },
+  {
+   "key": "jinkisaragi",
+   "name": "Jin Kisaragi",
+   "aliases": [
+    "Jin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue",
+    "role": "major",
+    "appears": 6
+   }
+  },
+  {
+   "key": "hakumen",
+   "name": "Hakumen",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue",
+    "role": "major",
+    "appears": 5
+   }
+  },
+  {
+   "key": "raphaelsorel",
+   "name": "Raphael Sorel",
+   "aliases": [
+    "Raphael"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Soulcalibur",
+    "role": "major",
+    "appears": 6
+   }
+  },
+  {
+   "key": "setsuka",
+   "name": "Setsuka",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Soulcalibur",
+    "role": "supporting",
+    "appears": 4
+   }
+  },
+  {
+   "key": "ladymariaoftheastralclocktower",
+   "name": "Lady Maria of the Astral Clocktower",
+   "aliases": [
+    "Lady Maria"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bloodborne",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "ludwigtheholyblade",
+   "name": "Ludwig the Holy Blade",
+   "aliases": [
+    "Ludwig",
+    "Ludwig the Accursed"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bloodborne",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "pontiffsulyvahn",
+   "name": "Pontiff Sulyvahn",
+   "aliases": [
+    "Sulyvahn"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dark Souls",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "soulofcinder",
+   "name": "Soul of Cinder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dark Souls",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "gwynlordofcinder",
+   "name": "Gwyn, Lord of Cinder",
+   "aliases": [
+    "Lord Gwyn",
+    "Gwyn"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Dark Souls",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "siralonne",
+   "name": "Sir Alonne",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dark Souls",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "morgotttheomenking",
+   "name": "Morgott the Omen King",
+   "aliases": [
+    "Margit the Fell Omen",
+    "Morgott"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "bedivere",
+   "name": "Bedivere",
+   "aliases": [
+    "Sir Bedivere"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fate",
+    "role": "major",
+    "appears": 4
+   }
+  },
+  {
+   "key": "senjimuramasa",
+   "name": "Senji Muramasa",
+   "aliases": [
+    "Muramasa",
+    "Sengo Muramasa"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fate",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "cidkagenou",
+   "name": "Cid Kagenou",
+   "aliases": [
+    "Shadow",
+    "Lord Shadow",
+    "John Smith"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "The Eminence in Shadow",
+    "role": "main",
+    "appears": 32
+   }
+  },
+  {
+   "key": "aiswallenstein",
+   "name": "Ais Wallenstein",
+   "aliases": [
+    "Aiz Wallenstein",
+    "Sword Princess"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
+    "role": "major",
+    "appears": 45
+   }
+  }
+ ],
+ "dropped": [
+  "makaalbarn"
+ ]
+}

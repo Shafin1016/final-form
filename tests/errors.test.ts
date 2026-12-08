@@ -30,7 +30,7 @@ function provider(steps: (() => Response | Promise<Response>)[]) {
 }
 function app(fetchFn: typeof fetch, store = memoryStore(), settings: any = {}) {
   const lines: string[] = [];
-  const h = makeApp(store, cfg(), { allowedOrigins: ['*'], adminToken: ADMIN, cacheTtlMs: 0, ...settings }, { fetchFn, bg: p => { p.catch(() => {}); }, secrets: [DBKEY], logger: l => lines.push(l) });
+  const h = makeApp(store, cfg(), { allowedOrigins: ['*'], adminToken: ADMIN, cacheTtlMs: 0, ...settings }, { pools: {}, fetchFn, bg: p => { p.catch(() => {}); }, secrets: [DBKEY], logger: l => lines.push(l) });
   const v = async (raw: string) => { const r = await h(new Request('http://f/ff/validate', { method: 'POST', body: JSON.stringify({ p: P, raw, player: 'u' }) })); return { http: r.status, ...(await r.json() as any) }; };
   return { h, v, lines, store };
 }
@@ -103,7 +103,7 @@ describe('database failures (e.g. 42501 permission denied)', () => {
     const pr = provider([() => ok({ v: 'yes', name: 'x', c: 1 })]);
     const store = pgStore('https://x.supabase.co', DBKEY, denied);
     const lines: string[] = [];
-    const h = makeApp(store, cfg(), { allowedOrigins: ['*'], cacheTtlMs: 0 }, { fetchFn: pr.f, bg: p => { p.catch(() => {}); }, secrets: [DBKEY], logger: l => lines.push(l) });
+    const h = makeApp(store, cfg(), { allowedOrigins: ['*'], cacheTtlMs: 0 }, { pools: {}, fetchFn: pr.f, bg: p => { p.catch(() => {}); }, secrets: [DBKEY], logger: l => lines.push(l) });
     const v = async (raw: string) => { const r = await h(new Request('http://f/ff/validate', { method: 'POST', body: JSON.stringify({ p: P, raw }) })); return { http: r.status, ...(await r.json() as any) }; };
     const r = await v('VTech Socrates');
     expect(r.http).toBe(200); expect(r.status).toBe('unavailable'); expect(r.reason).toBe('db-error'); expect(pr.st.calls).toBe(0);

@@ -22,7 +22,7 @@ const TABLE: Record<string, Rule> = {
 function setup(opts: { delayMs?: number; dbMs?: number; table?: Record<string, Rule>; settings?: any; provider?: 'gemini' | 'openai'; noAi?: boolean } = {}) {
   const store = memoryStore({ latencyMs: opts.dbMs ?? 0 });
   const ai = mockAi(opts.table || TABLE, { delayMs: opts.delayMs ?? 5 });
-  const app = makeApp(store, opts.noAi ? null : AI(ai.fetchFn, opts.provider === 'openai' ? { provider: 'openai', baseUrl: 'http://x/v1', model: 'm' } : {}), { adminToken: 'secret', allowedOrigins: ['*'], cacheTtlMs: 0, ...opts.settings }, { fetchFn: ai.fetchFn, bg: p => { p.catch(() => {}); } });
+  const app = makeApp(store, opts.noAi ? null : AI(ai.fetchFn, opts.provider === 'openai' ? { provider: 'openai', baseUrl: 'http://x/v1', model: 'm' } : {}), { adminToken: 'secret', allowedOrigins: ['*'], cacheTtlMs: 0, ...opts.settings }, { pools: {}, fetchFn: ai.fetchFn, bg: p => { p.catch(() => {}); } });
   const call = async (path: string, body?: any, headers: Record<string, string> = {}) => {
     const r = await app(new Request('http://fn/functions/v1/ff' + path, { method: body === undefined ? 'GET' : 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': headers.ip || '1.2.3.4', ...headers }, body: body === undefined ? undefined : JSON.stringify(body) }));
     return { status: r.status, json: await r.json() as any, headers: r.headers };
@@ -75,7 +75,7 @@ describe('tiered validation', () => {
   });
   test('negative cache expires (never a permanent AI rejection)', async () => {
     let clock = 1_000_000; const store = memoryStore({ now: () => clock }); const ai = mockAi(TABLE);
-    const app = makeApp(store, AI(ai.fetchFn), { allowedOrigins: ['*'], negTtlSecs: 60, cacheTtlMs: 0 }, { fetchFn: ai.fetchFn, now: () => clock, bg: p => { p.catch(() => {}); } });
+    const app = makeApp(store, AI(ai.fetchFn), { allowedOrigins: ['*'], negTtlSecs: 60, cacheTtlMs: 0 }, { pools: {}, fetchFn: ai.fetchFn, now: () => clock, bg: p => { p.catch(() => {}); } });
     const v = async (raw: string) => (await (await app(new Request('http://f/ff/validate', { method: 'POST', body: JSON.stringify({ p: P, raw, player: 'x' }) }))).json()) as any;
     await v('toaster'); await v('toaster'); expect(ai.st.calls).toBe(1);
     clock += 61_000; await v('toaster'); expect(ai.st.calls).toBe(2);
@@ -199,7 +199,7 @@ describe('review', () => {
   });
   test('reviewer rejection of a guess is permanent', async () => {
     let clock = 5e6; const store = memoryStore({ now: () => clock }); const ai = mockAi(TABLE);
-    const app = makeApp(store, AI(ai.fetchFn), { allowedOrigins: ['*'], adminToken: 't', unsureTtlSecs: 10, cacheTtlMs: 0 }, { fetchFn: ai.fetchFn, now: () => clock, bg: p => { p.catch(() => {}); } });
+    const app = makeApp(store, AI(ai.fetchFn), { allowedOrigins: ['*'], adminToken: 't', unsureTtlSecs: 10, cacheTtlMs: 0 }, { pools: {}, fetchFn: ai.fetchFn, now: () => clock, bg: p => { p.catch(() => {}); } });
     const go = async (path: string, body: any, h: any = {}) => (await (await app(new Request('http://f/ff' + path, { method: 'POST', headers: h, body: JSON.stringify(body) }))).json()) as any;
     await go('/validate', { p: P, raw: 'nuon' }); await go('/admin/decide', { type: 'verdict', p: P, norm: 'nuon', action: 'reject' }, { authorization: 'Bearer t' });
     clock += 1e9; expect((await go('/validate', { p: P, raw: 'nuon' })).status).toBe('invalid'); expect(ai.st.calls).toBe(1);

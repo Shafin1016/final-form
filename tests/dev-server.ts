@@ -19,13 +19,14 @@ const real = process.env.AI_API_KEY;
 const app = makeApp(store, {
   provider: (process.env.AI_PROVIDER as any) || 'gemini', model: process.env.AI_MODEL || 'gemma-4-26b-a4b-it', baseUrl: process.env.AI_BASE_URL || '',
   apiKey: real || 'fake', timeoutMs: Number(process.env.AI_TIMEOUT_MS || 2500), maxTokens: 60, extraBody: null,
-}, { allowedOrigins: ['*'], adminToken: process.env.ADMIN_TOKEN || 'dev-admin', cacheTtlMs: 5000 }, real ? {} : { fetchFn: fake.fetchFn });
+}, { allowedOrigins: ['*'], adminToken: process.env.ADMIN_TOKEN || 'dev-admin', cacheTtlMs: 5000 }, real ? {} : { fetchFn: fake.fetchFn, pools: {} });   // the fake model's test answers (Nuon, …) must reach it, so no answer pools
 
 Bun.serve({
   port: PORT,
   async fetch(req) {
     const u = new URL(req.url);
     if (u.pathname.startsWith('/functions/v1/ff')) return app(req);
+    if (!real && u.pathname.startsWith('/pools/')) return new Response('not found', { status: 404 });
     if (u.pathname === '/__stats') return Response.json({ aiCalls: fake.st.calls, logs: store._.logs, runs: store._.runs.size, answers: [...store._.A.values()], verdicts: [...store._.V.values()] });
     if (u.pathname === '/ff-config.js') return new Response(`window.FF_CONFIG = { api: location.origin + '/functions/v1/ff', aiCheck: true, aiPerRound: 5, validateTimeoutMs: ${Number(process.env.CLIENT_TIMEOUT_MS || 4500)} };`, { headers: { 'Content-Type': 'text/javascript' } });
     const f = Bun.file(path.join(ROOT, path.normalize(u.pathname === '/' ? '/index.html' : u.pathname)));

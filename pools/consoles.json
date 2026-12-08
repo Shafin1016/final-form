@@ -1,0 +1,110 @@
+{
+ "id": "consoles",
+ "built": "2026-12-08",
+ "answers": [
+  {
+   "key": "vsmile",
+   "name": "V.Smile",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "console",
+    "series": "VTech",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "leapster",
+   "name": "Leapster",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "console",
+    "series": "LeapFrog",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "segapico",
+   "name": "Sega Pico",
+   "aliases": [
+    "Pico"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "console",
+    "series": "Sega",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "gizmondo",
+   "name": "Gizmondo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "console",
+    "series": "Gizmondo",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "nuon",
+   "name": "Nuon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "console",
+    "series": "Nuon",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "watarasupervision",
+   "name": "Watara Supervision",
+   "aliases": [
+    "Supervision"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "console",
+    "series": "Watara",
+    "role": "",
+    "appears": 0
+   }
+  },
+  {
+   "key": "pioneerlaseractive",
+   "name": "Pioneer LaserActive",
+   "aliases": [
+    "LaserActive"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "console",
+    "series": "Pioneer",
+    "role": "",
+    "appears": 0
+   }
+  }
+ ]
+}

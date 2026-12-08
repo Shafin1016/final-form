@@ -645,8 +645,15 @@ const Store = { db: null, uid: null, ready: false,
     return { stats: this.local().reduce((s, r) => addRun(s, r), emptyStats()), shared: false }; },
 };
 Store.init().then(refreshLive);
-// answers other players already got validated (AI-checked or reviewed) for these prompts: matched locally, instantly
-async function loadExtras(prompts) { if (!API || CONF.aiCheck === false) return; try { const r = await api('/answers?p=' + prompts.map(p => encodeURIComponent(p.id)).join(','), undefined, 6000);
+// wide answer pools (pools/<id>.json, built offline by tools/build-pools.mjs and wiki-checked): every other valid answer
+// a player might type, matched in the browser with no server call. They score like an unreviewed answer (capped at B).
+let poolIndex = null;
+async function loadPools(prompts) { try { poolIndex = poolIndex || fetch('pools/index.json').then(r => r.ok ? r.json() : { ids: [] }).catch(() => ({ ids: [] }));
+  const have = new Set((await poolIndex).ids || []);
+  await Promise.all(prompts.filter(p => have.has(p.id) && !p.pooled).map(p => fetch(`pools/${p.id}.json`).then(r => r.ok ? r.json() : null).then(j => { if (j && !p.pooled) { p.pooled = true; window.FFCore.addExtra(p, j.answers); } }).catch(() => { }))); } catch (e) { } }
+// answers other players already got validated (AI-checked or reviewed) for these prompts: matched locally, instantly.
+// Loaded after the pools, so a reviewed decision on the same answer wins.
+async function loadExtras(prompts) { await loadPools(prompts); if (!API || CONF.aiCheck === false) return; try { const r = await api('/answers?p=' + prompts.map(p => encodeURIComponent(p.id)).join(','), undefined, 6000);
   for (const p of prompts) if (r && r.answers && r.answers[p.id]) window.FFCore.addExtra(p, r.answers[p.id]); } catch (e) { console.warn('answers', e); } }
 
 /* ================= RARITY FROM REAL ANSWERS ================= */
@@ -905,7 +912,7 @@ async function aiCheck(p, raw) {
   G.checking = false; $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
   if (r.status === 'valid' && r.answer && r.answer.key) {
     window.FFCore.addExtra(p, [{ key: r.answer.key, name: r.answer.name, aliases: [norm(raw)], tier: r.answer.tier, status: r.answer.status === 'bank' ? 'approved' : r.answer.status }]);
-    const m2 = match(p, raw); return resolve(m2.ans || { key: r.answer.key, name: r.answer.name, tier: r.answer.tier, ai: r.answer.status !== 'approved' }, null, raw);
+    const m2 = match(p, raw); G.viaModel = true; return resolve(m2.ans || { key: r.answer.key, name: r.answer.name, tier: r.answer.tier, ai: r.answer.status !== 'approved' }, null, raw);
   }
   startTimer(left); $('ans').focus();
   if (r.status === 'invalid') return miss(p, raw, { none: true });
@@ -914,6 +921,7 @@ async function aiCheck(p, raw) {
   notice(AI_DOWN ? `Couldn't check “${raw}” — no miss counted. Answer checking is offline for now, so only listed answers count until it's back (we'll try again in a minute).` : `Couldn't check “${raw}” right now — no miss counted. Try another answer.`); }
 async function resolve(ans, why, raw) {
   if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug();
+  G.via = !ans ? null : G.viaModel ? 'model' : ans.status === 'pool' ? 'pool' : ans.extra ? 'shared' : 'list'; G.viaModel = false;   // where the answer was found, for the hit-rate measure
   const p = G.prompts[G.round], tier = ans ? dynTier(p, ans) : null, T = tier ? TIERS[tier] : null;
   const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : 'x'; prewarm(cut); const cut0 = performance.now(), abil = tier ? T.abil[cut] : 'Enemy Counter';
   const pts = tier ? T.pts : 0, dealt = tier ? (tier === 'S' ? G.rv : T.pts) : 0, taken = tier ? T.taken : CFG.missDmg;
@@ -927,7 +935,7 @@ async function resolve(ans, why, raw) {
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
   if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
-  drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
+  drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, src: G.via, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
   // cover-up: a clip that hasn't been warmed yet finishes warming behind the reveal card (at most .7 s more)
   while (!FAST && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);

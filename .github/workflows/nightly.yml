@@ -32,12 +32,20 @@ jobs:
           AUTO_APPROVE: ${{ vars.AUTO_APPROVE }}
           AUTO_PROMPTS: ${{ vars.AUTO_PROMPTS }}
         run: node tools/nightly.mjs
+      # wide answer pools (docs/ANSWER_ALGORITHM.md): build one for any open prompt that has none, then refresh pools
+      # older than 30 days, a few per night. A failure here never stops the rest of the night.
+      - name: Answer pools
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          EXPAND_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node tools/build-pools.mjs --auto --limit 4 --per 120 --rounds 3 --minutes 25
       - name: Anything new?
         id: diff
         run: |
           node tools/build-sets.mjs --top-up 300
           node tools/build-server-data.mjs
-          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$(git status --porcelain -- prompts-auto.js daily-sets.js supabase/functions/_shared pools)" ]; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       # Pushes made by this job don't start the "tests" workflow (GitHub never triggers workflows from them),
       # so run the same checks here: if new prompts break anything, nothing is deployed or published and
       # the run fails (GitHub emails the repo owner). The next night tries again.
@@ -48,6 +56,7 @@ jobs:
         run: |
           node tools/build-server-data.mjs --check
           node tools/build-sets.mjs --check
+          node tools/build-pools.mjs --check
           bun test tests/
       # the server must know the new prompts before the site does
       - uses: supabase/setup-cli@v1
@@ -62,7 +71,7 @@ jobs:
         run: |
           git config user.name "final-form-autopilot"
           git config user.email "autopilot@users.noreply.github.com"
-          git add prompts-auto.js daily-sets.js supabase/functions/_shared
-          git commit -m "Autopilot: new daily prompts"
+          git add prompts-auto.js daily-sets.js supabase/functions/_shared pools
+          git commit -m "Autopilot: new daily prompts and answer pools"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

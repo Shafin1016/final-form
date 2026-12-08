@@ -1,0 +1,1028 @@
+{
+ "id": "game-villains",
+ "built": "2026-12-08",
+ "answers": [
+  {
+   "key": "shangtsung",
+   "name": "Shang Tsung",
+   "aliases": [
+    "Tsung"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Mortal Kombat",
+    "role": "major",
+    "appears": 10
+   }
+  },
+  {
+   "key": "impostor",
+   "name": "The Impostor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Among Us",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "enderdragon",
+   "name": "Ender Dragon",
+   "aliases": [
+    "Jean"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Minecraft",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "devil",
+   "name": "The Devil",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Cuphead",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kingdice",
+   "name": "King Dice",
+   "aliases": [
+    "Dice"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Cuphead",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "malenia",
+   "name": "Malenia",
+   "aliases": [
+    "Malenia, Blade of Miquella"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "boss",
+   "name": "The Boss",
+   "aliases": [
+    "Joy"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Metal Gear Solid",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "asgore",
+   "name": "Asgore",
+   "aliases": [
+    "King Asgore"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Undertale",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "doomfist",
+   "name": "Doomfist",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Overwatch",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "reaper",
+   "name": "Reaper",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Overwatch",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "deviljin",
+   "name": "Devil Jin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Tekken",
+    "role": "major",
+    "appears": 4
+   }
+  },
+  {
+   "key": "gnastygnorc",
+   "name": "Gnasty Gnorc",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Spyro the Dragon",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "rufusshinra",
+   "name": "Rufus Shinra",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy VII",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "hades",
+   "name": "Hades",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "God of War",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "hermes",
+   "name": "Hermes",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "God of War",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "mankarcamoran",
+   "name": "Mankar Camoran",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "The Elder Scrolls",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "frankhorrigan",
+   "name": "Frank Horrigan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fallout",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "dahliagillespie",
+   "name": "Dahlia Gillespie",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Silent Hill",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "natla",
+   "name": "Natla",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Tomb Raider",
+    "role": "main",
+    "appears": 1
+   }
+  },
+  {
+   "key": "zavok",
+   "name": "Zavok",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Sonic the Hedgehog",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "prophetoftruth",
+   "name": "The Prophet of Truth",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Halo",
+    "role": "main",
+    "appears": 3
+   }
+  },
+  {
+   "key": "gravemind",
+   "name": "Gravemind",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Halo",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "tartarus",
+   "name": "Tartarus",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Halo",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "sada",
+   "name": "Sada",
+   "aliases": [
+    "Professor Sada"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "turo",
+   "name": "Turo",
+   "aliases": [
+    "Professor Turo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "wario",
+   "name": "Wario",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Mario",
+    "role": "major",
+    "appears": 10
+   }
+  },
+  {
+   "key": "waluigi",
+   "name": "Waluigi",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Mario",
+    "role": "major",
+    "appears": 10
+   }
+  },
+  {
+   "key": "adamsmasher",
+   "name": "Adam Smasher",
+   "aliases": [
+    "Smasher"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Cyberpunk 2077",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "wither",
+   "name": "The Wither",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Minecraft",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "kano",
+   "name": "Kano",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Mortal Kombat",
+    "role": "major",
+    "appears": 11
+   }
+  },
+  {
+   "key": "didact",
+   "name": "The Didact",
+   "aliases": [
+    "Ur-Didact"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Halo",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "gaunterodimm",
+   "name": "Gaunter O'Dimm",
+   "aliases": [
+    "Man of Glass"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "The Witcher",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "rodrigoborgia",
+   "name": "Rodrigo Borgia",
+   "aliases": [
+    "The Pope"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Assassin's Creed",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "almualim",
+   "name": "Al Mualim",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Assassin's Creed",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "namelessking",
+   "name": "The Nameless King",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dark Souls",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "mohglordofblood",
+   "name": "Mohg, Lord of Blood",
+   "aliases": [
+    "Mohg"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "malikeththeblackblade",
+   "name": "Maliketh, the Black Blade",
+   "aliases": [
+    "Maliketh"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "ramattra",
+   "name": "Ramattra",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Overwatch",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "blackdoom",
+   "name": "Black Doom",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Sonic the Hedgehog",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "tyreencalypso",
+   "name": "Tyreen Calypso",
+   "aliases": [
+    "Tyreen"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Borderlands",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "troycalypso",
+   "name": "Troy Calypso",
+   "aliases": [
+    "Troy"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Borderlands",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "overseer",
+   "name": "The Overseer",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fallout",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "waltersullivan",
+   "name": "Walter Sullivan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Silent Hill",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "gman",
+   "name": "The G-Man",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Half-Life",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "iconofsin",
+   "name": "The Icon of Sin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Doom",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "isshinashina",
+   "name": "Isshin Ashina",
+   "aliases": [
+    "Isshin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Sekiro: Shadows Die Twice",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "akiranishikiyama",
+   "name": "Akira Nishikiyama",
+   "aliases": [
+    "Nishiki"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yakuza",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "ryujigoda",
+   "name": "Ryuji Goda",
+   "aliases": [
+    "Ryuji"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yakuza",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "sauron",
+   "name": "Sauron",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Middle-earth",
+    "role": "main",
+    "appears": 3
+   }
+  },
+  {
+   "key": "zenosyaegalvus",
+   "name": "Zenos yae Galvus",
+   "aliases": [
+    "Zenos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Final Fantasy XIV",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "saburoarasaka",
+   "name": "Saburo Arasaka",
+   "aliases": [
+    "Saburo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Cyberpunk 2077",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "genichiroashina",
+   "name": "Genichiro Ashina",
+   "aliases": [
+    "Genichiro"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Sekiro: Shadows Die Twice",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "higgsmonaghan",
+   "name": "Higgs Monaghan",
+   "aliases": [
+    "Higgs"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Death Stranding",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "atriox",
+   "name": "Atriox",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Halo",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "molagbal",
+   "name": "Molag Bal",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "The Elder Scrolls",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "margitthefellomen",
+   "name": "Margit, the Fell Omen",
+   "aliases": [
+    "Margit"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "godrickthegrafted",
+   "name": "Godrick the Grafted",
+   "aliases": [
+    "Godrick"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "rykardlordofblasphemy",
+   "name": "Rykard, Lord of Blasphemy",
+   "aliases": [
+    "Rykard"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "morgotttheomenking",
+   "name": "Morgott, the Omen King",
+   "aliases": [
+    "Morgott"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Elden Ring",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "moira",
+   "name": "Moira",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Overwatch",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "xigbar",
+   "name": "Xigbar",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Kingdom Hearts",
+    "role": "major",
+    "appears": 3
+   }
+  },
+  {
+   "key": "queen",
+   "name": "Queen",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Deltarune",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "collector",
+   "name": "The Collector",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Hollow Knight",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "tinytiger",
+   "name": "Tiny Tiger",
+   "aliases": [
+    "Tiny"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Crash Bandicoot",
+    "role": "supporting",
+    "appears": 5
+   }
+  },
+  {
+   "key": "sorceress",
+   "name": "The Sorceress",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Spyro the Dragon",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "colress",
+   "name": "Colress",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 2
+   }
+  },
+  {
+   "key": "solaris",
+   "name": "Solaris",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Sonic the Hedgehog",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "end",
+   "name": "The End",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Metal Gear Solid",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "reapers",
+   "name": "The Reapers",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "other",
+    "series": "Mass Effect",
+    "role": "",
+    "appears": 3
+   }
+  }
+ ]
+}
