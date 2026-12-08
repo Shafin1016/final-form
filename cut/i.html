@@ -578,9 +578,9 @@ const EVENTS = [
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.0 }) : new Proxy({}, { get: () => () => { } });
 // ink score: the rival drops in and lands on a thud and drum
 const SND = [
-  [0, () => FX.whoosh(0, .7, 1300, 200, .6, { p0: .8, p1: 0 })],
-  [T.land - .03, () => { IFX.thud(0, 1); IFX.taiko(0, .9); FX.debris(.02, .6, .6); }],
-  [T.land + .35, () => FX.growl(0, .8, .45)],
+  [0, () => IFX.riser(0, 1, .7)],
+  [T.land - .03, () => { IFX.thud(0, .9); IFX.taiko(0, .8); FX.debris(.02, .45, .6); }],
+  [T.land + .3, () => { IFX.gong(0, .6); IFX.ring(.05, 'C', .8); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */
