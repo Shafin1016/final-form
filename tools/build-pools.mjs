@@ -8,7 +8,8 @@
 //
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --open            every open-ended prompt
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --ids consoles,isekai --per 120 --rounds 3
-// Options: --per N (answers asked per round) --rounds N --min-c X --dry (print, write nothing) --check (verify files only)
+//   EXPAND_API_KEY=... node tools/build-pools.mjs --auto --limit 6   nightly: open prompts with no pool first, then pools older than 30 days
+// Options: --per N (answers asked per round) --rounds N --min-c X --stale DAYS --limit N --dry (print, write nothing) --check (verify files only)
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadBank, env, modelConfig, askModel } from './lib.mjs';
@@ -101,8 +102,12 @@ async function main() {
   }
   const cfg = modelConfig('EXPAND');
   if (!cfg.key && cfg.provider !== 'openai') { console.error('set EXPAND_API_KEY'); process.exit(2); }
-  const todo = opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
-  if (!todo.length) { console.error('choose prompts: --ids a,b  or  --open  or  --all'); process.exit(2); }
+  const builtOn = p => { const f = path.join(POOL_DIR, p.id + '.json'); return fs.existsSync(f) ? Date.parse(JSON.parse(fs.readFileSync(f, 'utf8')).built) || 0 : null; };
+  const staleMs = Number(opt('stale') || 30) * 864e5, open = prompts.filter(p => p.open);
+  const auto = () => [...open.filter(p => builtOn(p) === null), ...open.filter(p => builtOn(p) !== null && Date.now() - builtOn(p) > staleMs).sort((a, b) => builtOn(a) - builtOn(b))];
+  let todo = opt('auto') ? auto() : opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
+  if (opt('limit')) todo = todo.slice(0, Number(opt('limit')));
+  if (!todo.length) { if (opt('auto')) { console.log('every open prompt has a fresh pool'); return; } console.error('choose prompts: --ids a,b  or  --open  or  --all  or  --auto'); process.exit(2); }
   const o = { per: Number(opt('per') || 120), rounds: Number(opt('rounds') || 3), minC: Number(opt('min-c') || env('POOL_MIN_C', '0.9')), dry: !!opt('dry') };
   let total = 0;
   for (const p of todo) { console.log(`${p.id}: ${p.q}`); total += await build(p, cfg, o); }
