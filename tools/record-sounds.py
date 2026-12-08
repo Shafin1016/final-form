@@ -18,6 +18,8 @@ SND = os.path.join(os.path.dirname(__file__), '..', 'cut', 'snd')
 CLIPS = {i: (i, None) for i in ['a', 'b', 'b2', 'c', 'd', 'd2', 'e', 'e2', 'i', 's', 'x']}
 CLIPS.update({'k': ('k', 'oni'), 'k_oni': ('k', 'oni'), 'k_warden': ('k', 'warden'), 'k_hollow': ('k', 'hollow')})
 MASTER = 'highpass=f=45:poles=2,bass=g=-4:f=110:w=0.9'
+# clips whose opening should swell in rather than start on an edge (seconds)
+FADE_IN = {'a': .5, 's': .6, 'd': .35}
 
 
 def duration(path):
@@ -40,7 +42,7 @@ def main(ids):
             pg.close()
             raw = os.path.join(tmp, n + '.pcm')
             open(raw, 'wb').write(pcm)
-            af = f'{MASTER},atrim=0:{secs},afade=t=in:d=0.006,afade=t=out:st={secs - 0.3:.3f}:d=0.3'
+            af = f'{MASTER},atrim=0:{secs},afade=t=in:d={FADE_IN.get(n, .006)}:curve=qsin,afade=t=out:st={secs - 0.3:.3f}:d=0.3'
             subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', raw,
                                    '-af', af, '-codec:a', 'libmp3lame', '-b:a', '128k', out])
             print(n, f'{duration(out):.2f}s')

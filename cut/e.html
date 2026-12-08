@@ -639,7 +639,7 @@ const EVENTS = [
       ripples.push({ follow: 'fist', r: 120, life: .5, max: .5, ry: 1, w: 3, col: '#7dffb0' }); ripples.push({ follow: 'fist', r: 70, life: .35, max: .35, ry: 1, w: 1.5, col: '#ffffff' });
       dmg.push({ who: 'rival', text: '−20', col: '#ffffff', t0: T.hit + .05 }); }],
   [T.hit + .02, st => { const p = st.fist; spawn(70, () => { const a = rand(-1.2, 1.2), v = rand(200, 700); return { x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 3, life: rand(.25, .7), s: rand(1, 2.4), c: pick(['#ffffff', '#7dffb0', '#3cff86']), streak: rnd() < .4, len: 10 }; }); }],
-  [T.snap, st => { st.snapped = 1; shake = 7; flash = .18; flashC = '#ff9a8a'; dmg.push({ who: 'hero', text: '−15', col: '#ff8a7a', t0: T.snap + .05 }); const p = st.elbow; spawn(40, () => ({ x: p[0], y: p[1], vx: rand(-260, 160), vy: rand(-300, 40), g: 500, life: rand(.3, .8), s: rand(1, 2), c: pick(['#7dffb0', '#3cff86', '#ffffff']) })); }],
+  [T.snap, st => { st.snapped = 1; shake = 7; flash = .18; flashC = '#ff9a8a'; dmg.push({ who: 'hero', text: '−20', col: '#ff8a7a', t0: T.snap + .05 }); const p = st.elbow; spawn(40, () => ({ x: p[0], y: p[1], vx: rand(-260, 160), vy: rand(-300, 40), g: 500, life: rand(.3, .8), s: rand(1, 2), c: pick(['#7dffb0', '#3cff86', '#ffffff']) })); }],
   [T.snap + .12, () => camTo(1.35, STRIKE_X - 10, G - 115, 2)],
   [T.rise - .2, () => camTo(1.02, 600, H / 2 - 6, 1.4)],
 ];
