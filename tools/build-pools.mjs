@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+// Wide answer pools: for each prompt, every valid answer a player might type, not just the 30–60 on its list.
+// Gemma lists candidates in rounds (each round sees what it already gave), anything the bank already accepts is dropped,
+// and an entry is kept only when the model is sure (c >= MIN_C) AND a wiki page title matches its name exactly
+// (the series' Fandom wiki, or Wikipedia for "any series" prompts). Writes pools/<id>.json; the game loads a prompt's
+// pool when a run starts and counts a pool answer at once, without asking the server.
+// Pool answers never join the rarity pyramid (rankTiers) and score at most B, like any answer no person has reviewed.
+//
+//   EXPAND_API_KEY=... node tools/build-pools.mjs --open            every open-ended prompt
+//   EXPAND_API_KEY=... node tools/build-pools.mjs --ids consoles,isekai --per 120 --rounds 3
+// Options: --per N (answers asked per round) --rounds N --min-c X --dry (print, write nothing) --check (verify files only)
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, loadBank, env, modelConfig, askModel } from './lib.mjs';
+
+const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : null; };
+export const POOL_DIR = path.join(ROOT, 'pools');
+const UA = 'FinalForm-pools/1.0';
+const { core, prompts } = loadBank();
+
+// fame 1..5 from the model -> a starting tier (pool answers are capped at B in play anyway)
+export const fameTier = f => ({ 5: 'E', 4: 'D', 3: 'C' })[Math.round(Number(f))] || 'B';
+
+// an entry the bank already accepts (by name or any alias) is not a pool answer
+export function cleanPool(p, entries) {
+  const out = [], seen = new Set(p.keys.keys());
+  for (const e of entries || []) {
+    const name = String(e.name || '').trim().slice(0, 80), key = core.norm(name);
+    if (!name || key.length < 2 || seen.has(key)) continue;
+    if ([name, ...(e.aliases || [])].some(x => !core.match(p, String(x)).none)) continue;
+    const aliases = [...new Set((e.aliases || []).map(a => String(a).trim().slice(0, 80)).filter(a => { const k = core.norm(a); return k && k.length >= 2 && k !== key && !seen.has(k); }))];
+    seen.add(key); for (const a of aliases) seen.add(core.norm(a));
+    out.push({ key, name, aliases, tier: e.tier || 'B', status: 'pool' });
+  }
+  return out;
+}
+
+const strip = t => core.norm(String(t).replace(/\s*\(.*\)$/, ''));
+async function search(site, q) {
+  const r = await fetch(`https://${site}/api.php?action=query&list=search&srlimit=5&format=json&srsearch=${encodeURIComponent(q)}`, { headers: { 'User-Agent': UA } });
+  if (!r.ok) return [];
+  return ((await r.json()).query?.search || []).map(h => h.title);
+}
+// strict: a page title equal to the name (or one of its aliases), ignoring a "(disambiguation)" style suffix
+export async function verify(p, c) {
+  const names = new Set([c.name, ...(c.aliases || [])].map(core.norm).filter(Boolean));
+  const slug = /^any\b/i.test(p.src) ? (/^[a-z0-9-]{2,40}$/.test(c.wiki || '') ? c.wiki : null) : p.src.toLowerCase().replace(/pok[eé]mon/, 'pokemon').replace(/[^a-z0-9]/g, '');
+  const sites = [slug && `${slug}.fandom.com`, 'en.wikipedia.org'].filter(Boolean);
+  for (const site of sites) {
+    try { const hit = (await search(site.endsWith('fandom.com') ? site : 'en.wikipedia.org/w', c.name)).find(t => names.has(strip(t))); if (hit) return { site, title: hit }; }
+    catch { /* offline or blocked: unverified */ }
+    await new Promise(r => setTimeout(r, 120));
+  }
+  return null;
+}
+
+const INSTR = `You are building the complete answer pool for a trivia game about anime and video games.
+List CORRECT answers to the prompt that are NOT in "already_listed". Aim for completeness: well-known and obscure answers alike, as long as you are sure they are correct.
+For each answer give: "name" (official English name), "aliases" (nicknames, short forms, other spellings players type), "fame" (1 = only hardcore fans would name it, 5 = almost everyone names it first), "c" (your confidence it is correct, 0..1) and "wiki" (the Fandom wiki subdomain for its series, e.g. "onepiece", "minecraft", "finalfantasy"; empty if none).
+Never invent names. If there are no more correct answers, return an empty list.
+Reply with JSON only: {"answers":[{"name":"...","aliases":["..."],"fame":3,"c":0.95,"wiki":"..."}]}`;
+
+async function build(p, cfg, { per, rounds, minC, dry }) {
+  const file = path.join(POOL_DIR, p.id + '.json');
+  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).answers : [];
+  const pool = cleanPool(p, prev), rejected = new Set();
+  for (let r = 0; r < rounds; r++) {
+    const listed = [...p.answers.map(a => a.name), ...pool.map(e => e.name)];
+    let reply; try { reply = await askModel(cfg, INSTR, { prompt: p.q, topic: `${p.cat} · ${p.src}`, already_listed: listed, how_many: per }, { maxTokens: 16000 }); }
+    catch (e) { console.warn(`  ${p.id}: model failed (${e.message})`); break; }
+    const cands = (reply && reply.answers || []).filter(c => c && c.name && !rejected.has(core.norm(c.name)));
+    let added = 0;
+    for (const c of cands) {
+      if ((Number(c.c) || 0) < minC) { rejected.add(core.norm(c.name)); continue; }
+      const have = new Set(pool.flatMap(x => [x.key, ...x.aliases.map(core.norm)]));
+      if ([c.name, ...(c.aliases || [])].some(x => have.has(core.norm(String(x))))) continue;
+      const [e] = cleanPool(p, [{ ...c, tier: fameTier(c.fame) }]);
+      if (!e) continue;
+      const src = await verify(p, c); if (!src) { rejected.add(e.key); continue; }
+      pool.push(e); added++;
+    }
+    console.log(`  ${p.id} round ${r + 1}: ${cands.length} offered, ${added} kept (pool ${pool.length})`);
+    if (added < Math.max(3, per * 0.1)) break;   // the model has run dry
+  }
+  if (!dry && pool.length) { fs.mkdirSync(POOL_DIR, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ id: p.id, built: new Date().toISOString().slice(0, 10), answers: pool }, null, 1) + '\n'); }
+  return pool.length;
+}
+
+async function main() {
+  if (opt('check')) {   // every pool file belongs to a prompt and holds nothing the bank already accepts
+    let bad = 0;
+    for (const f of fs.existsSync(POOL_DIR) ? fs.readdirSync(POOL_DIR).filter(f => f.endsWith('.json')) : []) {
+      const j = JSON.parse(fs.readFileSync(path.join(POOL_DIR, f), 'utf8')), p = prompts.find(x => x.id === j.id);
+      if (!p || f !== j.id + '.json') { console.error('orphan pool ' + f); bad++; continue; }
+      const kept = cleanPool(p, j.answers); if (kept.length !== j.answers.length) { console.error(`${f}: ${j.answers.length - kept.length} entries the bank already accepts — rerun build-pools for ${j.id}`); bad++; }
+    }
+    if (bad) process.exit(1); console.log('pools ok'); return;
+  }
+  const cfg = modelConfig('EXPAND');
+  if (!cfg.key && cfg.provider !== 'openai') { console.error('set EXPAND_API_KEY'); process.exit(2); }
+  const todo = opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
+  if (!todo.length) { console.error('choose prompts: --ids a,b  or  --open  or  --all'); process.exit(2); }
+  const o = { per: Number(opt('per') || 120), rounds: Number(opt('rounds') || 3), minC: Number(opt('min-c') || env('POOL_MIN_C', '0.9')), dry: !!opt('dry') };
+  let total = 0;
+  for (const p of todo) { console.log(`${p.id}: ${p.q}`); total += await build(p, cfg, o); }
+  console.log(`done: ${total} pool answers across ${todo.length} prompts`);
+}
+if (import.meta.url === `file://${process.argv[1]}`) main();

@@ -7,6 +7,7 @@
 //   /admin/*         review queue, decisions, metrics, export (needs ADMIN_TOKEN)
 import '../_shared/ff-core.js';
 import { BANK } from '../_shared/bank.js';
+import { POOLS } from '../_shared/pools.js';
 import { askAi, cleanInput, type AiConfig } from './ai.ts';
 import type { Store, Answer } from './store.ts';
 import { classify, redact, OUTCOME, REASON } from './errors.ts';
@@ -69,6 +70,9 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     const v: any = { at: now(), rows, keys: p.keys, answers: p.answers.slice(), rejected: new Set<string>() };
     for (const r of rows) if (r.status === 'rejected') for (const k of [r.key, ...(r.aliases || [])]) if (!p.keys.has(k)) v.rejected.add(k);  // a rejected spelling never blocks the bank answer itself
     C.addExtra(v, live.map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status })));
+    // the prompt's wide pool (wiki-checked offline): accepted like the game accepts it, unless a reviewer rejected that answer
+    const pool = ((POOLS as any)[pid] || []).filter((e: any) => !v.rejected.has(e.key) && !rows.some(r => r.key === e.key));
+    C.addExtra(v, pool.map((e: any) => ({ ...e, status: 'pool' })));
     return v;
   }
   async function getViews(pids: string[]): Promise<Map<string, View>> {
@@ -165,7 +169,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     // only count answer keys the server itself recognises for that prompt
     const ans = run.ans.filter((a: any) => a && PROMPTS.has(a.p)).map((a: any) => {
       const p = PROMPTS.get(a.p), v = vm.get(a.p)!, k = typeof a.a === 'string' ? a.a : null;
-      const ok = k && (p.answers.some((x: any) => x.key === k) || v.rows.some(r => r.key === k && r.status !== 'rejected'));
+      const ok = k && (p.answers.some((x: any) => x.key === k) || v.answers.some((x: any) => x.key === k && x.status !== 'rejected'));
       return { p: a.p, a: ok ? k : null };
     });
     const data = JSON.parse(JSON.stringify(run)); if (JSON.stringify(data).length > 12000) return { http: 413, error: 'run too large' };
