@@ -112,7 +112,7 @@ button{font-family:inherit;cursor:pointer}
 .bar.r .hpo i.fill{background:linear-gradient(270deg,#c4372b,#ff8a7a)}
 .hpn{font:600 10px Inter;color:#d9d7d0;letter-spacing:.08em}
 .score{justify-self:center;text-align:center}
-.score b{display:block;font:800 26px Inter;letter-spacing:.02em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.score b{display:block;font:800 26px Inter;letter-spacing:.02em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}.score b.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.4)}@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.score b.bump{animation:none}}
 .score span{font:700 9px Inter;letter-spacing:.24em;color:var(--muted)}
 .float{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:800 30px Inter;pointer-events:none;animation:floatup 1.5s ease forwards;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 @keyframes floatup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
@@ -604,15 +604,49 @@ const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
   for (const el of Object.values(AUDS)) { if (el.__ok) continue; try { el.muted = true; const pr = el.play(); if (pr && pr.then) pr.then(() => { el.pause(); el.currentTime = 0; el.muted = false; el.__ok = 1; }).catch(() => { el.muted = false; }); } catch (e) { el.muted = false; } } try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } }
-// UI sounds: every note fades in over a few ms (no clicks) and stays out of the sub-bass
-function note(t0, type, f0, f1, a, peak, dur) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + a + dur);
-  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dur); o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + a + dur + .03); }
-function blip(type) { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .01;
-  if (type === 'tick') note(t0, 'sine', 1320, 1320, .004, .035, .06);
-  else if (type === 'bad') { note(t0, 'triangle', 330, 250, .008, .075, .14); note(t0, 'sine', 165, 140, .01, .05, .16); }
-  else if (type === 'good') { note(t0, 'triangle', 660, 660, .006, .07, .12); note(t0 + .08, 'triangle', 990, 990, .006, .07, .3); }
-  else if (type === 'pts') note(t0, 'sine', 880, 1760, .012, .05, .38);
+/* ================= REWARD SOUND (live Web Audio) =================
+   Built to make you want the next round: a correct answer climbs a pentatonic scale with each answer in a row
+   (a miss resets it), rarer tiers ring longer runs (Mythic gets a held breath then a bloom), points tick up like
+   coins, typing clicks softly, and every note is varied a little so 100 rounds never sound the same.
+   Everything fades in (no clicks) and stays above ~120 Hz (no booms). */
+let SB = null;   // bus: gain -> soft compressor -> speakers, with a small generated room for the sparkle
+function sbus() { if (SB && SB.ac === AC) return SB; const c = AC.createDynamicsCompressor(); c.threshold.value = -18; c.knee.value = 12; c.ratio.value = 3; c.attack.value = .003; c.release.value = .2; c.connect(AC.destination);
+  const g = AC.createGain(); g.gain.value = 1.6; g.connect(c); const v = AC.createConvolver(), n = AC.sampleRate * 1.4 | 0, b = AC.createBuffer(2, n, AC.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3) * Math.min(1, i / 300); }
+  v.buffer = b; const vg = AC.createGain(); vg.gain.value = .5; v.connect(vg).connect(c); return SB = { ac: AC, dry: g, wet: v }; }
+const jit = (k = .03) => 1 + (Math.random() * 2 - 1) * k;
+function note(t0, type, f0, f1, a, peak, dur, wet = 0, pan = 0) { const B = sbus(), o = AC.createOscillator(), g = AC.createGain(); o.type = type; const j = jit(.006); o.frequency.setValueAtTime(f0 * j, t0); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1 * j, t0 + a + dur);
+  peak *= jit(.08); g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dur);
+  let n = o.connect(g); if (pan && AC.createStereoPanner) { const p = AC.createStereoPanner(); p.pan.value = pan; n = n.connect(p); } n.connect(B.dry); if (wet) { const w = AC.createGain(); w.gain.value = wet; n.connect(w).connect(B.wet); } o.start(t0); o.stop(t0 + a + dur + .05); }
+function hiss(t0, dur, f0, f1, q, peak, wet = 0) { const B = sbus(), n = AC.sampleRate * (dur + .05) | 0, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + Math.min(.004, dur / 3) + dur * .6 * (f1 > f0)); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  s.connect(f).connect(g).connect(B.dry); if (wet) { const w = AC.createGain(); w.gain.value = wet; g.connect(w).connect(B.wet); } s.start(t0); s.stop(t0 + dur + .05); }
+// major pentatonic from C5; the streak walks up it
+const PENT = [0, 2, 4, 7, 9]; const deg = k => 523.25 * Math.pow(2, (PENT[((k % 5) + 5) % 5] + 12 * Math.floor(k / 5)) / 12);
+// a plucked bell: triangle body, a quiet octave, a soft knock on top
+function pluck(t, f, v = 1, len = .35, wet = .25, pan = 0) { note(t, 'triangle', f, f, .005, .09 * v, len, wet, pan); note(t, 'sine', f * 2, f * 2, .004, .035 * v, len * .6, wet, pan); note(t, 'sine', f * 3.01, f * 3.01, .002, .012 * v, len * .3, wet, pan); }
+const RUN = { E: 1, D: 2, C: 3, B: 4, A: 6, S: 9 };
+function sfx(type, o = {}) { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .01;
+  if (type === 'key') { if (performance.now() - (sfx.lastKey || 0) < 28) return; sfx.lastKey = performance.now(); hiss(t0, .018, 2600 * jit(.25), 3400 * jit(.25), 3, .045); }
+  else if (type === 'tick') pluck(t0, 1046.5 * (o.hi ? 1.335 : 1), .45, .08, 0);
+  else if (type === 'strike') { note(t0, 'triangle', 392, 294, .008, .045, .16, .15); note(t0 + .07, 'sine', 247, 220, .01, .035, .2, .15); }   // a soft "nope", two falling notes
+  else if (type === 'miss') { note(t0, 'triangle', 330, 247, .01, .04, .28, .3); note(t0 + .12, 'triangle', 262, 196, .01, .035, .4, .35); hiss(t0, .3, 1800, 500, 1.2, .015, .2); }   // a gentle whomp
+  else if (type === 'hurt') note(t0, 'sine', 240, 150, .008, .05, .16, .1);
+  else if (type === 'tier') {   // the reward: a run up the scale from the streak's step, longer and brighter for rarer tiers
+    const tier = o.tier, step = Math.min(o.streak || 0, 5), n = RUN[tier] || 1, rare = 'BAS'.includes(tier), gap = tier === 'S' ? .055 : .06;
+    let t = t0; if (rare) { const rd = tier === 'S' ? .55 : tier === 'A' ? .35 : .22; hiss(t0, rd, 400, 5200, 2.5, tier === 'S' ? .06 : .04, .3); t = t0 + rd; }   // a held breath before it lands
+    for (let i = 0; i < n; i++) pluck(t + i * gap, deg(step + i), 1 + i * .04, .32 + (i === n - 1 ? .35 : 0), rare ? .4 : .2, (i % 2 ? .18 : -.18) * (n > 1));
+    if (rare) { const top = deg(step + n - 1); for (let i = 0; i < (tier === 'S' ? 10 : 5); i++) note(t + n * gap + i * .045, 'sine', top * Math.pow(1.122, i % 4), top * Math.pow(1.122, i % 4), .004, .018, .3, .8, Math.random() - .5); }
+    if (tier === 'S') { const f = deg(step); for (const m of [1, 1.25, 1.5, 2]) note(t + n * gap, 'triangle', f * m, f * m, .03, .045, 1.6, .7); } }
+  else if (type === 'coin') pluck(t0, deg(o.k || 0), .7, .07, .1, .3);
+  else if (type === 'ding') { const f = deg(o.k || 0); pluck(t0, f, .8, .5, .45); note(t0, 'sine', f * 2, f * 2, .003, .015, .5, .6); }
 } catch (e) { } }
+// points tick up like coins, rising in pitch, and land on a ding
+function countUp(from, to, step) { const el = $('scoreTxt'); if (FAST || to <= from) { el.textContent = to; return; } const ms = Math.min(900, 280 + (to - from) * 3), t0 = performance.now(), n = Math.max(4, Math.min(16, Math.round(ms / 55))); let k = 0;
+  el.classList.remove('bump'); el.offsetWidth; el.classList.add('bump');
+  const f = () => { const p = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - p, 2.2); el.textContent = Math.round(from + (to - from) * e); const want = Math.floor(e * n);
+    while (k < want && k < n) { k++; if (k < n) sfx('coin', { k: step + Math.round(k * 7 / n) }); } if (p < 1) requestAnimationFrame(f); else { el.textContent = to; sfx('ding', { k: step + 7 }); } }; requestAnimationFrame(f); }
 function sndLabel() { $('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off'; $('sndBtn').classList.toggle('off', !soundOn); }
 $('sndBtn').onclick = () => { soundOn = !soundOn; localStorage.setItem('ff_sound', soundOn ? 'on' : 'off'); if (!soundOn) { AUDIO.pause(); if (CUR) CUR.pause(); } sndLabel(); }; sndLabel();
 
@@ -743,7 +777,7 @@ function nextRound(first) {
 }
 function drawStrikes() { $('strikes').innerHTML = 'MISSES ' + Array.from({ length: CFG.strikes }, (_, i) => `<i class="${i < G.strikes ? 'x' : ''}"></i>`).join(''); }
 function startTimer(leftMs) { cancelAnimationFrame(timerRAF); const dur = CFG.time * 1000, t0 = performance.now() - (leftMs == null ? 0 : dur - leftMs); let lastSec = Math.ceil((leftMs == null ? dur : leftMs) / 1000);
-  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); if (low && sec !== lastSec && sec > 0) blip('tick'); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
+  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); if (low && sec !== lastSec && sec > 0) sfx('tick', { hi: sec <= 2 }); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
   G.timeLeft = () => Math.max(0, dur - (performance.now() - t0)); timerRAF = requestAnimationFrame(tick); }
 $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.checking) return; unlockAudio(); const raw = $('ans').value.trim(); if (!raw) return; const p = G.prompts[G.round];
   // Enter again on an unchanged guess = take the suggestion
@@ -767,10 +801,10 @@ function offerSug(p, raw, ans) {
 function hideSug() { $('sugBox').classList.remove('on'); }
 $('sugYes').onclick = () => takeSug();
 $('sugNo').onclick = () => { if (!G || !G.sug) return; const raw = G.sug.raw; G.sug = null; hideSug(); G.sugSkip = raw; $('ans').value = raw; $('ansForm').requestSubmit(); };
-$('ans').addEventListener('input', () => { if (G && G.sug && $('ans').value.trim() !== G.sug.raw) { G.sug = null; hideSug(); } });
+$('ans').addEventListener('input', () => { sfx('key'); if (G && G.sug && $('ans').value.trim() !== G.sug.raw) { G.sug = null; hideSug(); } });
 function takeSug() { const s = G.sug; if (!s || G.locked) return; G.sug = null; hideSug(); G.sugUsed = (G.sugUsed || 0) + 1; G.lastSug = s.raw; resolve(s.ans, null, s.raw); }
 function miss(p, raw, m) {
-  G.strikes++; drawStrikes(); blip('bad'); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
+  G.strikes++; drawStrikes(); sfx('strike'); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
   $('fb').className = 'fb bad'; $('fb').textContent = m.ambiguous ? `“${raw}” could be more than one answer — be more specific.` : `“${raw}” isn't on our list. ${CFG.strikes - G.strikes > 0 ? (CFG.strikes - G.strikes) + ' miss' + (CFG.strikes - G.strikes > 1 ? 'es' : '') + ' left.' : ''}`;
   if (!m.ambiguous) claimBtn(p, raw);
   (G.missed = G.missed || []).push(raw); G.rmiss.push(raw); $('ans').select(); if (G.strikes >= CFG.strikes) resolve(null, 'strikes'); }
@@ -823,7 +857,7 @@ async function resolve(ans, why, raw) {
   $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`;
   // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
-  blip(tier ? 'good' : 'bad');
+  if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
@@ -831,11 +865,11 @@ async function resolve(ans, why, raw) {
   while (!FAST && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
   await playCut(cut, pts);
   // apply results after the cutscene
-  G.score += pts; G.hp -= taken; G.rv -= dealt; $('scoreTxt').textContent = G.score; setHP();
-  if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('pts'); }
+  const s0 = G.score; G.score += pts; G.hp -= taken; G.rv -= dealt; countUp(s0, G.score, Math.min(5, Math.max(0, (G.streak || 1) - 1))); setHP();
+  if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
   let note = '';
   // a Common attack trades blows: the hit the hero takes in the clip comes off the HP bar, no extra scene
-  if (tier && taken && !FAST) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('bad'); }
+  if (tier && taken && !FAST) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); sfx('hurt'); }
   if (G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
     // the beaten rival dies on screen (Mythic's own scene already blasts him away), the stage stays empty through the
     // K.O. banner, and the next rival only appears by leaping in
@@ -864,7 +898,7 @@ function showDeath() {
 $('deathBtn').onclick = () => { $('death').classList.remove('on'); $('stage').classList.remove('quake'); nextRound(); };
 // a soft knock and two falling tones under the title slam
 function deathSound() { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .42;
-  note(t0, 'sine', 160, 70, .02, .3, 1.2); note(t0 + .15, 'triangle', 330, 110, .1, .07, 1.5); note(t0 + .3, 'triangle', 247, 165, .15, .05, 1.6); } catch (e) { } }
+  note(t0, 'sine', 160, 70, .02, .3, 1.2, .2); note(t0 + .15, 'triangle', 330, 110, .1, .07, 1.5, .5); note(t0 + .3, 'triangle', 247, 165, .15, .05, 1.6, .5); } catch (e) { } }
 // rival lines: shown in a speech bubble when that rival steps in
 // lines are switched off for now; the full set is kept in voice-lines.md (copy them back in here to restore)
 const FOE_LINES = { oni: [], warden: [], hollow: [] };
@@ -1061,7 +1095,7 @@ addEventListener('resize', () => { if ($('results').classList.contains('on') && 
 
 /* ================= BOOT ================= */
 mountCuts(); placeHero(); loadProgress();
-window.__ff = { DAY, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
+window.__ff = { DAY, sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
 })();
 </script>
 </body>
