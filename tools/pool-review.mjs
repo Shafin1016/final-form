@@ -1,16 +1,16 @@
-// Hand review of answer pools. The nightly job adds pool answers nobody has looked at (about 3% were wrong in the first batch);
-// once a week .github/workflows/pool-review.yml opens an issue listing them, the owner ticks the wrong ones and closes it,
-// and the same workflow applies it: ticked answers are dropped for good, the rest are marked reviewed.
-//   node tools/pool-review.mjs --md [--max N]     print the checklist of unreviewed answers (Markdown), nothing if none
-//   node tools/pool-review.mjs --apply FILE|-     apply a ticked checklist (an issue body); prints what changed
-// Run node tools/build-server-data.mjs after --apply.
+// On-demand hand review of answer pools. The nightly job adds pool answers nobody has looked at (about 3% were wrong in
+// the first batch; a pool answer never scores above B). Dropped answers never come back on a rebuild.
+//   node tools/pool-review.mjs --drop anime-cats:"Salamon"[,id:"Name"...]   drop answers by prompt id and name (or alias)
+//   node tools/pool-review.mjs --md [--max N]     print a checklist of unreviewed answers (Markdown), nothing if none
+//   node tools/pool-review.mjs --apply FILE|-     apply a ticked checklist: ticked are dropped, the rest marked reviewed
+// Then run node tools/build-server-data.mjs and redeploy the function (the nightly job does on its next change).
 import fs from 'node:fs';
 import path from 'node:path';
 import { POOL_DIR } from './build-pools.mjs';
 import { loadBank } from './lib.mjs';
 
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i < 0 ? null : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-const { prompts } = loadBank();
+const { core, prompts } = loadBank(), norm = s => core.norm(String(s));
 const files = () => fs.existsSync(POOL_DIR) ? fs.readdirSync(POOL_DIR).filter(f => f.endsWith('.json') && f !== 'index.json') : [];
 const read = f => JSON.parse(fs.readFileSync(path.join(POOL_DIR, f), 'utf8'));
 const MARK = /<!--\s*pool:([a-z0-9-]+):([^\s>]+)\s*-->/;
@@ -49,8 +49,22 @@ export function apply(body) {
   return changes;
 }
 
+export function drop(list) {
+  const out = [];
+  for (const item of String(list).split(',').map(x => x.trim()).filter(Boolean)) {
+    const i = item.indexOf(':'), id = item.slice(0, i), name = item.slice(i + 1).replace(/^["']|["']$/g, ''), k = norm(name);
+    const f = id + '.json'; if (i < 1 || !files().includes(f)) { out.push(`no pool for "${id}"`); continue; }
+    const j = read(f), a = j.answers.find(x => x.key === k || x.aliases.some(y => norm(y) === k));
+    if (!a) { out.push(`${id}: "${name}" is not in the pool`); continue; }
+    j.answers = j.answers.filter(x => x !== a); j.dropped = [...new Set([...(j.dropped || []), a.key])];
+    fs.writeFileSync(path.join(POOL_DIR, f), JSON.stringify(j, null, 1) + '\n'); out.push(`dropped ${id}: ${a.name}`);
+  }
+  return out;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (opt('md')) process.stdout.write(checklist(Number(opt('max')) || 400));
+  if (opt('drop')) console.log(drop(opt('drop')).join('\n'));
+  else if (opt('md')) process.stdout.write(checklist(Number(opt('max')) || 400));
   else if (opt('apply')) { const src = opt('apply'); console.log(apply(fs.readFileSync(src === true || src === '-' ? 0 : src, 'utf8')).join('\n')); }
-  else { console.error('usage: --md [--max N]  |  --apply FILE|-'); process.exit(2); }
+  else { console.error('usage: --drop id:"Name"  |  --md [--max N]  |  --apply FILE|-'); process.exit(2); }
 }
