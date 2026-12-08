@@ -774,7 +774,7 @@ function render(sdt) {
   ctx.drawImage(vig, 0, 0, W, H);
   if (dark > 0) { ctx.save(); ctx.globalAlpha = .45 * dark; ctx.drawImage(vig, 0, 0, W, H); ctx.restore(); }
   const lb = t > 0 && t < T.glyph + .4 ? clamp(prog(t, 0, .4)) * (t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1) : 0; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54 * lb); ctx.fillRect(0, H - 54 * lb, W, 54 * lb); }
-  if (t > T.glyph) endCard(t - T.glyph, 'A', 'LEGENDARY', 'ROCK', '7 5   D E A L T   ·   0   T A K E N', '#ffc94d');
+  if (t > T.glyph) endCard(t - T.glyph, 'A', 'LEGENDARY', 'ROCK', '7 5   D E A L T   ·   0   T A K E N', '#f0883e');
   overlays();
 }
 function spaced(str, x, y, font, sp, col) { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; const ws = [...str].map(c => ctx.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (str.length - 1); let cx = x - tot / 2; [...str].forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; }); return tot; }
@@ -804,7 +804,7 @@ function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
 function overlays() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a0 = T.trans + .35, a1 = T.eyes;
-  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'ROCK', 'A RANK  ·  LEGENDARY', '#ffc94d', '#f2f1ec', '#ffc94d', 54); }
+  if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'ROCK', 'A RANK  ·  LEGENDARY', '#f0883e', '#f2f1ec', '#f0883e', 54); }
 }
 
 /* ===== Rock rework: still frames for approval ===== */
@@ -1512,8 +1512,8 @@ render = sdt => { const u = U(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   else shotDown(sdt, u);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const lb = t > T.glyph ? 1 - prog(t, T.glyph, T.glyph + .4) : 1; if (lb > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54 * lb); ctx.fillRect(0, H - 54 * lb, W, 54 * lb); }
-  { const a0 = .08, a1 = Q.kick - .08; if (u > a0 && u < a1) lowerThird(clamp((u - a0) / .2) * (1 - prog(u, a1 - .18, a1)), 'ROCK', 'A RANK  ·  LEGENDARY', '#ffc94d', '#f2f1ec', '#ffc94d', 54); }
-  if (t > T.glyph) endCard(t - T.glyph, 'A', 'LEGENDARY', 'ROCK', '7 5   D E A L T   ·   0   T A K E N', '#ffc94d'); };
+  { const a0 = .08, a1 = Q.kick - .08; if (u > a0 && u < a1) lowerThird(clamp((u - a0) / .2) * (1 - prog(u, a1 - .18, a1)), 'ROCK', 'A RANK  ·  LEGENDARY', '#f0883e', '#f2f1ec', '#f0883e', 54); }
+  if (t > T.glyph) endCard(t - T.glyph, 'A', 'LEGENDARY', 'ROCK', '7 5   D E A L T   ·   0   T A K E N', '#f0883e'); };
 setTimeout(() => { try { valleyCache(); render(0); } catch (e) { console.error(e); } }, 30);
 // debug: hero hip and feet on the stage (world px)
 window.__rk = u => { const J = heroStage(u), R = v => v.map(n => Math.round(n * 10) / 10); return { hip: R(J.hip), F: R(J.ftF), B: R(J.ftB), hF: R(J.hF) }; };
