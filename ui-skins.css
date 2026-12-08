@@ -1,0 +1,228 @@
+/* UI direction options, applied with ?ui=a|b|c (see the snippet after <body>). Restyle only: no ids, classes or
+   order change, so the game code and tests work the same. Once one is picked it becomes the base CSS and this file goes.
+   A  Fight Card   mid-tone slate, condensed display type, a light dialogue box that overlaps the stage
+   B  Paper Print  warm paper, the stage mounted like a print, ink type, one vermilion accent
+   C  Letterbox    dark warm cinema: stage and prompt are one continuous band, centred serif prompt, quiet chrome */
+
+/* =================================================================== A · FIGHT CARD */
+body.ui-a{--bg:#23272f;--panel:#2c313b;--panel2:#323845;--ink:#f1efe9;--muted:#b3b7c0;--dim:#8d929c;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--acc:#4a6cf0;
+  background:linear-gradient(180deg,#2d323c 0,#1d2027 70%) fixed;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.ui-a .wrap{max-width:1040px}
+.ui-a .brand h1{font:800 30px/1 "Big Shoulders Display",sans-serif;letter-spacing:.03em;transform:skewX(-8deg)}
+.ui-a .brand span{font:700 14px "Big Shoulders Display",sans-serif;letter-spacing:.06em;color:var(--muted)}
+.ui-a .iconbtn{font:700 14px "Big Shoulders Display",sans-serif;letter-spacing:.05em;border-radius:3px;border:2px solid var(--line2);padding:6px 12px}
+.ui-a .btn{font:800 18px "Big Shoulders Display",sans-serif;letter-spacing:.04em;border-radius:3px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:14px 28px}
+.ui-a .btn.main{background:var(--acc);color:#fff;box-shadow:none}
+.ui-a .btn.main:hover{background:#5b7bff}
+.ui-a .btn.ghost,.ui-a .btn.cat{background:#3a404d;color:var(--ink);border:0}
+.ui-a .btn.ghost:hover,.ui-a .btn.cat:hover{background:#464d5c}
+.ui-a .btn.cat.done{background:#2a2f38;color:var(--muted)}
+.ui-a .hero,.ui-a .stage{border-radius:6px;box-shadow:0 0 0 3px #15171c,0 30px 60px -30px #000}
+.ui-a .hero h2{font:800 italic clamp(44px,7vw,84px)/.9 "Big Shoulders Display",sans-serif;letter-spacing:.01em}
+.ui-a .hero p{font-size:15px;color:#e4e2dc}
+.ui-a .loadline{font:700 13px "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.ui-a .card{background:var(--panel);border:0;border-radius:4px;box-shadow:inset 4px 0 0 var(--acc)}
+.ui-a .card h3{font:800 18px "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:var(--ink);text-transform:uppercase}
+.ui-a .card p{font-size:14px;color:#d6d5d0}
+.ui-a .lrow{font-size:13px}.ui-a .lrow b{font:800 18px "Big Shoulders Display",sans-serif}.ui-a .lrow .nm small{font-size:11.5px;letter-spacing:0}
+.ui-a .lrow .pt{font:800 15px "Big Shoulders Display",sans-serif}.ui-a .lrow .pt .back{font:600 11px "Atkinson Hyperlegible",sans-serif}
+.ui-a .movesLink{font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.04em}
+/* fighting-game HUD: thick slanted bars with segment ticks */
+.ui-a .hud{background:linear-gradient(180deg,rgba(15,17,22,.7),rgba(15,17,22,0))}
+.ui-a .bar .who{font:800 17px "Big Shoulders Display",sans-serif;letter-spacing:.05em}
+.ui-a .bar .who em{font-weight:700;color:#d6d8de}
+.ui-a .hpo{height:16px;border-radius:2px;transform:skewX(-22deg);background:#15171c;box-shadow:0 0 0 2px #0e1014}
+.ui-a .hpo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.45) calc(10% - 2px) 10%);pointer-events:none}
+.ui-a .score b{font:800 40px/1 "Big Shoulders Display",sans-serif}.ui-a .score span{font:800 13px "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#d6d8de}
+.ui-a .skip{font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.05em;border-radius:3px}
+/* the prompt is a light dialogue box that bites into the bottom of the stage */
+.ui-a .panel{margin-top:-34px;width:94%;z-index:5;background:#f4f2ec;color:#1b1e24;border:0;border-radius:4px;box-shadow:0 0 0 3px #15171c,0 24px 50px -20px #000;padding:20px 24px 18px}
+.ui-a .meta{font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.05em;color:#4b505b}
+.ui-a .pips i{background:#d3d0c7;height:6px;width:22px;transform:skewX(-20deg);border-radius:0}.ui-a .pips i.on{background:#1b1e24}
+.ui-a .chip{border:0;background:#1b1e24;color:#f4f2ec;border-radius:2px}
+.ui-a .q{font:700 clamp(24px,3.4vw,34px)/1.2 "Atkinson Hyperlegible",sans-serif;color:#14161b;margin:10px 0 14px}
+.ui-a .ansrow input{background:#fff;color:#14161b;border:2px solid #1b1e24;border-radius:3px;font:700 19px "Atkinson Hyperlegible",sans-serif}
+.ui-a .ansrow input::placeholder{color:#8a8e97}
+.ui-a .ansrow input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(74,108,240,.25)}
+.ui-a .ansrow .idk{background:#e3e0d8;color:#2a2e36}.ui-a .ansrow .idk:hover{background:#d6d2c8;color:#14161b}
+.ui-a .fb{font-size:14px;color:#4b505b}.ui-a .fb.bad{color:#c4372b}.ui-a .fb.chk{color:#14161b}
+.ui-a .strikes{font:800 14px "Big Shoulders Display",sans-serif;letter-spacing:.05em;color:#4b505b}.ui-a .strikes i{border-color:#9da1aa}
+.ui-a .tleft{font:800 20px "Big Shoulders Display",sans-serif;color:#14161b}.ui-a .tleft.low{color:#c4372b}
+.ui-a .timer{background:#d3d0c7;height:5px}.ui-a .timer i{background:#1b1e24}
+.ui-a .track span{border-radius:2px;transform:skewX(-14deg);font:800 16px "Big Shoulders Display",sans-serif;border:2px solid #d3d0c7;color:#9da1aa;height:28px}
+.ui-a .track span.cur{border-color:#1b1e24;color:#14161b}
+.ui-a .sugbox{background:#fff;border:2px solid #1b1e24;border-radius:3px;color:#14161b;box-shadow:none}
+.ui-a .sugbox small{font:800 14px "Big Shoulders Display",sans-serif;letter-spacing:.05em;color:#4b505b}.ui-a .sugbox b{color:#14161b;font-family:"Atkinson Hyperlegible",sans-serif}
+.ui-a .sugbox .btn.ghost{background:#e3e0d8;color:#14161b;font:700 14px "Atkinson Hyperlegible",sans-serif}
+.ui-a .tierbig{border-radius:3px;transform:skewX(-10deg);font:800 44px "Big Shoulders Display",sans-serif;width:72px;height:72px}
+.ui-a .reveal .t1{font:800 16px "Big Shoulders Display",sans-serif;letter-spacing:.05em;color:#4b505b}
+.ui-a .reveal .t2{font:700 26px "Atkinson Hyperlegible",sans-serif;color:#14161b}.ui-a .reveal .t3,.ui-a .reveal .could{font-size:14px;color:#3a3e47}.ui-a .reveal .could b{color:#14161b}
+.ui-a .pcard{background:var(--panel);border:0;border-radius:4px}.ui-a .pcard .pn{font:800 38px/1 "Big Shoulders Display",sans-serif}
+.ui-a .pcard small,.ui-a .prow-h h3{font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.05em}
+.ui-a .phead h2{font:800 italic 52px/1 "Big Shoulders Display",sans-serif}
+.ui-a .bigscore{font-family:"Big Shoulders Display",sans-serif}.ui-a .res-head{font:800 16px "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.ui-a .modal .card{box-shadow:0 0 0 3px #15171c}
+@media(max-width:620px){.ui-a .panel{margin:-16px 2% 0;padding:16px 14px}.ui-a .btn{font-size:16px;padding:12px 18px}}
+
+/* =================================================================== B · PAPER PRINT */
+body.ui-b{--bg:#efe9de;--panel:#f8f4ec;--panel2:#f8f4ec;--ink:#1f1d1a;--muted:#6a645a;--dim:#8a8378;--line:#dcd3c3;--line2:#cbc0ad;--acc:#b8432f;
+  background:#efe9de url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
+.ui-b .wrap{max-width:980px}
+.ui-b .brand h1{font:800 22px "Shippori Mincho B1",serif;letter-spacing:.28em;display:flex;align-items:center;gap:12px}
+.ui-b .brand h1::before{content:"";width:16px;height:16px;background:var(--acc);border-radius:2px;transform:rotate(45deg)}
+.ui-b .brand span{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-b .brand span.streak{color:#fff;background:var(--acc)}
+.ui-b .iconbtn{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);border:0;border-radius:0;padding:6px 4px;border-bottom:1.5px solid transparent}
+.ui-b .iconbtn:hover{border-bottom-color:var(--ink)}.ui-b .iconbtn.off{color:var(--dim)}
+.ui-b .btn{font:700 15px "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;text-transform:none;border-radius:3px;padding:14px 24px}
+.ui-b .btn.main{background:var(--ink);color:#f6f1e7;box-shadow:none}.ui-b .btn.main:hover{background:#38342e}
+.ui-b .btn.ghost,.ui-b .btn.cat{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ui-b .btn.ghost:hover,.ui-b .btn.cat:hover{background:rgba(31,29,26,.06)}
+.ui-b .btn.cat.done{color:var(--muted);border-color:var(--line2)}
+/* the stage is mounted like a print; the copy sits under it, on the paper */
+.ui-b .hero{aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;overflow:visible;display:flex;flex-direction:column}
+.ui-b #heroStage{position:relative!important;inset:auto!important;aspect-ratio:16/9;width:100%}
+.ui-b #heroStage,.ui-b .stage{border:10px solid #fbf8f2;box-shadow:0 0 0 1px var(--line2),0 18px 36px -22px rgba(60,45,25,.45);border-radius:2px;background:#000}
+.ui-b .hero .shade{display:none}
+.ui-b .hero .copy{position:static;padding:22px 2px 0;align-items:flex-start}
+.ui-b .hero h2{font:800 clamp(34px,5vw,52px)/1 "Shippori Mincho B1",serif;letter-spacing:.14em;text-shadow:none;color:var(--ink)}
+.ui-b .hero p{color:#3d3a34;font-size:15px;line-height:1.7}.ui-b .hero p b{color:var(--acc)}
+.ui-b .loadline{font:500 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none}.ui-b .loadbar{background:var(--line)}.ui-b .loadbar i{background:var(--ink)}
+.ui-b .card{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.ui-b .card h3{font:700 18px "Shippori Mincho B1",serif;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.ui-b .card p{color:#3d3a34;font-size:14px;line-height:1.7}
+.ui-b .lrow{font-size:13px}.ui-b .lrow b{background:#2a2723;border-radius:3px;line-height:24px}.ui-b .lrow .nm{color:var(--ink)}.ui-b .lrow .nm span[class]{color:var(--ink)!important;-webkit-text-fill-color:currentColor;filter:none}
+.ui-b .lrow .nm small{color:var(--muted);font-size:12px;letter-spacing:0}.ui-b .lrow .pt{color:var(--ink)!important;font:700 13px "Zen Kaku Gothic New",sans-serif;-webkit-text-fill-color:currentColor;filter:none}.ui-b .lrow .pt .back{color:var(--acc)}
+.ui-b .movesLink{color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px}
+.ui-b .rk{background:#fff!important;border:1px solid var(--line)}.ui-b .rk span{color:var(--muted)}
+/* play */
+.ui-b .hud{background:linear-gradient(180deg,rgba(20,18,15,.55),rgba(20,18,15,0))}
+.ui-b .bar .who{font:700 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;text-transform:none}
+.ui-b .bar .who em{color:#e8e2d6}
+.ui-b .hpo{height:8px;border-radius:0;background:rgba(255,255,255,.25);box-shadow:none}
+.ui-b .score b{font:800 32px "Shippori Mincho B1",serif}.ui-b .score span{font:500 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:#e8e2d6}
+.ui-b .skip{font:700 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;border-radius:3px;background:rgba(251,248,242,.9);color:var(--ink);border:0}
+.ui-b .panel{background:transparent;border:0;border-radius:0;padding:24px 2px 6px;box-shadow:none}
+.ui-b .meta{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-b .pips i{background:var(--line2);height:3px}.ui-b .pips i.on{background:var(--ink)}
+.ui-b .chip{border:1.5px solid var(--acc);color:var(--acc);border-radius:2px;padding:2px 8px}
+.ui-b .q{font:800 clamp(26px,3.8vw,38px)/1.25 "Shippori Mincho B1",serif;color:var(--ink);margin:10px 0 18px}
+.ui-b .ansrow input{background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;color:var(--ink);font:500 20px "Zen Kaku Gothic New",sans-serif;padding:12px 2px}
+.ui-b .ansrow input::placeholder{color:#9c9488}.ui-b .ansrow input:focus{box-shadow:none;border-bottom-color:var(--acc)}
+.ui-b .ansrow .idk{color:var(--muted);border-color:var(--line2)}.ui-b .ansrow .idk:hover{color:var(--ink)}
+.ui-b .ansrow .btn.main{background:var(--acc)}.ui-b .ansrow .btn.main:hover{background:#9e3726}
+.ui-b .fb{font-size:14px;color:var(--muted)}.ui-b .fb.bad{color:var(--acc)}.ui-b .fb.chk{color:var(--ink)}
+.ui-b .strikes{font:500 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;color:var(--muted)}.ui-b .strikes i{border-color:var(--line2)}.ui-b .strikes i.x{background:var(--acc);border-color:var(--acc)}
+.ui-b .tleft{font:800 22px "Shippori Mincho B1",serif;color:var(--ink)}.ui-b .tleft.low{color:var(--acc)}
+.ui-b .timer{position:static;height:2px;background:var(--line);margin-bottom:16px}.ui-b .timer i{background:var(--ink)}.ui-b .timer.low i{background:var(--acc)}
+.ui-b .track span{border-radius:2px;border:1px solid var(--line2);color:var(--dim);font-family:"Shippori Mincho B1",serif}
+.ui-b .track span.cur{border-color:var(--ink);color:var(--ink)}
+.ui-b .sugbox{background:#fffdf8;border:1px solid var(--line2);border-radius:3px;box-shadow:0 12px 30px -20px rgba(60,45,25,.5)}
+.ui-b .sugbox small{font:500 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}.ui-b .sugbox b{color:var(--ink)}
+.ui-b .sugbox .btn.ghost{font:500 14px "Zen Kaku Gothic New",sans-serif}
+/* the tier lands like a seal */
+.ui-b .tierbig{border-radius:50%;width:74px;height:74px;transform:rotate(-8deg);box-shadow:0 0 0 3px #f6f1e7,0 0 0 4.5px currentColor;color:#1f1d1a;font-size:38px}
+.ui-b .reveal .t1{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-b .reveal .t2{font:800 28px "Shippori Mincho B1",serif;color:var(--ink)}.ui-b .reveal .t3,.ui-b .reveal .could{font-size:14px;color:#3d3a34}.ui-b .reveal .could b{color:var(--ink)}
+.ui-b .pcard{background:var(--panel);border:1px solid var(--line);border-radius:3px;color:var(--ink)}.ui-b .pcard:hover{border-color:var(--ink)}
+.ui-b .pcard small,.ui-b .prow-h h3{font:700 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.ui-b .pa{border-color:var(--line2);background:var(--panel);color:var(--ink)}
+.ui-b .phead h2{color:var(--ink)}.ui-b .phead p,.ui-b .pkey{color:var(--muted)}
+.ui-b .bigscore{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);font-family:"Shippori Mincho B1",serif}
+.ui-b .res-head{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}.ui-b .res-sub{color:#3d3a34}.ui-b .res-sub b{color:var(--ink)}
+.ui-b .recap .qq,.ui-b .recap .aa{color:var(--ink)}
+.ui-b .modal .card{color:var(--ink)}
+@media(max-width:720px){.ui-b #home .hero .copy{margin-top:0;padding:18px 2px 0}.ui-b #heroStage,.ui-b .stage{border-width:6px}}
+
+/* =================================================================== C · LETTERBOX */
+body.ui-c{--bg:#14161b;--panel:#1b1e24;--panel2:#1b1e24;--ink:#e8e3d8;--muted:#a19c91;--dim:#7d786e;--line:rgba(232,227,216,.1);--line2:rgba(232,227,216,.2);--acc:#ecdcb2;
+  background:#14161b;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.ui-c .wrap{max-width:1080px}
+.ui-c .top{padding:4px 0 6px}
+.ui-c .brand h1{font:600 italic 24px "Newsreader",serif;letter-spacing:.02em}
+.ui-c .brand span{font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-c .brand span.streak{color:#14161b;background:var(--acc)}
+.ui-c .iconbtn{font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;border:0;color:var(--muted);padding:6px 6px}
+.ui-c .iconbtn:hover{color:var(--ink)}
+.ui-c .btn{font:600 16px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;border-radius:8px;padding:14px 26px}
+.ui-c .btn.main{background:var(--acc);color:#17140e;box-shadow:0 0 0 0 transparent}.ui-c .btn.main:hover{background:#f6e9c6}
+.ui-c .btn.ghost,.ui-c .btn.cat{background:rgba(232,227,216,.07);color:var(--ink);border:0}
+.ui-c .btn.ghost:hover,.ui-c .btn.cat:hover{background:rgba(232,227,216,.13)}
+.ui-c .btn.cat.done{color:var(--muted)}
+/* home: a full-bleed still with the title and a centred menu under it */
+.ui-c .hero{border-radius:0;box-shadow:none;margin:0 -16px}
+.ui-c .hero .shade{background:linear-gradient(180deg,rgba(20,22,27,0) 45%,#14161b 100%)}
+.ui-c .hero .copy{flex-direction:column;align-items:center;text-align:center;padding:0 24px 26px}
+.ui-c .hero h2{font:500 italic clamp(44px,7.2vw,86px)/1 "Newsreader",serif;letter-spacing:0;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.ui-c .hero p{margin:12px auto 0;color:#d7d2c7;font-size:16px;max-width:560px}
+.ui-c .cta{min-width:0;width:min(420px,100%)}
+.ui-c .loadline{font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}.ui-c .loadbar i{background:var(--acc)}
+.ui-c .grid3{gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.ui-c .card{background:none;border:0;border-radius:0;padding:22px 22px 10px;border-left:1px solid var(--line)}
+.ui-c .grid3 .card:first-child{border-left:0}
+.ui-c .card h3{font:500 italic 22px "Newsreader",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.ui-c .card p{color:#c9c4b9;font-size:15px;line-height:1.65}
+.ui-c .lrow{font-size:14px}.ui-c .lrow b{font:600 18px "Newsreader",serif}.ui-c .lrow .nm small{font-size:12.5px;letter-spacing:0}.ui-c .lrow .pt{font:600 14px "Hanken Grotesk",sans-serif}
+.ui-c .movesLink{font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--acc)}
+/* play: stage and prompt are one band; the prompt is centred under the picture like a subtitle */
+.ui-c .stage{border-radius:0;box-shadow:none}
+.ui-c .stagewrap{margin:0 -16px}
+.ui-c .hud{background:linear-gradient(180deg,rgba(10,11,14,.6),rgba(10,11,14,0));padding:16px 20px}
+.ui-c .bar .who{font:600 15px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+.ui-c .bar .who em{color:#cfc9bd;font-weight:500}
+.ui-c .hpo{height:6px;border-radius:3px;background:rgba(255,255,255,.14);box-shadow:none}
+.ui-c .hpo i.fill{background:#9fd3a7}.ui-c .bar.r .hpo i.fill{background:#e9806f}
+.ui-c .score b{font:500 36px/1 "Newsreader",serif}.ui-c .score span{font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:0;color:#cfc9bd}
+.ui-c .skip{font:600 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;border-radius:8px}
+.ui-c .panel{margin:0 -16px;border:0;border-radius:0;background:linear-gradient(180deg,#0f1115,#14161b);padding:26px 24px 20px;text-align:center;box-shadow:none}
+.ui-c #askView,.ui-c .reveal{max-width:680px;margin:0 auto}
+.ui-c .meta{justify-content:center;font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-c .pips i{background:rgba(232,227,216,.14)}.ui-c .pips i.on{background:var(--acc)}
+.ui-c .chip{border:0;background:rgba(232,227,216,.08);color:#d8d2c5;border-radius:6px}
+.ui-c .q{font:500 clamp(28px,4vw,42px)/1.2 "Newsreader",serif;margin:12px 0 20px}
+.ui-c .ansrow input{background:rgba(232,227,216,.06);border:1px solid transparent;border-radius:8px;font:500 19px "Hanken Grotesk",sans-serif;text-align:center;color:var(--ink)}
+.ui-c .ansrow input:focus{border-color:rgba(236,220,178,.5);box-shadow:0 0 0 4px rgba(236,220,178,.08)}
+.ui-c .ansrow .idk{color:var(--muted);background:transparent}.ui-c .ansrow .idk:hover{color:var(--ink)}
+.ui-c .under{justify-content:center;gap:24px}
+.ui-c .fb{font-size:14px;color:var(--muted)}.ui-c .fb.bad{color:#f0a08f}
+.ui-c .strikes{font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:0;color:var(--muted)}
+.ui-c .tleft{font:500 22px "Newsreader",serif;color:var(--ink)}
+.ui-c .timer{height:2px;background:transparent}.ui-c .timer i{background:var(--acc);opacity:.8}
+.ui-c .track{max-width:520px;margin:22px auto 0}.ui-c .track span{border:0;background:rgba(232,227,216,.06);border-radius:6px;font-family:"Newsreader",serif;color:var(--dim)}
+.ui-c .track span.cur{background:rgba(232,227,216,.14);color:var(--ink)}
+.ui-c .sugbox{background:rgba(232,227,216,.06);border:0;border-radius:10px;text-align:left;box-shadow:none}
+.ui-c .sugbox small{font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}.ui-c .sugbox b{font-family:"Newsreader",serif;font-weight:500}
+.ui-c .sugbox .btn.ghost{font:500 14px "Hanken Grotesk",sans-serif}
+.ui-c .reveal{justify-content:center;text-align:left}
+.ui-c .tierbig{border-radius:50%;font:500 40px "Newsreader",serif;width:70px;height:70px}
+.ui-c .reveal .t1{font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ui-c .reveal .t2{font:500 30px "Newsreader",serif}.ui-c .reveal .t3,.ui-c .reveal .could{font-size:14.5px;color:#cfc9bd}
+.ui-c .pcard{background:var(--panel);border:0;border-radius:10px}.ui-c .pcard .pn{font:500 italic 36px/1 "Newsreader",serif}
+.ui-c .pcard small,.ui-c .prow-h h3{font:600 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+.ui-c .phead h2{font:500 italic 46px/1 "Newsreader",serif;letter-spacing:0}
+.ui-c .bigscore{font-family:"Newsreader",serif;font-weight:500}.ui-c .res-head{font:500 14px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+@media(max-width:760px){.ui-c .grid3 .card{border-left:0;border-top:1px solid var(--line)}.ui-c .grid3 .card:first-child{border-top:0}}
+@media(max-width:620px){.ui-c .panel{padding:18px 16px 16px}.ui-c .hero .copy{padding:0 18px 20px}}
+@media(max-width:720px){.ui-c #home .hero .copy{margin-top:-60px}}
+
+/* =================================================================== shared fixes for every option */
+/* desktop: the stage shrinks to leave room for the prompt, the input and the timer on one screen (1366×768 included) */
+@media(min-width:621px){body[class*="ui-"] .stagewrap{max-width:min(100%,calc((100svh - 330px) * 1.7778));margin-left:auto;margin-right:auto}
+  body[class*="ui-"] .panel{max-width:min(100%,calc((100svh - 330px) * 1.7778 + 40px));margin-left:auto;margin-right:auto}}
+/* phones: one tidy top line */
+@media(max-width:620px){body[class*="ui-"] .brand h1{font-size:19px;white-space:nowrap}body[class*="ui-"] .brand #dayLabel{display:none}
+  body[class*="ui-"] .top .iconbtn{font-size:12px;padding:5px 7px;white-space:nowrap}
+  body[class*="ui-"] .bar .who{font-size:12px;gap:4px;flex-wrap:wrap}body[class*="ui-"] .hud{gap:8px;padding:10px}}
+.ui-a .track span.done{color:#14161b;border-color:transparent}
+.ui-b .track span.done{color:#1f1d1a;border-color:transparent}
+.ui-c .track span.done{color:#14161b}
+@media(max-width:620px){body[class*="ui-"] .reveal{flex-wrap:wrap}body[class*="ui-"] #nextBtn{flex:1 1 100%;padding:14px}
+  .ui-b .brand h1{letter-spacing:.16em;gap:9px}.ui-b .top .iconbtn{font-size:12.5px;padding:5px 3px}}
+/* B and C: the home still is capped so the title and buttons show without scrolling on a laptop */
+@media(min-width:721px){.ui-b #home .hero,.ui-c #home .hero{max-width:calc((100svh - 330px) * 1.7778);margin-left:auto;margin-right:auto}}
+/* C home: the title sits on the bottom edge of the still, the menu under it */
+.ui-c #home .hero{aspect-ratio:auto;display:flex;flex-direction:column;background:none;overflow:visible}
+.ui-c #heroStage{position:relative!important;inset:auto!important;aspect-ratio:16/9;width:100%}
+.ui-c #home .hero .shade{bottom:auto;aspect-ratio:16/9;height:auto;background:linear-gradient(180deg,rgba(20,22,27,0) 55%,#14161b 100%)}
+.ui-c #home .hero .copy{position:relative;margin-top:-92px}
+@media(max-width:620px){.ui-b .brand h1{font-size:16px;letter-spacing:.1em}.ui-b .brand h1::before{width:12px;height:12px}}

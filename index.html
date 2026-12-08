@@ -270,8 +270,13 @@ button{font-family:inherit;cursor:pointer}
 .modal.on{display:flex}
 .modal .card{max-width:520px;width:100%}
 </style>
+<link rel="stylesheet" href="ui-skins.css">
 </head>
 <body>
+<script>/* UI direction preview: ?ui=a|b|c (kept for this browser until ?ui=off). Removed once a direction is picked. */
+(function () { try { const q = new URLSearchParams(location.search).get('ui'); if (q) localStorage.setItem('ff_ui', q === 'off' ? '' : q); const u = localStorage.getItem('ff_ui');
+  const F = { a: 'Big+Shoulders+Display:ital,wght@0,700;0,800;1,800&family=Atkinson+Hyperlegible:wght@400;700', b: 'Zen+Kaku+Gothic+New:wght@500;700', c: 'Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Hanken+Grotesk:wght@500;600' };
+  if (F[u]) { document.body.classList.add('ui-' + u); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + F[u] + '&display=swap'; document.head.appendChild(l); } } catch (e) { } })();</script>
 <div class="wrap">
   <div class="top">
     <div class="brand"><h1>FINAL FORM</h1><span id="dayLabel">Daily</span><span class="streak" id="streakChip" hidden></span></div>
