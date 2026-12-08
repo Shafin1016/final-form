@@ -638,15 +638,16 @@ const EVENTS = [
 ];
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: the draw scrapes, a riser into the swing, a weighted hit with a drum, and a ring that fades into the seal
 const SND = [
   [0, () => FX.drone(0, 7.5, .08)],
-  [T.draw, () => { FX.scrape(0, .8); IFX.swish(0, .5, -.4); }],
+  [T.draw - .2, () => { IFX.swipe(0, .4, -.3); FX.scrape(.12, .35); }],   // the blade slides out on a soft swell, no sudden edge
   [T.raise, () => { IFX.riser(0, .6, (T.swing - T.raise) / speedMul); FX.growl(0, (T.swing - T.raise) / speedMul + .1, .13); }],
   [T.swing, () => { IFX.whoosh(0, 1, 1.6, -.4); IFX.taiko(.02, .5); }],
   [T.launch, () => FX.whoosh(0, ((T.hit - T.launch) / .9) / speedMul + .15, 350, 1400, .6, { p0: -.6, p1: .6 })],
-  [T.hit, () => { IFX.hit(0, 1, 1.4); IFX.taiko(0, .8); FX.zap(0, .35, .4); IFX.ring(.04, 'D', .9); }],
-  [T.hit + .06, () => FX.skid(0, 1.1, .35)],
+  [T.hit, () => { IFX.softHit(0, 1, 1.4); IFX.taiko(0, .6); FX.zap(0, .25, .2); IFX.ring(.04, 'D', .6); }],
+  [T.hit + .06, () => FX.skid(0, .8, .22)],
   [T.flick, () => IFX.swish(0, .5, -.3)],
   [T.unmake, () => { FX.suck(0, .35, .18); IFX.shimmer(.2, .5, .6); }],
   [T.glyph, () => { IFX.stamp(0, 'D', .9); IFX.gong(.05, .45); }],

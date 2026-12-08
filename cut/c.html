@@ -699,6 +699,7 @@ const EVENTS = [
 const STEPS = []; for (let tt = T.walk + .15; tt < T.meet; tt += 1 / (STEP * 2)) STEPS.push(tt);
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: steps and menace as before; drums when each fighter takes a stand, ink hits for the exchange and the barrage,
 // then the finisher lands with a boom and rings out into the seal
 const SND = [

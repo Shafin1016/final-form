@@ -859,28 +859,29 @@ const EVENTS = [
 const SAVG = 1;
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.3 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: the awakening keeps its heartbeat, bell and growl; the dodges whoosh, the smash and the beam land as the
 // heaviest ink hits with a boom, and the shatter rings out into the Mythic seal, gong and shimmer
 const SND = [
-  [0, () => { FX.drone(0, 16, .1); FX.heartbeat(.02, 1); }],
-  [T0.slit, () => FX.scrape(0, .9)],
+  [0, () => { FX.drone(0, 16, .08); FX.heartbeat(.12, .2); }],   // eases in: a faint heartbeat, not a slam
+  [T0.slit, () => FX.scrape(0, .45)],
   [.45, () => IFX.riser(0, .7, (T0.eyes - .45) / speedMul / BASE / SAVG)],
-  [.75, () => FX.heartbeat(0, .9)],
+  [.75, () => FX.heartbeat(0, .35)],
   [T0.eyes, () => FX.bell(0, 1318.5, .05, 1.2)],
-  [T0.burst, () => { FX.braam(0, .8, 2.1); IFX.boom(0, .7); IFX.whoosh(0, .8, 2); }],
-  [1.37, () => FX.growl(0, .75, .5)],
-  [1.7, () => { IFX.thud(0, .9); IFX.whoosh(0, .6, 1.2, .5); }],
-  ...STRIKES.map(s => [s.s - (s.quick ? .06 : .12), () => { if (s.quick) IFX.swish(0, .7, .3); else { IFX.whoosh(0, 1, 1.6, .4); IFX.taiko(.12, .4); } FX.slip(.1, 1); }]),
-  [SMASH.w, () => { FX.growl(0, .5, .42); IFX.riser(0, .5, .28 / speedMul / BASE / SAVG); }],
+  [T0.burst, () => { FX.braam(0, .4, 2.1); IFX.boom(0, .45); IFX.whoosh(0, .7, 2); }],
+  [1.37, () => FX.growl(0, .75, .25)],
+  [1.7, () => { IFX.land(0, .8); IFX.whoosh(0, .5, 1.2, .5); }],
+  ...STRIKES.map(s => [s.s - (s.quick ? .06 : .12), () => { if (s.quick) IFX.swipe(0, .7, .3); else { IFX.whoosh(0, .8, 1.4, .4); IFX.softHit(.12, .45, .8); } }]),
+  [SMASH.w, () => { FX.growl(0, .5, .2); IFX.riser(0, .35, .28 / speedMul / BASE / SAVG); }],
   [T.vanish, () => IFX.swish(0, .7, -.3)],
-  [SMASH.s, () => { IFX.hit(0, 1, 2); IFX.taiko(0, .8); FX.debris(.03, .9); }],
+  [SMASH.s, () => { IFX.softHit(0, 1, 2); IFX.taiko(0, .6); FX.debris(.03, .45); }],
   [T.appear - .05, () => { FX.suck(0, .22, .3); FX.muffle(.05, 420, .3); FX.eerie(.1, 1.35 / speedMul / BASE / SAVG, .9); }],
   [T.touch, () => FX.bell(0, 196, .3, 4)],
   [T.wind, () => FX.charge(0, (T.fire - T.wind) / speedMul / BASE / SAVG, .45)],
-  [T.fire, () => { FX.muffle(0, 18000, .04); FX.beam(0, 1.25 / speedMul / BASE / SAVG, .8); IFX.hit(0, 1, 3); IFX.boom(0, 1); }],
-  [T.shatter, () => { FX.glass(0, .85); IFX.ring(0, 'S', 1); }],
+  [T.fire, () => { FX.muffle(0, 18000, .04); FX.beam(0, 1.25 / speedMul / BASE / SAVG, .5); IFX.softHit(0, 1, 3); IFX.boom(0, .55); }],
+  [T.shatter, () => { FX.glass(0, .4); IFX.ring(0, 'S', .7); }],
   [T.home - .12, () => IFX.whoosh(0, .6, 1.2, -.4)],
-  [T.glyph, () => { FX.sub(0, 44, 34, 3, .4, 2); IFX.stamp(0, 'S', 1); IFX.gong(.05, .8); IFX.shimmer(.2, .8); }],
+  [T.glyph, () => { IFX.stamp(0, 'S', .8); IFX.gong(.05, .5); IFX.shimmer(.2, .5); }],
 ];
 let sfired = [];
 /* ================= BACKGROUND ================= */
@@ -1432,7 +1433,7 @@ render = sdt => { if (t < TS) { _render(sdt); afterimages(0); smears(); return; 
 // the big hits are saved for the planet: launch, charge and throw are air, glass and chimes; the booms start at contact
 const at = (u, fn) => SND.push([TS + u, fn]);
 at(0, () => FX.suck(0, .14, .35));
-at(Q.launch, () => { FX.whoosh(0, .55, 160, 3200, 1.0, { p0: 0, p1: 0 }); FX.slip(0, .8); });
+at(Q.launch, () => { FX.whoosh(0, .55, 160, 3200, .6, { p0: 0, p1: 0 }); FX.slip(0, .5); });
 at(Q.toSpace, () => { FX.muffle(0, 900, .05); FX.eerie(0, Q.raise - Q.toSpace + .6, .45); FX.drone(0, Q.hold - Q.toSpace, .3); });
 at(Q.toSpace + .1, () => FX.hum(0, Q.hold + .12 - Q.toSpace - .1, .55));
 at(Q.c2, () => { FX.muffle(0, 4000, .4); FX.riser(.2, Q.hold - Q.c2 - .2, .3); });
@@ -1440,7 +1441,7 @@ at(Q.c3, () => FX.muffle(0, 12000, .4));
 for (const [d, f] of [[Q.raise, 440], [Q.c2, 554.37], [Q.c3, 659.25], [Q.c4, 880]]) at(d, () => FX.bell(0, f, .1, 2.2));
 at(Q.hold, () => FX.muffle(0, 120, .03));
 at(Q.throwT - .1, () => FX.suck(0, .1, .4));
-at(Q.throwT, () => { FX.muffle(0, 18000, .02); FX.whoosh(0, .7, 140, 2600, 1.0, { p0: -.3, p1: .5 }); FX.bell(0, 1174.66, .08, 1.6); });
+at(Q.throwT, () => { FX.muffle(0, 18000, .02); FX.whoosh(0, .7, 140, 2600, .6, { p0: -.3, p1: .5 }); FX.bell(0, 1174.66, .06, 1.6); });
 // on the ground: quiet, a low wind, one heartbeat
 at(Q.look, () => { FX.muffle(0, 420, .25); FX.drone(0, Q.held - Q.look, .3); FX.whoosh(0, Q.held - Q.look, 120, 700, .5, { p0: 0, p1: 0 }); });
 at(Q.oniFace, () => FX.riser(0, Q.held - Q.oniFace, .4));
@@ -1448,15 +1449,15 @@ at(Q.pov, () => FX.whoosh(0, Q.face2 - Q.pov + .1, 160, 1400, .5, { p0: 0, p1: 0
 at(Q.face2 + .12, () => FX.heartbeat(0, .45));
 at(Q.held, () => FX.muffle(0, 70, .02));
 // the planet: everything held back lands here
-at(Q.contact, () => { FX.muffle(0, 18000, .01); FX.scrape(0, 1); FX.crackle(0, .6, .7); FX.growl(.05, Q.wide - Q.contact + .3, .4); });
-for (const j of [Q.j1, Q.j2, Q.j3]) at(j, () => { FX.crackle(0, .35, .8); FX.slip(0, .6); });
+at(Q.contact, () => { FX.muffle(0, 18000, .01); FX.scrape(0, .5); FX.crackle(0, .6, .25); FX.growl(.05, Q.wide - Q.contact + .3, .2); });
+for (const j of [Q.j1, Q.j2, Q.j3]) at(j, () => { IFX.softHit(0, .5, .8); FX.crackle(0, .3, .25); });
 at(Q.wide, () => { FX.drone(0, Q.burst - Q.wide, .3); FX.growl(0, Q.squeeze - Q.wide, .25); });
-at(Q.squeeze, () => { FX.suck(0, Q.burst - Q.squeeze, .8); FX.muffle(0, 300, Q.burst - Q.squeeze); });
-at(Q.burst, () => { FX.muffle(0, 18000, .01); FX.hit(0, 1.3); FX.sub(0, 34, 20, 2.4, .6, 2.5); FX.debris(0, 1.1, 2); FX.glass(.05, .5, 1.4); FX.braam(0, .5, 2.5); });
+at(Q.squeeze, () => { FX.suck(0, Q.burst - Q.squeeze, .45); FX.muffle(0, 300, Q.burst - Q.squeeze); });
+at(Q.burst, () => { FX.muffle(0, 18000, .01); IFX.softHit(0, 1, 3); FX.hit(0, .7); FX.debris(0, .5, 1.6); FX.glass(.05, .18, 1.2); FX.braam(0, .3, 2.5); });
 at(Q.white, () => FX.muffle(0, 260, .4));
 at(Q.wipe, () => { FX.muffle(0, 18000, .2); FX.whoosh(0, Q.land - Q.wipe, 2600, 400, .7, { p0: -.6, p1: .2 }); });
-at(Q.land, () => { FX.stomp(0, .7); FX.debris(.02, .4, .6); });
-at(Q.glyph, () => { FX.sub(0, 44, 34, 3, .55, 2); FX.bell(0, 73.42, .22, 5); FX.braam(0, .15, 3); });
+at(Q.land, () => { IFX.land(0, .9); FX.debris(.02, .25, .5); });
+at(Q.glyph, () => { FX.bell(0, 146.83, .16, 4); FX.braam(0, .12, 3); });
 SND.sort((a, b) => a[0] - b[0]);
 
 

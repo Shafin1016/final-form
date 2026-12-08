@@ -646,14 +646,16 @@ const EVENTS = [
 ];
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: the orb keeps its spin; the dash whooshes in, the slam and pop land as ink hits and ring into the seal
 const SND = [
   [0, () => FX.drone(0, 6.5, .06)],
   [T.orb, () => FX.spin(0, (T.slam - T.orb) / speedMul, .42)],
   [T.dash, () => IFX.whoosh(0, 1, 1.3, -.4)],
-  [T.slam, () => { IFX.hit(0, .8, 1); FX.spin(.02, ((T.pop - T.slam) / .45) / speedMul, .45, 420, 1000); }],
-  [T.pop, () => { IFX.hit(0, 1, 1.5); IFX.taiko(0, .8); IFX.ring(.04, 'D', .9); }],
-  [T.pop + .05, () => FX.skid(0, 1.0, .3)],
+  [T.slam, () => { IFX.softHit(0, .8, 1); FX.spin(.02, ((T.pop - T.slam) / .45) / speedMul, .25, 420, 1000); const span = ((T.pop - T.slam) / .45) / speedMul - .08, n = 11;
+    for (let i = 1; i <= n; i++) { const k = i / n; IFX.softHit(span * Math.pow(k, .85), .38 + .4 * k, .5 + .6 * k, i % 2 ? .25 : -.25); } }],   // the orb grinds in: hit after hit, building
+  [T.pop, () => { IFX.softHit(0, 1, 1.8); IFX.taiko(0, .7); IFX.ring(.04, 'D', .6); }],
+  [T.pop + .05, () => FX.skid(0, .8, .2)],
   [T.glyph, () => { IFX.stamp(0, 'D', .9); IFX.gong(.05, .45); }],
 ];
 let sfired = [];

@@ -112,7 +112,7 @@ button{font-family:inherit;cursor:pointer}
 .bar.r .hpo i.fill{background:linear-gradient(270deg,#c4372b,#ff8a7a)}
 .hpn{font:600 10px Inter;color:#d9d7d0;letter-spacing:.08em}
 .score{justify-self:center;text-align:center}
-.score b{display:block;font:800 26px Inter;letter-spacing:.02em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.score b{display:block;font:800 26px Inter;letter-spacing:.02em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}.score b.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.4)}@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.score b.bump{animation:none}}
 .score span{font:700 9px Inter;letter-spacing:.24em;color:var(--muted)}
 .float{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:800 30px Inter;pointer-events:none;animation:floatup 1.5s ease forwards;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 @keyframes floatup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
@@ -599,24 +599,45 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202612062200';
+const CUT_V = '202612091400';   // moves.html has its own copy (V): keep them equal
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
   for (const el of Object.values(AUDS)) { if (el.__ok) continue; try { el.muted = true; const pr = el.play(); if (pr && pr.then) pr.then(() => { el.pause(); el.currentTime = 0; el.muted = false; el.__ok = 1; }).catch(() => { el.muted = false; }); } catch (e) { el.muted = false; } } try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } }
-function blip(type) { if (!soundOn || !AC) return; try { const t0 = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.connect(g).connect(AC.destination);
-  if (type === 'tick') { o.type = 'sine'; o.frequency.value = 1320; g.gain.setValueAtTime(.06, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .06); o.start(t0); o.stop(t0 + .07); }
-  else if (type === 'bad') { o.type = 'square'; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(110, t0 + .18); g.gain.setValueAtTime(.05, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .2); o.start(t0); o.stop(t0 + .22); }
-  else if (type === 'good') { o.type = 'triangle'; o.frequency.setValueAtTime(660, t0); o.frequency.setValueAtTime(990, t0 + .08); g.gain.setValueAtTime(.08, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .35); o.start(t0); o.stop(t0 + .36); }
-  else if (type === 'pts') { o.type = 'sine'; o.frequency.setValueAtTime(880, t0); o.frequency.exponentialRampToValueAtTime(1760, t0 + .25); g.gain.setValueAtTime(.06, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .4); o.start(t0); o.stop(t0 + .42); }
+/* ================= UI SOUND (live Web Audio) =================
+   Kept minimal and soft so it sits under the cutscenes: one muted pluck per answer (a second, higher note for
+   Rare and up), stepping up a pentatonic scale with each answer in a row. Everything is short, fades in (no
+   clicks) and stays above ~120 Hz. */
+let SB = null;   // bus: gain -> soft compressor -> speakers
+function sbus() { if (SB && SB.ac === AC) return SB; const c = AC.createDynamicsCompressor(); c.threshold.value = -18; c.knee.value = 12; c.ratio.value = 3; c.attack.value = .003; c.release.value = .2; c.connect(AC.destination);
+  const g = AC.createGain(); g.gain.value = 1.4; g.connect(c); return SB = { ac: AC, dry: g }; }
+const jit = (k = .03) => 1 + (Math.random() * 2 - 1) * k;
+function note(t0, type, f0, f1, a, peak, dur) { const B = sbus(), o = AC.createOscillator(), g = AC.createGain(); o.type = type; const j = jit(.006); o.frequency.setValueAtTime(f0 * j, t0); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1 * j, t0 + a + dur);
+  peak *= jit(.08); g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dur); o.connect(g).connect(B.dry); o.start(t0); o.stop(t0 + a + dur + .05); }
+// major pentatonic from G4; the streak walks up it
+const PENT = [0, 2, 4, 7, 9]; const deg = k => 392 * Math.pow(2, (PENT[((k % 5) + 5) % 5] + 12 * Math.floor(k / 5)) / 12);
+// a muted pluck: a soft triangle with a faint octave, gone in a quarter second
+function pluck(t, f, v = 1, len = .22) { note(t, 'triangle', f, f, .006, .08 * v, len); note(t, 'sine', f * 2, f * 2, .004, .02 * v, len * .5); }
+function sfx(type, o = {}) { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .01;
+  if (type === 'tick') note(t0, 'sine', o.hi ? 1175 : 988, o.hi ? 1175 : 988, .004, .025, .05);
+  else if (type === 'strike') note(t0, 'triangle', 294, 247, .008, .04, .12);   // a soft "nope"
+  else if (type === 'miss') note(t0, 'triangle', 262, 196, .01, .045, .25);
+  else if (type === 'tier') { const step = Math.min(o.streak || 0, 5); pluck(t0, deg(step)); if ('BAS'.includes(o.tier)) pluck(t0 + .07, deg(step + 2), .8, o.tier === 'S' ? .4 : .26); }
 } catch (e) { } }
+// points count up quietly; the number gives a small bump
+function countUp(from, to) { const el = $('scoreTxt'); if (FAST || to <= from) { el.textContent = to; return; } const ms = Math.min(700, 250 + (to - from) * 2.5), t0 = performance.now();
+  el.classList.remove('bump'); el.offsetWidth; el.classList.add('bump');
+  const f = () => { const p = Math.min(1, (performance.now() - t0) / ms); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 2.2))); if (p < 1) requestAnimationFrame(f); else el.textContent = to; }; requestAnimationFrame(f); }
 function sndLabel() { $('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off'; $('sndBtn').classList.toggle('off', !soundOn); }
 $('sndBtn').onclick = () => { soundOn = !soundOn; localStorage.setItem('ff_sound', soundOn ? 'on' : 'off'); if (!soundOn) { AUDIO.pause(); if (CUR) CUR.pause(); } sndLabel(); }; sndLabel();
 
 /* ================= CUTSCENES (embedded, preloaded) ================= */
 const CUT_IDS = ['x', 'i', 'k', 's', 'a', 'b', 'b2', 'c', 'd', 'd2', 'e', 'e2'];
 const frames = {}, cutSrc = {}, ready = {}, audioIn = {};
-let activeCut = null, cutResolve = null, cutGuard = 0, CUR = null;
+let activeCut = null, cutResolve = null, cutGuard = 0, CUR = null, cutLive = false, skipNext = false, skipping = false;
+// a skipped clip fades its sound out over ~.2 s instead of cutting it (iOS ignores volume, so there it just stops)
+function fadeOut(el) { if (!el || el.paused) return; const tok = el.__fade = (el.__fade || 0) + 1, v0 = el.volume, t0 = performance.now();
+  const f = () => { if (el.__fade !== tok) return; const k = Math.min(1, (performance.now() - t0) / 220); try { el.volume = v0 * (1 - k); } catch (e) { } if (k < 1) requestAnimationFrame(f); else { el.pause(); try { el.volume = 1; } catch (e) { } } }; requestAnimationFrame(f); }
 // what most rounds need gates the Play button; the rare cinematics load right after, in the background
 const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
 function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (C.length * 2) * 100) + '%';
@@ -645,18 +666,26 @@ function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; 
 async function waitCut(id, ms = 6000) { if (!frames[id]) mountCuts([id]); const t0 = performance.now(); while (!ready[id] && performance.now() - t0 < ms) await wait(100); return !!ready[id]; }
 function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival) : undefined);
   return new Promise(res => { if (FAST || !frames[id]) return res();
+  if (skipNext) { skipNext = false; track('cutscene_skipped', { cut: id }); return res(); }   // Enter was pressed before the clip began
   const rv = rival || curFoe(), ak = id === 'k' ? 'k_' + rv : id;
-  placeHero(); activeCut = id; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null; CUR = el;
-  const go = () => { if (activeCut !== id) return; post(id, { ff: 'play', pts, rival: rv }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
+  placeHero(); activeCut = id; cutLive = false; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rv}.mp3`))) : null;
+  if (CUR && CUR !== el) fadeOut(CUR); CUR = el; if (el) { el.__fade = (el.__fade || 0) + 1; try { el.volume = 1; } catch (e) { } }
+  const go = () => { if (activeCut !== id) return; if (skipNext) { skipNext = false; skipping = true; return finishCut(); } cutLive = true; post(id, { ff: 'play', pts, rival: rv }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
   else go();
   $('skipBtn').classList.add('on'); $('hud').classList.add('hide');
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
-function finishCut() { const id = activeCut; activeCut = null; if (id) warmed[id] = 1; if (warmFirst === id) warmFirst = null; setTimeout(warmNext, 300); clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR) CUR.pause(); } catch (e) { } $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
+// a clip that plays to its end lets its sound ring out (each mp3 ends on its own fade); a skipped one fades quickly
+function finishCut() { const id = activeCut; activeCut = null; cutLive = false; if (id) warmed[id] = 1; if (warmFirst === id) warmFirst = null; setTimeout(warmNext, 300); clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR && skipping) fadeOut(CUR); } catch (e) { } skipping = false; $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
-$('skipBtn').onclick = () => { if (activeCut) { track('cutscene_skipped', { cut: activeCut }); post(activeCut, { ff: 'stop' }); } };
+// skip button and Enter: skips the clip on screen; Enter on the reveal card (after an answer) skips the clip that's coming.
+// One press skips one clip, so a K.O. (rival down, next one drops in) takes a press for each.
+function skipCut() { if (activeCut) { if (!cutLive) { skipNext = true; return; } track('cutscene_skipped', { cut: activeCut }); skipping = true; post(activeCut, { ff: 'stop' }); }
+  else if (G && G.locked && !G.over && $('play').classList.contains('on') && $('nextBtn').style.display === 'none') skipNext = true; }
+$('skipBtn').onclick = skipCut;
+addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || !G || G.over || $('death').classList.contains('on')) return; if (!activeCut && !(G.locked && $('play').classList.contains('on') && $('nextBtn').style.display === 'none')) return; e.preventDefault(); skipCut(); });
 
 /* ================= HOME ================= */
 if (Q.has('debug')) $('reportBtn').hidden = false;
@@ -715,7 +744,7 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 function drawTrack() { $('track').innerHTML = G.prompts.map((p, i) => { const r = G.res[i]; if (r) { const c = r.tier ? TIERS[r.tier].col : 'var(--X)'; return `<span class="done${MY(r.tier)}" style="background:${c};border-color:${c}">${r.tier || '✕'}</span>`; } return `<span class="${i === G.round ? 'cur' : ''}">${i + 1}</span>`; }).join(''); }
 function nextRound(first) {
   if (G.round >= CFG.rounds || G.hp <= 0) return endGame();
-  const p = G.prompts[G.round]; G.strikes = 0; G.locked = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
+  const p = G.prompts[G.round]; G.strikes = 0; G.locked = false; skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
   $('roundTxt').textContent = `Round ${G.round + 1} / ${CFG.rounds}`; $('pips').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < p.lvl ? 'on' : ''}"></i>`).join('');
   $('catTxt').textContent = `${p.cat} · ${p.src}`; $('qTxt').textContent = p.q; $('ans').value = ''; $('fb').textContent = G.round === 0 ? 'Rarer answers hit harder.' : 'Any valid answer attacks.'; $('fb').className = 'fb';
   drawStrikes(); drawTrack(); $('askView').style.display = ''; $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
@@ -729,7 +758,7 @@ function nextRound(first) {
 }
 function drawStrikes() { $('strikes').innerHTML = 'MISSES ' + Array.from({ length: CFG.strikes }, (_, i) => `<i class="${i < G.strikes ? 'x' : ''}"></i>`).join(''); }
 function startTimer(leftMs) { cancelAnimationFrame(timerRAF); const dur = CFG.time * 1000, t0 = performance.now() - (leftMs == null ? 0 : dur - leftMs); let lastSec = Math.ceil((leftMs == null ? dur : leftMs) / 1000);
-  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); if (low && sec !== lastSec && sec > 0) blip('tick'); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
+  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); if (low && sec !== lastSec && sec > 0) sfx('tick', { hi: sec <= 2 }); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
   G.timeLeft = () => Math.max(0, dur - (performance.now() - t0)); timerRAF = requestAnimationFrame(tick); }
 $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.checking) return; unlockAudio(); const raw = $('ans').value.trim(); if (!raw) return; const p = G.prompts[G.round];
   // Enter again on an unchanged guess = take the suggestion
@@ -756,7 +785,7 @@ $('sugNo').onclick = () => { if (!G || !G.sug) return; const raw = G.sug.raw; G.
 $('ans').addEventListener('input', () => { if (G && G.sug && $('ans').value.trim() !== G.sug.raw) { G.sug = null; hideSug(); } });
 function takeSug() { const s = G.sug; if (!s || G.locked) return; G.sug = null; hideSug(); G.sugUsed = (G.sugUsed || 0) + 1; G.lastSug = s.raw; resolve(s.ans, null, s.raw); }
 function miss(p, raw, m) {
-  G.strikes++; drawStrikes(); blip('bad'); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
+  G.strikes++; drawStrikes(); sfx('strike'); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
   $('fb').className = 'fb bad'; $('fb').textContent = m.ambiguous ? `“${raw}” could be more than one answer — be more specific.` : `“${raw}” isn't on our list. ${CFG.strikes - G.strikes > 0 ? (CFG.strikes - G.strikes) + ' miss' + (CFG.strikes - G.strikes > 1 ? 'es' : '') + ' left.' : ''}`;
   if (!m.ambiguous) claimBtn(p, raw);
   (G.missed = G.missed || []).push(raw); G.rmiss.push(raw); $('ans').select(); if (G.strikes >= CFG.strikes) resolve(null, 'strikes'); }
@@ -809,7 +838,7 @@ async function resolve(ans, why, raw) {
   $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`;
   // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
-  blip(tier ? 'good' : 'bad');
+  if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
@@ -817,11 +846,11 @@ async function resolve(ans, why, raw) {
   while (!FAST && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
   await playCut(cut, pts);
   // apply results after the cutscene
-  G.score += pts; G.hp -= taken; G.rv -= dealt; $('scoreTxt').textContent = G.score; setHP();
-  if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('pts'); }
+  const s0 = G.score; G.score += pts; G.hp -= taken; G.rv -= dealt; countUp(s0, G.score); setHP();
+  if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
   let note = '';
   // a Common attack trades blows: the hit the hero takes in the clip comes off the HP bar, no extra scene
-  if (tier && taken && !FAST) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); blip('bad'); }
+  if (tier && taken && !FAST) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
   if (G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
     // the beaten rival dies on screen (Mythic's own scene already blasts him away), the stage stays empty through the
     // K.O. banner, and the next rival only appears by leaping in
@@ -848,11 +877,9 @@ function showDeath() {
   st.classList.remove('quake'); st.offsetWidth; st.classList.add('quake'); d.classList.add('on'); deathSound(); track('defeated', { mode: G.mode, round: G.round, score: G.score });
   setTimeout(() => { if (d.classList.contains('on')) $('deathBtn').focus(); }, 1400); }
 $('deathBtn').onclick = () => { $('death').classList.remove('on'); $('stage').classList.remove('quake'); nextRound(); };
-// a low hit and a falling tone under the title slam
-function deathSound() { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .42, o = AC.createOscillator(), g = AC.createGain(), o2 = AC.createOscillator(), g2 = AC.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(95, t0); o.frequency.exponentialRampToValueAtTime(32, t0 + 1.1); g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.5, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.4);
-  o2.type = 'triangle'; o2.frequency.setValueAtTime(330, t0 + .15); o2.frequency.exponentialRampToValueAtTime(110, t0 + 1.6); g2.gain.setValueAtTime(.0001, t0 + .15); g2.gain.exponentialRampToValueAtTime(.07, t0 + .25); g2.gain.exponentialRampToValueAtTime(.0001, t0 + 1.8);
-  o.connect(g).connect(AC.destination); o2.connect(g2).connect(AC.destination); o.start(t0); o.stop(t0 + 1.5); o2.start(t0 + .15); o2.stop(t0 + 1.9); } catch (e) { } }
+// a soft knock and one falling tone under the title slam
+function deathSound() { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .42;
+  note(t0, 'sine', 160, 90, .01, .25, .35); note(t0 + .12, 'triangle', 262, 196, .02, .05, .6); } catch (e) { } }
 // rival lines: shown in a speech bubble when that rival steps in
 // lines are switched off for now; the full set is kept in voice-lines.md (copy them back in here to restore)
 const FOE_LINES = { oni: [], warden: [], hollow: [] };
@@ -1049,7 +1076,7 @@ addEventListener('resize', () => { if ($('results').classList.contains('on') && 
 
 /* ================= BOOT ================= */
 mountCuts(); placeHero(); loadProgress();
-window.__ff = { DAY, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
+window.__ff = { DAY, sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
 })();
 </script>
 </body>
