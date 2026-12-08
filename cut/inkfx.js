@@ -13,15 +13,30 @@
     const nb = () => { const ac = A(); if (!NOISE.has(ac)) { const b = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; NOISE.set(ac, b); } return NOISE.get(ac); };
     const out = (wet, pan) => { const g = A().createGain(), m = A().createGain(); m.gain.value = h.gain || 1; g.connect(m); h.outp(m, { wet: wet || 0, pan: pan || 0 }); return g; };
     const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(peak, .0002), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
-    function noise(t, dur, type, f0, f1, q, peak, wet, pan) {
+    function noise(t, dur, type, f0, f1, q, peak, wet, pan, a = .006) {
       const ac = A(), s = ac.createBufferSource(); s.buffer = nb(); const f = ac.createBiquadFilter(); f.type = type; f.Q.value = q;
       f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      const g = out(wet, pan); env(g, t, .006, peak, dur); s.connect(f); f.connect(g); s.start(t, Math.random()); s.stop(t + dur + .05); }
+      const g = out(wet, pan); env(g, t, a, peak, dur); s.connect(f); f.connect(g); s.start(t, Math.random()); s.stop(t + a + dur + .05); }
     function tone(t, type, f0, f1, dur, peak, wet, a = .004, pan) {
       const o = A().createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
       const g = out(wet, pan); env(g, t, a, peak, dur); o.connect(g); o.start(t); o.stop(t + a + dur + .05); }
     const T = d => h.when(d);
     const K = {
+      // the brief set (Hollow Knight-like): layered, soft, weighty, and over in ~.2 s. No risers, no ringing tails.
+      // softHit: a short body thump, a papery slap, a faint crisp edge and a breath of room
+      softHit(d, v = 1, w = 1, pan = 0) { const t = T(d);
+        tone(t, 'sine', 170 + 40 * w, 88, .08 + .04 * w, .45 * v, 0, .003, pan);
+        tone(t, 'triangle', 420, 250, .035, .09 * v, 0, .002, pan);
+        noise(t, .045 + .02 * w, 'bandpass', 1900, 850, 1.1, .3 * v, .03, pan, .002);
+        noise(t, .02, 'bandpass', 5200, 3200, 2, .09 * v, 0, pan, .001);
+        noise(t + .01, .12, 'lowpass', 1000, 300, .7, .07 * v, .05, pan, .01); },
+      // land: feet hitting stone, a soft thump and a puff of grit
+      land(d, v = 1) { const t = T(d);
+        tone(t, 'sine', 140, 78, .11, .45 * v, 0, .004);
+        noise(t, .13, 'lowpass', 1600, 380, .8, .22 * v, .04, 0, .003);
+        for (let i = 0; i < 3; i++) noise(t + .02 + i * .03 * Math.random(), .02, 'bandpass', 2600 + 1400 * Math.random(), 2200, 3, .04 * v, 0, Math.random() - .5, .001); },
+      // swipe: a short cloth-and-air pass that swells and is gone
+      swipe(d, v = 1, pan = 0) { noise(T(d), .09, 'bandpass', 1300, 650, 1.4, .2 * v, .02, pan, .05); },
       whoosh(d, v = 1, w = 1, pan = 0) { noise(T(d), .16 + .1 * w, 'bandpass', 500, 2600 * w, 1.2, .35 * w * v, .15, pan); },
       swish(d, v = 1, pan = 0) { noise(T(d), .12, 'bandpass', 3000, 900, 2, .3 * v, .1, pan); },
       // w: weight, 0 (jab) .. 3 (world-ending)
