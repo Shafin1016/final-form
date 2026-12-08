@@ -55,6 +55,7 @@ How to get `p0`, highest weight first:
 1. **Fame signal:** Wikipedia and Fandom page views for the answer's page, ranked against the prompt's other answers. Popular gives a high p0; obscure gives a low p0.
 2. **Model estimate:** when Gemma accepts an answer, it also rates "how many fans would name this first", 1 to 5. Map that to the share range the tiers use: 1 is about 0.5% (Legendary range), 5 is about 15% (Common range).
 3. **Fallback:** the median share of the prompt's answers in tiers C and B.
+4. **Popularity sort (characters):** series popularity first (series page views), then the character's role (main > major > supporting > minor), then how much they appear (episodes or games). The pool build already records `meta: { fame, kind, series, role, appears }` for every entry. Non-character prompts (consoles, studios, games) need their own criteria. Before trusting it, check how well it predicts the tiers we already know.
 
 Then put `sh` into the existing `rankTiers` table: the new answer takes the tier of the band its estimated share falls into. Nothing else about tiers changes.
 
