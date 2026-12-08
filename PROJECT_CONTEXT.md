@@ -2,9 +2,10 @@
 
 Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
 
-## Status (2026-12-04)
+## Status (2026-12-08)
 - `claude/restore-classic` (2026-12-06) brings back the pre-broadcast interface and old roster with the polished clips (Silver Instinct, Rock, Malicious Fate + Everlasting Space sharing Epic, Phantom Rush, Moon Fang, Spiral Orb, Spark Fist, Steam Jet). The streak, countdown, opt-in analytics, first-round guide and staged cutscene loading are kept. The broadcast look stays in git history (PRs #3–#12).
 - UI (Dec 2026, `claude/ink-ui`): ink look. Dark charcoal page; the fight is a torn-edged painting; brush-stroke buttons; tiers and ranks as seals; Mythic is gold leaf, Legendary ember orange (`col` in `TIERS`, visual only). SVG filters `#brush #tear #edge #stamp #rough` sit at the top of `<body>`; keep them off anything that animates continuously.
+- Answer pools (PR #37, Dec 2026): `pools/<id>.json` hold extra valid answers per open prompt, built by `tools/build-pools.mjs` (model list + wiki check) and loaded by the game and server as unreviewed answers (capped at B, outside the rarity pyramid). Nightly builds ~25 min of pools; a cut-short pool is `partial` and requeued. `dropped` keys never come back. About 3% of model-built answers are wrong; review is on demand: `node tools/pool-review.mjs --drop id:"Name"` (a page-based AI judge for fuzzy prompts was considered and deferred until `src` analytics show pools get real use). `round_played` analytics carry `src` (list/pool/shared/model) to measure the hit rate. Plan and next steps: `docs/ANSWER_ALGORITHM.md` (step 1 done; next: check while typing).
 - Working rules: `CLAUDE.md`.
 - No open PRs. Every remote branch is merged into `main`.
 - Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
@@ -38,7 +39,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 - CI doesn't use this script. It runs `npm test`'s steps plus `sql.test.sh` against a Postgres 16 service container (`.github/workflows/test.yml`).
 
 ## Automation and services
-- `.github/workflows/nightly.yml`: every day at 07:23 UTC, re-checks unsure answers, writes new prompts and redeploys the function. Needs the `GEMINI_API_KEY`, `FF_ADMIN_TOKEN` and `SUPABASE_ACCESS_TOKEN` secrets.
+- `.github/workflows/nightly.yml`: every day at 07:23 UTC, re-checks unsure answers, writes new prompts, builds answer pools and redeploys the function when anything changed. `expand.yml` (manual) has a `pools` mode for big pool runs. Needs the `GEMINI_API_KEY`, `FF_ADMIN_TOKEN` and `SUPABASE_ACCESS_TOKEN` secrets.
 - Analytics: opt-in PostHog, loaded only after consent.
 
 ## Conventions

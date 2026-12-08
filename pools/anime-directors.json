@@ -16,7 +16,8 @@
     "series": "The Melancholy of Haruhi Suzumiya",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gorotaniguchi",
@@ -32,7 +33,8 @@
     "series": "Code Geass",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yuzurutachikawa",
@@ -48,7 +50,8 @@
     "series": "Mob Psycho 100",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yuichirohayashi",
@@ -64,7 +67,8 @@
     "series": "Attack on Titan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "keiichirosaito",
@@ -80,7 +84,8 @@
     "series": "Frieren: Beyond Journey's End",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "noriyukiabe",
@@ -96,7 +101,8 @@
     "series": "Bleach",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kazuhirofuruhashi",
@@ -112,7 +118,8 @@
     "series": "Hunter x Hunter",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yasuhiroirie",
@@ -128,7 +135,8 @@
     "series": "Fullmetal Alchemist",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "seijimizushima",
@@ -144,7 +152,8 @@
     "series": "Fullmetal Alchemist",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tomohikoito",
@@ -160,7 +169,8 @@
     "series": "Sword Art Online",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   }
  ]
 }

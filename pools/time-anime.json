@@ -18,7 +18,8 @@
     "series": "Vivy: Fluorite Eye's Song",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "noeintoyourotherself",
@@ -35,7 +36,8 @@
     "series": "Noein: To Your Other Self",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "buddycomplex",
@@ -51,7 +53,8 @@
     "series": "Buddy Complex",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "zipang",
@@ -67,7 +70,8 @@
     "series": "Zipang",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "thermaeromae",
@@ -83,7 +87,8 @@
     "series": "Thermae Romae",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "thermaeromaenovae",
@@ -97,7 +102,8 @@
     "series": "Thermae Romae",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "nobunagaconcerto",
@@ -111,7 +117,8 @@
     "series": "Nobunaga Concerto",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ambitionofodanobuna",
@@ -127,7 +134,8 @@
     "series": "The Ambition of Oda Nobuna",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "battlegirlstimeparadox",
@@ -144,7 +152,8 @@
     "series": "Battle Girls: Time Paradox",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "remakeourlife",
@@ -161,7 +170,8 @@
     "series": "Remake Our Life!",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "fireworks",
@@ -179,7 +189,8 @@
     "series": "Fireworks",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mirai",
@@ -196,7 +207,8 @@
     "series": "Mirai",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "irodukutheworldincolors",
@@ -213,7 +225,8 @@
     "series": "Iroduku: The World in Colors",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "uruseiyatsura2beautifuldreamer",
@@ -229,7 +242,8 @@
     "series": "Urusei Yatsura",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yunoagirlwhochantsloveattheboundofthisworld",
@@ -246,7 +260,8 @@
     "series": "YU-NO: A Girl Who Chants Love at the Bound of this World",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mekakucityactors",
@@ -263,7 +278,8 @@
     "series": "Kagerou Project",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "muvluvalternative",
@@ -279,7 +295,8 @@
     "series": "Muv-Luv",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "7thtimeloopthevillainessenjoysacarefreelifemarriedtoherworstenemy",
@@ -296,7 +313,8 @@
     "series": "7th Time Loop: The Villainess Enjoys a Carefree Life Married",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "undeadunluck",
@@ -310,7 +328,8 @@
     "series": "Undead Unluck",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "timebokan",
@@ -324,7 +343,8 @@
     "series": "Time Bokan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "timebokan24",
@@ -338,7 +358,8 @@
     "series": "Time Bokan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "inazumaelevengochronostone",
@@ -354,7 +375,8 @@
     "series": "Inazuma Eleven",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "linkclick",
@@ -370,7 +392,8 @@
     "series": "Link Click",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gintamathemoviethefinalchapterbeforeveryorozuya",
@@ -387,7 +410,8 @@
     "series": "Gintama",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yugioh3dbondsbeyondtime",
@@ -404,7 +428,8 @@
     "series": "Yu-Gi-Oh!",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "narutoshippudenthemoviethelosttower",
@@ -421,7 +446,8 @@
     "series": "Naruto",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dragonballzthehistoryoftrunks",
@@ -437,7 +463,8 @@
     "series": "Dragon Ball",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tenchimuyoinlove",
@@ -453,7 +480,8 @@
     "series": "Tenchi Muyo!",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "fategrandorderfirstorder",
@@ -469,7 +497,8 @@
     "series": "Fate",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "fategrandorderabsolutedemonicfrontbabylonia",
@@ -486,7 +515,8 @@
     "series": "Fate",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "blazbluealtermemory",
@@ -502,7 +532,8 @@
     "series": "BlazBlue",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "talesofphantasiatheanimation",
@@ -518,7 +549,8 @@
     "series": "Tales",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "revuestarlight",
@@ -535,7 +567,8 @@
     "series": "Revue Starlight",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "insearchofthelostfuture",
@@ -552,7 +585,8 @@
     "series": "In Search of the Lost Future",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tunneltosummertheexitofgoodbyes",
@@ -568,7 +602,8 @@
     "series": "The Tunnel to Summer, the Exit of Goodbyes",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "katsugekitoukenranbu",
@@ -582,7 +617,8 @@
     "series": "Touken Ranbu",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "toukenranbuhanamaru",
@@ -596,7 +632,8 @@
     "series": "Touken Ranbu",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "timetraveltondekeman",
@@ -613,7 +650,8 @@
     "series": "Time Travel Tondekeman",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "littlebustersrefrain",
@@ -629,7 +667,8 @@
     "series": "Little Busters!",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "pokemon4evercelebithevoiceoftheforest",
@@ -646,7 +685,8 @@
     "series": "Pokémon",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dragonballepisodeofbardock",
@@ -662,7 +702,8 @@
     "series": "Dragon Ball",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "superdragonballheroes",
@@ -678,7 +719,8 @@
     "series": "Dragon Ball",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "timepatroltaiotasukeman",
@@ -695,7 +737,8 @@
     "series": "Time Bokan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yattodetaman",
@@ -711,7 +754,8 @@
     "series": "Time Bokan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "zenderman",
@@ -727,7 +771,8 @@
     "series": "Time Bokan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "meijitokyorenka",
@@ -743,7 +788,8 @@
     "series": "Meiji Tokyo Renka",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tometheonewholovedyou",
@@ -759,7 +805,8 @@
     "series": "To Every You I've Loved Before / To Me, The One Who Loved Yo",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "toeveryyouivelovedbefore",
@@ -775,7 +822,8 @@
     "series": "To Every You I've Loved Before / To Me, The One Who Loved Yo",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "eurekasevenao",
@@ -791,7 +839,8 @@
     "series": "Eureka Seven",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "crayonshinchansuperdimensionthestormcalledmybride",
@@ -807,7 +856,8 @@
     "series": "Crayon Shin-chan",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sailormoonr",
@@ -823,7 +873,8 @@
     "series": "Sailor Moon",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yugioh5ds",
@@ -837,7 +888,8 @@
     "series": "Yu-Gi-Oh!",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "fategrandorderfinalsingularitygrandtempleoftimesolomon",
@@ -854,7 +906,8 @@
     "series": "Fate",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   }
  ],
  "dropped": [

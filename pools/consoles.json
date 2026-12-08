@@ -14,7 +14,8 @@
     "series": "VTech",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "leapster",
@@ -28,7 +29,8 @@
     "series": "LeapFrog",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "segapico",
@@ -44,7 +46,8 @@
     "series": "Sega",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gizmondo",
@@ -58,7 +61,8 @@
     "series": "Gizmondo",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "nuon",
@@ -72,7 +76,8 @@
     "series": "Nuon",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "watarasupervision",
@@ -88,7 +93,8 @@
     "series": "Watara",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "pioneerlaseractive",
@@ -104,7 +110,8 @@
     "series": "Pioneer",
     "role": "",
     "appears": 0
-   }
+   },
+   "reviewed": true
   }
  ]
 }
