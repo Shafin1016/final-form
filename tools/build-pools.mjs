@@ -30,7 +30,7 @@ export function cleanPool(p, entries) {
     if ([name, ...(e.aliases || [])].some(x => !core.match(p, String(x)).none)) continue;
     const aliases = [...new Set((e.aliases || []).map(a => String(a).trim().slice(0, 80)).filter(a => { const k = core.norm(a); return k && k.length >= 2 && k !== key && !seen.has(k); }))];
     seen.add(key); for (const a of aliases) seen.add(core.norm(a));
-    out.push({ key, name, aliases, tier: e.tier || 'B', status: 'pool' });
+    out.push({ key, name, aliases, tier: e.tier || 'B', status: 'pool', ...(e.meta ? { meta: e.meta } : {}) });
   }
   return out;
 }
@@ -56,9 +56,10 @@ export async function verify(p, c) {
 
 const INSTR = `You are building the complete answer pool for a trivia game about anime and video games.
 List CORRECT answers to the prompt that are NOT in "already_listed". Aim for completeness: well-known and obscure answers alike, as long as you are sure they are correct.
-For each answer give: "name" (official English name), "aliases" (nicknames, short forms, other spellings players type), "fame" (1 = only hardcore fans would name it, 5 = almost everyone names it first), "c" (your confidence it is correct, 0..1) and "wiki" (the Fandom wiki subdomain for its series, e.g. "onepiece", "minecraft", "finalfantasy"; empty if none).
+For each answer give: "name" (official English name), "aliases" (nicknames, short forms, other spellings players type), "fame" (1 = only hardcore fans would name it, 5 = almost everyone names it first), "c" (your confidence it is correct, 0..1), "wiki" (the Fandom wiki subdomain for its series, e.g. "onepiece", "minecraft", "finalfantasy"; empty if none),
+"kind" (character, game, series, film, console, studio, item, place, other), "series" (the franchise it belongs to; for a game or series answer, itself), "role" (characters only: main, major, supporting or minor; otherwise empty) and "appears" (characters only: roughly how many episodes or games they appear in; 0 if unsure).
 Never invent names. If there are no more correct answers, return an empty list.
-Reply with JSON only: {"answers":[{"name":"...","aliases":["..."],"fame":3,"c":0.95,"wiki":"..."}]}`;
+Reply with JSON only: {"answers":[{"name":"...","aliases":["..."],"fame":3,"c":0.95,"wiki":"...","kind":"character","series":"...","role":"supporting","appears":40}]}`;
 
 async function build(p, cfg, { per, rounds, minC, dry }) {
   const file = path.join(POOL_DIR, p.id + '.json');
@@ -74,7 +75,9 @@ async function build(p, cfg, { per, rounds, minC, dry }) {
       if ((Number(c.c) || 0) < minC) { rejected.add(core.norm(c.name)); continue; }
       const have = new Set(pool.flatMap(x => [x.key, ...x.aliases.map(core.norm)]));
       if ([c.name, ...(c.aliases || [])].some(x => have.has(core.norm(String(x))))) continue;
-      const [e] = cleanPool(p, [{ ...c, tier: fameTier(c.fame) }]);
+      // ranking signals for later (docs/ANSWER_ALGORITHM.md step 4): series popularity, the character's role, how much they appear
+      const meta = { fame: Math.max(1, Math.min(5, Math.round(Number(c.fame) || 3))), kind: String(c.kind || '').slice(0, 12), series: String(c.series || '').slice(0, 60), role: String(c.role || '').slice(0, 12), appears: Math.max(0, Math.round(Number(c.appears) || 0)) };
+      const [e] = cleanPool(p, [{ ...c, tier: fameTier(c.fame), meta }]);
       if (!e) continue;
       const src = await verify(p, c); if (!src) { rejected.add(e.key); continue; }
       pool.push(e); added++;
