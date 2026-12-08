@@ -54,3 +54,13 @@ test('the server ships the same pools and the game knows which prompts have one'
   expect(Object.keys(server).sort()).toEqual(files.map(f => f.replace(/\.json$/, '')).sort());
   if (files.length) expect(JSON.parse(fs.readFileSync(path.join(DIR, 'index.json'), 'utf8')).ids.sort()).toEqual(Object.keys(server).sort());
 });
+
+test('the server accepts a pool answer with no model configured, marked as unreviewed', async () => {
+  const { makeApp } = await import('../supabase/functions/ff/handler.ts');
+  const { memoryStore } = await import('./memory-store.ts');
+  const pools = { consoles: [{ key: 'zzpoolconsole', name: 'Zz Pool Console', aliases: ['zzpc'], tier: 'E' }] };
+  const app = makeApp(memoryStore(), null, { allowedOrigins: ['*'], cacheTtlMs: 0 }, { pools });
+  const v = async (raw: string) => (await (await app(new Request('http://f/ff/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: 'consoles', raw, player: 'pl' }) }))).json()) as any;
+  const a = await v('zzpc'); expect(a.status).toBe('valid'); expect(a.answer.key).toBe('zzpoolconsole');
+  expect(a.answer.status).toBe('pool');
+});

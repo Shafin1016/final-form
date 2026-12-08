@@ -1,0 +1,3101 @@
+{
+ "id": "anime-cats",
+ "built": "2026-12-08",
+ "answers": [
+  {
+   "key": "gatomon",
+   "name": "Gatomon",
+   "aliases": [
+    "Tailmon"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "major",
+    "appears": 50
+   }
+  },
+  {
+   "key": "puck",
+   "name": "Puck",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Re:Zero",
+    "role": "major",
+    "appears": 30
+   }
+  },
+  {
+   "key": "mew",
+   "name": "Mew",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 10
+   }
+  },
+  {
+   "key": "felixargyle",
+   "name": "Felix Argyle",
+   "aliases": [
+    "Ferris"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Re:Zero",
+    "role": "major",
+    "appears": 30
+   }
+  },
+  {
+   "key": "chomusuke",
+   "name": "Chomusuke",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Konosuba",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "puar",
+   "name": "Puar",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Dragon Ball",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "cat",
+   "name": "The Cat",
+   "aliases": [
+    "Neko"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Nichijou",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "matatabi",
+   "name": "Matatabi",
+   "aliases": [
+    "Two-Tails"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Naruto",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "kingofcats",
+   "name": "The King of Cats",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "The Cat Returns",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "glameow",
+   "name": "Glameow",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "purugly",
+   "name": "Purugly",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "purrloin",
+   "name": "Purrloin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "liepard",
+   "name": "Liepard",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "meowstic",
+   "name": "Meowstic",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "perrserker",
+   "name": "Perrserker",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "beerus",
+   "name": "Beerus",
+   "aliases": [
+    "Lord Beerus",
+    "God of Destruction Beerus"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Dragon Ball Super",
+    "role": "major",
+    "appears": 130
+   }
+  },
+  {
+   "key": "korin",
+   "name": "Korin",
+   "aliases": [
+    "Master Korin",
+    "Karin-sama"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Dragon Ball",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "champa",
+   "name": "Champa",
+   "aliases": [
+    "Lord Champa"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Dragon Ball Super",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "neferpitou",
+   "name": "Neferpitou",
+   "aliases": [
+    "Pitou"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Hunter x Hunter",
+    "role": "major",
+    "appears": 40
+   }
+  },
+  {
+   "key": "kuro",
+   "name": "Kuro",
+   "aliases": [
+    "Cat Sith Kuro"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Blue Exorcist",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "sakamoto",
+   "name": "Sakamoto",
+   "aliases": [
+    "Sakamoto-san"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Nichijou",
+    "role": "main",
+    "appears": 26
+   }
+  },
+  {
+   "key": "mao",
+   "name": "Mao",
+   "aliases": [
+    "Ricardo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Darker than Black",
+    "role": "main",
+    "appears": 30
+   }
+  },
+  {
+   "key": "kuronekosama",
+   "name": "Kuroneko-sama",
+   "aliases": [
+    "Kuroneko",
+    "Black Cat"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Trigun",
+    "role": "minor",
+    "appears": 26
+   }
+  },
+  {
+   "key": "buyo",
+   "name": "Buyo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "InuYasha",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "arthur",
+   "name": "Arthur",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Code Geass",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "frosch",
+   "name": "Frosch",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 70
+   }
+  },
+  {
+   "key": "lector",
+   "name": "Lector",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 65
+   }
+  },
+  {
+   "key": "millianna",
+   "name": "Millianna",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "shagotte",
+   "name": "Shagotte",
+   "aliases": [
+    "Queen Shagotte"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "nichiya",
+   "name": "Nichiya",
+   "aliases": [
+    "Ichiya Cat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "minor",
+    "appears": 20
+   }
+  },
+  {
+   "key": "touka",
+   "name": "Touka",
+   "aliases": [
+    "White Mage Touka"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "killerqueen",
+   "name": "Killer Queen",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "JoJo's Bizarre Adventure",
+    "role": "major",
+    "appears": 25
+   }
+  },
+  {
+   "key": "chocola",
+   "name": "Chocola",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "vanilla",
+   "name": "Vanilla",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "coconut",
+   "name": "Coconut",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "azuki",
+   "name": "Azuki",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "maple",
+   "name": "Maple",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "cinnamon",
+   "name": "Cinnamon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "konekotoujou",
+   "name": "Koneko Toujou",
+   "aliases": [
+    "Shirone",
+    "Koneko-chan"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "High School DxD",
+    "role": "main",
+    "appears": 50
+   }
+  },
+  {
+   "key": "kuroka",
+   "name": "Kuroka",
+   "aliases": [
+    "Kuroka Toujou"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "High School DxD",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "dorami",
+   "name": "Dorami",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Doraemon",
+    "role": "supporting",
+    "appears": 60
+   }
+  },
+  {
+   "key": "minidora",
+   "name": "Mini-Dora",
+   "aliases": [
+    "Mini-Doras"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Doraemon",
+    "role": "supporting",
+    "appears": 35
+   }
+  },
+  {
+   "key": "catherine",
+   "name": "Catherine",
+   "aliases": [
+    "Katherina"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Gintama",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "kamineko",
+   "name": "Kamineko",
+   "aliases": [
+    "Biting Cat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Azumanga Daioh",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "maya",
+   "name": "Maya",
+   "aliases": [
+    "Yamamaya"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Azumanga Daioh",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "chiyosfather",
+   "name": "Chiyo's Father",
+   "aliases": [
+    "Chiyo-chichi",
+    "Father Cat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Azumanga Daioh",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "shamisen",
+   "name": "Shamisen",
+   "aliases": [
+    "Shami"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "The Melancholy of Haruhi Suzumiya",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "presidentariapokoteng",
+   "name": "President Aria Pokoteng",
+   "aliases": [
+    "Aria Pokoteng",
+    "Director Aria"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Aria",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "presidentmaa",
+   "name": "President Maa",
+   "aliases": [
+    "Maa"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Aria",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "meow",
+   "name": "Meow",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Space Dandy",
+    "role": "main",
+    "appears": 26
+   }
+  },
+  {
+   "key": "bananya",
+   "name": "Bananya",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "main",
+    "appears": 26
+   }
+  },
+  {
+   "key": "kurobananya",
+   "name": "Kuro Bananya",
+   "aliases": [
+    "Black Bananya"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "mikebananya",
+   "name": "Mike Bananya",
+   "aliases": [
+    "Calico Bananya"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "torracat",
+   "name": "Torracat",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "incineroar",
+   "name": "Incineroar",
+   "aliases": [
+    "Gaogaen"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "skitty",
+   "name": "Skitty",
+   "aliases": [
+    "Eneco"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "delcatty",
+   "name": "Delcatty",
+   "aliases": [
+    "Enelogor"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 15
+   }
+  },
+  {
+   "key": "floragato",
+   "name": "Floragato",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "meowscarada",
+   "name": "Meowscarada",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "espurr",
+   "name": "Espurr",
+   "aliases": [
+    "Nyasper"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "shinx",
+   "name": "Shinx",
+   "aliases": [
+    "Kolink"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "luxio",
+   "name": "Luxio",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "luxray",
+   "name": "Luxray",
+   "aliases": [
+    "Rentorar"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "litleo",
+   "name": "Litleo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 15
+   }
+  },
+  {
+   "key": "pyroar",
+   "name": "Pyroar",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 15
+   }
+  },
+  {
+   "key": "zeraora",
+   "name": "Zeraora",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "solgaleo",
+   "name": "Solgaleo",
+   "aliases": [
+    "Nebby"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 40
+   }
+  },
+  {
+   "key": "raikou",
+   "name": "Raikou",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 10
+   }
+  },
+  {
+   "key": "meicoomon",
+   "name": "Meicoomon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "major",
+    "appears": 6
+   }
+  },
+  {
+   "key": "mikemon",
+   "name": "Mikemon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "blackgatomon",
+   "name": "BlackGatomon",
+   "aliases": [
+    "BlackTailmon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "bastemon",
+   "name": "Bastemon",
+   "aliases": [
+    "Persiamon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "fran",
+   "name": "Fran",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Reincarnated as a Sword",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "nyanta",
+   "name": "Nyanta",
+   "aliases": [
+    "Chief Nyanta"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Log Horizon",
+    "role": "main",
+    "appears": 40
+   }
+  },
+  {
+   "key": "natsumesoseki",
+   "name": "Natsume Soseki",
+   "aliases": [
+    "Sensei"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bungo Stray Dogs",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "chachamaru",
+   "name": "Chachamaru",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Demon Slayer: Kimetsu no Yaiba",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "sphinx",
+   "name": "Sphinx",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "A Certain Magical Index",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "fou",
+   "name": "Fou",
+   "aliases": [
+    "Cath Palug"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Fate/Grand Order",
+    "role": "supporting",
+    "appears": 21
+   }
+  },
+  {
+   "key": "poyo",
+   "name": "Poyo",
+   "aliases": [
+    "Poyopoyo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Poyopoyo Kansatsu Nikki",
+    "role": "main",
+    "appears": 52
+   }
+  },
+  {
+   "key": "chobi",
+   "name": "Chobi",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "She and Her Cat",
+    "role": "main",
+    "appears": 4
+   }
+  },
+  {
+   "key": "kotatsuneko",
+   "name": "Kotatsu Neko",
+   "aliases": [
+    "Kotatsu Cat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Urusei Yatsura",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "torajima",
+   "name": "Torajima",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Urusei Yatsura",
+    "role": "minor",
+    "appears": 15
+   }
+  },
+  {
+   "key": "taokaka",
+   "name": "Taokaka",
+   "aliases": [
+    "Tao"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue: Alter Memory",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "jubei",
+   "name": "Jubei",
+   "aliases": [
+    "One of the Six Heroes"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue: Alter Memory",
+    "role": "supporting",
+    "appears": 8
+   }
+  },
+  {
+   "key": "torakaka",
+   "name": "Torakaka",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "BlazBlue: Alter Memory",
+    "role": "minor",
+    "appears": 4
+   }
+  },
+  {
+   "key": "kokonoemercury",
+   "name": "Kokonoe Mercury",
+   "aliases": [
+    "Professor Kokonoe"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "BlazBlue: Alter Memory",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "nyamsus",
+   "name": "Nyamsus",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Nyan Koi!",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "noir",
+   "name": "Noir",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Nyan Koi!",
+    "role": "supporting",
+    "appears": 8
+   }
+  },
+  {
+   "key": "aishaclanclan",
+   "name": "Aisha Clanclan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Outlaw Star",
+    "role": "main",
+    "appears": 20
+   }
+  },
+  {
+   "key": "eris",
+   "name": "Eris",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Cat Planet Cuties",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "cheshirecat",
+   "name": "Cheshire Cat",
+   "aliases": [
+    "Cheshire"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Pandora Hearts",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "cyanhijirikawa",
+   "name": "Cyan Hijirikawa",
+   "aliases": [
+    "Cyan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Show By Rock!!",
+    "role": "main",
+    "appears": 36
+   }
+  },
+  {
+   "key": "chuchu",
+   "name": "Chuchu",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Show By Rock!!",
+    "role": "main",
+    "appears": 36
+   }
+  },
+  {
+   "key": "retoree",
+   "name": "Retoree",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Show By Rock!!",
+    "role": "main",
+    "appears": 36
+   }
+  },
+  {
+   "key": "moa",
+   "name": "Moa",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Show By Rock!!",
+    "role": "main",
+    "appears": 36
+   }
+  },
+  {
+   "key": "mikun",
+   "name": "Mi-kun",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Cyborg Kuro-chan",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "mandalay",
+   "name": "Mandalay",
+   "aliases": [
+    "Shino Sosaki"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "My Hero Academia",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "pixiebob",
+   "name": "Pixie-bob",
+   "aliases": [
+    "Ryuko Tsuchikawa"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "My Hero Academia",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "ragdoll",
+   "name": "Ragdoll",
+   "aliases": [
+    "Tomoko Shiretoko"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "My Hero Academia",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "tiger",
+   "name": "Tiger",
+   "aliases": [
+    "Yawara Chatora"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "My Hero Academia",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "felicia",
+   "name": "Felicia",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Night Warriors: Darkstalkers' Revenge",
+    "role": "supporting",
+    "appears": 4
+   }
+  },
+  {
+   "key": "chococat",
+   "name": "Chococat",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "The Adventures of Hello Kitty & Friends",
+    "role": "supporting",
+    "appears": 52
+   }
+  },
+  {
+   "key": "charmmykitty",
+   "name": "Charmmy Kitty",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hello Kitty",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "aliciarue",
+   "name": "Alicia Rue",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Sword Art Online",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "cheetu",
+   "name": "Cheetu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hunter x Hunter",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "blackie",
+   "name": "Blackie",
+   "aliases": [
+    "Kuroi-san"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Chi's Sweet Home",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "cacao",
+   "name": "Cacao",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "kuune",
+   "name": "Kuune",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Cat Planet Cuties",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "chaika",
+   "name": "Chaika",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Cat Planet Cuties",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "babybananya",
+   "name": "Baby Bananya",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "tabbybananya",
+   "name": "Tabby Bananya",
+   "aliases": [
+    "Torabananya"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "leopardmon",
+   "name": "Leopardmon",
+   "aliases": [
+    "Duftmon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "mihiramon",
+   "name": "Mihiramon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 4
+   }
+  },
+  {
+   "key": "lynxmon",
+   "name": "Lynxmon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 3
+   }
+  },
+  {
+   "key": "noramyako",
+   "name": "Noramyako",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Doraemon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "nrvnqsrchaos",
+   "name": "Nrvnqsr Chaos",
+   "aliases": [
+    "Nero Chaos"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Tsukihime",
+    "role": "supporting",
+    "appears": 4
+   }
+  },
+  {
+   "key": "ryoohki",
+   "name": "Ryo-Ohki",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Tenchi Muyo!",
+    "role": "major",
+    "appears": 60
+   }
+  },
+  {
+   "key": "shampoo",
+   "name": "Shampoo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Ranma 1/2",
+    "role": "major",
+    "appears": 80
+   }
+  },
+  {
+   "key": "spinelsun",
+   "name": "Spinel Sun",
+   "aliases": [
+    "Suppi"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Cardcaptor Sakura",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "ichigomomomiya",
+   "name": "Ichigo Momomiya",
+   "aliases": [
+    "Mew Ichigo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Tokyo Mew Mew",
+    "role": "main",
+    "appears": 52
+   }
+  },
+  {
+   "key": "mimipearlbaton",
+   "name": "Mimi Pearlbaton",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Re:Zero - Starting Life in Another World",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "hetaropearlbaton",
+   "name": "Hetaro Pearlbaton",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Re:Zero - Starting Life in Another World",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "tiveypearlbaton",
+   "name": "Tivey Pearlbaton",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Re:Zero - Starting Life in Another World",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "nekomamushi",
+   "name": "Nekomamushi",
+   "aliases": [
+    "Master Nekomamushi",
+    "Cat Viper"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "major",
+    "appears": 80
+   }
+  },
+  {
+   "key": "roblucci",
+   "name": "Rob Lucci",
+   "aliases": [
+    "Lucci"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "major",
+    "appears": 100
+   }
+  },
+  {
+   "key": "pedro",
+   "name": "Pedro",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 60
+   }
+  },
+  {
+   "key": "pekoms",
+   "name": "Pekoms",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "whoswho",
+   "name": "Who's-Who",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "sham",
+   "name": "Sham",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "minor",
+    "appears": 6
+   }
+  },
+  {
+   "key": "buchi",
+   "name": "Buchi",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "minor",
+    "appears": 6
+   }
+  },
+  {
+   "key": "shishilian",
+   "name": "Shishilian",
+   "aliases": [
+    "Sicilian"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "One Piece",
+    "role": "minor",
+    "appears": 20
+   }
+  },
+  {
+   "key": "karyl",
+   "name": "Karyl",
+   "aliases": [
+    "Kyaru",
+    "Kiruya Momochi"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Princess Connect! Re:Dive",
+    "role": "main",
+    "appears": 25
+   }
+  },
+  {
+   "key": "tamaki",
+   "name": "Tamaki",
+   "aliases": [
+    "Tamaki Miyasaka"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Princess Connect! Re:Dive",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "princelune",
+   "name": "Prince Lune",
+   "aliases": [
+    "Lune"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "The Cat Returns",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "yuki",
+   "name": "Yuki",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "The Cat Returns",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "natoru",
+   "name": "Natoru",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "The Cat Returns",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "natori",
+   "name": "Natori",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "The Cat Returns",
+    "role": "supporting",
+    "appears": 1
+   }
+  },
+  {
+   "key": "shogunyan",
+   "name": "Shogunyan",
+   "aliases": [
+    "Bushinyan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "major",
+    "appears": 30
+   }
+  },
+  {
+   "key": "robonyan",
+   "name": "Robonyan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "hovernyan",
+   "name": "Hovernyan",
+   "aliases": [
+    "Fuyunyan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "major",
+    "appears": 20
+   }
+  },
+  {
+   "key": "buchinyan",
+   "name": "Buchinyan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "sailornyan",
+   "name": "Sailornyan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "tomnyan",
+   "name": "Tomnyan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "baddinyan",
+   "name": "Baddinyan",
+   "aliases": [
+    "Warunyan"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "thornyan",
+   "name": "Thornyan",
+   "aliases": [
+    "Toganyan"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "masternyada",
+   "name": "Master Nyada",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Yo-kai Watch",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "speedycerviche",
+   "name": "Speedy Cerviche",
+   "aliases": [
+    "Yattarou"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Samurai Pizza Cats",
+    "role": "main",
+    "appears": 54
+   }
+  },
+  {
+   "key": "pollyesther",
+   "name": "Polly Esther",
+   "aliases": [
+    "Pururun"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Samurai Pizza Cats",
+    "role": "main",
+    "appears": 54
+   }
+  },
+  {
+   "key": "guidoanchovy",
+   "name": "Guido Anchovy",
+   "aliases": [
+    "Sukashii"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Samurai Pizza Cats",
+    "role": "main",
+    "appears": 54
+   }
+  },
+  {
+   "key": "francine",
+   "name": "Francine",
+   "aliases": [
+    "Otama"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Samurai Pizza Cats",
+    "role": "supporting",
+    "appears": 54
+   }
+  },
+  {
+   "key": "leomon",
+   "name": "Leomon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 40
+   }
+  },
+  {
+   "key": "saberleomon",
+   "name": "SaberLeomon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 10
+   }
+  },
+  {
+   "key": "bancholeomon",
+   "name": "BanchoLeomon",
+   "aliases": [
+    "Bancoleomon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "nefertimon",
+   "name": "Nefertimon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "nyaromon",
+   "name": "Nyaromon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "liollmon",
+   "name": "Liollmon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "liamon",
+   "name": "Liamon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "minor",
+    "appears": 2
+   }
+  },
+  {
+   "key": "meicrackmon",
+   "name": "Meicrackmon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Digimon",
+    "role": "supporting",
+    "appears": 6
+   }
+  },
+  {
+   "key": "mewtwo",
+   "name": "Mewtwo",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "fame": 5,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "major",
+    "appears": 10
+   }
+  },
+  {
+   "key": "chienpao",
+   "name": "Chien-Pao",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Pokémon",
+    "role": "minor",
+    "appears": 2
+   }
+  },
+  {
+   "key": "samuel",
+   "name": "Samuel",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Fairy Tail",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "serval",
+   "name": "Serval",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Kemono Friends",
+    "role": "main",
+    "appears": 24
+   }
+  },
+  {
+   "key": "caracal",
+   "name": "Caracal",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Kemono Friends",
+    "role": "main",
+    "appears": 15
+   }
+  },
+  {
+   "key": "jaguar",
+   "name": "Jaguar",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Kemono Friends",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "sandcat",
+   "name": "Sand Cat",
+   "aliases": [
+    "Suna Neko"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Kemono Friends",
+    "role": "supporting",
+    "appears": 8
+   }
+  },
+  {
+   "key": "lion",
+   "name": "Lion",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Kemono Friends",
+    "role": "supporting",
+    "appears": 8
+   }
+  },
+  {
+   "key": "haru",
+   "name": "Haru",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "My Roommate is a Cat",
+    "role": "main",
+    "appears": 12
+   }
+  },
+  {
+   "key": "hachi",
+   "name": "Hachi",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "My Roommate is a Cat",
+    "role": "supporting",
+    "appears": 8
+   }
+  },
+  {
+   "key": "roku",
+   "name": "Roku",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "character",
+    "series": "My Roommate is a Cat",
+    "role": "minor",
+    "appears": 4
+   }
+  },
+  {
+   "key": "chito",
+   "name": "Chito",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Flying Witch",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "kenny",
+   "name": "Kenny",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Flying Witch",
+    "role": "minor",
+    "appears": 6
+   }
+  },
+  {
+   "key": "amanojaku",
+   "name": "Amanojaku",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Ghost Stories",
+    "role": "major",
+    "appears": 20
+   }
+  },
+  {
+   "key": "kaya",
+   "name": "Kaya",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Ghost Stories",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "scratch",
+   "name": "Scratch",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Dragon Ball",
+    "role": "minor",
+    "appears": 15
+   }
+  },
+  {
+   "key": "sawarineko",
+   "name": "Sawari Neko",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Bakemonogatari",
+    "role": "supporting",
+    "appears": 6
+   }
+  },
+  {
+   "key": "hime",
+   "name": "Hime",
+   "aliases": [
+    "Princess Hime"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Aria",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "taisho",
+   "name": "Taisho",
+   "aliases": [
+    "Tenshou",
+    "William Thomas Jefferson III"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Neko Ramen",
+    "role": "main",
+    "appears": 13
+   }
+  },
+  {
+   "key": "yoru",
+   "name": "Yoru",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Shugo Chara!",
+    "role": "supporting",
+    "appears": 50
+   }
+  },
+  {
+   "key": "ikutotsukiyomi",
+   "name": "Ikuto Tsukiyomi",
+   "aliases": [
+    "Black Lynx"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Shugo Chara!",
+    "role": "main",
+    "appears": 50
+   }
+  },
+  {
+   "key": "hummy",
+   "name": "Hummy",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Suite PreCure",
+    "role": "major",
+    "appears": 48
+   }
+  },
+  {
+   "key": "siren",
+   "name": "Siren",
+   "aliases": [
+    "Ellen Kurokawa",
+    "Cure Beat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Suite PreCure",
+    "role": "main",
+    "appears": 48
+   }
+  },
+  {
+   "key": "nyatoran",
+   "name": "Nyatoran",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Healin' Good Pretty Cure",
+    "role": "major",
+    "appears": 45
+   }
+  },
+  {
+   "key": "garnet",
+   "name": "Garnet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Jewelpet",
+    "role": "main",
+    "appears": 52
+   }
+  },
+  {
+   "key": "kaiya",
+   "name": "Kaiya",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "character",
+    "series": "Jewelpet",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "mimmy",
+   "name": "Mimmy",
+   "aliases": [
+    "Mimmy White"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hello Kitty",
+    "role": "major",
+    "appears": 40
+   }
+  },
+  {
+   "key": "deardaniel",
+   "name": "Dear Daniel",
+   "aliases": [
+    "Daniel Starr"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Hello Kitty",
+    "role": "supporting",
+    "appears": 30
+   }
+  },
+  {
+   "key": "dejiko",
+   "name": "Dejiko",
+   "aliases": [
+    "Di Gi Charat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Di Gi Charat",
+    "role": "main",
+    "appears": 35
+   }
+  },
+  {
+   "key": "puchiko",
+   "name": "Puchiko",
+   "aliases": [
+    "Petit Charat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Di Gi Charat",
+    "role": "main",
+    "appears": 35
+   }
+  },
+  {
+   "key": "bananyako",
+   "name": "Bananyako",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "elderbananya",
+   "name": "Elder Bananya",
+   "aliases": [
+    "Ojiichan Bananya"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "minor",
+    "appears": 12
+   }
+  },
+  {
+   "key": "droopyearedbananya",
+   "name": "Droopy-Eared Bananya",
+   "aliases": [
+    "Tare Bananya"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 1,
+    "kind": "character",
+    "series": "Bananya",
+    "role": "supporting",
+    "appears": 15
+   }
+  },
+  {
+   "key": "kinako",
+   "name": "Kinako",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "A Whisker Away",
+    "role": "major",
+    "appears": 1
+   }
+  },
+  {
+   "key": "daru",
+   "name": "Daru",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "She and Her Cat",
+    "role": "major",
+    "appears": 4
+   }
+  },
+  {
+   "key": "leonmitchelligalettedesrois",
+   "name": "Leonmitchelli Galette des Rois",
+   "aliases": [
+    "Leo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Dog Days",
+    "role": "major",
+    "appears": 30
+   }
+  },
+  {
+   "key": "gaulgalettedesrois",
+   "name": "Gaul Galette des Rois",
+   "aliases": [
+    "Gaul"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Dog Days",
+    "role": "supporting",
+    "appears": 25
+   }
+  },
+  {
+   "key": "atsushinakajima",
+   "name": "Atsushi Nakajima",
+   "aliases": [
+    "Beast Beneath the Moonlight"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bungo Stray Dogs",
+    "role": "main",
+    "appears": 60
+   }
+  },
+  {
+   "key": "grimmjowjaegerjaquez",
+   "name": "Grimmjow Jaegerjaquez",
+   "aliases": [
+    "Grimmjow"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "fame": 4,
+    "kind": "character",
+    "series": "Bleach",
+    "role": "major",
+    "appears": 60
+   }
+  },
+  {
+   "key": "byakko",
+   "name": "Byakko",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "fame": 3,
+    "kind": "character",
+    "series": "Yu Yu Hakusho",
+    "role": "supporting",
+    "appears": 6
+   }
+  },
+  {
+   "key": "maomolin",
+   "name": "Maomolin",
+   "aliases": [
+    "Ghost Cat"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Ranma 1/2",
+    "role": "minor",
+    "appears": 8
+   }
+  },
+  {
+   "key": "kuon",
+   "name": "Kuon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Utawarerumono",
+    "role": "main",
+    "appears": 25
+   }
+  },
+  {
+   "key": "fuku",
+   "name": "Fuku",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Tenchi Muyo!",
+    "role": "supporting",
+    "appears": 20
+   }
+  },
+  {
+   "key": "milk",
+   "name": "Milk",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Nekopara",
+    "role": "supporting",
+    "appears": 12
+   }
+  },
+  {
+   "key": "melwin",
+   "name": "Melwin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Cat Planet Cuties",
+    "role": "supporting",
+    "appears": 10
+   }
+  },
+  {
+   "key": "toran",
+   "name": "Toran",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Inuyasha",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "karan",
+   "name": "Karan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Inuyasha",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "shunran",
+   "name": "Shunran",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Inuyasha",
+    "role": "minor",
+    "appears": 5
+   }
+  },
+  {
+   "key": "shuran",
+   "name": "Shuran",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "fame": 2,
+    "kind": "character",
+    "series": "Inuyasha",
+    "role": "minor",
+    "appears": 5
+   }
+  }
+ ],
+ "dropped": [
+  "kyubey",
+  "komasan",
+  "komajiro",
+  "salamon",
+  "spadamon",
+  "rasielmon",
+  "raguelmon",
+  "suicune",
+  "entei",
+  "sneasel",
+  "weavile"
+ ]
+}

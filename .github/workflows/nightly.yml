@@ -36,10 +36,10 @@ jobs:
       # older than 30 days, a few per night. A failure here never stops the rest of the night.
       - name: Answer pools
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 40
         env:
           EXPAND_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node tools/build-pools.mjs --auto --limit 4 --per 120 --rounds 3
+        run: node tools/build-pools.mjs --auto --limit 4 --per 120 --rounds 3 --minutes 25
       - name: Anything new?
         id: diff
         run: |

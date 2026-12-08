@@ -9,7 +9,7 @@
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --open            every open-ended prompt
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --ids consoles,isekai --per 120 --rounds 3
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --auto --limit 6   nightly: open prompts with no pool first, then pools older than 30 days
-// Options: --per N (answers asked per round) --rounds N --min-c X --stale DAYS --limit N --dry (print, write nothing) --check (verify files only)
+// Options: --per N (answers asked per round) --rounds N --min-c X --stale DAYS --limit N --minutes N (start no new round after N minutes) --dry (print, write nothing) --check (verify files only)
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadBank, env, modelConfig, askModel } from './lib.mjs';
@@ -62,11 +62,16 @@ For each answer give: "name" (official English name), "aliases" (nicknames, shor
 Never invent names. If there are no more correct answers, return an empty list.
 Reply with JSON only: {"answers":[{"name":"...","aliases":["..."],"fame":3,"c":0.95,"wiki":"...","kind":"character","series":"...","role":"supporting","appears":40}]}`;
 
-async function build(p, cfg, { per, rounds, minC, dry }) {
+async function build(p, cfg, { per, rounds, minC, dry, until }) {
   const file = path.join(POOL_DIR, p.id + '.json');
-  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).answers : [];
-  const pool = cleanPool(p, prev), rejected = new Set();
+  const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  const dropped = old.dropped || [];   // keys removed by hand review: never offered again
+  const pool = cleanPool(p, old.answers || []).filter(e => !dropped.includes(e.key)), rejected = new Set(dropped);
+  // saved after every round, so a run cut short keeps what it verified; "partial" puts the prompt back in the --auto queue
+  const save = partial => { if (dry || !pool.length) return; fs.mkdirSync(POOL_DIR, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ id: p.id, built: new Date().toISOString().slice(0, 10), ...(partial ? { partial: true } : {}), answers: pool, ...(dropped.length ? { dropped } : {}) }, null, 1) + '\n'); };
+  let done = false;
   for (let r = 0; r < rounds; r++) {
+    if (Date.now() > until) { console.log(`  ${p.id}: out of time, kept for the next run`); break; }
     const listed = [...p.answers.map(a => a.name), ...pool.map(e => e.name)];
     let reply; try { reply = await askModel(cfg, INSTR, { prompt: p.q, topic: `${p.cat} · ${p.src}`, already_listed: listed, how_many: per }, { maxTokens: 16000 }); }
     catch (e) { console.warn(`  ${p.id}: model failed (${e.message})`); break; }
@@ -75,7 +80,7 @@ async function build(p, cfg, { per, rounds, minC, dry }) {
     for (const c of cands) {
       if ((Number(c.c) || 0) < minC) { rejected.add(core.norm(c.name)); continue; }
       const have = new Set(pool.flatMap(x => [x.key, ...x.aliases.map(core.norm)]));
-      if ([c.name, ...(c.aliases || [])].some(x => have.has(core.norm(String(x))))) continue;
+      if ([c.name, ...(c.aliases || [])].some(x => have.has(core.norm(String(x))) || rejected.has(core.norm(String(x))))) continue;
       // ranking signals for later (docs/ANSWER_ALGORITHM.md step 4): series popularity, the character's role, how much they appear
       const meta = { fame: Math.max(1, Math.min(5, Math.round(Number(c.fame) || 3))), kind: String(c.kind || '').slice(0, 12), series: String(c.series || '').slice(0, 60), role: String(c.role || '').slice(0, 12), appears: Math.max(0, Math.round(Number(c.appears) || 0)) };
       const [e] = cleanPool(p, [{ ...c, tier: fameTier(c.fame), meta }]);
@@ -84,16 +89,18 @@ async function build(p, cfg, { per, rounds, minC, dry }) {
       pool.push(e); added++;
     }
     console.log(`  ${p.id} round ${r + 1}: ${cands.length} offered, ${added} kept (pool ${pool.length})`);
-    if (added < Math.max(3, per * 0.1)) break;   // the model has run dry
+    done = r === rounds - 1 || added < Math.max(3, per * 0.1);   // all rounds run, or the model has run dry
+    save(!done);
+    if (done) break;
   }
-  if (!dry && pool.length) { fs.mkdirSync(POOL_DIR, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ id: p.id, built: new Date().toISOString().slice(0, 10), answers: pool }, null, 1) + '\n'); }
+  if (!done) save(true);   // stopped early (out of time or the model failed): back in the --auto queue
   return pool.length;
 }
 
 async function main() {
   if (opt('check')) {   // every pool file belongs to a prompt and holds nothing the bank already accepts
     let bad = 0;
-    for (const f of fs.existsSync(POOL_DIR) ? fs.readdirSync(POOL_DIR).filter(f => f.endsWith('.json')) : []) {
+    for (const f of fs.existsSync(POOL_DIR) ? fs.readdirSync(POOL_DIR).filter(f => f.endsWith('.json') && f !== 'index.json') : []) {
       const j = JSON.parse(fs.readFileSync(path.join(POOL_DIR, f), 'utf8')), p = prompts.find(x => x.id === j.id);
       if (!p || f !== j.id + '.json') { console.error('orphan pool ' + f); bad++; continue; }
       const kept = cleanPool(p, j.answers); if (kept.length !== j.answers.length) { console.error(`${f}: ${j.answers.length - kept.length} entries the bank already accepts — rerun build-pools for ${j.id}`); bad++; }
@@ -104,13 +111,14 @@ async function main() {
   if (!cfg.key && cfg.provider !== 'openai') { console.error('set EXPAND_API_KEY'); process.exit(2); }
   const builtOn = p => { const f = path.join(POOL_DIR, p.id + '.json'); return fs.existsSync(f) ? Date.parse(JSON.parse(fs.readFileSync(f, 'utf8')).built) || 0 : null; };
   const staleMs = Number(opt('stale') || 30) * 864e5, open = prompts.filter(p => p.open);
-  const auto = () => [...open.filter(p => builtOn(p) === null), ...open.filter(p => builtOn(p) !== null && Date.now() - builtOn(p) > staleMs).sort((a, b) => builtOn(a) - builtOn(b))];
+  const partial = p => { const f = path.join(POOL_DIR, p.id + '.json'); return fs.existsSync(f) && !!JSON.parse(fs.readFileSync(f, 'utf8')).partial; };
+  const auto = () => [...open.filter(p => builtOn(p) === null), ...open.filter(p => builtOn(p) !== null && partial(p)), ...open.filter(p => builtOn(p) !== null && !partial(p) && Date.now() - builtOn(p) > staleMs).sort((a, b) => builtOn(a) - builtOn(b))];
   let todo = opt('auto') ? auto() : opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
   if (opt('limit')) todo = todo.slice(0, Number(opt('limit')));
   if (!todo.length) { if (opt('auto')) { console.log('every open prompt has a fresh pool'); return; } console.error('choose prompts: --ids a,b  or  --open  or  --all  or  --auto'); process.exit(2); }
-  const o = { per: Number(opt('per') || 120), rounds: Number(opt('rounds') || 3), minC: Number(opt('min-c') || env('POOL_MIN_C', '0.9')), dry: !!opt('dry') };
+  const o = { per: Number(opt('per') || 120), rounds: Number(opt('rounds') || 3), minC: Number(opt('min-c') || env('POOL_MIN_C', '0.9')), dry: !!opt('dry'), until: opt('minutes') ? Date.now() + Number(opt('minutes')) * 6e4 : Infinity };
   let total = 0;
-  for (const p of todo) { console.log(`${p.id}: ${p.q}`); total += await build(p, cfg, o); }
+  for (const p of todo) { if (Date.now() > o.until) { console.log('out of time'); break; } console.log(`${p.id}: ${p.q}`); total += await build(p, cfg, o); }
   console.log(`done: ${total} pool answers across ${todo.length} prompts`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

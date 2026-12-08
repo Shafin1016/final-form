@@ -42,7 +42,7 @@ export function looksLikeInstructions(raw: string): boolean {
 
 type View = { at: number; rows: Answer[]; keys: Map<string, any>; extraKeys: Map<string, any>; answers: any[]; rejected: Set<string> };
 
-export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Settings> = {}, deps: { fetchFn?: typeof fetch; now?: () => number; bg?: (p: Promise<unknown>) => void; secrets?: string[]; logger?: (line: string) => void } = {}) {
+export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Settings> = {}, deps: { pools?: Record<string, any[]>; fetchFn?: typeof fetch; now?: () => number; bg?: (p: Promise<unknown>) => void; secrets?: string[]; logger?: (line: string) => void } = {}) {
   const S: Settings = { ...DEFAULTS, ...settings };
   const now = deps.now || (() => Date.now());
   const secrets = [S.adminToken, ai ? ai.apiKey : '', ...(deps.secrets || [])].filter(Boolean);
@@ -71,7 +71,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     for (const r of rows) if (r.status === 'rejected') for (const k of [r.key, ...(r.aliases || [])]) if (!p.keys.has(k)) v.rejected.add(k);  // a rejected spelling never blocks the bank answer itself
     C.addExtra(v, live.map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status })));
     // the prompt's wide pool (wiki-checked offline): accepted like the game accepts it, unless a reviewer rejected that answer
-    const pool = ((POOLS as any)[pid] || []).filter((e: any) => !v.rejected.has(e.key) && !rows.some(r => r.key === e.key));
+    const pool = ((deps.pools ?? (POOLS as any))[pid] || []).filter((e: any) => !v.rejected.has(e.key) && !rows.some(r => r.key === e.key));
     C.addExtra(v, pool.map((e: any) => ({ ...e, status: 'pool' })));
     return v;
   }

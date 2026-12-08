@@ -28,7 +28,7 @@ jobs:
           PER: ${{ inputs.per }}
         run: |
           case "$IDS" in all) sel="--all" ;; open) sel="--open" ;; *) sel="--ids $IDS" ;; esac
-          node tools/build-pools.mjs $sel --per "$PER" --rounds 3
+          node tools/build-pools.mjs $sel --per "$PER" --rounds 3 --minutes 200
           node tools/build-server-data.mjs
       - uses: actions/upload-artifact@v4
         if: inputs.mode == 'pools' && always()
