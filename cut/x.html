@@ -595,6 +595,7 @@ const EVENTS = [
 ];
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score (a miss: the rival hits back): the roar stays; the lunge and both blows land as ink hits, no seal at the end
 // brief score for the Enemy Counter: it plays on every miss, so each sound is soft, layered and over fast
 const SND = [

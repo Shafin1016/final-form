@@ -576,6 +576,7 @@ const EVENTS = [
 ];
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.0 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // brief score: the rival drops in on a short swipe and lands with a soft thump and grit. Nothing rings on.
 const SND = [
   [T.land - .16, () => IFX.swipe(0, .7)],

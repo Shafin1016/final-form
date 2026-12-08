@@ -56,11 +56,25 @@
       ring(d, tier = 'E', v = 1) { const t = T(d), w = Math.max(1, 'EDCBAS'.indexOf(tier));
         for (let i = 0; i <= w; i++) { const n = PENTA[i * 2 % PENTA.length]; tone(t + i * .045, 'triangle', hz(n), hz(n), .7 + w * .15, .08 * v, .6); } },
       shimmer(d, v = 1, dur = 1.2) { const t = T(d); for (let i = 0; i < 9; i++) tone(t + i * dur / 9, 'sine', hz(PENTA[i] + 24), hz(PENTA[i] + 24), .45, .05 * v, .7); },
-      riser(d, v = 1, dur = 1.5) { const t = T(d); noise(t, dur, 'bandpass', 200, 5000, 3, .25 * v, .4); tone(t, 'sawtooth', 55, 220, dur, .08 * v, .3, dur * .8); },
+      // a breath that swells toward the hit, with a faint pure tone gliding up (no buzzy saw: that read as a "brawr")
+      riser(d, v = 1, dur = 1.5) { const t = T(d); noise(t, dur * .35, 'bandpass', 300, 2800, 1.2, .16 * v, .3, 0, dur * .65); tone(t, 'sine', 523, 784, dur * .35, .025 * v, .4, dur * .65); },
+      // a soft pad swell (open fifths, triangle), standing in for brass blasts and drones
+      swell(d, v = 1, dur = 2) { const t = T(d), a = Math.min(.5, dur * .3); for (const [f, k] of [[220, 1], [330, .8], [440, .5]]) tone(t, 'triangle', f, f * .995, dur * .7, .045 * v * k, .6, a);
+        noise(t, dur * .6, 'lowpass', 900, 400, .7, .05 * v, .4, 0, a); },
+      // the rival's effort: a short, muted breath instead of a growl
+      huff(d, v = 1, dur = .5) { noise(T(d), Math.min(.35, dur), 'bandpass', 700, 380, 1.3, .12 * v, .15, 0, .04); },
       boom(d, v = 1) { const t = T(d); tone(t, 'sine', 90, 48, .9, .55 * v, .5, .008); noise(t, 1.0, 'lowpass', 3000, 220, .5, .6 * v, .6); tone(t, 'triangle', 1800, 400, .03, .07 * v); },
       ko(d, v = 1) { const t = T(d); tone(t, 'sine', 90, 50, .8, .55 * v, .5, .008); for (const [i, n] of [0, 7, 12].entries()) tone(t + .15 + i * .09, 'triangle', hz(n - 12), hz(n - 12), 1, .12 * v, .6); },
       gong(d, v = 1) { const t = T(d); for (const [f, g] of [[98, .3], [196, .2], [293, .12], [415, .08]]) tone(t, 'sine', f, f * .98, 2.4, g * v, .6, .02); },
     };
     return K;
+  };
+  // swap the page's buzzy, brassy sounds (braam, riser, ominous drone, sting, growl) for the soft ones above
+  root.InkFX.soften = (FX, K) => {
+    FX.braam = (d, v = 1, dur = 3) => K.swell(d, v, Math.min(dur, 2.2));
+    FX.riser = (d, dur, v) => K.riser(d, v * 2.5, dur);
+    FX.ominous = (d, dur, v) => K.swell(d, v * 2, dur);
+    FX.sting = (d, dur, v) => K.swell(d, v * 1.5, dur);
+    FX.growl = (d, dur, v) => K.huff(d, v * 1.5, dur);
   };
 })(window);

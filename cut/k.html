@@ -615,6 +615,7 @@ const EV = {
 };
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: each rival's fall lands on an ink hit and drum, then the K.O. chord rings out
 const SNDS = {
   oni: [[0, () => IFX.hit(0, .7, 1.2)], [.4, () => FX.growl(0, 1.1, .5)], [.9, () => FX.whoosh(0, .6, 300, 900, .3, { p0: .2, p1: -.3 })],

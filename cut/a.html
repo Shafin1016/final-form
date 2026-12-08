@@ -1521,6 +1521,7 @@ window.__rk = u => { const J = heroStage(u), R = v => v.map(n => Math.round(n * 
 // ---------- sound ----------
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.5 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 const at = (u, fn) => SND.push([u, fn]);
 at(0, () => { IFX.swipe(0, .3); IFX.thud(.06, .2); FX.growl(ROAR, .45, .18); });   // eases in: a soft step and a low growl, no blast
 at(RDASH, () => { FX.whoosh(0, Q.kick - RDASH, 200, 1400, .5, { p0: .6, p1: -.1 }); IFX.thud(.1, .45); IFX.thud(.22, .55); });

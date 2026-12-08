@@ -645,6 +645,7 @@ const EVENTS = [
 ];
 // in the game the sound comes from the pre-rendered mp3, so a kit that failed to load must not take the clip down with it
 const IFX = window.InkFX ? InkFX({ ac: () => AC, when, outp, gain: 1.9 }) : new Proxy({}, { get: () => () => { } });
+if (window.InkFX && InkFX.soften) InkFX.soften(FX, IFX);
 // ink score: a whoosh into the jab, a weighted hit with a drum under it, and a ring that lets the hit fade out
 const SND = [
   [0, () => FX.drone(0, 7, .06)],
