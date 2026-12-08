@@ -4,6 +4,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 
 ## Status (2026-12-04)
 - `claude/restore-classic` (2026-12-06) brings back the pre-broadcast interface and old roster with the polished clips (Silver Instinct, Rock, Malicious Fate + Everlasting Space sharing Epic, Phantom Rush, Moon Fang, Spiral Orb, Spark Fist, Steam Jet). The streak, countdown, opt-in analytics, first-round guide and staged cutscene loading are kept. The broadcast look stays in git history (PRs #3–#12).
+- UI (Dec 2026, `claude/ink-ui`): ink look. Dark charcoal page; the fight is a torn-edged painting; brush-stroke buttons; tiers and ranks as seals; Mythic is gold leaf, Legendary ember orange (`col` in `TIERS`, visual only). SVG filters `#brush #tear #edge #stamp #rough` sit at the top of `<body>`; keep them off anything that animates continuously.
 - Working rules: `CLAUDE.md`.
 - No open PRs. Every remote branch is merged into `main`.
 - Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).

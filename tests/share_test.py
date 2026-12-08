@@ -27,7 +27,7 @@ async def main():
         ok('share card rendered 1200x900', await pg.evaluate("[shareImg.naturalWidth, shareImg.naturalHeight]") == [1200, 900])
         src = await pg.evaluate("document.getElementById('shareImg').src"); open('/tmp/card.png', 'wb').write(base64.b64decode(src.split(',')[1]))
         await pg.click('#shareCopy'); txt = await pg.evaluate("navigator.clipboard.readText()")
-        ok('share text has rank, score, emoji row and link', f"{run['score']} pts" in txt and len([c for c in txt if c in '🌈🟨🟪🟦🟩⬜🟥']) == 7 and 'final-form' in txt or 'localhost' in txt, txt)
+        ok('share text has rank, score, emoji row and link', f"{run['score']} pts" in txt and len([c for c in txt if c in '🌟🟧🟪🟦🟩⬜🟥']) == 7 and 'final-form' in txt or 'localhost' in txt, txt)
         await pg.click('#shareClose')
         # challenge
         await pg.click('#chalBtn'); await pg.wait_for_selector('#chalView:not([hidden])'); await pg.fill('#chalName', 'Shafin')
