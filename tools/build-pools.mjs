@@ -31,7 +31,7 @@ export function cleanPool(p, entries) {
     if ([name, ...(e.aliases || [])].some(x => !core.match(p, String(x)).none)) continue;
     const aliases = [...new Set((e.aliases || []).map(a => String(a).trim().slice(0, 80)).filter(a => { const k = core.norm(a); return k && k.length >= 2 && k !== key && !seen.has(k); }))];
     seen.add(key); for (const a of aliases) seen.add(core.norm(a));
-    out.push({ key, name, aliases, tier: e.tier || 'B', status: 'pool', ...(e.meta ? { meta: e.meta } : {}) });
+    out.push({ key, name, aliases, tier: e.tier || 'B', status: 'pool', ...(e.meta ? { meta: e.meta } : {}), ...(e.reviewed ? { reviewed: true } : {}) });   // reviewed: a person checked it (tools/pool-review.mjs)
   }
   return out;
 }

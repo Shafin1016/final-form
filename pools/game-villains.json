@@ -16,7 +16,8 @@
     "series": "Mortal Kombat",
     "role": "major",
     "appears": 10
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "impostor",
@@ -30,7 +31,8 @@
     "series": "Among Us",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "enderdragon",
@@ -46,7 +48,8 @@
     "series": "Minecraft",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "devil",
@@ -60,7 +63,8 @@
     "series": "Cuphead",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kingdice",
@@ -76,7 +80,8 @@
     "series": "Cuphead",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "malenia",
@@ -92,7 +97,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "boss",
@@ -108,7 +114,8 @@
     "series": "Metal Gear Solid",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "asgore",
@@ -124,7 +131,8 @@
     "series": "Undertale",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "doomfist",
@@ -138,7 +146,8 @@
     "series": "Overwatch",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "reaper",
@@ -152,7 +161,8 @@
     "series": "Overwatch",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "deviljin",
@@ -166,7 +176,8 @@
     "series": "Tekken",
     "role": "major",
     "appears": 4
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gnastygnorc",
@@ -180,7 +191,8 @@
     "series": "Spyro the Dragon",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rufusshinra",
@@ -194,7 +206,8 @@
     "series": "Final Fantasy VII",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hades",
@@ -208,7 +221,8 @@
     "series": "God of War",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hermes",
@@ -222,7 +236,8 @@
     "series": "God of War",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mankarcamoran",
@@ -236,7 +251,8 @@
     "series": "The Elder Scrolls",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "frankhorrigan",
@@ -250,7 +266,8 @@
     "series": "Fallout",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dahliagillespie",
@@ -264,7 +281,8 @@
     "series": "Silent Hill",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "natla",
@@ -278,7 +296,8 @@
     "series": "Tomb Raider",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "zavok",
@@ -292,7 +311,8 @@
     "series": "Sonic the Hedgehog",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "prophetoftruth",
@@ -306,7 +326,8 @@
     "series": "Halo",
     "role": "main",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gravemind",
@@ -320,7 +341,8 @@
     "series": "Halo",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tartarus",
@@ -334,7 +356,8 @@
     "series": "Halo",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sada",
@@ -350,7 +373,8 @@
     "series": "Pokémon",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "turo",
@@ -366,7 +390,8 @@
     "series": "Pokémon",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "wario",
@@ -380,7 +405,8 @@
     "series": "Mario",
     "role": "major",
     "appears": 10
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "waluigi",
@@ -394,7 +420,8 @@
     "series": "Mario",
     "role": "major",
     "appears": 10
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "adamsmasher",
@@ -410,7 +437,8 @@
     "series": "Cyberpunk 2077",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "wither",
@@ -424,7 +452,8 @@
     "series": "Minecraft",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kano",
@@ -438,7 +467,8 @@
     "series": "Mortal Kombat",
     "role": "major",
     "appears": 11
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "didact",
@@ -454,7 +484,8 @@
     "series": "Halo",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gaunterodimm",
@@ -470,7 +501,8 @@
     "series": "The Witcher",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rodrigoborgia",
@@ -486,7 +518,8 @@
     "series": "Assassin's Creed",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "almualim",
@@ -500,7 +533,8 @@
     "series": "Assassin's Creed",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "namelessking",
@@ -514,7 +548,8 @@
     "series": "Dark Souls",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mohglordofblood",
@@ -530,7 +565,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "malikeththeblackblade",
@@ -546,7 +582,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ramattra",
@@ -560,7 +597,8 @@
     "series": "Overwatch",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "blackdoom",
@@ -574,7 +612,8 @@
     "series": "Sonic the Hedgehog",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tyreencalypso",
@@ -590,7 +629,8 @@
     "series": "Borderlands",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "troycalypso",
@@ -606,7 +646,8 @@
     "series": "Borderlands",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "overseer",
@@ -620,7 +661,8 @@
     "series": "Fallout",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "waltersullivan",
@@ -634,7 +676,8 @@
     "series": "Silent Hill",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gman",
@@ -648,7 +691,8 @@
     "series": "Half-Life",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "iconofsin",
@@ -662,7 +706,8 @@
     "series": "Doom",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "isshinashina",
@@ -678,7 +723,8 @@
     "series": "Sekiro: Shadows Die Twice",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "akiranishikiyama",
@@ -694,7 +740,8 @@
     "series": "Yakuza",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ryujigoda",
@@ -710,7 +757,8 @@
     "series": "Yakuza",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sauron",
@@ -724,7 +772,8 @@
     "series": "Middle-earth",
     "role": "main",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "zenosyaegalvus",
@@ -740,7 +789,8 @@
     "series": "Final Fantasy XIV",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "saburoarasaka",
@@ -756,7 +806,8 @@
     "series": "Cyberpunk 2077",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "genichiroashina",
@@ -772,7 +823,8 @@
     "series": "Sekiro: Shadows Die Twice",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "higgsmonaghan",
@@ -788,7 +840,8 @@
     "series": "Death Stranding",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "atriox",
@@ -802,7 +855,8 @@
     "series": "Halo",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "molagbal",
@@ -816,7 +870,8 @@
     "series": "The Elder Scrolls",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "margitthefellomen",
@@ -832,7 +887,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "godrickthegrafted",
@@ -848,7 +904,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rykardlordofblasphemy",
@@ -864,7 +921,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "morgotttheomenking",
@@ -880,7 +938,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "moira",
@@ -894,7 +953,8 @@
     "series": "Overwatch",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "xigbar",
@@ -908,7 +968,8 @@
     "series": "Kingdom Hearts",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "queen",
@@ -922,7 +983,8 @@
     "series": "Deltarune",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "collector",
@@ -936,7 +998,8 @@
     "series": "Hollow Knight",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tinytiger",
@@ -952,7 +1015,8 @@
     "series": "Crash Bandicoot",
     "role": "supporting",
     "appears": 5
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sorceress",
@@ -966,7 +1030,8 @@
     "series": "Spyro the Dragon",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "colress",
@@ -980,7 +1045,8 @@
     "series": "Pokémon",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "solaris",
@@ -994,7 +1060,8 @@
     "series": "Sonic the Hedgehog",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "end",
@@ -1008,7 +1075,8 @@
     "series": "Metal Gear Solid",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "reapers",
@@ -1022,7 +1090,8 @@
     "series": "Mass Effect",
     "role": "",
     "appears": 3
-   }
+   },
+   "reviewed": true
   }
  ]
 }

@@ -17,7 +17,8 @@
     "series": "Black Clover",
     "role": "major",
     "appears": 170
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yato",
@@ -33,7 +34,8 @@
     "series": "Noragami",
     "role": "main",
     "appears": 25
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "clare",
@@ -47,7 +49,8 @@
     "series": "Claymore",
     "role": "main",
     "appears": 26
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "teresa",
@@ -61,7 +64,8 @@
     "series": "Claymore",
     "role": "major",
     "appears": 26
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "blackstar",
@@ -75,7 +79,8 @@
     "series": "Soul Eater",
     "role": "major",
     "appears": 51
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "fujitora",
@@ -91,7 +96,8 @@
     "series": "One Piece",
     "role": "major",
     "appears": 100
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "cavendish",
@@ -105,7 +111,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 100
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "radahn",
@@ -121,7 +128,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "godfrey",
@@ -137,7 +145,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dimitri",
@@ -153,7 +162,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "edelgard",
@@ -169,7 +179,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "bartz",
@@ -185,7 +196,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "cyangaramonde",
@@ -201,7 +213,8 @@
     "series": "Final Fantasy",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "lockecole",
@@ -217,7 +230,8 @@
     "series": "Final Fantasy",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sigurd",
@@ -231,7 +245,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "seliph",
@@ -245,7 +260,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tryndamere",
@@ -259,7 +275,8 @@
     "series": "League of Legends",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "aatrox",
@@ -273,7 +290,8 @@
     "series": "League of Legends",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "cliverosfield",
@@ -289,7 +307,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ramzabeoulve",
@@ -305,7 +324,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "celeschere",
@@ -321,7 +341,8 @@
     "series": "Final Fantasy",
     "role": "major",
     "appears": 4
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "beatrix",
@@ -337,7 +358,8 @@
     "series": "Final Fantasy",
     "role": "supporting",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "warrioroflight",
@@ -353,7 +375,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 6
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "firion",
@@ -367,7 +390,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 5
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gabranth",
@@ -384,7 +408,8 @@
     "series": "Final Fantasy",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "baschfonronsenburg",
@@ -400,7 +425,8 @@
     "series": "Final Fantasy",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "jackgarland",
@@ -416,7 +442,8 @@
     "series": "Final Fantasy",
     "role": "main",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "agriasoaks",
@@ -432,7 +459,8 @@
     "series": "Final Fantasy",
     "role": "supporting",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "robin",
@@ -446,7 +474,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 4
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "alear",
@@ -460,7 +489,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "shez",
@@ -474,7 +504,8 @@
     "series": "Fire Emblem",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "xander",
@@ -490,7 +521,8 @@
     "series": "Fire Emblem",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "felixhugofraldarius",
@@ -506,7 +538,8 @@
     "series": "Fire Emblem",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "lonqu",
@@ -520,7 +553,8 @@
     "series": "Fire Emblem",
     "role": "supporting",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "navarre",
@@ -536,7 +570,8 @@
     "series": "Fire Emblem",
     "role": "supporting",
     "appears": 5
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ayra",
@@ -552,7 +587,8 @@
     "series": "Fire Emblem",
     "role": "supporting",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "joshua",
@@ -568,7 +604,8 @@
     "series": "Fire Emblem",
     "role": "supporting",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mythra",
@@ -584,7 +621,8 @@
     "series": "Xenoblade Chronicles",
     "role": "main",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rex",
@@ -598,7 +636,8 @@
     "series": "Xenoblade Chronicles",
     "role": "main",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dunban",
@@ -612,7 +651,8 @@
     "series": "Xenoblade Chronicles",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "noah",
@@ -626,7 +666,8 @@
     "series": "Xenoblade Chronicles",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kamisatoayaka",
@@ -642,7 +683,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kamisatoayato",
@@ -658,7 +700,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "keqing",
@@ -672,7 +715,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "jeangunnhildr",
@@ -688,7 +732,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kaeyaalberich",
@@ -704,7 +749,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "xingqiu",
@@ -718,7 +764,8 @@
     "series": "Genshin Impact",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "bennett",
@@ -732,7 +779,8 @@
     "series": "Genshin Impact",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "albedo",
@@ -746,7 +794,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "alhaitham",
@@ -760,7 +809,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "furina",
@@ -776,7 +826,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "clorinde",
@@ -790,7 +841,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "dilucragnvindr",
@@ -806,7 +858,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "eulalawrence",
@@ -822,7 +875,8 @@
     "series": "Genshin Impact",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "jingliu",
@@ -836,7 +890,8 @@
     "series": "Honkai: Star Rail",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "blade",
@@ -852,7 +907,8 @@
     "series": "Honkai: Star Rail",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "yanqing",
@@ -866,7 +922,8 @@
     "series": "Honkai: Star Rail",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kanametosen",
@@ -882,7 +939,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 80
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sajinkomamura",
@@ -898,7 +956,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 70
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "shinjihirako",
@@ -914,7 +973,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 75
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "izurukira",
@@ -930,7 +990,8 @@
     "series": "Bleach",
     "role": "supporting",
     "appears": 60
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "shuheihisagi",
@@ -946,7 +1007,8 @@
     "series": "Bleach",
     "role": "supporting",
     "appears": 65
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rangikumatsumoto",
@@ -962,7 +1024,8 @@
     "series": "Bleach",
     "role": "supporting",
     "appears": 85
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ulquiorracifer",
@@ -978,7 +1041,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 50
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "grimmjowjaegerjaquez",
@@ -994,7 +1058,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 60
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tierharribel",
@@ -1011,7 +1076,8 @@
     "series": "Bleach",
     "role": "supporting",
     "appears": 40
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "retsuunohana",
@@ -1028,7 +1094,8 @@
     "series": "Bleach",
     "role": "major",
     "appears": 55
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "sanemishinazugawa",
@@ -1044,7 +1111,8 @@
     "series": "Demon Slayer",
     "role": "major",
     "appears": 25
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "obanaiiguro",
@@ -1060,7 +1128,8 @@
     "series": "Demon Slayer",
     "role": "major",
     "appears": 20
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kaigaku",
@@ -1074,7 +1143,8 @@
     "series": "Demon Slayer",
     "role": "supporting",
     "appears": 6
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kinemon",
@@ -1090,7 +1160,8 @@
     "series": "One Piece",
     "role": "major",
     "appears": 200
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "tashigi",
@@ -1104,7 +1175,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 80
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "vista",
@@ -1120,7 +1192,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 30
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "denjiro",
@@ -1136,7 +1209,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 70
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kikunojo",
@@ -1153,7 +1227,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 65
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "charlottecracker",
@@ -1169,7 +1244,8 @@
     "series": "One Piece",
     "role": "supporting",
     "appears": 25
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "mifune",
@@ -1183,7 +1259,8 @@
     "series": "Naruto",
     "role": "supporting",
     "appears": 30
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "chojuro",
@@ -1199,7 +1276,8 @@
     "series": "Naruto",
     "role": "supporting",
     "appears": 50
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hayategekko",
@@ -1215,7 +1293,8 @@
     "series": "Naruto",
     "role": "minor",
     "appears": 20
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "orochimaru",
@@ -1229,7 +1308,8 @@
     "series": "Naruto",
     "role": "major",
     "appears": 150
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hiei",
@@ -1243,7 +1323,8 @@
     "series": "Yu Yu Hakusho",
     "role": "main",
     "appears": 110
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kingbradley",
@@ -1259,7 +1340,8 @@
     "series": "Fullmetal Alchemist",
     "role": "major",
     "appears": 40
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "oliviermiraarmstrong",
@@ -1275,7 +1357,8 @@
     "series": "Fullmetal Alchemist",
     "role": "supporting",
     "appears": 25
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "nobunagahazama",
@@ -1291,7 +1374,8 @@
     "series": "Hunter x Hunter",
     "role": "supporting",
     "appears": 35
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "feitanportor",
@@ -1307,7 +1391,8 @@
     "series": "Hunter x Hunter",
     "role": "supporting",
     "appears": 35
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "askeladd",
@@ -1323,7 +1408,8 @@
     "series": "Vinland Saga",
     "role": "main",
     "appears": 24
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "thorfinn",
@@ -1339,7 +1425,8 @@
     "series": "Vinland Saga",
     "role": "main",
     "appears": 48
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "rinokumura",
@@ -1355,7 +1442,8 @@
     "series": "Blue Exorcist",
     "role": "main",
     "appears": 40
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "shurakirigakure",
@@ -1371,7 +1459,8 @@
     "series": "Blue Exorcist",
     "role": "supporting",
     "appears": 30
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hyakkimaru",
@@ -1385,7 +1474,8 @@
     "series": "Dororo",
     "role": "main",
     "appears": 24
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "reinhardvanastrea",
@@ -1401,7 +1491,8 @@
     "series": "Re:Zero",
     "role": "supporting",
     "appears": 15
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "wilhelmvanastrea",
@@ -1417,7 +1508,8 @@
     "series": "Re:Zero",
     "role": "supporting",
     "appears": 20
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "juliusjuukulius",
@@ -1433,7 +1525,8 @@
     "series": "Re:Zero",
     "role": "supporting",
     "appears": 20
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "flashyflash",
@@ -1447,7 +1540,8 @@
     "series": "One-Punch Man",
     "role": "supporting",
     "appears": 20
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "speedosoundsonic",
@@ -1463,7 +1557,8 @@
     "series": "One-Punch Man",
     "role": "major",
     "appears": 25
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "iaian",
@@ -1477,7 +1572,8 @@
     "series": "One-Punch Man",
     "role": "supporting",
     "appears": 15
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "cressalbane",
@@ -1494,7 +1590,8 @@
     "series": "Tales of",
     "role": "main",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "alphen",
@@ -1510,7 +1607,8 @@
     "series": "Tales of",
     "role": "main",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "flynnscifo",
@@ -1526,7 +1624,8 @@
     "series": "Tales of",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kratosaurion",
@@ -1542,7 +1641,8 @@
     "series": "Tales of",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "zeloswilder",
@@ -1558,7 +1658,8 @@
     "series": "Tales of",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "solbadguy",
@@ -1574,7 +1675,8 @@
     "series": "Guilty Gear",
     "role": "main",
     "appears": 10
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "kykiske",
@@ -1590,7 +1692,8 @@
     "series": "Guilty Gear",
     "role": "main",
     "appears": 10
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "baiken",
@@ -1604,7 +1707,8 @@
     "series": "Guilty Gear",
     "role": "major",
     "appears": 8
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "johnny",
@@ -1618,7 +1722,8 @@
     "series": "Guilty Gear",
     "role": "major",
     "appears": 7
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "nagoriyuki",
@@ -1634,7 +1739,8 @@
     "series": "Guilty Gear",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ragnathebloodedge",
@@ -1651,7 +1757,8 @@
     "series": "BlazBlue",
     "role": "main",
     "appears": 6
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "jinkisaragi",
@@ -1667,7 +1774,8 @@
     "series": "BlazBlue",
     "role": "major",
     "appears": 6
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "hakumen",
@@ -1681,7 +1789,8 @@
     "series": "BlazBlue",
     "role": "major",
     "appears": 5
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "raphaelsorel",
@@ -1697,7 +1806,8 @@
     "series": "Soulcalibur",
     "role": "major",
     "appears": 6
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "setsuka",
@@ -1711,7 +1821,8 @@
     "series": "Soulcalibur",
     "role": "supporting",
     "appears": 4
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ladymariaoftheastralclocktower",
@@ -1727,7 +1838,8 @@
     "series": "Bloodborne",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "ludwigtheholyblade",
@@ -1744,7 +1856,8 @@
     "series": "Bloodborne",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "pontiffsulyvahn",
@@ -1760,7 +1873,8 @@
     "series": "Dark Souls",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "soulofcinder",
@@ -1774,7 +1888,8 @@
     "series": "Dark Souls",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "gwynlordofcinder",
@@ -1791,7 +1906,8 @@
     "series": "Dark Souls",
     "role": "major",
     "appears": 2
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "siralonne",
@@ -1805,7 +1921,8 @@
     "series": "Dark Souls",
     "role": "supporting",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "morgotttheomenking",
@@ -1822,7 +1939,8 @@
     "series": "Elden Ring",
     "role": "major",
     "appears": 1
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "bedivere",
@@ -1838,7 +1956,8 @@
     "series": "Fate",
     "role": "major",
     "appears": 4
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "senjimuramasa",
@@ -1855,7 +1974,8 @@
     "series": "Fate",
     "role": "major",
     "appears": 3
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "cidkagenou",
@@ -1873,7 +1993,8 @@
     "series": "The Eminence in Shadow",
     "role": "main",
     "appears": 32
-   }
+   },
+   "reviewed": true
   },
   {
    "key": "aiswallenstein",
@@ -1890,7 +2011,8 @@
     "series": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
     "role": "major",
     "appears": 45
-   }
+   },
+   "reviewed": true
   }
  ],
  "dropped": [
