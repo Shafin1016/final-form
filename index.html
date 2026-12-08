@@ -807,7 +807,8 @@ function openPractice(focus) {
   const best = pracBest(), rk = k => RANKS.find(r => r.key === k);
   $('pracRows').innerHTML = PRAC.map(([kind, title, sub]) => { const L = (window.FF_SETS && FF_SETS.practice && FF_SETS.practice[kind]) || [];
     const cards = L.map((ids, i) => { const n = i + 1, set = pracSet(kind, n); if (!set) return ''; const b = best[kind + n], r = b && rk(b.rank);
-      const bars = set.map(p => `<i style="--c:var(${/^video games$/i.test(p.cat) ? '--pg' : '--pa'});height:${30 + p.lvl * 10}%"></i>`).join('');
+      const game = p => kind === 'games' ? inCat(p, 'games') : kind === 'anime' ? !inCat(p, 'anime') : /^video games$/i.test(p.cat);   // a mixed prompt takes its set's colour
+      const bars = set.map(p => `<i style="--c:var(${game(p) ? '--pg' : '--pa'});height:${30 + p.lvl * 10}%"></i>`).join('');
       return `<button class="pcard${b ? ' played' : ''}" type="button" data-kind="${kind}" data-n="${n}" aria-label="${title.replace(/s$/, '')} ${n}${b ? `, best ${b.score}` : ''}"><small>${title.replace(/ sets$/, '')}</small><span class="pn">${String(n).padStart(2, '0')}</span><span class="pbars">${bars}</span><span class="pbest">${b ? `<span class="pmedal" style="--m:${r ? r.i : '#888'}"></span>Best <b>${b.score}</b>` : 'Not played'}</span></button>`; }).join('');
     return `<div class="prow"><div class="prow-h"><h3>${title}</h3><span>${sub} · ${L.length} sets</span><div class="parr"><button class="pa" type="button" data-k="${kind}" data-d="-1" aria-label="Scroll back">‹</button><button class="pa" type="button" data-k="${kind}" data-d="1" aria-label="Scroll on">›</button></div></div><div class="pstrip" id="ps-${kind}">${cards}</div></div>`; }).join('');
   show('practice');
