@@ -90,10 +90,10 @@ node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
 Set the function's secrets — these stay on Supabase's servers and are never sent to the browser:
 ```bash
 # Option A (Google AI Studio)
-npx supabase secrets set AI_PROVIDER=gemini AI_API_KEY=<your AI Studio key> ADMIN_TOKEN=<token from above> ALLOWED_ORIGINS=https://shafin1016.github.io,http://localhost:8765
+npx supabase secrets set AI_PROVIDER=gemini AI_API_KEY=<your AI Studio key> ADMIN_TOKEN=<token from above> ALLOWED_ORIGINS=https://playobscuro.app,https://shafin1016.github.io,http://localhost:8765
 
 # Option B (OpenRouter) — instead of the line above
-npx supabase secrets set AI_PROVIDER=openrouter AI_API_KEY=<your OpenRouter key> ADMIN_TOKEN=<token> ALLOWED_ORIGINS=https://shafin1016.github.io,http://localhost:8765
+npx supabase secrets set AI_PROVIDER=openrouter AI_API_KEY=<your OpenRouter key> ADMIN_TOKEN=<token> ALLOWED_ORIGINS=https://playobscuro.app,https://shafin1016.github.io,http://localhost:8765
 ```
 
 Deploy:
@@ -155,7 +155,7 @@ Set with `npx supabase secrets set NAME=value`, then redeploy (`npx supabase fun
 | `RL_PLAYER_PER_MIN` / `RL_IP_PER_MIN` / `RL_GLOBAL_PER_MIN` | `20` / `40` / `600` | Model-call rate limits (cache hits aren't limited) |
 | `RL_RUNS_PER_HOUR` | `60` | Run submissions per IP per hour |
 | `CACHE_TTL_MS` / `STATS_TTL_MS` | `15000` / `20000` | In-memory caches inside the function |
-| `ALLOWED_ORIGINS` | GitHub Pages + localhost:8765 | Comma-separated sites allowed to call the backend (`*` = any) |
+| `ALLOWED_ORIGINS` | playobscuro.app + GitHub Pages + localhost:8765 | Comma-separated sites allowed to call the backend (`*` = any) |
 | `ADMIN_TOKEN` | — | Required for the review page and `/admin/*` |
 
 Browser settings live in `ff-config.js`: `api`, `aiCheck` (on/off), `aiPerRound` (max backend checks per round, default 5), `validateTimeoutMs` (default 4500).

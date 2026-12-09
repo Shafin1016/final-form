@@ -29,7 +29,7 @@ export type Settings = {
   rlPlayerPerMin: number; rlIpPerMin: number; rlGlobalPerMin: number; rlRunsPerHour: number;
 };
 export const DEFAULTS: Settings = {
-  allowedOrigins: ['https://shafin1016.github.io', 'http://localhost:8765'], adminToken: '',
+  allowedOrigins: ['https://playobscuro.app', 'https://shafin1016.github.io', 'http://localhost:8765'], adminToken: '',
   acceptConf: 0.75, rejectConf: 0.9, negTtlSecs: 7 * 86400, unsureTtlSecs: 3600, cacheTtlMs: 15000, statsTtlMs: 20000,
   rlPlayerPerMin: 20, rlIpPerMin: 40, rlGlobalPerMin: 600, rlRunsPerHour: 60,
 };
