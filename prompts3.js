@@ -4662,4 +4662,866 @@ A Yoot Saito | saito
 A Hifumi Kono | kono
 A Ralph Baer | baer
 S Kenji Eno | eno` },
+
+/* ───────────── Easy anime companions (Dec 2026): whole-cast versions of narrow franchise prompts ───────────── */
+{ id: 'op-chars', lvl: 1, cat: 'Anime', src: 'One Piece', q: 'Name a One Piece character', a: `
+E Monkey D. Luffy | luffy | straw hat luffy | monkey luffy
+E Roronoa Zoro | zoro | zolo
+E Nami
+E Sanji | vinsmoke sanji | black leg sanji
+E Usopp | sogeking
+E Tony Tony Chopper | chopper
+E Nico Robin | robin | miss all sunday
+E Shanks | red haired shanks
+E Portgas D. Ace | ace | fire fist ace
+E Whitebeard | edward newgate
+E Trafalgar Law | law | trafalgar d water law
+D Franky | cutty flam
+D Brook | soul king
+D Jinbe | jimbei | jinbei
+D Blackbeard | marshall d teach | teach
+D Kaido
+D Big Mom | charlotte linlin | linlin
+D Buggy | buggy the clown
+D Gol D. Roger | roger | gold roger
+D Boa Hancock | hancock | pirate empress
+D Dracule Mihawk | mihawk | hawk eyes
+D Monkey D. Garp | garp
+D Akainu | sakazuki
+D Kizaru | borsalino
+D Aokiji | kuzan
+D Donquixote Doflamingo | doflamingo | doffy
+D Crocodile | mr 0 | sir crocodile
+D Sabo
+D Eustass Kid | kid | eustass kidd
+D Yamato
+D Smoker
+D Koby | coby
+D Monkey D. Dragon | dragon
+D Silvers Rayleigh | rayleigh | dark king
+D Nefertari Vivi | vivi | miss wednesday
+D Enel | eneru | god enel
+D Rob Lucci | lucci
+D Charlotte Katakuri | katakuri
+D Marco | marco the phoenix
+C Bartholomew Kuma | kuma
+C Emporio Ivankov | ivankov | iva
+C Sengoku
+C Fujitora | issho
+C Ryokugyu | aramaki
+C Arlong
+C Kuro | captain kuro
+C Don Krieg | krieg
+C Wapol
+C Gecko Moria | moria
+C Perona
+C Bon Clay | mr 2 | bentham
+C Daz Bones | mr 1 | daz bonez
+C Galdino | mr 3
+C Hody Jones | hody
+C Caesar Clown | caesar
+C Vergo
+C Monet
+C Trebol
+C Bellamy
+C Cavendish
+C Bartolomeo
+C Rebecca
+C Kozuki Momonosuke | momonosuke | momo
+C Kin'emon | kinemon
+C Kozuki Oden | oden
+C Kurozumi Orochi | orochi
+C King | alber
+C Queen
+C Jack
+C Kozuki Hiyori | hiyori | komurasaki
+C Carrot
+C Charlotte Pudding | pudding
+C Shirahoshi
+C Iceburg
+C Kaku
+C Kalifa
+C Tashigi
+C Laboon
+C Zeff | red leg zeff
+C Kaya
+C Kuina
+C Makino
+C Dr. Kureha | kureha
+C Dr. Hiluluk | hiluluk | hiriluk
+C Killer
+C Jewelry Bonney | bonney
+C Vegapunk | dr vegapunk
+C Imu
+C Benn Beckman | beckman
+C Lucky Roux
+C Yasopp
+C Nefertari Cobra | cobra
+C Fisher Tiger
+C Hachi | octopus hachi | hatchan
+C Camie
+C Koala
+C Neptune | king neptune
+C Sentomaru
+C Magellan
+C Bepo
+C Helmeppo
+B Kohza | koza
+B Igaram
+B Pell
+B Chaka
+B Wyper
+B Gan Fall
+B Conis
+B Foxy
+B Paulie
+B Jabra
+B Blueno
+B Spandam
+B Kokoro
+B Crocus
+B Gin
+B Pearl
+B Dadan | curly dadan
+B Penguin
+B Shachi
+B Basil Hawkins | hawkins
+B Scratchmen Apoo | apoo
+B X Drake | drake
+B Urouge
+B Capone Bege | bege
+B Charlotte Smoothie | smoothie
+B Charlotte Cracker | cracker
+B Charlotte Perospero | perospero
+B Charlotte Oven | oven
+B Pekoms
+B Pedro
+B Nekomamushi
+B Inuarashi
+B Kyros
+B Viola
+B Diamante
+B Pica
+B Sugar
+B Kawamatsu
+B Denjiro
+B Raizo
+B Ashura Doji
+B Shinobu
+B Kikunojo | kiku
+B Hina
+B Tsuru
+B Morgan | axe hand morgan
+B Hannyabal
+B Shiryu
+B Van Augur
+B Laffitte
+B Jesus Burgess | burgess
+B Doc Q
+B Catarina Devon
+B Kozuki Toki | toki
+B Kurozumi Kanjuro | kanjuro
+B Saint Jaygarcia Saturn | saturn
+B Lilith | vegapunk lilith
+B Kong | fleet admiral kong
+B Dalton
+B Higuma
+B Gaimon
+B Tom
+B Lola
+B Absalom
+B Hogback
+B Rocks D. Xebec | xebec | rocks
+B Edward Weevil | weevil
+A Mr. 5
+A Miss Valentine
+A Miss Goldenweek
+A Chew
+A Kuroobi
+A Duval
+A Pappag
+A Oars
+A Inazuma
+A Hack
+S Pandaman` },
+
+{ id: 'ds-chars', lvl: 1, cat: 'Anime', src: 'Demon Slayer', q: 'Name a Demon Slayer character (human or demon)', a: `
+E Tanjiro Kamado | tanjiro
+E Nezuko Kamado | nezuko
+E Zenitsu Agatsuma | zenitsu
+E Inosuke Hashibira | inosuke
+E Giyu Tomioka | giyu | tomioka
+E Kyojuro Rengoku | rengoku | kyojuro
+E Shinobu Kocho | shinobu
+E Muzan Kibutsuji | muzan
+E Akaza | hakuji
+D Tengen Uzui | tengen | uzui
+D Mitsuri Kanroji | mitsuri
+D Muichiro Tokito | muichiro
+D Gyomei Himejima | gyomei
+D Sanemi Shinazugawa | sanemi
+D Obanai Iguro | obanai
+D Kanao Tsuyuri | kanao
+D Genya Shinazugawa | genya
+D Doma | douma
+D Kokushibo | michikatsu tsugikuni
+D Daki | ume
+D Gyutaro
+D Enmu
+D Rui
+D Yoriichi Tsugikuni | yoriichi
+D Sakonji Urokodaki | urokodaki
+C Kanae Kocho | kanae
+C Gyokko
+C Hantengu
+C Kaigaku
+C Nakime
+C Sabito
+C Makomo
+C Kagaya Ubuyashiki | kagaya | oyakata sama | ubuyashiki
+C Tamayo
+C Yushiro
+C Hotaru Haganezuka | haganezuka
+C Kotetsu
+C Murata
+C Aoi Kanzaki | aoi
+C Jigoro Kuwajima | jigoro | kuwajima
+C Tanjuro Kamado | tanjuro
+C Senjuro Rengoku | senjuro
+C Shinjuro Rengoku | shinjuro
+C Hinatsuru
+C Makio
+C Suma
+C Kyogai | drum demon
+C Susamaru
+C Yahaba
+C Hand Demon
+C Swamp Demon
+C Chuntaro | zenitsus sparrow
+C Kasugai Crow | kanzaburo | matsuemon
+B Kie Kamado | kie
+B Takeo Kamado | takeo
+B Hanako Kamado | hanako
+B Shigeru Kamado | shigeru
+B Rokuta Kamado | rokuta
+B Sumiyoshi Kamado | sumiyoshi
+B Amane Ubuyashiki | amane
+B Kiriya Ubuyashiki | kiriya
+B Kiyo Terauchi | kiyo
+B Sumi Nakahara | sumi
+B Naho Takada | naho
+B Goto
+B Kozo Kanamori | kanamori
+B Tecchin Tecchikawahara | tecchin
+B Sekido
+B Karaku
+B Aizetsu
+B Urogi
+B Zohakuten
+B Spider Demon (Mother) | mother spider demon
+B Spider Demon (Father) | father spider demon
+B Spider Demon (Son) | son spider demon | older brother spider demon
+B Spider Demon (Daughter) | daughter spider demon | sister spider demon
+B Mukago
+B Rokuro
+B Wakuraba
+B Koyuki
+B Keizo
+B Ruka Rengoku | ruka
+B Hinaki Ubuyashiki | hinaki
+B Nichika Ubuyashiki | nichika
+B Kanata Ubuyashiki | kanata
+B Tsutako Tomioka | tsutako
+B Kaburamaru
+A Tamayo's cat | chachamaru
+A Inosuke's mother | kotoha | kotoha hashibira
+A Kazumi
+S Kamanue` },
+
+{ id: 'db-chars', lvl: 1, cat: 'Anime', src: 'Dragon Ball', q: 'Name a Dragon Ball character', a: `
+E Goku | son goku | kakarot | kakarotto
+E Vegeta | prince vegeta
+E Gohan | son gohan
+E Piccolo
+E Frieza | freeza
+E Cell | perfect cell
+E Majin Buu | buu | fat buu | majin boo
+E Trunks | future trunks | kid trunks
+E Goten | son goten
+E Krillin | kuririn
+E Bulma
+E Beerus | lord beerus | beerus sama
+E Broly
+D Chi-Chi | chichi
+D Yamcha
+D Tien | tien shinhan | tenshinhan
+D Chiaotzu | chaozu
+D Master Roshi | roshi | kame sennin | muten roshi
+D Whis
+D Android 18 | lazuli
+D Android 17 | lapis
+D Android 16
+D Raditz
+D Nappa
+D Bardock
+D Videl
+D Mr. Satan | hercule | mark
+D Pan
+D Gotenks
+D Vegito | vegetto
+D Gogeta
+D Jiren
+D Hit
+D Zamasu | goku black | black goku | fused zamasu
+D Shenron | shenlong | eternal dragon
+D Kid Buu
+D Super Buu
+D Dende
+D King Kai | kaio | north kai
+D Yajirobe
+D Oolong
+D Puar
+D Android 19
+D Dr. Gero | android 20
+C Bra | bulla
+C Marron
+C Korin | karin
+C Kami
+C Mr. Popo | popo
+C Supreme Kai | shin | kaioshin
+C Kibito
+C Old Kai | elder kai
+C Nail
+C Guru | grand elder guru
+C Zarbon
+C Dodoria
+C Captain Ginyu | ginyu
+C Recoome
+C Burter
+C Jeice
+C Guldo
+C Cooler
+C King Cold
+C Babidi
+C Dabura
+C Janemba
+C Bojack
+C Turles
+C Lord Slug | slug
+C Garlic Jr.
+C Toppo
+C Dyspo
+C Caulifla
+C Kale
+C Cabba
+C Champa
+C Vados
+C Zeno | zen oh | zeno sama
+C Grand Minister | daishinkan
+C Moro
+C Granolah
+C Gamma 1
+C Gamma 2
+C Dr. Hedo | hedo
+C Pilaf | emperor pilaf
+C Launch | lunch
+C King Piccolo
+C Uub | oob
+C Baby
+C Omega Shenron
+C Porunga
+C Android 21
+C Super Shenron
+C Gine
+C Paragus
+C Cheelai
+C King Vegeta
+C Fortuneteller Baba | baba
+C Ox-King | ox king | gyumao
+C Grandpa Gohan
+C Mercenary Tao | tao pai pai
+B Mai
+B Shu
+B Upa
+B Bora
+B General Blue
+B Commander Red
+B Arale | arale norimaki
+B Nam
+B Giran
+B Tambourine
+B Cymbal
+B Drum
+B Lemo
+B Spopovich
+B Yamu
+B Pui Pui
+B Yakon
+B Fu
+B Glorio
+B Majin Kuu
+B Majin Duu
+B Gomah
+B Degesu
+B Supreme Kai of Time | chronoa
+B Towa
+B Mira
+B Frost
+B Kefla
+B Belmod
+B Marcarita
+B Quitela
+B Magenta
+B Gas
+B Elec
+B Cell Max
+B Sorbet
+B Tagoma
+B Shisami
+B Salza
+B Neiz
+B Doore | dore
+B Hirudegarn
+B Tapion
+B Nuova Shenron
+B Eis Shenron
+B Pikkon
+B Olibu
+B King Yemma | enma
+B Goku Jr.
+B Vegeta Jr.
+B Zangya
+B Ribrianne
+B Anilaza
+A Bergamo
+A Lavender
+A Basil
+A Yurin
+A Suno
+A Eighter | android 8
+A Jackie Chun | jackie chun
+S Tarble` },
+
+{ id: 'mha-chars', lvl: 1, cat: 'Anime', src: 'My Hero Academia', q: 'Name a My Hero Academia character', a: `
+E Izuku Midoriya | deku | izuku | midoriya
+E Katsuki Bakugo | bakugo | bakugou | kacchan | katsuki | ground zero
+E Shoto Todoroki | todoroki | shoto
+E All Might | toshinori yagi | toshinori
+E Ochaco Uraraka | uraraka | ochako | uravity
+E Tenya Iida | iida | ingenium
+E Eijiro Kirishima | kirishima | red riot
+E Shota Aizawa | aizawa | eraser head | eraserhead
+E Endeavor | enji todoroki | enji
+E Tomura Shigaraki | shigaraki | tenko shimura
+E Dabi | toya todoroki | toya
+E Himiko Toga | toga
+E Hawks | keigo takami
+E All For One | afo
+D Tsuyu Asui | tsuyu | froppy
+D Momo Yaoyorozu | momo | yaoyorozu | creati
+D Denki Kaminari | kaminari | chargebolt
+D Kyoka Jiro | jiro | earphone jack
+D Minoru Mineta | mineta | grape juice
+D Fumikage Tokoyami | tokoyami | tsukuyomi
+D Mina Ashido | ashido | pinky
+D Hanta Sero | sero
+D Hitoshi Shinso | shinso | shinsou
+D Mirio Togata | mirio | lemillion
+D Eri
+D Present Mic | hizashi yamada
+D Midnight | nemuri kayama
+D Best Jeanist | tsunagu hakamata | jeanist
+D Mirko | rumi usagiyama
+D Twice | jin bubaigawara
+D Stain | hero killer stain | chizome akaguro
+D Overhaul | kai chisaki
+D Kurogiri | oboro shirakumo
+D Gran Torino | sorahiko torino
+D Sir Nighteye | mirai sasaki | nighteye
+D Recovery Girl | chiyo shuzenji
+D Principal Nezu | nezu
+D Spinner | shuichi iguchi
+D Mr. Compress | atsuhiro sako
+D Inko Midoriya | inko
+C Mashirao Ojiro | ojiro | tailman
+C Toru Hagakure | hagakure | invisible girl
+C Mezo Shoji | shoji | tentacole
+C Koji Koda | koda | anima
+C Rikido Sato | sato | sugarman
+C Yuga Aoyama | aoyama | can't stop twinkling
+C Neito Monoma | monoma
+C Itsuka Kendo | kendo
+C Tetsutetsu Tetsutetsu | tetsutetsu
+C Tamaki Amajiki | tamaki | suneater
+C Nejire Hado | nejire
+C Fat Gum | taishiro toyomitsu
+C Crust
+C Ryukyu | ryuko tatsuma
+C Kamui Woods
+C Mt. Lady | mount lady | yu takeyama
+C Ectoplasm
+C Cementoss
+C Snipe
+C Thirteen
+C Power Loader
+C Vlad King
+C Hound Dog
+C Lunch Rush
+C Muscular
+C Moonfish
+C Mustard
+C Magne
+C Chronostasis | hari kurono
+C Gentle Criminal | gentle
+C La Brava
+C Re-Destro | rikiya yotsubashi
+C Gigantomachia
+C Nomu | high end nomu
+C Lady Nagant | kaina tsutsumi
+C Star and Stripe | cathleen bate
+C Nana Shimura | nana
+C Rei Todoroki | rei
+C Fuyumi Todoroki | fuyumi
+C Natsuo Todoroki | natsuo
+C Camie Utsushimi | camie
+C Inasa Yoarashi | inasa
+C Seiji Shishikura | shishikura
+C Kota Izumi | kota
+C Mandalay
+C Pixie-Bob | pixie bob
+C Ragdoll
+C Tiger
+C Mei Hatsume | hatsume
+C Ibara Shiozaki | ibara
+C Yoichi Shigaraki | yoichi
+C Kyudai Garaki | dr ujiko | daruma ujiko | the doctor
+C Edgeshot | shinya kamihara
+B Pony Tsunotori | pony
+B Juzo Honenuki | honenuki
+B Setsuna Tokage | tokage
+B Yui Kodai | kodai
+B Selkie
+B Bubble Girl
+B Centipeder
+B Death Arms
+B Backdraft
+B Daigoro Banjo | banjo
+B Hikage Shinomori | shinomori
+B En
+B Kudo
+B Wash
+B Uwabami
+B Manual
+B Native
+B Yo Shindo | shindo
+B Tensei Iida | tensei
+B Gang Orca
+B Yoroi Musha
+B Rock Lock
+B Nine
+B Ending
+B Curious
+B Trumpet
+B Skeptic
+B Geten
+B Destro
+B Hood
+B Mimic
+B Rappa
+B Nemoto
+B Mitsuki Bakugo | mitsuki
+B Masaru Bakugo | masaru
+B Hisashi Midoriya | hisashi
+B Melissa Shield | melissa
+B Wolfram
+A Nirengeki Shoda | shoda
+A Kojiro Bondo | bondo
+A Sen Kaibara | kaibara
+A Togaru Kamakiri | kamakiri
+A Hiryu Rin | rin
+A Manga Fukidashi | fukidashi
+A Kinoko Komori | komori
+A Jurota Shishida | shishida
+A Reiko Yanagi | yanagi
+A Yosetsu Awase | awase
+A Shihai Kuroiro | kuroiro
+S Kosei Tsuburaba | tsuburaba` },
+
+{ id: 'naruto-chars', lvl: 1, cat: 'Anime', src: 'Naruto', q: 'Name a Naruto character', a: `
+E Naruto Uzumaki | naruto | uzumaki naruto | seventh hokage
+E Sasuke Uchiha | sasuke | uchiha sasuke
+E Sakura Haruno | sakura | sakura uchiha
+E Kakashi Hatake | kakashi | copy ninja
+E Itachi Uchiha | itachi
+E Madara Uchiha | madara
+E Hinata Hyuga | hinata | hinata uzumaki
+E Gaara | gaara of the sand | kazekage gaara
+E Jiraiya | pervy sage | ero sennin
+E Orochimaru
+E Rock Lee | lee
+E Neji Hyuga | neji
+E Shikamaru Nara | shikamaru
+E Obito Uchiha | obito | tobi
+D Minato Namikaze | minato | yellow flash | fourth hokage
+D Tsunade | lady tsunade | fifth hokage
+D Might Guy | guy | gai | might gai
+D Pain | nagato | yahiko
+D Kurama | nine tails | kyuubi | nine tailed fox
+D Hashirama Senju | hashirama | first hokage
+D Tobirama Senju | tobirama | second hokage
+D Hiruzen Sarutobi | hiruzen | third hokage | sarutobi
+D Kisame Hoshigaki | kisame
+D Deidara
+D Sasori
+D Hidan
+D Kakuzu
+D Konan
+D Zetsu | black zetsu | white zetsu
+D Kabuto Yakushi | kabuto
+D Zabuza Momochi | zabuza
+D Haku
+D Iruka Umino | iruka
+D Choji Akimichi | choji | chouji
+D Ino Yamanaka | ino
+D Kiba Inuzuka | kiba
+D Shino Aburame | shino
+D Tenten
+D Killer Bee | killer b | bee
+D Kaguya Otsutsuki | kaguya
+D Boruto Uzumaki | boruto
+D Sarada Uchiha | sarada
+D Kushina Uzumaki | kushina
+D Danzo Shimura | danzo
+D Temari
+D Kankuro
+D Akamaru
+D Sai
+D Yamato | tenzo
+C Asuma Sarutobi | asuma
+C Kurenai Yuhi | kurenai
+C Konohamaru Sarutobi | konohamaru
+C Shisui Uchiha | shisui
+C Hagoromo Otsutsuki | hagoromo | sage of six paths
+C Indra Otsutsuki | indra
+C Asura Otsutsuki | asura
+C Rin Nohara | rin
+C Kimimaro
+C Tayuya
+C Kidomaru
+C Jirobo
+C Sakon and Ukon | sakon | ukon
+C Anko Mitarashi | anko
+C Ibiki Morino | ibiki
+C Hayate Gekko | hayate
+C Fugaku Uchiha | fugaku
+C Mikoto Uchiha | mikoto
+C Raikage A | raikage | fourth raikage | ay
+C Onoki | tsuchikage
+C Mei Terumi | mei | mizukage
+C Mifune
+C Darui
+C Chojuro
+C Kurotsuchi
+C Omoi
+C Karui
+C Samui
+C Yugito Nii | yugito
+C Han
+C Roshi
+C Utakata
+C Fu
+C Yagura
+C Shukaku | one tail
+C Gyuki | eight tails
+C Matatabi
+C Isobu
+C Son Goku | four tails
+C Kokuo
+C Saiken
+C Chomei
+C Juugo | jugo
+C Suigetsu Hozuki | suigetsu
+C Karin Uzumaki | karin
+C Tonton | tsunades pig
+C Pakkun
+C Gamabunta
+C Manda
+C Katsuyu
+C Sakumo Hatake | white fang | sakumo
+C Kawaki
+C Mitsuki
+C Himawari Uzumaki | himawari
+C Inojin Yamanaka | inojin
+C Shikadai Nara | shikadai
+C Chocho Akimichi | chocho
+C Momoshiki Otsutsuki | momoshiki
+C Isshiki Otsutsuki | isshiki
+C Toneri Otsutsuki | toneri
+C Kinshiki Otsutsuki | kinshiki
+C Inari
+C Tazuna
+C Shizune
+C Rasa | fourth kazekage
+C Chiyo | granny chiyo
+C Yashamaru
+C Hiashi Hyuga | hiashi
+C Hanabi Hyuga | hanabi
+C Hizashi Hyuga | hizashi
+C Inoichi Yamanaka | inoichi
+C Shikaku Nara | shikaku
+C Choza Akimichi | choza
+C Genma Shiranui | genma
+C Kotetsu Hagane | kotetsu
+C Izumo Kamizuki | izumo
+C Ebisu
+C Teuchi
+C Ayame
+B Dosu Kinuta | dosu
+B Zaku Abumi | zaku
+B Kin Tsuchi | kin
+B Yoroi Akado | yoroi
+B Misumi Tsurugi | misumi
+B Gato
+B Hanzo | hanzo of the salamander
+B Ameyuri Ringo | ameyuri
+B Kushimaru Kuriarare | kushimaru
+B Jinpachi Munashi | jinpachi
+B Fuguki Suikazan | fuguki
+B Jinin Akebino | jinin
+B Mangetsu Hozuki | mangetsu
+B Raiga Kurosuki | raiga
+B Guren
+B Yukimaru
+B Dan Kato | dan
+B Nawaki
+B Torune Aburame | torune
+B Fuu Yamanaka | fuu yamanaka
+B Mu | second tsuchikage
+B Gengetsu Hozuki | gengetsu | second mizukage
+B Gold and Silver Brothers | kinkaku | ginkaku
+B Shin Uchiha | shin
+B Kagami Uchiha | kagami
+B Izuna Uchiha | izuna
+B Butsuma Senju | butsuma
+B Tajima Uchiha | tajima
+B Mito Uzumaki | mito
+B Mirai Sarutobi | mirai
+B Metal Lee | metal
+B Udon
+B Moegi
+B Iwabee Yuino | iwabee
+B Denki Kaminarimon | denki
+B Sumire Kakei | sumire
+B Kagura Karatachi | kagura
+B Shinki
+B Araya
+B Urashiki Otsutsuki | urashiki
+B Code
+B Amado
+B Eida
+B Daemon
+B Jigen
+B Koji Kashin | kashin koji
+B Boro
+B Delta
+B Ao
+B Guy's father | might duy | duy
+A Tokuma Hyuga | tokuma
+A Aoba Yamashiro | aoba
+A Raido Namiashi | raido
+A Hamura Otsutsuki | hamura
+A Fukasaku
+A Shima
+A Gamakichi
+A Gamatatsu
+A Akatsuchi
+A Kitsuchi
+A Fuka
+S Yugao Uzuki | yugao` },
+
+{ id: 'aot-chars', lvl: 1, cat: 'Anime', src: 'Attack on Titan', q: 'Name an Attack on Titan character', a: `
+E Eren Yeager | eren | eren jaeger | attack titan
+E Mikasa Ackerman | mikasa
+E Armin Arlert | armin
+E Levi Ackerman | levi | captain levi
+E Erwin Smith | erwin | commander erwin
+E Hange Zoe | hange | hanji | hange zoe
+E Reiner Braun | reiner | armored titan
+E Annie Leonhart | annie | female titan
+E Zeke Yeager | zeke | beast titan
+E Bertholdt Hoover | bertholdt | bertolt | colossal titan
+E Historia Reiss | historia | krista lenz | krista
+D Ymir
+D Jean Kirstein | jean
+D Connie Springer | connie
+D Sasha Blouse | sasha | potato girl
+D Marco Bott | marco
+D Pieck Finger | pieck | cart titan
+D Porco Galliard | porco | jaw titan
+D Falco Grice | falco
+D Gabi Braun | gabi
+D Floch Forster | floch
+D Yelena
+D Kenny Ackerman | kenny | kenny the ripper
+D Grisha Yeager | grisha
+D Carla Yeager | carla
+D Ymir Fritz | founder ymir
+D Keith Shadis | shadis
+D Hannes
+D Onyankopon
+D Willy Tybur | willy
+C Marcel Galliard | marcel
+C Colt Grice | colt
+C Dina Fritz | dina | smiling titan
+C Eren Kruger | kruger | the owl
+C Mike Zacharias | mike
+C Petra Ral | petra
+C Oluo Bozado | oluo
+C Eld Jinn | eld
+C Gunther Schultz | gunther
+C Moblit Berner | moblit
+C Dot Pixis | pixis
+C Darius Zackly | zackly
+C Nile Dok | nile
+C Rod Reiss | rod
+C Uri Reiss | uri
+C Frieda Reiss | frieda
+C Kiyomi Azumabito | kiyomi
+C Lara Tybur | lara | war hammer titan
+C Theo Magath | magath
+C Udo
+C Zofia
+C Niccolo
+C Karl Fritz | king fritz
+C Kaya
+C Hitch Dreyse | hitch
+C Marlo Freudenberg | marlo
+C Rico Brzenska | rico
+C Ian Dietrich | ian
+C Nanaba
+C Isabel Magnolia | isabel
+C Farlan Church | farlan | furlan church | furlan
+C Thomas Wagner | thomas
+C Mina Carolina | mina
+C Louise
+C Samuel Linke-Jackson | samuel
+C Djel Sannes | sannes
+C Mr. Braus | artur braus
+C Gross
+C Mitabi Jarnach | mitabi
+C Franz Kefka | franz
+C Hanna Diamant | hanna
+C Daz
+C Nifa
+C Dimo Reeves | reeves
+C Flegel Reeves | flegel
+C Annie's father | mr leonhart
+C Lobov
+C Tom Ksaver | ksaver
+C Faye Yeager | faye
+C Pastor Nick | nick
+C Lynne
+C Henning
+C Ilse Langnar | ilse
+S Traute Carven | traute` },
 );

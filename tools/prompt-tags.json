@@ -4,13 +4,13 @@
   "hxh-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
   "jjk-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
   "mha-1a": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise","next":"Name a My Hero Academia character"},
-  "nar-hokage": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise","next":"Name a Naruto character"},
+  "nar-hokage": {"d":"off","dom":"anime","recall":"catalog","scope":"franchise","note":"8 Hokage, never dealable; naruto-chars replaces it"},
   "op-strawhats": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise","next":"Name a One Piece character"},
   "ash-pokemon": {"d":"E","dom":"anime","recall":"trait","scope":"franchise"},
   "death-note": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
   "naruto-jutsu": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
   "anime-villains-any": {"d":"E","dom":"anime","recall":"catalog","scope":"broad"},
-  "aot-titans": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise","next":"Name an Attack on Titan character"},
+  "aot-titans": {"d":"off","dom":"anime","recall":"catalog","scope":"franchise","note":"9 Titans, never dealable; aot-chars replaces it"},
   "any-anime": {"d":"E","dom":"anime","recall":"catalog","scope":"broad"},
   "anime-films": {"d":"E","dom":"anime","recall":"catalog","scope":"broad"},
   "school-anime": {"d":"E","dom":"anime","recall":"trait","scope":"broad"},
@@ -127,5 +127,11 @@
   "hk-silksong-bosses": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
   "fromsoft-bosses": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
   "ff-jobs": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
-  "game-directors": {"d":"H","dom":"games","recall":"catalog","scope":"broad"}
+  "game-directors": {"d":"H","dom":"games","recall":"catalog","scope":"broad"},
+  "op-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
+  "ds-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
+  "db-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
+  "mha-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
+  "naruto-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"},
+  "aot-chars": {"d":"E","dom":"anime","recall":"catalog","scope":"franchise"}
 }
