@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Final Form · Daily anime & video game trivia</title>
+<title>Obscuro · Daily anime & video game trivia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ button{font-family:inherit;cursor:pointer}
 </svg>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><span class="hanko" aria-hidden="true">最終<br>形態</span><h1>FINAL FORM</h1><span id="dayLabel">Daily</span><span class="streak" id="streakChip" hidden></span></div>
+    <div class="brand"><span class="hanko" aria-hidden="true">幽<br>玄</span><h1>OBSCURO</h1><span id="dayLabel">Daily</span><span class="streak" id="streakChip" hidden></span></div>
     <nav class="links"><button class="iconbtn" id="howBtn">How to play</button><button class="iconbtn" id="myRepBtn">My report</button><button class="iconbtn" id="sndBtn">Sound on</button></nav>
   </div>
 
@@ -423,7 +423,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="hero">
       <span class="vert" aria-hidden="true">毎日の戦い</span>
       <div class="copy">
-        <h2 aria-label="Final Form"><span class="kanji" aria-hidden="true">最終形態</span><span class="en" aria-hidden="true">Final Form</span></h2>
+        <h2 aria-label="Obscuro"><span class="kanji" aria-hidden="true">幽玄</span><span class="en" aria-hidden="true">Obscuro</span></h2>
         <p class="lede">Three dailies of anime and video game prompts. Any right answer is an attack, and the <b>rarer</b> it is, the harder you hit. Run out of time and the rival hits back.</p>
         <div class="chal" id="chalBox" hidden><small>⚔ Challenge from <span id="chalFrom">a friend</span></small><div class="ct" id="chalText"></div><div class="chips" id="chalChips"></div><button class="btn main" id="playChal" disabled>Accept challenge</button></div>
         <div class="cta">
@@ -1130,7 +1130,7 @@ function addClaim(pid, raw) { G.claims = G.claims || []; if (!G.claims.some(c =>
   try { const L = JSON.parse(localStorage.getItem('ff_claims') || '[]'); L.push({ p: pid, raw, ts: Date.now() }); localStorage.setItem('ff_claims', JSON.stringify(L.slice(-500))); } catch (e) { } }
 // plain-text report a tester can paste to the developer: every run on this device, with typed answers, rejected guesses and flags
 function buildReport() { const runs = Store.local(), P = id => PROMPTS.find(p => p.id === id) || { q: id };
-  const lines = [`FINAL FORM PLAY REPORT · ${runs.length} run${runs.length === 1 ? '' : 's'} · ${new Date().toISOString().slice(0, 10)}`];
+  const lines = [`OBSCURO PLAY REPORT · ${runs.length} run${runs.length === 1 ? '' : 's'} · ${new Date().toISOString().slice(0, 10)}`];
   runs.forEach((r, i) => { lines.push('', `Run ${i + 1} · ${new Date(r.ts).toLocaleString()} · ${r.mode} · ${r.score} pts · ${r.rank}`);
     (r.ans || []).forEach((a, j) => { const p = P(a.p), nm = a.a ? ((p.answers || []).find(x => x.key === a.a) || {}).name || a.a : null;
       lines.push(`  R${j + 1} [${a.p}] ${a.t ? a.t + ' · ' + nm + (a.r && a.r !== nm ? ` (typed "${a.r}"${a.sug ? ', took suggestion' : ''})` : '') : 'no answer'}${a.miss && a.miss.length ? ' · rejected: ' + a.miss.map(m => `"${m}"`).join(', ') : ''}`); });
@@ -1249,7 +1249,7 @@ const EMO = { S: '🌟', A: '🟧', B: '🟪', C: '🟦', D: '🟩', E: '⬜' };
 const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platinum: '#d4e6ff' };
 const runLabel = r => isDaily(r.mode) ? `${DAILY_MODES[r.mode].label} · ${dateLabel(r.day)}` : r.mode === 'challenge' ? 'Challenge' : r.prac ? `Practice · ${pracName(r.prac)}` : 'Practice';
 function shareText(r) { const rk = rankOf(per7(r.score, r.ans.length));
-  return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
+  return `OBSCURO · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
 // 1200x900 result card
 async function drawCard(r) {
   try { await Promise.all([document.fonts.load('800 60px "Shippori Mincho B1"'), document.fonts.load('900 40px "Zen Kaku Gothic New"'), document.fonts.load('700 20px "Zen Kaku Gothic New"')]); } catch (e) {}
@@ -1259,7 +1259,7 @@ async function drawCard(r) {
   const bg = x.createRadialGradient(W / 2, 0, 50, W / 2, H / 2, 900); bg.addColorStop(0, '#34373c'); bg.addColorStop(1, '#16181b'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
   rr(40, 40, W - 80, H - 80, 36); x.fillStyle = 'rgba(38,40,44,.94)'; x.fill(); x.strokeStyle = 'rgba(230,232,234,.1)'; x.lineWidth = 2; x.stroke();
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.fillStyle = '#ecebe6'; x.font = '800 62px "Shippori Mincho B1", Georgia, serif'; spaced('FINAL FORM', W / 2, 150, 22);
+  x.fillStyle = '#ecebe6'; x.font = '800 62px "Shippori Mincho B1", Georgia, serif'; spaced('OBSCURO', W / 2, 150, 22);
   x.fillStyle = '#8a8984'; x.font = '600 26px "Zen Kaku Gothic New", sans-serif'; spaced(runLabel(r).toUpperCase(), W / 2, 205, 6);
   // trophy
   x.save(); x.translate(W / 2, 285); x.strokeStyle = ink; x.lineWidth = 9; x.lineJoin = 'round'; x.lineCap = 'round';
@@ -1287,14 +1287,14 @@ $('shareModal').onclick = e => { if (e.target === $('shareModal')) $('shareModal
 $('shareClose').onclick = $('chalClose').onclick = () => $('shareModal').classList.remove('on');
 $('shareBtn').onclick = async () => { const r = window.__lastRun; if (!r) return; track('share_opened', { mode: r.mode, score: r.score });
   const c = await drawCard(r); $('shareImg').src = c.toDataURL('image/png'); shareBlob = await new Promise(res => c.toBlob(res, 'image/png'));
-  $('shareNative').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })] })); openModal('share'); };
-$('shareNative').onclick = async () => { const r = window.__lastRun; try { await navigator.share({ files: [new File([shareBlob], 'final-form.png', { type: 'image/png' })], text: shareText(r) }); } catch (e) { if (e.name !== 'AbortError') toast('Sharing not available — try Save image'); } };
-$('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('shareImg').src; const r = window.__lastRun; a.download = `final-form-${isDaily(r.mode) ? r.mode + '-' + dateStamp(r.day) : r.mode}-${r.score}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+  $('shareNative').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([shareBlob], 'obscuro.png', { type: 'image/png' })] })); openModal('share'); };
+$('shareNative').onclick = async () => { const r = window.__lastRun; try { await navigator.share({ files: [new File([shareBlob], 'obscuro.png', { type: 'image/png' })], text: shareText(r) }); } catch (e) { if (e.name !== 'AbortError') toast('Sharing not available — try Save image'); } };
+$('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('shareImg').src; const r = window.__lastRun; a.download = `obscuro-${isDaily(r.mode) ? r.mode + '-' + dateStamp(r.day) : r.mode}-${r.score}.png`; document.body.appendChild(a); a.click(); a.remove(); };
 $('shareCopy').onclick = async () => { const t = shareText(window.__lastRun); try { await navigator.clipboard.writeText(t); toast('Result copied'); } catch (e) { toast(t); } };
 // challenge a friend: same 7 prompts, your score to beat
 function chalLink() { const r = window.__lastRun, nm = $('chalName').value.trim().slice(0, 20); try { localStorage.setItem('ff_name', nm); } catch (e) {}
   return SITE + '?c=' + b64e({ s: r.ans.map(a => a.p), sc: r.score, t: r.ans.map(a => a.t || 'x').join(''), n: nm, k: r.kos || 0 }); }
-const chalMsg = () => { const r = window.__lastRun; return `⚔ Beat my ${r.score} pts on Final Form — same ${r.ans.length} prompts:`; };
+const chalMsg = () => { const r = window.__lastRun; return `⚔ Beat my ${r.score} pts on Obscuro — same ${r.ans.length} prompts:`; };
 $('chalBtn').onclick = () => { const r = window.__lastRun; if (!r) return; track('challenge_opened', { mode: r.mode, score: r.score }); try { $('chalName').value = localStorage.getItem('ff_name') || ''; } catch (e) {}
   $('chalScore').textContent = r.score; $('chalN').textContent = r.ans.length; $('chalLink').value = chalLink(); $('chalNative').hidden = !navigator.share; openModal('chal'); };
 $('chalName').oninput = () => { $('chalLink').value = chalLink(); };
@@ -1364,7 +1364,7 @@ $('vsCreate').onclick = async () => { unlockAudio(); const L = (window.FF_SETS &
   try { const r = await VSC.create(VSM.kind, n, L[n - 1]); VSM.me = 'h'; VSM.m = null; vsSet(r.match); vsFb('vsCreateFb', ''); vsLobby(); track('versus_invite', { kind: VSM.kind }); }
   catch (x) { vsFb('vsCreateFb', x.message || 'Couldn\'t open an invite. Try again.', true); } finally { $('vsCreate').disabled = false; } };
 const vsLink = () => SITE + '?vs=' + VSM.m.code;
-const vsMsg = () => `⚔ ${VSM.name} wants a Final Form Versus fight (${vsSetLabel(VSM.m)}). Code ${VSM.m.code}:`;
+const vsMsg = () => `⚔ ${VSM.name} wants an Obscuro Versus fight (${vsSetLabel(VSM.m)}). Code ${VSM.m.code}:`;
 async function vsLobby() {
   const m = VSM.m; vsView('lobby'); $('vsCodeBig').textContent = m.code; $('vsLink').value = vsLink(); $('vsSend').hidden = !navigator.share;
   $('vsLobbyTxt').textContent = `${vsSetLabel(m)} · send the link or the code. The fight starts the moment they join.`;

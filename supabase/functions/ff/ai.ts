@@ -65,7 +65,7 @@ export function buildRequest(cfg: AiConfig, p: PromptInfo, raw: string): { url: 
   const body = deepMerge({ model: cfg.model, temperature: 0, max_tokens: cfg.maxTokens, messages: [{ role: 'system', content: INSTRUCTIONS }, { role: 'user', content: buildUser(p, raw) }] }, extra);
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (cfg.apiKey) headers.Authorization = 'Bearer ' + cfg.apiKey;
-  if (cfg.provider === 'openrouter') { headers['X-Title'] = 'Final Form'; }
+  if (cfg.provider === 'openrouter') { headers['X-Title'] = 'Obscuro'; }
   return { url: `${base}/chat/completions`, init: { method: 'POST', headers, body: JSON.stringify(body) } };
 }
 
