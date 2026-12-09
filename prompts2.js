@@ -1926,7 +1926,60 @@ B Ragna Crimson
 B Time Patrol Bon
 A Revisions
 A Tatami Time Machine Blues
-S Time Travel Girl` },
+S Time Travel Girl
+D Vivy: Fluorite Eye's Song | Vivy | Vivy: Fluorite Eye's Song anime
+C Noein: To Your Other Self | Noein | Noein: Mou Hitori no Kimi e
+B Buddy Complex | BuddyCom
+B Zipang | Jipangu
+C Thermae Romae | Thermae Romae anime
+B Thermae Romae Novae
+B Nobunaga Concerto
+C The Ambition of Oda Nobuna | Oda Nobuna no Yabou
+B Battle Girls: Time Paradox | Sengoku Otome: Momoiro Paradox | Sengoku Otome
+C Remake Our Life! | Bokutachi no Remake | Bokurema
+C Fireworks | Fireworks, Should We See It from the Side or the Bottom? | Uchiage Hanabi, Shita kara Miru ka? Yoko kara Miru ka? | Uchiage Hanabi
+D Mirai | Mirai no Mirai | Mirai from the Future
+C Iroduku: The World in Colors | Irozuku Sekai no Ashita kara | Iroduku
+C Urusei Yatsura 2: Beautiful Dreamer | Beautiful Dreamer
+C YU-NO: A Girl Who Chants Love at the Bound of this World | YU-NO | Kono Yo no Hate de Koi o Utau Shoujo YU-NO
+C Mekakucity Actors | Kagerou Project anime | Kagerou Daze
+C Muv-Luv Alternative | Muv-Luv Alternative anime
+C 7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy! | 7th Time Loop | Loop 7-kaime no Akuyaku Reijou wa, Moto Tekikoku de Jiyuu Kimama na Hanayome Sei
+C Undead Unluck
+C Time Bokan
+B Time Bokan 24
+C Inazuma Eleven GO: Chrono Stone | Chrono Stone
+D Link Click | Shiguang Dailiren
+C Gintama: The Movie: The Final Chapter: Be Forever Yorozuya | Be Forever Yorozuya | Gintama Movie 2
+C Yu-Gi-Oh! 3D: Bonds Beyond Time | Bonds Beyond Time | 10th Anniversary Yu-Gi-Oh! Movie
+C Naruto Shippuden the Movie: The Lost Tower | The Lost Tower | Naruto Movie 7
+D Dragon Ball Z: The History of Trunks | The History of Trunks
+B Tenchi Muyo! in Love | Tenchi the Movie: In Love
+C Fate/Grand Order: First Order | First Order
+D Fate/Grand Order - Absolute Demonic Front: Babylonia | FGO Babylonia | Fate/Grand Order: Babylonia
+B BlazBlue: Alter Memory | BlazBlue anime
+B Tales of Phantasia: The Animation | Tales of Phantasia OVA
+C Revue Starlight | Shoujo Kageki Revue Starlight | Shoujo☆Kageki Revue Starlight
+B In Search of the Lost Future | Ushinawareta Mirai o Motomete | Waremete
+C The Tunnel to Summer, the Exit of Goodbyes | Natsu e no Tunnel, Sayonara no Deguchi
+C Katsugeki/Touken Ranbu
+C Touken Ranbu: Hanamaru
+B Time Travel Tondekeman | Time Quest | Tondekeman
+C Little Busters! Refrain | Ritoru Basutazu! Refrain
+C Pokemon 4Ever: Celebi - The Voice of the Forest | Pokemon 4Ever | Celebi: The Voice of the Forest
+C Dragon Ball: Episode of Bardock | Episode of Bardock
+C Super Dragon Ball Heroes | SDBH
+B Time Patrol Tai Otasukeman | Otasukeman | Rescueman
+B Yattodetaman | Time Bokan Series: Yattodetaman
+B Zenderman | Time Bokan Series: Zenderman
+B Meiji Tokyo Renka | Meikoi
+B To Me, The One Who Loved You | Kimi o Aishita Hitori no Boku e
+B To Every You I've Loved Before | Boku ga Aishita Subete no Kimi e
+C Eureka Seven: AO | Eureka Seven Astral Ocean
+B Crayon Shin-chan: Super-Dimension! The Storm Called My Bride | Chou Jikuu! Arashi o Yobu Ora no Hanayome
+D Sailor Moon R | Bishoujo Senshi Sailor Moon R
+D Yu-Gi-Oh! 5D's
+C Fate/Grand Order Final Singularity Grand Temple of Time: Solomon | Fate/Grand Order: Solomon | FGO Solomon` },
 
 { id: 'jump-anime', lvl: 6, cat: 'Anime', src: 'Weekly Shonen Jump', q: 'Name a Weekly Shōnen Jump manga that got an anime', a: `
 E One Piece
@@ -2029,7 +2082,17 @@ A Tatsuyuki Nagai
 A Atsuko Ishizuka
 A Shoji Kawamori | kawamori
 A Ryutaro Nakamura
-S Mitsuo Iso` },
+S Mitsuo Iso
+D Tatsuya Ishihara | Ishihara Tatsuya
+D Goro Taniguchi | Taniguchi Goro
+D Yuzuru Tachikawa | Tachikawa Yuzuru
+D Yuichiro Hayashi | Hayashi Yuichiro
+D Keiichiro Saito | Saito Keiichiro
+D Noriyuki Abe | Abe Noriyuki
+D Kazuhiro Furuhashi | Furuhashi Kazuhiro
+D Yasuhiro Irie | Irie Yasuhiro
+D Seiji Mizushima | Mizushima Seiji
+D Tomohiko Ito | Ito Tomohiko` },
 
 { id: 'op-arcs', lvl: 7, cat: 'Anime', src: 'One Piece', q: 'Name a story arc from One Piece', a: `
 E Marineford | marineford arc | summit war

@@ -3809,4 +3809,857 @@ C Perona
 C Rebecca (One Piece) | rebecca
 C Shirahoshi
 S Szayelaporro Granz | szayelaporro | szayel` },
+
+/* ───────────── Hard companions (Dec 2026): broader versions of narrow Hard prompts, dealt alongside them ───────────── */
+{ id: 'bleach-swords', lvl: 6, cat: 'Anime', src: 'Bleach', q: 'Name a sword (Zanpakutō) from Bleach', a: `
+E Zangetsu | tensa zangetsu | ichigos sword | ichigo zanpakuto
+E Senbonzakura | senbonzakura kageyoshi | senbon zakura
+E Hyōrinmaru | hyorinmaru | daiguren hyorinmaru | hyourinmaru
+E Kyōka Suigetsu | kyoka suigetsu | kyouka suigetsu
+E Ryūjin Jakka | ryujin jakka | zanka no tachi
+D Sode no Shirayuki | hakka no togame | rukias sword
+D Zabimaru | hihio zabimaru | soo zabimaru | hihiou zabimaru
+D Benihime | kannonbiraki benihime aratame
+D Shinsō | shinso | kamishini no yari
+D Katen Kyōkotsu | katen kyokotsu | karamatsu shinju
+D Suzumebachi | jakuho raikoben
+D Ashisogi Jizō | ashisogi jizo | konjiki ashisogi jizo
+D Nozarashi
+C Sōgyo no Kotowari | sogyo no kotowari
+C Haineko
+C Tobiume
+C Hōzukimaru | hozukimaru | ryumon hozukimaru
+C Minazuki
+C Tenken | kokujo tengen myoo | kokujou tengen myouou
+C Suzumushi | suzumushi tsuishiki enma korogi | enma korogi
+C Wabisuke
+C Kazeshini
+C Pantera | grimmjow resurreccion
+C Murciélago | murcielago | segunda etapa
+C Muramasa
+B Ruri'iro Kujaku | ruriiro kujaku | fuji kujaku
+B Sakanade
+B Tachikaze
+B Nejibana
+B Engetsu
+B Ichimonji | shirafude ichimonji
+B Sanpo Kenjū | sanpo kenju
+B Santa Teresa
+B Los Lobos
+B Arrogante
+B Tiburón | tiburon
+B Gegetsuburi
+B Kubikiri Orochi
+B Kinshara | kinshara butou renjin
+B Haguro Tonbo
+B Fornicarás | fornicaras
+B Hisagomaru
+B Shinken Hakkyōken | shinken hakkyoken | hakkyoken
+A Glotonería | gloteneria
+A Brujería | brujeria
+A Ira | yammy resurreccion
+A Trepadora
+A Giralda
+A Golondrina
+S Tengumaru` },
+
+{ id: 'eva-chars', lvl: 6, cat: 'Anime', src: 'Neon Genesis Evangelion', q: 'Name an Evangelion character (people, Angels or Evas)', a: `
+E Shinji Ikari | shinji
+E Asuka Langley Soryu | asuka | asuka langley | asuka shikinami | shikinami
+E Rei Ayanami | rei | ayanami
+E Misato Katsuragi | misato
+E Gendo Ikari | gendo | commander ikari
+E Kaworu Nagisa | kaworu | tabris
+E Evangelion Unit-01 | unit 01 | eva 01 | eva unit 01 | unit-01
+D Ritsuko Akagi | ritsuko
+D Mari Illustrious Makinami | mari | makinami
+D Toji Suzuhara | toji
+D Kensuke Aida | kensuke
+D Ryoji Kaji | kaji
+D Kozo Fuyutsuki | fuyutsuki
+D Pen Pen | penpen
+D Yui Ikari | yui
+D Evangelion Unit-02 | unit 02 | eva 02 | unit-02
+D Evangelion Unit-00 | unit 00 | eva 00 | unit-00
+D Ramiel
+D Sachiel
+D Zeruel
+C Hikari Horaki | hikari
+C Maya Ibuki | maya
+C Makoto Hyuga | hyuga
+C Shigeru Aoba | aoba
+C Keel Lorenz | keel | seele
+C Naoko Akagi
+C Kyoko Zeppelin Soryu | kyoko
+C Evangelion Unit-03 | unit 03 | eva 03
+C Mass Production Evangelions | mass production evas | eva series
+C Evangelion Unit-13 | unit 13 | eva 13
+C Adam
+C Lilith
+C Shamshel
+C Israfel
+C Leliel
+C Arael
+B Sakura Suzuhara | sakura
+B Kouji Takao | takao
+B Midori Kitakami | midori
+B Evangelion Unit-04 | unit 04
+B Evangelion Unit-06 | unit 06 | mark 06
+B Evangelion Unit-08 | unit 08
+B Evangelion Mark.09 | mark 09 | mark.09
+B Gaghiel
+B Sahaquiel
+B Bardiel
+B Armisael
+B Matarael
+B Sandalphon
+A Iruel | ireul
+A Hideki Tama | tama
+A Lilin
+S Sumire Nagara | nagara` },
+
+{ id: 'mg-chars', lvl: 6, cat: 'Video games', src: 'Metal Gear', q: 'Name a Metal Gear character', a: `
+E Solid Snake | snake | old snake | david | iroquois pliskin
+E Big Boss | naked snake | john | vic boss
+E Raiden | jack | jack the ripper
+E Revolver Ocelot | ocelot | adamska | shalashaska | liquid ocelot
+E Liquid Snake | liquid | eli | white mamba
+E Otacon | hal emmerich | hal
+E The Boss | the joy
+D Venom Snake | punished snake | ahab | punished venom snake
+D Gray Fox | frank jaeger | null | cyborg ninja | deepthroat
+D Psycho Mantis | mantis
+D Meryl Silverburgh | meryl
+D Sniper Wolf
+D EVA | big mama | tatyana
+D Solidus Snake | solidus | george sears
+D Kazuhira Miller | kaz | master miller | mcdonell miller | miller
+D Quiet
+D Vamp
+D Roy Campbell | colonel campbell | colonel
+D Jetstream Sam | samuel rodrigues | sam
+D Senator Armstrong | steven armstrong | armstrong
+C Mei Ling
+C Naomi Hunter | naomi
+C Vulcan Raven | raven
+C Decoy Octopus
+C Major Zero | zero | cipher | david oh
+C Volgin | colonel volgin | yevgeny borisovitch volgin
+C The End
+C The Fury
+C The Pain
+C The Fear
+C The Sorrow
+C Skull Face
+C Huey Emmerich | huey
+C Paz Ortega Andrade | paz
+C Fortune | helena dolph
+C Fatman
+C Olga Gurlukovich | olga | mr x
+C Sunny | sunny emmerich
+C Drebin 893 | drebin
+C Metal Gear REX | rex
+C Metal Gear RAY | ray
+C Sahelanthropus
+C Monsoon
+C Sundowner
+C Mistral
+C Blade Wolf | lq 84i
+B Laughing Octopus
+B Raging Raven
+B Crying Wolf
+B Screaming Mantis
+B Rose | rosemary
+B Emma Emmerich | emma
+B Peter Stillman | stillman
+B Sergei Gurlukovich | sergei
+B Johnny Sasaki | johnny | akiba
+B Para-Medic | dr clark | paramedic
+B Sigint | donald anderson
+B Nikolai Sokolov | sokolov
+B Aleksandr Granin | granin
+B Ivan Raikov | raikov
+B Shagohod
+B Peace Walker
+B Code Talker
+B Tretij Rebenok | third child | third boy
+B Man on Fire
+B Strangelove | dr strangelove
+B Chico
+B Cécile Cosima Caminades | cecile
+B Amanda Valenciano Libre | amanda
+B Ishmael
+B Kenneth Baker | baker
+B Jim Houseman | houseman
+B Nastasha Romanenko | nastasha
+B Dr. Madnar | drago pettrovich madnar | madnar
+B Holly White | holly
+B Kyle Schneider | schneider
+A Gustava Heffner | gustava
+A Ramón Gálvez Mena | galvez | zadornov
+A Coldman | hot coldman
+A Boris Popov | boris
+A Courtney Collins | courtney
+A Doktor
+A Kevin Washington | kevin
+S Jennifer` },
+
+{ id: 'metroidvanias', lvl: 6, open: true, cat: 'Video games', src: 'Any series', q: 'Name a Metroidvania game', a: `
+E Hollow Knight
+E Super Metroid
+E Castlevania: Symphony of the Night | symphony of the night | sotn
+E Hollow Knight: Silksong | silksong
+E Ori and the Blind Forest | ori
+E Metroid Dread
+D Ori and the Will of the Wisps | will of the wisps
+D Dead Cells
+D Bloodstained: Ritual of the Night | bloodstained | ritual of the night
+D Blasphemous
+D Axiom Verge
+D Metroid Fusion
+D Metroid: Zero Mission | zero mission
+D Prince of Persia: The Lost Crown | the lost crown
+D Castlevania: Aria of Sorrow | aria of sorrow
+D Guacamelee! | guacamelee
+D Metroid Prime
+C Castlevania: Dawn of Sorrow | dawn of sorrow
+C Castlevania: Order of Ecclesia | order of ecclesia
+C Castlevania: Portrait of Ruin | portrait of ruin
+C Castlevania: Circle of the Moon | circle of the moon
+C Castlevania: Harmony of Dissonance | harmony of dissonance
+C Metroid: Samus Returns | samus returns
+C Metroid II: Return of Samus | metroid 2 | return of samus
+C Metroid | metroid nes | metroid 1
+C Ender Lilies: Quietus of the Knights | ender lilies
+C Animal Well
+C Nine Sols
+C Shadow Complex
+C Salt and Sanctuary
+C Cave Story
+C Blasphemous 2
+C Guacamelee! 2 | guacamelee 2
+C SteamWorld Dig 2
+C Axiom Verge 2
+C Momodora: Reverie Under the Moonlight | momodora
+C La-Mulana | la mulana
+B Iconoclasts
+B Afterimage
+B Ender Magnolia: Bloom in the Mist | ender magnolia
+B Grime
+B Timespinner
+B Touhou Luna Nights | luna nights
+B Gato Roboto
+B Monster Boy and the Cursed Kingdom | monster boy
+B Wonder Boy III: The Dragon's Trap | the dragons trap | wonder boy the dragons trap
+B Chasm
+B Death's Gambit | deaths gambit
+B Aquaria
+B Strider (2014) | strider
+B Sundered
+B Haiku, the Robot | haiku the robot
+B Islets
+B Ghost Song
+B Rabi-Ribi | rabi ribi
+B Batman: Arkham Asylum | arkham asylum
+B Teslagrad
+B Yoku's Island Express | yokus island express
+B The Messenger
+B Lone Fungus
+B Aeterna Noctis
+B Supraland
+A Valdis Story: Abyssal City | valdis story
+A Vigil: The Longest Night | vigil
+A Ghost 1.0
+A Xeodrifter
+A Outland
+A Dandara
+A Song of the Deep
+S Environmental Station Alpha` },
+
+{ id: 'persona-chars', lvl: 6, cat: 'Video games', src: 'Persona', q: 'Name a Persona character (any game)', a: `
+E Joker | ren amamiya | akira kurusu | p5 protagonist | persona 5 protagonist
+E Morgana | mona
+E Ryuji Sakamoto | ryuji | skull
+E Ann Takamaki | ann | panther
+E Makoto Niijima | makoto | queen
+E Futaba Sakura | futaba | oracle
+E Goro Akechi | akechi | crow
+E Yu Narukami | yu | souji seta | p4 protagonist | persona 4 protagonist
+E Yosuke Hanamura | yosuke
+E Chie Satonaka | chie
+E Teddie | kuma
+E Aigis | aegis
+E Makoto Yuki | minato arisato | p3 protagonist | persona 3 protagonist
+D Yusuke Kitagawa | yusuke | fox
+D Haru Okumura | haru | noir
+D Kasumi Yoshizawa | kasumi | sumire | sumire yoshizawa | violet
+D Igor
+D Yukiko Amagi | yukiko
+D Kanji Tatsumi | kanji
+D Rise Kujikawa | rise | risette
+D Naoto Shirogane | naoto
+D Nanako Dojima | nanako
+D Tohru Adachi | adachi
+D Yukari Takeba | yukari
+D Junpei Iori | junpei
+D Akihiko Sanada | akihiko
+D Mitsuru Kirijo | mitsuru
+D Fuuka Yamagishi | fuuka
+D Elizabeth
+D Lavenza
+C Ken Amada | ken
+C Koromaru
+C Shinjiro Aragaki | shinjiro | shinji aragaki
+C Ryoji Mochizuki | ryoji
+C Sojiro Sakura | sojiro
+C Caroline and Justine | caroline | justine
+C Sae Niijima | sae
+C Sadayo Kawakami | kawakami
+C Tae Takemi | takemi
+C Masayoshi Shido | shido
+C Suguru Kamoshida | kamoshida
+C Takuto Maruki | maruki
+C Yaldabaoth | holy grail
+C Ryotaro Dojima | dojima
+C Marie
+C Margaret
+C Kotone Shiomi | kotone | hamuko | female protagonist | p3p protagonist
+C Theodore | theo
+C Shuji Ikutsuki | ikutsuki
+C Takaya Sakaki | takaya
+C Chidori Yoshino | chidori
+C Philemon
+C Nyarlathotep
+C Labrys
+B Hifumi Togo | hifumi
+B Munehisa Iwai | iwai
+B Ichiko Ohya | ohya
+B Yuuki Mishima | mishima
+B Toranosuke Yoshida | yoshida
+B Shinya Oda | shinya
+B Chihaya Mifune | chihaya
+B Shiho Suzui | shiho
+B Kunikazu Okumura | okumura
+B Ichiryusai Madarame | madarame
+B Junya Kaneshiro | kaneshiro
+B Sophia | sophie
+B Zenkichi Hasegawa | zenkichi
+B Izanami
+B Ameno-sagiri | ameno sagiri
+B Taro Namatame | namatame
+B Ai Ebihara | ai
+B Kou Ichijo | kou
+B Daisuke Nagase | daisuke
+B Jin Shirato | jin
+B Pharos
+B Nyx
+B Metis
+B Tatsuya Suou | tatsuya
+B Maya Amano | maya
+B Lisa Silverman | lisa
+B Eikichi Mishina | eikichi
+B Jun Kurosu | jun
+B Ulala Serizawa | ulala
+B Katsuya Suou | katsuya
+B Baofu
+B Maki Sonomura | maki
+A Naoya Toudou | persona 1 protagonist | p1 protagonist | revelations protagonist
+A Kei Nanjo | nanjo
+A Yukino Mayuzumi | yukino
+A Eriko Kirishima | elly
+A Masao Inaba | mark
+A Hidehiko Uesugi | brown
+A Reiji Kido | reiji
+A Zen and Rei | zen | rei
+A Erina
+S Toshiro Kasukabe | kasukabe` },
+
+{ id: 'hk-silksong-bosses', lvl: 6, cat: 'Video games', src: 'Hollow Knight', q: 'Name a boss from Hollow Knight or Silksong', a: `
+E The Radiance | radiance
+E Hornet | hornet protector | hornet sentinel
+E Lace
+E Hollow Knight | the hollow knight
+E Mantis Lords
+E Nightmare King Grimm | nkg
+E Grand Mother Silk
+D Grimm | troupe master grimm
+D Soul Master
+D False Knight
+D Pure Vessel
+D Absolute Radiance
+D Moss Mother
+D Bell Beast
+D Last Judge
+D Cogwork Dancers
+D Broken Vessel
+D Phantom
+D Widow
+C Dung Defender
+C Watcher Knights
+C Traitor Lord
+C Soul Tyrant
+C Lost Kin
+C Failed Champion
+C The Collector | collector
+C Nosk
+C Grey Prince Zote | zote
+C Sisters of Battle
+C Trobbio
+C Sister Splinter
+C Savage Beastfly
+C Fourth Chorus
+C Moorwing
+C Karmelita
+C First Sinner
+C Lost Lace
+C Seth
+B White Defender
+B Uumuu
+B Markoth
+B Marmu
+B Galien
+B Xero
+B Gorb
+B No Eyes
+B Elder Hu
+B Skull Tyrant
+B Great Conchflies
+B Raging Conchfly
+B Groal the Great | groal
+B Father of the Flame
+B Disgraced Chef Lugoli | lugoli
+B Forebrothers Signis and Gron | signis | gron | signis and gron
+B Crust King Khann | khann
+B The Unraveled | unraveled | the unravelled
+B Lost Garmond | garmond
+B Second Sentinel
+B Tormented Trobbio
+B Clover Dancers
+B Crawfather
+B Bell Eater
+B Broodmother
+B Voltvyrm
+B Pinstress
+B Nyleth
+B Sharpe
+B Watcher at the Edge
+A Gruz Mother
+A Vengefly King
+A Massive Moss Charger | moss charger
+A Crystal Guardian
+A Enraged Guardian
+A Flukemarm
+A Brooding Mawlek
+A Hive Knight
+A God Tamer
+A Oblobbles
+A Paintmaster Sheo | sheo
+A Great Nailsage Sly | sly | nailsage sly
+A Nailmasters Oro & Mato | oro | mato | oro and mato
+A Gurr the Outcast | gurr
+A Plasmified Zango | zango
+A Craggler
+A Skarrgard
+S Winged Nosk` },
+
+{ id: 'fromsoft-bosses', lvl: 6, cat: 'Video games', src: 'FromSoftware', q: 'Name a boss from any FromSoftware game', a: `
+E Malenia | malenia blade of miquella | malenia goddess of rot
+E Starscourge Radahn | radahn | general radahn
+E Ornstein and Smough | ornstein | smough | o and s | ornstein & smough
+E Gwyn, Lord of Cinder | gwyn | lord gwyn
+E Margit, the Fell Omen | margit
+E Isshin, the Sword Saint | sword saint isshin | isshin
+E Genichiro Ashina | genichiro
+E Slave Knight Gael | gael
+E Ludwig | ludwig the holy blade | ludwig the accursed
+E Orphan of Kos
+E Nameless King
+E Artorias | knight artorias | artorias the abysswalker
+E Godrick the Grafted | godrick
+E Lady Maria | maria
+E Father Gascoigne | gascoigne
+E Messmer the Impaler | messmer
+D Great Grey Wolf Sif | sif
+D Darkeater Midir | midir
+D Morgott, the Omen King | morgott
+D Mohg, Lord of Blood | mohg
+D Rennala, Queen of the Full Moon | rennala
+D Rykard, Lord of Blasphemy | rykard
+D Maliketh, the Black Blade | maliketh
+D Godfrey | hoarah loux | godfrey first elden lord
+D Radagon of the Golden Order | radagon
+D Elden Beast
+D Soul of Cinder
+D Pontiff Sulyvahn | sulyvahn | pontiff
+D Abyss Watchers
+D Dancer of the Pontiff Sulyvahn | dancer of the boreal valley | dancer
+D Twin Princes | lorian and lothric | lorian | lothric
+D Guardian Ape
+D Great Shinobi Owl | owl | father owl
+D Lady Butterfly
+D Demon of Hatred
+D Corrupted Monk | true monk
+D Gehrman, the First Hunter | gehrman
+D Moon Presence
+D Cleric Beast
+D Vicar Amelia | amelia
+D Manus, Father of the Abyss | manus
+D Black Dragon Kalameet | kalameet
+D Seath the Scaleless | seath
+D Bed of Chaos
+D Capra Demon
+D Quelaag | chaos witch quelaag
+D Promised Consort Radahn | consort radahn
+D Bayle the Dread | bayle
+D Fire Giant
+D Dragonlord Placidusax | placidusax
+D Tower Knight
+D Flamelurker
+C Gravelord Nito | nito
+C Four Kings
+C Taurus Demon
+C Asylum Demon
+C Bell Gargoyles
+C Gaping Dragon
+C Iron Golem
+C Crossbreed Priscilla | priscilla
+C Moonlight Butterfly
+C Dark Sun Gwyndolin | gwyndolin
+C Sister Friede | friede
+C Aldrich, Devourer of Gods | aldrich
+C Yhorm the Giant | yhorm
+C Vordt of the Boreal Valley | vordt
+C Iudex Gundyr | gundyr
+C Champion Gundyr
+C Dragonslayer Armour
+C Oceiros, the Consumed King | oceiros
+C Old Demon King
+C Crystal Sage
+C Deacons of the Deep
+C Halflight, Spear of the Church | halflight
+C The Pursuer | pursuer
+C The Last Giant | last giant
+C Fume Knight
+C Sir Alonne | alonne
+C Burnt Ivory King | ivory king
+C Smelter Demon
+C Looking Glass Knight
+C Nashandra
+C King Vendrick | vendrick
+C Darklurker
+C Shadow of Yharnam
+C Rom, the Vacuous Spider | rom
+C Ebrietas, Daughter of the Cosmos | ebrietas
+C Amygdala
+C Micolash, Host of the Nightmare | micolash
+C Martyr Logarius | logarius
+C Laurence, the First Vicar | laurence
+C Blood-starved Beast
+C Darkbeast Paarl | paarl
+C Mergo's Wet Nurse | mergos wet nurse
+C Gyoubu Oniwa | gyoubu masataka oniwa
+C Divine Dragon
+C Folding Screen Monkeys
+C Headless Ape
+C Isshin Ashina
+C Chained Ogre
+C Juzou the Drunkard | juzou
+C Astel, Naturalborn of the Void | astel
+C Godskin Duo
+C Loretta | royal knight loretta
+C Commander Niall | niall
+C Mimic Tear
+C Lichdragon Fortissax | fortissax
+C Tree Sentinel
+C Rellana, Twin Moon Knight | rellana
+C Midra, Lord of Frenzied Flame | midra
+C Romina, Saint of the Bud | romina
+C Commander Gaius | gaius
+C Divine Beast Dancing Lion | dancing lion
+C Scadutree Avatar
+C Putrescent Knight
+C Metyr, Mother of Fingers | metyr
+C Red Wolf of Radagon
+C Leonine Misbegotten
+C Phalanx
+C Penetrator
+C Maneater
+C Old King Allant | allant | false king allant
+C Storm King
+C Dragon God
+C Old Monk
+C Maiden Astraea | astraea
+C Balteus
+C Ayre | rubicon ayre
+C Handler Walter | walter
+B Sanctuary Guardian
+B Centipede Demon
+B Demon Firesage
+B Stray Demon
+B Ceaseless Discharge
+B Pinwheel
+B Curse-rotted Greatwood | greatwood
+B High Lord Wolnir | wolnir
+B Demon Prince
+B Lost Sinner
+B Old Dragonslayer
+B Dragonrider
+B Flexile Sentry
+B Ruin Sentinels
+B Belfry Gargoyles
+B Executioner's Chariot | executioners chariot
+B Skeleton Lords
+B Covetous Demon
+B Mytha, the Baneful Queen | mytha
+B Old Iron King
+B Royal Rat Authority
+B Duke's Dear Freja | freja
+B Demon of Song
+B Velstadt, the Royal Aegis | velstadt
+B Guardian Dragon
+B Ancient Dragon
+B Giant Lord
+B Throne Watcher and Throne Defender | throne watcher | throne defender
+B Aldia, Scholar of the First Sin | aldia
+B Sinh, the Slumbering Dragon | sinh
+B Elana, the Squalid Queen | elana
+B Aava, the King's Pet | aava
+B Lud and Zallen, the King's Pets | lud and zallen
+B Witch of Hemwick
+B The One Reborn | one reborn
+B Celestial Emissary
+B Living Failures
+B Snake Eyes
+B Shichimen Warrior
+B Leechmonger
+B Armor Spider
+B Fool's Idol | fools idol
+B Adjudicator
+B Old Hero
+B Vanguard
+B Dirty Colossus
+B Old One
+B Smart Cleaner
+B Ice Worm
+B Sea Spider
+B Juggernaut
+B IBIS | ibis series | ibis cel 240
+B Allmind
+B Iguazu | g5 iguazu
+B Flying Dragon Agheel | agheel
+B Smarag | glintstone dragon smarag
+B Golden Hippopotamus
+B Needle Knight Leda | leda
+B Erdtree Avatar
+B Rakshasa
+B Godskin Noble
+B Godskin Apostle
+B Crucible Knight
+B Ancestor Spirit | regal ancestor spirit
+B Gladius, Beast of Night | gladius
+B Adel, Baron of Night | adel
+B Fulghor, Champion of Nightglow | fulghor
+B Libra, Creature of Night | libra
+B Maris, Fathom of Night | maris
+B Gnoster, Wisdom of Night | gnoster
+B Caligo, Miasma of Night | caligo
+B Heolstor the Nightlord | heolstor | nightlord
+A Royal Rat Vanguard
+A Prowling Magus and Congregation | prowling magus
+A Scorpioness Najka | najka
+A Ancient Dragon Lansseax | lansseax
+A Magma Wyrm Makar | makar
+A Elemer of the Briar | elemer
+A Ulcerated Tree Spirit
+A Death Rite Bird
+A Omenkiller
+A Valiant Gargoyles
+A Mohg, the Omen | mohg the omen
+A Loretta, Knight of the Haligtree | haligtree loretta
+A Ancient Hero of Zamor | zamor
+A Dragonkin Soldier
+A Fallingstar Beast
+A Sakura Bull of the Palace | sakura bull
+S Grafted Scion` },
+
+{ id: 'ff-jobs', lvl: 6, cat: 'Video games', src: 'Final Fantasy', q: 'Name a job or class from the Final Fantasy series', a: `
+E Black Mage | black wizard | blm
+E White Mage | white wizard | whm
+E Dragoon | drg
+E Warrior | fighter | war
+E Summoner | smn | caller
+E Red Mage | red wizard | rdm
+E Knight
+E Thief
+E Paladin | pld
+E Ninja | nin
+E Monk | black belt | master | mnk
+D Dark Knight | drk
+D Blue Mage | blu
+D Samurai | sam
+D Time Mage
+D Bard | brd
+D Dancer | dnc
+D Machinist | mch
+D Berserker
+D Geomancer
+D Sage | sge
+D Scholar | sch
+D Freelancer | bare
+D Onion Knight
+D Chemist
+D Astrologian | ast
+D Gunbreaker | gnb
+D Reaper | rpr
+C Mystic Knight | spellblade | magic knight
+C Beastmaster | tamer
+C Ranger
+C Mime
+C Evoker
+C Magus
+C Devout
+C Viking
+C Oracle | mystic
+C Calculator | arithmetician
+C Mediator | orator
+C Squire
+C Archer
+C Gladiator
+C Marauder
+C Lancer
+C Pugilist
+C Conjurer
+C Thaumaturge
+C Arcanist
+C Rogue
+C Pictomancer | pct
+C Viper | vpr
+C Holy Knight
+C Gunner
+C Gun Mage
+C Alchemist
+C Songstress
+C Lady Luck
+C Mascot
+C Trainer
+C Necromancer
+B Cannoneer
+B Gambler
+B Puppetmaster
+B Corsair
+B Rune Fencer
+B Hunter
+B Assassin
+B Illusionist
+B Fencer
+B Elementalist
+B Gadgeteer
+B Defender
+B Templar
+B Sniper
+B Morpher
+B Animist
+B Shikari
+B Uhlan
+B Seer
+B Bishop
+B Juggler
+B Ravager | rav
+B Commando | com
+B Medic | med
+B Synergist | syn
+B Saboteur | sab
+B Sentinel | sen
+B Red Battlemage
+B Time Battlemage
+B Bushi
+S Foebreaker` },
+
+{ id: 'game-directors', lvl: 7, open: true, cat: 'Video games', src: 'Any studio', q: 'Name a video game director or designer', a: `
+E Shigeru Miyamoto | miyamoto
+E Hideo Kojima | kojima
+E Hidetaka Miyazaki | miyazaki | hidetaka
+E Masahiro Sakurai | sakurai
+E Toby Fox
+E Hironobu Sakaguchi | sakaguchi
+E Tetsuya Nomura | nomura
+E Eiji Aonuma | aonuma
+E Todd Howard
+E Neil Druckmann | druckmann
+E Sid Meier
+E Will Wright
+D John Romero | romero
+D John Carmack | carmack
+D Hideki Kamiya | kamiya
+D Shinji Mikami | mikami
+D Yoko Taro | taro yoko
+D Fumito Ueda | ueda
+D Goichi Suda | suda51 | suda 51
+D Ken Levine
+D Cory Barlog | barlog
+D Peter Molyneux | molyneux
+D Tim Schafer | schafer
+D Josef Fares | fares
+D Amy Hennig | hennig
+D Satoshi Tajiri | tajiri
+D Yuji Horii | horii
+D Koji Igarashi | igarashi | iga
+D Keiji Inafune | inafune
+D Naoki Yoshida | yoshi p | yoshida
+D Yoshinori Kitase | kitase
+D Jonathan Blow
+D Eric Barone | concernedape | concerned ape
+D Markus Persson | notch
+D Hidemaro Fujibayashi | fujibayashi
+D Katsura Hashino | hashino
+C Gunpei Yokoi | yokoi
+C Toru Iwatani | iwatani
+C Yu Suzuki
+C Tetsuya Mizuguchi | mizuguchi
+C Tetsuya Takahashi
+C Yasumi Matsuno | matsuno
+C Hiroyuki Ito
+C Hideaki Itsuno | itsuno
+C Katsuhiro Harada | harada
+C Ed Boon
+C Junichi Masuda | masuda
+C Richard Garriott | lord british
+C Warren Spector | spector
+C Ron Gilbert
+C Sam Lake
+C Jordan Mechner | mechner
+C Cliff Bleszinski | cliffyb
+C David Jaffe | jaffe
+C Jenova Chen
+C Lucas Pope
+C Shigesato Itoi | itoi
+C Roberta Williams
+C Kazunori Yamauchi | yamauchi
+C Yoshitaka Murayama | murayama
+C Masato Kato
+B Keita Takahashi
+B Patrice Désilets | desilets
+B Brenda Romero
+B Mark Cerny | cerny
+B Dan Houser
+B Yoshiki Okamoto | okamoto
+B Yasuhiro Wada | wada
+B Tomonobu Itagaki | itagaki
+B Takashi Tezuka | tezuka
+B Jeff Kaplan | kaplan
+B Chris Avellone | avellone
+B Josh Sawyer
+B Swen Vincke | vincke
+B Hidetaka Suehiro | swery | swery65
+B Daisuke Amaya | pixel
+B Edmund McMillen | mcmillen
+B Derek Yu
+B Shu Takumi | takumi
+B Yoshio Sakamoto | sakamoto
+B Sam Barlow
+A Masaya Matsuura | matsuura
+A Yoot Saito | saito
+A Hifumi Kono | kono
+A Ralph Baer | baer
+S Kenji Eno | eno` },
 );

@@ -118,5 +118,14 @@
   "tetris": {"d":"off","dom":"games"},
   "pacman-fruit": {"d":"off","dom":"games"},
   "auto-15-3": {"d":"off","dom":"games"},
-  "ds-demons": {"d":"off","dom":"anime"}
+  "ds-demons": {"d":"off","dom":"anime"},
+  "bleach-swords": {"d":"H","dom":"anime","recall":"catalog","scope":"franchise"},
+  "eva-chars": {"d":"H","dom":"anime","recall":"catalog","scope":"franchise"},
+  "mg-chars": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
+  "metroidvanias": {"d":"H","dom":"games","recall":"catalog","scope":"broad"},
+  "persona-chars": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
+  "hk-silksong-bosses": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
+  "fromsoft-bosses": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
+  "ff-jobs": {"d":"H","dom":"games","recall":"catalog","scope":"franchise"},
+  "game-directors": {"d":"H","dom":"games","recall":"catalog","scope":"broad"}
 }
