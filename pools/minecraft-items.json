@@ -1,0 +1,9424 @@
+{
+ "id": "minecraft-items",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "key": "kelp",
+   "name": "Kelp",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lectern",
+   "name": "Lectern",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilac",
+   "name": "Lilac",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lodestone",
+   "name": "Lodestone",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "loom",
+   "name": "Loom",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mud",
+   "name": "Mud",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mycelium",
+   "name": "Mycelium",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "painting",
+   "name": "Painting",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paper",
+   "name": "Paper",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "peony",
+   "name": "Peony",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "podzol",
+   "name": "Podzol",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poppy",
+   "name": "Poppy",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "potatoes",
+   "name": "Potatoes",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "potion",
+   "name": "Potion",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pufferfish",
+   "name": "Pufferfish",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scaffolding",
+   "name": "Scaffolding",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sculk",
+   "name": "Sculk",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seagrass",
+   "name": "Seagrass",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shroomlight",
+   "name": "Shroomlight",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoker",
+   "name": "Smoker",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snow",
+   "name": "Snow",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spyglass",
+   "name": "Spyglass",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "steak",
+   "name": "Steak",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stonecutter",
+   "name": "Stonecutter",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sunflower",
+   "name": "Sunflower",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "terracotta",
+   "name": "Terracotta",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tuff",
+   "name": "Tuff",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vault",
+   "name": "Vault",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vines",
+   "name": "Vines",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wildflowers",
+   "name": "Wildflowers",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciabutton",
+   "name": "Acacia Button",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciadoor",
+   "name": "Acacia Door",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciafence",
+   "name": "Acacia Fence",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acacialeaves",
+   "name": "Acacia Leaves",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acacialog",
+   "name": "Acacia Log",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciaplanks",
+   "name": "Acacia Planks",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciasapling",
+   "name": "Acacia Sapling",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciashelf",
+   "name": "Acacia Shelf",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciasign",
+   "name": "Acacia Sign",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciaslab",
+   "name": "Acacia Slab",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciastairs",
+   "name": "Acacia Stairs",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciatrapdoor",
+   "name": "Acacia Trapdoor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciawood",
+   "name": "Acacia Wood",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "amethystcluster",
+   "name": "Amethyst Cluster",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "armadilloscute",
+   "name": "Armadillo Scute",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "azurebluet",
+   "name": "Azure Bluet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beenest",
+   "name": "Bee Nest",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigdripleaf",
+   "name": "Big Dripleaf",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchbutton",
+   "name": "Birch Button",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchdoor",
+   "name": "Birch Door",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchfence",
+   "name": "Birch Fence",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchleaves",
+   "name": "Birch Leaves",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchlog",
+   "name": "Birch Log",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchplanks",
+   "name": "Birch Planks",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchsapling",
+   "name": "Birch Sapling",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchshelf",
+   "name": "Birch Shelf",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchsign",
+   "name": "Birch Sign",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchtrapdoor",
+   "name": "Birch Trapdoor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchwood",
+   "name": "Birch Wood",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackbanner",
+   "name": "Black Banner",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackbed",
+   "name": "Black Bed",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackcarpet",
+   "name": "Black Carpet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackconcrete",
+   "name": "Black Concrete",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackcushion",
+   "name": "Black Cushion",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackdye",
+   "name": "Black Dye",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackharness",
+   "name": "Black Harness",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackterracotta",
+   "name": "Black Terracotta",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackwool",
+   "name": "Black Wool",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluebanner",
+   "name": "Blue Banner",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluebed",
+   "name": "Blue Bed",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluecarpet",
+   "name": "Blue Carpet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueconcrete",
+   "name": "Blue Concrete",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluecushion",
+   "name": "Blue Cushion",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluedye",
+   "name": "Blue Dye",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueegg",
+   "name": "Blue Egg",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueharness",
+   "name": "Blue Harness",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueice",
+   "name": "Blue Ice",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueorchid",
+   "name": "Blue Orchid",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueterracotta",
+   "name": "Blue Terracotta",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluewool",
+   "name": "Blue Wool",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braincoral",
+   "name": "Brain Coral",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brewingstand",
+   "name": "Brewing Stand",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownbanner",
+   "name": "Brown Banner",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownbed",
+   "name": "Brown Bed",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "browncarpet",
+   "name": "Brown Carpet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownconcrete",
+   "name": "Brown Concrete",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "browncushion",
+   "name": "Brown Cushion",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "browndye",
+   "name": "Brown Dye",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownegg",
+   "name": "Brown Egg",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownharness",
+   "name": "Brown Harness",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownmushroom",
+   "name": "Brown Mushroom",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownterracotta",
+   "name": "Brown Terracotta",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownwool",
+   "name": "Brown Wool",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bubblecoral",
+   "name": "Bubble Coral",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buddingamethyst",
+   "name": "Budding Amethyst",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cartographytable",
+   "name": "Cartography Table",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cavevines",
+   "name": "Cave Vines",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chainmailboots",
+   "name": "Chainmail Boots",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chainmailchestplate",
+   "name": "Chainmail Chestplate",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chainmailhelmet",
+   "name": "Chainmail Helmet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chainmailleggings",
+   "name": "Chainmail Leggings",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrybutton",
+   "name": "Cherry Button",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrydoor",
+   "name": "Cherry Door",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryfence",
+   "name": "Cherry Fence",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryleaves",
+   "name": "Cherry Leaves",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrylog",
+   "name": "Cherry Log",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryplanks",
+   "name": "Cherry Planks",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrysapling",
+   "name": "Cherry Sapling",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryshelf",
+   "name": "Cherry Shelf",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrysign",
+   "name": "Cherry Sign",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryslab",
+   "name": "Cherry Slab",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrystairs",
+   "name": "Cherry Stairs",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrytrapdoor",
+   "name": "Cherry Trapdoor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrywood",
+   "name": "Cherry Wood",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chiseledcopper",
+   "name": "Chiseled Copper",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chorusflower",
+   "name": "Chorus Flower",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chorusfruit",
+   "name": "Chorus Fruit",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chorusplant",
+   "name": "Chorus Plant",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "closedeyeblossom",
+   "name": "Closed Eyeblossom",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cookedcod",
+   "name": "Cooked Cod",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cookedmutton",
+   "name": "Cooked Mutton",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cookedrabbit",
+   "name": "Cooked Rabbit",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cookedsalmon",
+   "name": "Cooked Salmon",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperbars",
+   "name": "Copper Bars",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperboots",
+   "name": "Copper Boots",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperbulb",
+   "name": "Copper Bulb",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperchain",
+   "name": "Copper Chain",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperchestplate",
+   "name": "Copper Chestplate",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperdoor",
+   "name": "Copper Door",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppergrate",
+   "name": "Copper Grate",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperhelmet",
+   "name": "Copper Helmet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperleggings",
+   "name": "Copper Leggings",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppernugget",
+   "name": "Copper Nugget",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperpickaxe",
+   "name": "Copper Pickaxe",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppershovel",
+   "name": "Copper Shovel",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperspear",
+   "name": "Copper Spear",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppersword",
+   "name": "Copper Sword",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppertrapdoor",
+   "name": "Copper Trapdoor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "creakingheart",
+   "name": "Creaking Heart",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "creeperhead",
+   "name": "Creeper Head",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonbutton",
+   "name": "Crimson Button",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsondoor",
+   "name": "Crimson Door",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonfence",
+   "name": "Crimson Fence",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonfungus",
+   "name": "Crimson Fungus",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonhyphae",
+   "name": "Crimson Hyphae",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonnylium",
+   "name": "Crimson Nylium",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonplanks",
+   "name": "Crimson Planks",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonroots",
+   "name": "Crimson Roots",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonshelf",
+   "name": "Crimson Shelf",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonsign",
+   "name": "Crimson Sign",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonslab",
+   "name": "Crimson Slab",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonstairs",
+   "name": "Crimson Stairs",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonstem",
+   "name": "Crimson Stem",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsontrapdoor",
+   "name": "Crimson Trapdoor",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cutcopper",
+   "name": "Cut Copper",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanbanner",
+   "name": "Cyan Banner",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanbed",
+   "name": "Cyan Bed",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyancarpet",
+   "name": "Cyan Carpet",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanconcrete",
+   "name": "Cyan Concrete",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyancushion",
+   "name": "Cyan Cushion",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyandye",
+   "name": "Cyan Dye",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanharness",
+   "name": "Cyan Harness",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanterracotta",
+   "name": "Cyan Terracotta",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanwool",
+   "name": "Cyan Wool",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "daylightdetector",
+   "name": "Daylight Detector",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "decoratedpot",
+   "name": "Decorated Pot",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "discfragment",
+   "name": "Disc Fragment",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dragonegg",
+   "name": "Dragon Egg",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dragonhead",
+   "name": "Dragon Head",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dragonsbreath",
+   "name": "Dragon's Breath",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "driedghast",
+   "name": "Dried Ghast",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "driedkelp",
+   "name": "Dried Kelp",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dripstoneblock",
+   "name": "Dripstone Block",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "echoshard",
+   "name": "Echo Shard",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "emptymap",
+   "name": "Empty Map",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "endcrystal",
+   "name": "End Crystal",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "endrod",
+   "name": "End Rod",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "firecharge",
+   "name": "Fire Charge",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "firecoral",
+   "name": "Fire Coral",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fireworkstar",
+   "name": "Firework Star",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fletchingtable",
+   "name": "Fletching Table",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flowerpot",
+   "name": "Flower Pot",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "frostedice",
+   "name": "Frosted Ice",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ghasttear",
+   "name": "Ghast Tear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glowberries",
+   "name": "Glow Berries",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glowlichen",
+   "name": "Glow Lichen",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goathorn",
+   "name": "Goat Horn",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldnugget",
+   "name": "Gold Nugget",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenaxe",
+   "name": "Golden Axe",
+   "aliases": [
+    "Gold Axe"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenboots",
+   "name": "Golden Boots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenchestplate",
+   "name": "Golden Chestplate",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenhelmet",
+   "name": "Golden Helmet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenhoe",
+   "name": "Golden Hoe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenleggings",
+   "name": "Golden Leggings",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenshovel",
+   "name": "Golden Shovel",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenspear",
+   "name": "Golden Spear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graybanner",
+   "name": "Gray Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graybed",
+   "name": "Gray Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graycarpet",
+   "name": "Gray Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayconcrete",
+   "name": "Gray Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graycushion",
+   "name": "Gray Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graydye",
+   "name": "Gray Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayharness",
+   "name": "Gray Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayterracotta",
+   "name": "Gray Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graywool",
+   "name": "Gray Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenbanner",
+   "name": "Green Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenbed",
+   "name": "Green Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greencarpet",
+   "name": "Green Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenconcrete",
+   "name": "Green Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greencushion",
+   "name": "Green Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greendye",
+   "name": "Green Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenharness",
+   "name": "Green Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenterracotta",
+   "name": "Green Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenwool",
+   "name": "Green Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hangingroots",
+   "name": "Hanging Roots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "haybale",
+   "name": "Hay Bale",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "honeybottle",
+   "name": "Honey Bottle",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horncoral",
+   "name": "Horn Coral",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "inksac",
+   "name": "Ink Sac",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironaxe",
+   "name": "Iron Axe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironbars",
+   "name": "Iron Bars",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironboots",
+   "name": "Iron Boots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironchain",
+   "name": "Iron Chain",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironchestplate",
+   "name": "Iron Chestplate",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "irondoor",
+   "name": "Iron Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironhelmet",
+   "name": "Iron Helmet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironhoe",
+   "name": "Iron Hoe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironleggings",
+   "name": "Iron Leggings",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironnugget",
+   "name": "Iron Nugget",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironshovel",
+   "name": "Iron Shovel",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironspear",
+   "name": "Iron Spear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "irontrapdoor",
+   "name": "Iron Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "itemframe",
+   "name": "Item Frame",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jigsawblock",
+   "name": "Jigsaw Block",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglebutton",
+   "name": "Jungle Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungledoor",
+   "name": "Jungle Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglefence",
+   "name": "Jungle Fence",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungleleaves",
+   "name": "Jungle Leaves",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglelog",
+   "name": "Jungle Log",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungleplanks",
+   "name": "Jungle Planks",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglesapling",
+   "name": "Jungle Sapling",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungleshelf",
+   "name": "Jungle Shelf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglesign",
+   "name": "Jungle Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungleslab",
+   "name": "Jungle Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglestairs",
+   "name": "Jungle Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jungletrapdoor",
+   "name": "Jungle Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglewood",
+   "name": "Jungle Wood",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kelpplant",
+   "name": "Kelp Plant",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "leaflitter",
+   "name": "Leaf Litter",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightningrod",
+   "name": "Lightning Rod",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilypad",
+   "name": "Lily Pad",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limebanner",
+   "name": "Lime Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limebed",
+   "name": "Lime Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limecarpet",
+   "name": "Lime Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeconcrete",
+   "name": "Lime Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limecushion",
+   "name": "Lime Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limedye",
+   "name": "Lime Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeharness",
+   "name": "Lime Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeterracotta",
+   "name": "Lime Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limewool",
+   "name": "Lime Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lingeringpotion",
+   "name": "Lingering Potion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentabanner",
+   "name": "Magenta Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentabed",
+   "name": "Magenta Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentacarpet",
+   "name": "Magenta Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaconcrete",
+   "name": "Magenta Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentacushion",
+   "name": "Magenta Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentadye",
+   "name": "Magenta Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaharness",
+   "name": "Magenta Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaterracotta",
+   "name": "Magenta Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentawool",
+   "name": "Magenta Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmablock",
+   "name": "Magma Block",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmacream",
+   "name": "Magma Cream",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveboat",
+   "name": "Mangrove Boat",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovebutton",
+   "name": "Mangrove Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovedoor",
+   "name": "Mangrove Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovefence",
+   "name": "Mangrove Fence",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveleaves",
+   "name": "Mangrove Leaves",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovelog",
+   "name": "Mangrove Log",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveplanks",
+   "name": "Mangrove Planks",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovepropagule",
+   "name": "Mangrove Propagule",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveroots",
+   "name": "Mangrove Roots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveshelf",
+   "name": "Mangrove Shelf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovesign",
+   "name": "Mangrove Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveslab",
+   "name": "Mangrove Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovestairs",
+   "name": "Mangrove Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovetrapdoor",
+   "name": "Mangrove Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovewood",
+   "name": "Mangrove Wood",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "monsterspawner",
+   "name": "Monster Spawner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mossblock",
+   "name": "Moss Block",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mosscarpet",
+   "name": "Moss Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mushroomstem",
+   "name": "Mushroom Stem",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mushroomstew",
+   "name": "Mushroom Stew",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nautilusshell",
+   "name": "Nautilus Shell",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nethersprouts",
+   "name": "Nether Sprouts",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netherstar",
+   "name": "Nether Star",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheriteaxe",
+   "name": "Netherite Axe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheriteboots",
+   "name": "Netherite Boots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritechestplate",
+   "name": "Netherite Chestplate",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritehelmet",
+   "name": "Netherite Helmet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritehoe",
+   "name": "Netherite Hoe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheriteleggings",
+   "name": "Netherite Leggings",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheriteshovel",
+   "name": "Netherite Shovel",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritespear",
+   "name": "Netherite Spear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakboat",
+   "name": "Oak Boat",
+   "aliases": [
+    "Boat"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakbutton",
+   "name": "Oak Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakleaves",
+   "name": "Oak Leaves",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oaksign",
+   "name": "Oak Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakslab",
+   "name": "Oak Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakstairs",
+   "name": "Oak Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oaktrapdoor",
+   "name": "Oak Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakwood",
+   "name": "Oak Wood",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ochrefroglight",
+   "name": "Ochre Froglight",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ominousbottle",
+   "name": "Ominous Bottle",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "openeyeblossom",
+   "name": "Open Eyeblossom",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangebanner",
+   "name": "Orange Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangebed",
+   "name": "Orange Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangecarpet",
+   "name": "Orange Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeconcrete",
+   "name": "Orange Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangecushion",
+   "name": "Orange Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangedye",
+   "name": "Orange Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeharness",
+   "name": "Orange Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeterracotta",
+   "name": "Orange Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangetulip",
+   "name": "Orange Tulip",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangewool",
+   "name": "Orange Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxeyedaisy",
+   "name": "Oxeye Daisy",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "packedice",
+   "name": "Packed Ice",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "packedmud",
+   "name": "Packed Mud",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pearlescentfroglight",
+   "name": "Pearlescent Froglight",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "phantommembrane",
+   "name": "Phantom Membrane",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piglinhead",
+   "name": "Piglin Head",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkbanner",
+   "name": "Pink Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkbed",
+   "name": "Pink Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkcarpet",
+   "name": "Pink Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkconcrete",
+   "name": "Pink Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkcushion",
+   "name": "Pink Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkdye",
+   "name": "Pink Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkharness",
+   "name": "Pink Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkpetals",
+   "name": "Pink Petals",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkterracotta",
+   "name": "Pink Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinktulip",
+   "name": "Pink Tulip",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkwool",
+   "name": "Pink Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pitchercrop",
+   "name": "Pitcher Crop",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pitcherplant",
+   "name": "Pitcher Plant",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pitcherpod",
+   "name": "Pitcher Pod",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "playerhead",
+   "name": "Player Head",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pointeddripstone",
+   "name": "Pointed Dripstone",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polishedtuff",
+   "name": "Polished Tuff",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarbutton",
+   "name": "Poplar Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplardoor",
+   "name": "Poplar Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarfence",
+   "name": "Poplar Fence",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarlog",
+   "name": "Poplar Log",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarplanks",
+   "name": "Poplar Planks",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarsapling",
+   "name": "Poplar Sapling",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarshelf",
+   "name": "Poplar Shelf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarsign",
+   "name": "Poplar Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarslab",
+   "name": "Poplar Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarstairs",
+   "name": "Poplar Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplartrapdoor",
+   "name": "Poplar Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarwood",
+   "name": "Poplar Wood",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplebanner",
+   "name": "Purple Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplebed",
+   "name": "Purple Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplecarpet",
+   "name": "Purple Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleconcrete",
+   "name": "Purple Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplecushion",
+   "name": "Purple Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpledye",
+   "name": "Purple Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleharness",
+   "name": "Purple Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleterracotta",
+   "name": "Purple Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplewool",
+   "name": "Purple Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpurblock",
+   "name": "Purpur Block",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpurpillar",
+   "name": "Purpur Pillar",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpurslab",
+   "name": "Purpur Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpurstairs",
+   "name": "Purpur Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quartzpillar",
+   "name": "Quartz Pillar",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quartzslab",
+   "name": "Quartz Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quartzstairs",
+   "name": "Quartz Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rabbithide",
+   "name": "Rabbit Hide",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rabbitstew",
+   "name": "Rabbit Stew",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rabbitsfoot",
+   "name": "Rabbit's Foot",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawcod",
+   "name": "Raw Cod",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawgold",
+   "name": "Raw Gold",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawmutton",
+   "name": "Raw Mutton",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawporkchop",
+   "name": "Raw Porkchop",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawrabbit",
+   "name": "Raw Rabbit",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rawsalmon",
+   "name": "Raw Salmon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redbanner",
+   "name": "Red Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redcarpet",
+   "name": "Red Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redconcrete",
+   "name": "Red Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redcushion",
+   "name": "Red Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "reddye",
+   "name": "Red Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redharness",
+   "name": "Red Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redmushroom",
+   "name": "Red Mushroom",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redshrub",
+   "name": "Red Shrub",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redterracotta",
+   "name": "Red Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redtulip",
+   "name": "Red Tulip",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redwool",
+   "name": "Red Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "resinclump",
+   "name": "Resin Clump",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "respawnanchor",
+   "name": "Respawn Anchor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rottenflesh",
+   "name": "Rotten Flesh",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sculkcatalyst",
+   "name": "Sculk Catalyst",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sculksensor",
+   "name": "Sculk Sensor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sculkshrieker",
+   "name": "Sculk Shrieker",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sculkvein",
+   "name": "Sculk Vein",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seapickle",
+   "name": "Sea Pickle",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shelfmushroom",
+   "name": "Shelf Mushroom",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shortgrass",
+   "name": "Short Grass",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shulkershell",
+   "name": "Shulker Shell",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skeletonskull",
+   "name": "Skeleton Skull",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smalldripleaf",
+   "name": "Small Dripleaf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smithingtable",
+   "name": "Smithing Table",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smithingtemplate",
+   "name": "Smithing Template",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snifferegg",
+   "name": "Sniffer Egg",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "soulsoil",
+   "name": "Soul Soil",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spidereye",
+   "name": "Spider Eye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "splashpotion",
+   "name": "Splash Potion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sporeblossom",
+   "name": "Spore Blossom",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucebutton",
+   "name": "Spruce Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucedoor",
+   "name": "Spruce Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucefence",
+   "name": "Spruce Fence",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spruceleaves",
+   "name": "Spruce Leaves",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucelog",
+   "name": "Spruce Log",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spruceplanks",
+   "name": "Spruce Planks",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucesapling",
+   "name": "Spruce Sapling",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spruceshelf",
+   "name": "Spruce Shelf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucesign",
+   "name": "Spruce Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spruceslab",
+   "name": "Spruce Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucestairs",
+   "name": "Spruce Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucetrapdoor",
+   "name": "Spruce Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucewood",
+   "name": "Spruce Wood",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strawbed",
+   "name": "Straw Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "structureblock",
+   "name": "Structure Block",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "structurevoid",
+   "name": "Structure Void",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "suspiciousstew",
+   "name": "Suspicious Stew",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sweetberries",
+   "name": "Sweet Berries",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tallgrass",
+   "name": "Tall Grass",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tallseagrass",
+   "name": "Tall Seagrass",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trialspawner",
+   "name": "Trial Spawner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tropicalfish",
+   "name": "Tropical Fish",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tubecoral",
+   "name": "Tube Coral",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tuffslab",
+   "name": "Tuff Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tuffstairs",
+   "name": "Tuff Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tuffwall",
+   "name": "Tuff Wall",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "turtleegg",
+   "name": "Turtle Egg",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "turtlescute",
+   "name": "Turtle Scute",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "turtleshell",
+   "name": "Turtle Shell",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "twistingvines",
+   "name": "Twisting Vines",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "verdantfroglight",
+   "name": "Verdant Froglight",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedbutton",
+   "name": "Warped Button",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpeddoor",
+   "name": "Warped Door",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedfence",
+   "name": "Warped Fence",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedhyphae",
+   "name": "Warped Hyphae",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpednylium",
+   "name": "Warped Nylium",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedplanks",
+   "name": "Warped Planks",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedroots",
+   "name": "Warped Roots",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedshelf",
+   "name": "Warped Shelf",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedsign",
+   "name": "Warped Sign",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedslab",
+   "name": "Warped Slab",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedstairs",
+   "name": "Warped Stairs",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedstem",
+   "name": "Warped Stem",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedtrapdoor",
+   "name": "Warped Trapdoor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weepingvines",
+   "name": "Weeping Vines",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitebanner",
+   "name": "White Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitecarpet",
+   "name": "White Carpet",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteconcrete",
+   "name": "White Concrete",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitecushion",
+   "name": "White Cushion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitedye",
+   "name": "White Dye",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteharness",
+   "name": "White Harness",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteterracotta",
+   "name": "White Terracotta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitetulip",
+   "name": "White Tulip",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitewool",
+   "name": "White Wool",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "windcharge",
+   "name": "Wind Charge",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "witherrose",
+   "name": "Wither Rose",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wolfarmor",
+   "name": "Wolf Armor",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woodenaxe",
+   "name": "Wooden Axe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woodenhoe",
+   "name": "Wooden Hoe",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woodenshovel",
+   "name": "Wooden Shovel",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woodenspear",
+   "name": "Wooden Spear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowbanner",
+   "name": "Yellow Banner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowbed",
+   "name": "Yellow Bed",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowcarpet",
+   "name": "Yellow Carpet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowconcrete",
+   "name": "Yellow Concrete",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowcushion",
+   "name": "Yellow Cushion",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowdye",
+   "name": "Yellow Dye",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowharness",
+   "name": "Yellow Harness",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowterracotta",
+   "name": "Yellow Terracotta",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowwool",
+   "name": "Yellow Wool",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombiehead",
+   "name": "Zombie Head",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "abandonedcampmap",
+   "name": "Abandoned Camp Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciafencegate",
+   "name": "Acacia Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciapressureplate",
+   "name": "Acacia Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigdripleafstem",
+   "name": "Big Dripleaf Stem",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchfencegate",
+   "name": "Birch Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchpressureplate",
+   "name": "Birch Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackconcretepowder",
+   "name": "Black Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackconcreteslab",
+   "name": "Black Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackconcretestairs",
+   "name": "Black Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackwoolslab",
+   "name": "Black Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackwoolstairs",
+   "name": "Black Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockofcopper",
+   "name": "Block of Copper",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockofquartz",
+   "name": "Block of Quartz",
+   "aliases": [
+    "Quartz Block"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockofresin",
+   "name": "Block of Resin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueconcretepowder",
+   "name": "Blue Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueconcreteslab",
+   "name": "Blue Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueconcretestairs",
+   "name": "Blue Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluewoolslab",
+   "name": "Blue Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bluewoolstairs",
+   "name": "Blue Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bottleoenchanting",
+   "name": "Bottle o' Enchanting",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braincoralblock",
+   "name": "Brain Coral Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braincoralfan",
+   "name": "Brain Coral Fan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownconcretepowder",
+   "name": "Brown Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownconcreteslab",
+   "name": "Brown Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownconcretestairs",
+   "name": "Brown Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownmushroomblock",
+   "name": "Brown Mushroom Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownwoolslab",
+   "name": "Brown Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownwoolstairs",
+   "name": "Brown Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bubblecoralblock",
+   "name": "Bubble Coral Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bubblecoralfan",
+   "name": "Bubble Coral Fan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buriedmineshaftmap",
+   "name": "Buried Mineshaft Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buriedtreasuremap",
+   "name": "Buried Treasure Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "calibratedsculksensor",
+   "name": "Calibrated Sculk Sensor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cavevinesplant",
+   "name": "Cave Vines Plant",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryfencegate",
+   "name": "Cherry Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrypressureplate",
+   "name": "Cherry Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chiseledquartzblock",
+   "name": "Chiseled Quartz Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppergolemstatue",
+   "name": "Copper Golem Statue",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperhorsearmor",
+   "name": "Copper Horse Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppernautilusarmor",
+   "name": "Copper Nautilus Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonfencegate",
+   "name": "Crimson Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonpressureplate",
+   "name": "Crimson Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cutcopperslab",
+   "name": "Cut Copper Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cutcopperstairs",
+   "name": "Cut Copper Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanconcretepowder",
+   "name": "Cyan Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanconcreteslab",
+   "name": "Cyan Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanconcretestairs",
+   "name": "Cyan Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanwoolslab",
+   "name": "Cyan Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanwoolstairs",
+   "name": "Cyan Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakbutton",
+   "name": "Dark Oak Button",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakleaves",
+   "name": "Dark Oak Leaves",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoaksign",
+   "name": "Dark Oak Sign",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakslab",
+   "name": "Dark Oak Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakstairs",
+   "name": "Dark Oak Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoaktrapdoor",
+   "name": "Dark Oak Trapdoor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbraincoral",
+   "name": "Dead Brain Coral",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbubblecoral",
+   "name": "Dead Bubble Coral",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadfirecoral",
+   "name": "Dead Fire Coral",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadhorncoral",
+   "name": "Dead Horn Coral",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadtubecoral",
+   "name": "Dead Tube Coral",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "desertpyramidmap",
+   "name": "Desert Pyramid Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "desertvillagemap",
+   "name": "Desert Village Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "driedkelpblock",
+   "name": "Dried Kelp Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "endportalframe",
+   "name": "End Portal Frame",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fermentedspidereye",
+   "name": "Fermented Spider Eye",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "firecoralblock",
+   "name": "Fire Coral Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "firecoralfan",
+   "name": "Fire Coral Fan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glowinksac",
+   "name": "Glow Ink Sac",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glowitemframe",
+   "name": "Glow Item Frame",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldenhorsearmor",
+   "name": "Golden Horse Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldennautilusarmor",
+   "name": "Golden Nautilus Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayconcretepowder",
+   "name": "Gray Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayconcreteslab",
+   "name": "Gray Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayconcretestairs",
+   "name": "Gray Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graywoolslab",
+   "name": "Gray Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graywoolstairs",
+   "name": "Gray Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenconcretepowder",
+   "name": "Green Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenconcreteslab",
+   "name": "Green Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenconcretestairs",
+   "name": "Green Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenwoolslab",
+   "name": "Green Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenwoolstairs",
+   "name": "Green Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horncoralblock",
+   "name": "Horn Coral Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horncoralfan",
+   "name": "Horn Coral Fan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironhorsearmor",
+   "name": "Iron Horse Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironnautilusarmor",
+   "name": "Iron Nautilus Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglefencegate",
+   "name": "Jungle Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglepressureplate",
+   "name": "Jungle Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglepyramidmap",
+   "name": "Jungle Pyramid Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "largeamethystbud",
+   "name": "Large Amethyst Bud",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluebanner",
+   "name": "Light Blue Banner",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluebed",
+   "name": "Light Blue Bed",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluecarpet",
+   "name": "Light Blue Carpet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueconcrete",
+   "name": "Light Blue Concrete",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluecushion",
+   "name": "Light Blue Cushion",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluedye",
+   "name": "Light Blue Dye",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueharness",
+   "name": "Light Blue Harness",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueterracotta",
+   "name": "Light Blue Terracotta",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluewool",
+   "name": "Light Blue Wool",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraybanner",
+   "name": "Light Gray Banner",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraybed",
+   "name": "Light Gray Bed",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraycarpet",
+   "name": "Light Gray Carpet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayconcrete",
+   "name": "Light Gray Concrete",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraycushion",
+   "name": "Light Gray Cushion",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraydye",
+   "name": "Light Gray Dye",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayharness",
+   "name": "Light Gray Harness",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayterracotta",
+   "name": "Light Gray Terracotta",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraywool",
+   "name": "Light Gray Wool",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeconcretepowder",
+   "name": "Lime Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeconcreteslab",
+   "name": "Lime Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeconcretestairs",
+   "name": "Lime Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limewoolslab",
+   "name": "Lime Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limewoolstairs",
+   "name": "Lime Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaconcretepowder",
+   "name": "Magenta Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaconcreteslab",
+   "name": "Magenta Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaconcretestairs",
+   "name": "Magenta Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentawoolslab",
+   "name": "Magenta Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentawoolstairs",
+   "name": "Magenta Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovefencegate",
+   "name": "Mangrove Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovepressureplate",
+   "name": "Mangrove Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mediumamethystbud",
+   "name": "Medium Amethyst Bud",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "muddymangroveroots",
+   "name": "Muddy Mangrove Roots",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisc11",
+   "name": "Music Disc (11)",
+   "aliases": [
+    "11 disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisc13",
+   "name": "Music Disc (13)",
+   "aliases": [
+    "13 disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisc5",
+   "name": "Music Disc (5)",
+   "aliases": [
+    "5 disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscblocks",
+   "name": "Music Disc (Blocks)",
+   "aliases": [
+    "blocks disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscbounce",
+   "name": "Music Disc (Bounce)",
+   "aliases": [
+    "bounce disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisccat",
+   "name": "Music Disc (Cat)",
+   "aliases": [
+    "cat disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscchirp",
+   "name": "Music Disc (Chirp)",
+   "aliases": [
+    "chirp disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisccreator",
+   "name": "Music Disc (Creator)",
+   "aliases": [
+    "creator disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscfar",
+   "name": "Music Disc (Far)",
+   "aliases": [
+    "far disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscmall",
+   "name": "Music Disc (Mall)",
+   "aliases": [
+    "mall disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscmellohi",
+   "name": "Music Disc (Mellohi)",
+   "aliases": [
+    "mellohi disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscotherside",
+   "name": "Music Disc (Otherside)",
+   "aliases": [
+    "otherside disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscpigstep",
+   "name": "Music Disc (Pigstep)",
+   "aliases": [
+    "pigstep disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscprecipice",
+   "name": "Music Disc (Precipice)",
+   "aliases": [
+    "precipice disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscrelic",
+   "name": "Music Disc (Relic)",
+   "aliases": [
+    "relic disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscstal",
+   "name": "Music Disc (Stal)",
+   "aliases": [
+    "stal disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscstrad",
+   "name": "Music Disc (Strad)",
+   "aliases": [
+    "strad disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisctears",
+   "name": "Music Disc (Tears)",
+   "aliases": [
+    "tears disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscwait",
+   "name": "Music Disc (Wait)",
+   "aliases": [
+    "wait disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdiscward",
+   "name": "Music Disc (Ward)",
+   "aliases": [
+    "ward disc"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritehorsearmor",
+   "name": "Netherite Horse Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "netheritenautilusarmor",
+   "name": "Netherite Nautilus Armor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakpressureplate",
+   "name": "Oak Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oceanmonumentmap",
+   "name": "Ocean Monument Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeconcretepowder",
+   "name": "Orange Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeconcreteslab",
+   "name": "Orange Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeconcretestairs",
+   "name": "Orange Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangepoplarleaves",
+   "name": "Orange Poplar Leaves",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangewoolslab",
+   "name": "Orange Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangewoolstairs",
+   "name": "Orange Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "palehangingmoss",
+   "name": "Pale Hanging Moss",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "palemossblock",
+   "name": "Pale Moss Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "palemosscarpet",
+   "name": "Pale Moss Carpet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakbutton",
+   "name": "Pale Oak Button",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakleaves",
+   "name": "Pale Oak Leaves",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoaksign",
+   "name": "Pale Oak Sign",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakslab",
+   "name": "Pale Oak Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakstairs",
+   "name": "Pale Oak Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoaktrapdoor",
+   "name": "Pale Oak Trapdoor",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "petrifiedoakslab",
+   "name": "Petrified Oak Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkconcretepowder",
+   "name": "Pink Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkconcreteslab",
+   "name": "Pink Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkconcretestairs",
+   "name": "Pink Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkwoolslab",
+   "name": "Pink Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkwoolstairs",
+   "name": "Pink Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "plainsvillagemap",
+   "name": "Plains Village Map",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polishedtuffslab",
+   "name": "Polished Tuff Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polishedtuffstairs",
+   "name": "Polished Tuff Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polishedtuffwall",
+   "name": "Polished Tuff Wall",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarfencegate",
+   "name": "Poplar Fence Gate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarpressureplate",
+   "name": "Poplar Pressure Plate",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poppedchorusfruit",
+   "name": "Popped Chorus Fruit",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleconcretepowder",
+   "name": "Purple Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleconcreteslab",
+   "name": "Purple Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleconcretestairs",
+   "name": "Purple Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplewoolslab",
+   "name": "Purple Wool Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purplewoolstairs",
+   "name": "Purple Wool Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redconcretepowder",
+   "name": "Red Concrete Powder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redconcreteslab",
+   "name": "Red Concrete Slab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redconcretestairs",
+   "name": "Red Concrete Stairs",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redmushroomblock",
+   "name": "Red Mushroom Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redpoplarleaves",
+   "name": "Red Poplar Leaves",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redwoolslab",
+   "name": "Red Wool Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redwoolstairs",
+   "name": "Red Wool Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "savannavillagemap",
+   "name": "Savanna Village Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shortdrygrass",
+   "name": "Short Dry Grass",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smallamethystbud",
+   "name": "Small Amethyst Bud",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoothquartzblock",
+   "name": "Smooth Quartz Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoothquartzslab",
+   "name": "Smooth Quartz Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoothquartzstairs",
+   "name": "Smooth Quartz Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snowyvillagemap",
+   "name": "Snowy Village Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucefencegate",
+   "name": "Spruce Fence Gate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucepressureplate",
+   "name": "Spruce Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedacacialog",
+   "name": "Stripped Acacia Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedacaciawood",
+   "name": "Stripped Acacia Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedbirchlog",
+   "name": "Stripped Birch Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedbirchwood",
+   "name": "Stripped Birch Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedcherrylog",
+   "name": "Stripped Cherry Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedcherrywood",
+   "name": "Stripped Cherry Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedcrimsonhyphae",
+   "name": "Stripped Crimson Hyphae",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedcrimsonstem",
+   "name": "Stripped Crimson Stem",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedjunglelog",
+   "name": "Stripped Jungle Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedjunglewood",
+   "name": "Stripped Jungle Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedmangrovelog",
+   "name": "Stripped Mangrove Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedmangrovewood",
+   "name": "Stripped Mangrove Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedoakwood",
+   "name": "Stripped Oak Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedpoplarlog",
+   "name": "Stripped Poplar Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedpoplarwood",
+   "name": "Stripped Poplar Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedsprucelog",
+   "name": "Stripped Spruce Log",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedsprucewood",
+   "name": "Stripped Spruce Wood",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedwarpedhyphae",
+   "name": "Stripped Warped Hyphae",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strippedwarpedstem",
+   "name": "Stripped Warped Stem",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swamphutmap",
+   "name": "Swamp Hut Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "taigavillagemap",
+   "name": "Taiga Village Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "talldrygrass",
+   "name": "Tall Dry Grass",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tubecoralblock",
+   "name": "Tube Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tubecoralfan",
+   "name": "Tube Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "twistingvinesplant",
+   "name": "Twisting Vines Plant",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedfencegate",
+   "name": "Warped Fence Gate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedpressureplate",
+   "name": "Warped Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedwartblock",
+   "name": "Warped Wart Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weepingvinesplant",
+   "name": "Weeping Vines Plant",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteconcretepowder",
+   "name": "White Concrete Powder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteconcreteslab",
+   "name": "White Concrete Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteconcretestairs",
+   "name": "White Concrete Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitewoolslab",
+   "name": "White Wool Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whitewoolstairs",
+   "name": "White Wool Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "witherskeletonskull",
+   "name": "Wither Skeleton Skull",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woodlandmansionmap",
+   "name": "Woodland Mansion Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowconcretepowder",
+   "name": "Yellow Concrete Powder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowconcreteslab",
+   "name": "Yellow Concrete Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowconcretestairs",
+   "name": "Yellow Concrete Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowpoplarleaves",
+   "name": "Yellow Poplar Leaves",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowwoolslab",
+   "name": "Yellow Wool Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowwoolstairs",
+   "name": "Yellow Wool Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockofrawgold",
+   "name": "Block of Raw Gold",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braincoralwallfan",
+   "name": "Brain Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bubblecoralwallfan",
+   "name": "Bubble Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buriedancientcitymap",
+   "name": "Buried Ancient City Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buriedtrialchambersmap",
+   "name": "Buried Trial Chambers Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakpressureplate",
+   "name": "Dark Oak Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbraincoralblock",
+   "name": "Dead Brain Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbraincoralfan",
+   "name": "Dead Brain Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbubblecoralblock",
+   "name": "Dead Bubble Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbubblecoralfan",
+   "name": "Dead Bubble Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadfirecoralblock",
+   "name": "Dead Fire Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadfirecoralfan",
+   "name": "Dead Fire Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadhorncoralblock",
+   "name": "Dead Horn Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadhorncoralfan",
+   "name": "Dead Horn Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadtubecoralblock",
+   "name": "Dead Tube Coral Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadtubecoralfan",
+   "name": "Dead Tube Coral Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "firecoralwallfan",
+   "name": "Fire Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heartofthesea",
+   "name": "Heart of the Sea",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heavyweightedpressureplate",
+   "name": "Heavy Weighted Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horncoralwallfan",
+   "name": "Horn Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueconcretepowder",
+   "name": "Light Blue Concrete Powder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueconcreteslab",
+   "name": "Light Blue Concrete Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueconcretestairs",
+   "name": "Light Blue Concrete Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluewoolslab",
+   "name": "Light Blue Wool Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightbluewoolstairs",
+   "name": "Light Blue Wool Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayconcretepowder",
+   "name": "Light Gray Concrete Powder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayconcreteslab",
+   "name": "Light Gray Concrete Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayconcretestairs",
+   "name": "Light Gray Concrete Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraywoolslab",
+   "name": "Light Gray Wool Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgraywoolstairs",
+   "name": "Light Gray Wool Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightweightedpressureplate",
+   "name": "Light Weighted Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilyofthevalley",
+   "name": "Lily of the Valley",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangroveboatwithchest",
+   "name": "Mangrove Boat with Chest",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakpressureplate",
+   "name": "Pale Oak Pressure Plate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tubecoralwallfan",
+   "name": "Tube Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warmoceanruinsmap",
+   "name": "Warm Ocean Ruins Map",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbraincoralwallfan",
+   "name": "Dead Brain Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadbubblecoralwallfan",
+   "name": "Dead Bubble Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadfirecoralwallfan",
+   "name": "Dead Fire Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadhorncoralwallfan",
+   "name": "Dead Horn Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deadtubecoralwallfan",
+   "name": "Dead Tube Coral Wall Fan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisccreatormusicbox",
+   "name": "Music Disc (Creator Music Box)",
+   "aliases": [
+    "creator music box disc"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bannerpattern",
+   "name": "Banner Pattern",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "acaciahangingsign",
+   "name": "Acacia Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "allayspawnegg",
+   "name": "Allay Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "anglerpotterysherd",
+   "name": "Angler Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "archerpotterysherd",
+   "name": "Archer Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "armadillospawnegg",
+   "name": "Armadillo Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "axolotlspawnegg",
+   "name": "Axolotl Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birchhangingsign",
+   "name": "Birch Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blackglazedterracotta",
+   "name": "Black Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bladepotterysherd",
+   "name": "Blade Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blazespawnegg",
+   "name": "Blaze Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueglazedterracotta",
+   "name": "Blue Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boggedspawnegg",
+   "name": "Bogged Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "breezespawnegg",
+   "name": "Breeze Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brewerpotterysherd",
+   "name": "Brewer Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brownglazedterracotta",
+   "name": "Brown Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "burnpotterysherd",
+   "name": "Burn Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "camelspawnegg",
+   "name": "Camel Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherryhangingsign",
+   "name": "Cherry Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chickenspawnegg",
+   "name": "Chicken Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "creakingspawnegg",
+   "name": "Creaking Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "creeperspawnegg",
+   "name": "Creeper Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crimsonhangingsign",
+   "name": "Crimson Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyanglazedterracotta",
+   "name": "Cyan Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dangerpotterysherd",
+   "name": "Danger Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dolphinspawnegg",
+   "name": "Dolphin Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "donkeyspawnegg",
+   "name": "Donkey Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drownedspawnegg",
+   "name": "Drowned Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "endermanspawnegg",
+   "name": "Enderman Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "endermitespawnegg",
+   "name": "Endermite Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "evokerspawnegg",
+   "name": "Evoker Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "explorerpotterysherd",
+   "name": "Explorer Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exposedchiseledcopper",
+   "name": "Exposed Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exposedcutcopper",
+   "name": "Exposed Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exposedlightningrod",
+   "name": "Exposed Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "friendpotterysherd",
+   "name": "Friend Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grayglazedterracotta",
+   "name": "Gray Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenglazedterracotta",
+   "name": "Green Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "guardianspawnegg",
+   "name": "Guardian Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gusterpotterysherd",
+   "name": "Guster Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heartpotterysherd",
+   "name": "Heart Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heartbreakpotterysherd",
+   "name": "Heartbreak Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hoglinspawnegg",
+   "name": "Hoglin Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horsespawnegg",
+   "name": "Horse Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "howlpotterysherd",
+   "name": "Howl Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "huskspawnegg",
+   "name": "Husk Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "junglehangingsign",
+   "name": "Jungle Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "limeglazedterracotta",
+   "name": "Lime Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "llamaspawnegg",
+   "name": "Llama Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magentaglazedterracotta",
+   "name": "Magenta Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mangrovehangingsign",
+   "name": "Mangrove Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "minerpotterysherd",
+   "name": "Miner Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mooshroomspawnegg",
+   "name": "Mooshroom Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mournerpotterysherd",
+   "name": "Mourner Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mulespawnegg",
+   "name": "Mule Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nautilusspawnegg",
+   "name": "Nautilus Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oakhangingsign",
+   "name": "Oak Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ocelotspawnegg",
+   "name": "Ocelot Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orangeglazedterracotta",
+   "name": "Orange Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxidizedchiseledcopper",
+   "name": "Oxidized Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxidizedcutcopper",
+   "name": "Oxidized Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxidizedlightningrod",
+   "name": "Oxidized Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pandaspawnegg",
+   "name": "Panda Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parchedspawnegg",
+   "name": "Parched Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parrotspawnegg",
+   "name": "Parrot Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "phantomspawnegg",
+   "name": "Phantom Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pigspawnegg",
+   "name": "Pig Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piglinspawnegg",
+   "name": "Piglin Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pillagerspawnegg",
+   "name": "Pillager Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinkglazedterracotta",
+   "name": "Pink Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "plentypotterysherd",
+   "name": "Plenty Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poplarhangingsign",
+   "name": "Poplar Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "prizepotterysherd",
+   "name": "Prize Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pufferfishspawnegg",
+   "name": "Pufferfish Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purpleglazedterracotta",
+   "name": "Purple Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rabbitspawnegg",
+   "name": "Rabbit Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ravagerspawnegg",
+   "name": "Ravager Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "redglazedterracotta",
+   "name": "Red Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "salmonspawnegg",
+   "name": "Salmon Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scrapepotterysherd",
+   "name": "Scrape Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sheafpotterysherd",
+   "name": "Sheaf Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sheepspawnegg",
+   "name": "Sheep Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shelterpotterysherd",
+   "name": "Shelter Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shulkerspawnegg",
+   "name": "Shulker Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "silverfishspawnegg",
+   "name": "Silverfish Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skeletonspawnegg",
+   "name": "Skeleton Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skullpotterysherd",
+   "name": "Skull Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slimespawnegg",
+   "name": "Slime Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snifferspawnegg",
+   "name": "Sniffer Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snortpotterysherd",
+   "name": "Snort Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spiderspawnegg",
+   "name": "Spider Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sprucehangingsign",
+   "name": "Spruce Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "squidspawnegg",
+   "name": "Squid Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "strayspawnegg",
+   "name": "Stray Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "striderspawnegg",
+   "name": "Strider Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tadpolespawnegg",
+   "name": "Tadpole Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "turtlespawnegg",
+   "name": "Turtle Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "villagerspawnegg",
+   "name": "Villager Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vindicatorspawnegg",
+   "name": "Vindicator Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wardenspawnegg",
+   "name": "Warden Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "warpedhangingsign",
+   "name": "Warped Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedchiseledcopper",
+   "name": "Waxed Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcopperbars",
+   "name": "Waxed Copper Bars",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcopperbulb",
+   "name": "Waxed Copper Bulb",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcopperchain",
+   "name": "Waxed Copper Chain",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcopperdoor",
+   "name": "Waxed Copper Door",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcoppergrate",
+   "name": "Waxed Copper Grate",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcoppertrapdoor",
+   "name": "Waxed Copper Trapdoor",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcutcopper",
+   "name": "Waxed Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedlightningrod",
+   "name": "Waxed Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weatheredchiseledcopper",
+   "name": "Weathered Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weatheredcutcopper",
+   "name": "Weathered Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weatheredlightningrod",
+   "name": "Weathered Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiteglazedterracotta",
+   "name": "White Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "witchspawnegg",
+   "name": "Witch Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "witherspawnegg",
+   "name": "Wither Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wolfspawnegg",
+   "name": "Wolf Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yellowglazedterracotta",
+   "name": "Yellow Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zoglinspawnegg",
+   "name": "Zoglin Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombiespawnegg",
+   "name": "Zombie Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "armsuppotterysherd",
+   "name": "Arms Up Pottery Sherd",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bordureindentedbannerpattern",
+   "name": "Bordure Indented Banner Pattern",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "camelhuskspawnegg",
+   "name": "Camel Husk Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cavespiderspawnegg",
+   "name": "Cave Spider Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coppergolemspawnegg",
+   "name": "Copper Golem Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darkoakhangingsign",
+   "name": "Dark Oak Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "elderguardianspawnegg",
+   "name": "Elder Guardian Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "enderdragonspawnegg",
+   "name": "Ender Dragon Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exposedcutcopperslab",
+   "name": "Exposed Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exposedcutcopperstairs",
+   "name": "Exposed Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fieldmasonedbannerpattern",
+   "name": "Field Masoned Banner Pattern",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glowsquidspawnegg",
+   "name": "Glow Squid Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "irongolemspawnegg",
+   "name": "Iron Golem Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightblueglazedterracotta",
+   "name": "Light Blue Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lightgrayglazedterracotta",
+   "name": "Light Gray Glazed Terracotta",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmacubespawnegg",
+   "name": "Magma Cube Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxidizedcutcopperslab",
+   "name": "Oxidized Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oxidizedcutcopperstairs",
+   "name": "Oxidized Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paleoakhangingsign",
+   "name": "Pale Oak Hanging Sign",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piglinbrutespawnegg",
+   "name": "Piglin Brute Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polarbearspawnegg",
+   "name": "Polar Bear Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skeletonhorsespawnegg",
+   "name": "Skeleton Horse Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snowgolemspawnegg",
+   "name": "Snow Golem Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "traderllamaspawnegg",
+   "name": "Trader Llama Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tropicalfishspawnegg",
+   "name": "Tropical Fish Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wanderingtraderspawnegg",
+   "name": "Wandering Trader Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedblockofcopper",
+   "name": "Waxed Block of Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcoppergolemstatue",
+   "name": "Waxed Copper Golem Statue",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcutcopperslab",
+   "name": "Waxed Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedcutcopperstairs",
+   "name": "Waxed Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedexposedchiseledcopper",
+   "name": "Waxed Exposed Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedexposedcutcopper",
+   "name": "Waxed Exposed Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedexposedlightningrod",
+   "name": "Waxed Exposed Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedoxidizedchiseledcopper",
+   "name": "Waxed Oxidized Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedoxidizedcutcopper",
+   "name": "Waxed Oxidized Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedoxidizedlightningrod",
+   "name": "Waxed Oxidized Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedweatheredchiseledcopper",
+   "name": "Waxed Weathered Chiseled Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedweatheredcutcopper",
+   "name": "Waxed Weathered Cut Copper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedweatheredlightningrod",
+   "name": "Waxed Weathered Lightning Rod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weatheredcutcopperslab",
+   "name": "Weathered Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weatheredcutcopperstairs",
+   "name": "Weathered Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "witherskeletonspawnegg",
+   "name": "Wither Skeleton Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombiehorsespawnegg",
+   "name": "Zombie Horse Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombienautilusspawnegg",
+   "name": "Zombie Nautilus Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombievillagerspawnegg",
+   "name": "Zombie Villager Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zombifiedpiglinspawnegg",
+   "name": "Zombified Piglin Spawn Egg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedexposedcutcopperslab",
+   "name": "Waxed Exposed Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedexposedcutcopperstairs",
+   "name": "Waxed Exposed Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedoxidizedcutcopperslab",
+   "name": "Waxed Oxidized Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedoxidizedcutcopperstairs",
+   "name": "Waxed Oxidized Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedweatheredcutcopperslab",
+   "name": "Waxed Weathered Cut Copper Slab",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "waxedweatheredcutcopperstairs",
+   "name": "Waxed Weathered Cut Copper Stairs",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musicdisclavachicken",
+   "name": "Music Disc (Lava Chicken)",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  }
+ ]
+}

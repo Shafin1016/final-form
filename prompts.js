@@ -519,7 +519,7 @@ B Inuyashiki
 B Lazarus
 A In This Corner of the World | in this corner of the world
 A Takt Op. Destiny | takt op destiny
-A Rage of Bahamut: Virgin Soul | rage of bahamut virgin soul | virgin soul
+A Rage of Bahamut: Virgin Soul | rage of bahamut virgin soul | virgin soul | rage of bahamut
 A Garo: The Animation | garo
 A Punch Line | punchline
 A Ushio & Tora | ushio and tora
@@ -528,7 +528,26 @@ S Listeners
 S Re-Main | remain
 S Bucchigiri?! | bucchigiri
 B Campfire Cooking in Another World
-A Zenshu` },
+A Zenshu
+D Ranma ½ (2024) | ranma 1/2 remake | ranma remake | Ranma ½
+D Oblivion Battery | boukyaku battery | bokyaku battery
+D The Rose of Versailles (2025) | lady oscar 2025 | The Rose of Versailles
+C Maboroshi | Alice to Therese no Maboroshi Koujou
+C Yasuke
+C The Idaten Deities Know Only Peace | heion sedai no idaten tachi | idaten deities
+B The Gymnastics Samurai | taiso samurai | taisou zamurai
+B Uchitama?! Have You Seen My Tama? | uchi tama | do you know my tama
+B Mr Love: Queen's Choice | koi to producer
+B Granblue Fantasy The Animation Season 2 | granblue fantasy season 2
+B Sarazanmai
+B To the Abandoned Sacred Beasts | katsute kami datta kemono tachi e
+B Altair: A Record of Battles | shoukoku no altair | altair ve savaslar kitabi
+B Garo: Vanishing Line | vanishing line
+B Idol Incidents | idol jihen
+B Rage of Bahamut: Genesis
+B Hajime no Ippo: Rising
+A Dance Dance Danseur | dance dance dancer
+A In This Corner (and Other Corners) of the World` },
 
 { id: 'fromsoft', lvl: 6, cat: 'Video games', src: 'FromSoftware', q: 'Name a game developed by FromSoftware', a: `
 E Elden Ring | shadow of the erdtree | erdtree

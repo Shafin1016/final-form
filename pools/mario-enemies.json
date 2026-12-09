@@ -1,0 +1,2864 @@
+{
+ "id": "mario-enemies",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "key": "hotfoot",
+   "name": "Hot Foot",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lavalotus",
+   "name": "Lava Lotus",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rotodisc",
+   "name": "Roto-Disc",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spike",
+   "name": "Spike",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stretch",
+   "name": "Stretch",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bunbun",
+   "name": "Bunbun",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chicken",
+   "name": "Chicken",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chikako",
+   "name": "Chikako",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fly",
+   "name": "Fly",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gunion",
+   "name": "Gunion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "honen",
+   "name": "Honen",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kumo",
+   "name": "Kumo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mekabon",
+   "name": "Mekabon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pipefist",
+   "name": "Pipe Fist",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "roketon",
+   "name": "Roketon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "torion",
+   "name": "Torion",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blargg",
+   "name": "Blargg",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockboo",
+   "name": "Block Boo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bonybeetle",
+   "name": "Bony Beetle",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boobuddies",
+   "name": "Boo Buddies",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boobuddysnake",
+   "name": "Boo Buddy Snake",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boocrew",
+   "name": "Boo Crew",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "disappearingboobuddy",
+   "name": "Disappearing Boo Buddy",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fishbone",
+   "name": "Fish Bone",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "galoomba",
+   "name": "Galoomba",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hothead",
+   "name": "Hothead",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilsparky",
+   "name": "Li'l Sparky",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "megamole",
+   "name": "Mega Mole",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parabomb",
+   "name": "Parabomb",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parachutegaloomba",
+   "name": "Parachute Galoomba",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "porcupuffer",
+   "name": "Porcupuffer",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shellflashing",
+   "name": "Shell (flashing)",
+   "aliases": [
+    "Shell"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spiketop",
+   "name": "Spike Top",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spinner",
+   "name": "Spinner",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "torpedotube",
+   "name": "Torpedo tube",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "urchin",
+   "name": "Urchin",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "volcanolotus",
+   "name": "Volcano Lotus",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ant",
+   "name": "Ant",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "battlebeetle",
+   "name": "Battle Beetle",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bear",
+   "name": "Bear",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beefly",
+   "name": "Bee Fly",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beebee",
+   "name": "Beebee",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bero",
+   "name": "Bero",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigbee",
+   "name": "Bigbee",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "birdfish",
+   "name": "Birdfish",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bomubomu",
+   "name": "Bomubomu",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boppingtoady",
+   "name": "Bopping Toady",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chikunto",
+   "name": "Chikunto",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "collector",
+   "name": "Collector",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dokanto",
+   "name": "Dokanto",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dondon",
+   "name": "Dondon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fireballboy",
+   "name": "Fireball Boy",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "floatingface",
+   "name": "Floating Face",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goronto",
+   "name": "Goronto",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grubby",
+   "name": "Grubby",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "honebon",
+   "name": "Honebon",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jackinthebox",
+   "name": "Jack-in-the-Box",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "karakara",
+   "name": "Karakara",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kiddokatto",
+   "name": "Kiddokatto",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kurokyura",
+   "name": "Kurokyura",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kyororo",
+   "name": "Kyororo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kyotonbo",
+   "name": "Kyotonbo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "maskedghoul",
+   "name": "Masked Ghoul",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "moofish",
+   "name": "Moofish",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "no48",
+   "name": "No.48",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nokobombette",
+   "name": "Noko Bombette",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pikku",
+   "name": "Pikku",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poro",
+   "name": "Poro",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ragumo",
+   "name": "Ragumo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rerere",
+   "name": "Rerere",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "satellite",
+   "name": "Satellite",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "screw",
+   "name": "Screw",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shark",
+   "name": "Shark",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skeletonbee",
+   "name": "Skeleton Bee",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spikeysupermarioland26goldencoins",
+   "name": "Spikey (Super Mario Land 2 - 6 Golden Coins)",
+   "aliases": [
+    "Spikey"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "star",
+   "name": "Star",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tamara",
+   "name": "Tamara",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "unera",
+   "name": "Unera",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "unibo",
+   "name": "Unibo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wakiri",
+   "name": "Wakiri",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigfirepiranha",
+   "name": "Big Fire Piranha",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bomp",
+   "name": "Bomp",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bookend",
+   "name": "Bookend",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "butterfly",
+   "name": "Butterfly",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chair",
+   "name": "Chair",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clam",
+   "name": "Clam",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fwoosh",
+   "name": "Fwoosh",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "madpiano",
+   "name": "Mad Piano",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "manta",
+   "name": "Manta",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mawray",
+   "name": "Maw-Ray",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mrblizzard",
+   "name": "Mr. Blizzard",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smallpiranha",
+   "name": "Small Piranha",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spindel",
+   "name": "Spindel",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sushi",
+   "name": "Sushi",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toxbox",
+   "name": "Tox Box",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bloopad",
+   "name": "Bloopad",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blueswipinstu",
+   "name": "Blue Swipin' Stu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chainchomplet",
+   "name": "Chain Chomplet",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyclo",
+   "name": "Cyclo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gooble",
+   "name": "Gooble",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greenswipinstu",
+   "name": "Green Swipin' Stu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "klamber",
+   "name": "Klamber",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piranhabon",
+   "name": "Piranhabon",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "plungelo",
+   "name": "Plungelo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poink",
+   "name": "Poink",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seedypod",
+   "name": "Seedy Pod",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sleepyboo",
+   "name": "Sleepy Boo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smolderinstu",
+   "name": "Smolderin' Stu",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "balloonboo",
+   "name": "Balloon Boo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockhopper",
+   "name": "Blockhopper",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kabomb",
+   "name": "Kab-omb",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "megamawray",
+   "name": "Mega Maw-Ray",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snailicorn",
+   "name": "Snailicorn",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snowspike",
+   "name": "Snow Spike",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spikebass",
+   "name": "Spike Bass",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "splunkin",
+   "name": "Splunkin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "batsupermariogalaxy",
+   "name": "Bat (Super Mario Galaxy)",
+   "aliases": [
+    "Bat"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bombboo",
+   "name": "Bomb Boo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bonefin",
+   "name": "Bonefin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bonetwister",
+   "name": "Bone Twister",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cluckboom",
+   "name": "Cluckboom",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crabber",
+   "name": "Crabber",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "eyebeamer",
+   "name": "Eye Beamer",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fireshooter",
+   "name": "Fire Shooter",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goombeetle",
+   "name": "Goombeetle",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gringill",
+   "name": "Gringill",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "groundurchin",
+   "name": "Ground Urchin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "icebat",
+   "name": "Ice bat",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jamowar",
+   "name": "Jam-o'-War",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jammyfish",
+   "name": "Jammyfish",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilbrr",
+   "name": "Li'l Brr",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilcinder",
+   "name": "Li'l Cinder",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "monty",
+   "name": "Monty",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "octoguy",
+   "name": "Octoguy",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pulsebeam",
+   "name": "Pulse Beam",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rocto",
+   "name": "Rocto",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sentrybeam",
+   "name": "Sentry Beam",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sentrygarage",
+   "name": "Sentry Garage",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slurple",
+   "name": "Slurple",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spangler",
+   "name": "Spangler",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spikytopman",
+   "name": "Spiky Topman",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spoing",
+   "name": "Spoing",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "springsupermariogalaxy",
+   "name": "Spring (Super Mario Galaxy)",
+   "aliases": [
+    "Spring"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "springtopman",
+   "name": "Spring Topman",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "springvault",
+   "name": "Spring Vault",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "topmini",
+   "name": "Topmini",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tracks",
+   "name": "Tracks",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "watershooter",
+   "name": "Water Shooter",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigurchin",
+   "name": "Big Urchin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bulber",
+   "name": "Bulber",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bullseyebanzai",
+   "name": "Bull's-Eye Banzai",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clampy",
+   "name": "Clampy",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cooligan",
+   "name": "Cooligan",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ghostblock",
+   "name": "Ghost Block",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ghostvase",
+   "name": "Ghost Vase",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "huckitcrab",
+   "name": "Huckit Crab",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "icebro",
+   "name": "Ice Bro",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jellybeam",
+   "name": "Jellybeam",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kingbill",
+   "name": "King Bill",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stonespike",
+   "name": "Stone Spike",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "choppah",
+   "name": "Choppah",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cosmicclone",
+   "name": "Cosmic Clone",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fizzlit",
+   "name": "Fizzlit",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flaptack",
+   "name": "Flaptack",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flomp",
+   "name": "Flomp",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gummit",
+   "name": "Gummit",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldengummit",
+   "name": "Golden Gummit",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kleptoad",
+   "name": "Kleptoad",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmaargh",
+   "name": "Magmaargh",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mattermouth",
+   "name": "Mattermouth",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "octoboo",
+   "name": "Octoboo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinhead",
+   "name": "Pinhead",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pupdozer",
+   "name": "Pupdozer",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smeech",
+   "name": "Smeech",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snoodle",
+   "name": "Snoodle",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spikygummit",
+   "name": "Spiky Gummit",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spindleburr",
+   "name": "Spindleburr",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spinecone",
+   "name": "Spinecone",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swaphopper",
+   "name": "Swaphopper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trapdragon",
+   "name": "Trapdragon",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "twirlip",
+   "name": "Twirlip",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zapnozzle",
+   "name": "Zap Nozzle",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigcosmicclone",
+   "name": "Big Cosmic Clone",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blokkablok",
+   "name": "Blokkablok",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "draglet",
+   "name": "Draglet",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fakeblock",
+   "name": "Fake Block",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flophopper",
+   "name": "Flophopper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "prongo",
+   "name": "Prongo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sandmaargh",
+   "name": "Sandmaargh",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spikeeel",
+   "name": "Spike Eel",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tailboo",
+   "name": "Tail Boo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wallop",
+   "name": "Wallop",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "biggoldboo",
+   "name": "Big Gold Boo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boohemoth",
+   "name": "Boohemoth",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldboo",
+   "name": "Gold Boo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldbro",
+   "name": "Gold Bro",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smallurchin",
+   "name": "Small Urchin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fliprus",
+   "name": "Fliprus",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grrrol",
+   "name": "Grrrol",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hugefirebar",
+   "name": "Huge Fire Bar",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mechacheep",
+   "name": "Mecha Cheep",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "megagrrrol",
+   "name": "Mega Grrrol",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piranhapod",
+   "name": "Piranha Pod",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "torpedobase",
+   "name": "Torpedo Base",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "targetingted",
+   "name": "Targeting Ted",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "biggaloomba",
+   "name": "Big Galoomba",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blockstepper",
+   "name": "Blockstepper",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blurker",
+   "name": "Blurker",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brolder",
+   "name": "Brolder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "charvaargh",
+   "name": "Charvaargh",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flopter",
+   "name": "Flopter",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grumblump",
+   "name": "Grumblump",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hisstocrat",
+   "name": "Hisstocrat",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kathunk",
+   "name": "Ka-thunk",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "madpole",
+   "name": "Madpole",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parabones",
+   "name": "Parabones",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rammerhead",
+   "name": "Rammerhead",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ringburner",
+   "name": "Ring Burner",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "splorch",
+   "name": "Splorch",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "splounder",
+   "name": "Splounder",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "walleye",
+   "name": "Walleye",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "astrolanceur",
+   "name": "Astro-Lanceur",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bitefrost",
+   "name": "Bitefrost",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "burrbo",
+   "name": "Burrbo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chincho",
+   "name": "Chincho",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gushen",
+   "name": "Gushen",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "komboo",
+   "name": "Komboo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmato",
+   "name": "Magmato",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "moonsnake",
+   "name": "Moonsnake",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pokio",
+   "name": "Pokio",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stairfaceogre",
+   "name": "Stairface Ogre",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trex",
+   "name": "T-Rex",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trapeetle",
+   "name": "Trapeetle",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yoofoe",
+   "name": "Yoofoe",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goombud",
+   "name": "Goombud",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "anglefish",
+   "name": "Anglefish",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "armad",
+   "name": "Armad",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "baboom",
+   "name": "Baboom",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigfierynotepiranha",
+   "name": "Big Fiery Note Piranha",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigsmogrin",
+   "name": "Big Smogrin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bigsnootle",
+   "name": "Big Snootle",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blewbird",
+   "name": "Blewbird",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bullseyebillettrain",
+   "name": "Bull's-Eye Billet Train",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bullseyegnawsher",
+   "name": "Bull's-Eye Gnawsher",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "busukehodai",
+   "name": "Būsuke Hōdai",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cloudpiranha",
+   "name": "Cloud Piranha",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "condart",
+   "name": "Condart",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "condrop",
+   "name": "Condrop",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fierynotepiranha",
+   "name": "Fiery Note Piranha",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gamboo",
+   "name": "Gamboo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gnawsher",
+   "name": "Gnawsher",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kerpop",
+   "name": "Kerpop",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heftysmogrin",
+   "name": "Hefty Smogrin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "konk",
+   "name": "Konk",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilscorcher",
+   "name": "Li'l Scorcher",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mechamaker",
+   "name": "Mecha Maker",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "metalgamboo",
+   "name": "Metal Gamboo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "missilemeg",
+   "name": "Missile Meg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mumsy",
+   "name": "Mumsy",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "noknok",
+   "name": "Noknok",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pokipede",
+   "name": "Pokipede",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "raargh",
+   "name": "Raargh",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "revver",
+   "name": "Revver",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "riftmario",
+   "name": "Rift Mario",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "robbird",
+   "name": "Robbird",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rrrumba",
+   "name": "Rrrumba",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "serpont",
+   "name": "Serpont",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shoomp",
+   "name": "Shoomp",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shova",
+   "name": "Shova",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sluglug",
+   "name": "Sluglug",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smogrin",
+   "name": "Smogrin",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snootle",
+   "name": "Snootle",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snortoise",
+   "name": "Snortoise",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sproing",
+   "name": "Sproing",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sugarstar",
+   "name": "Sugarstar",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "taily",
+   "name": "Taily",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trompette",
+   "name": "Trompette",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whohoo",
+   "name": "Whohoo",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wonderblewbird",
+   "name": "Wonder Blewbird",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wondermissilemeg",
+   "name": "Wonder Missile Meg",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wonderkonk",
+   "name": "Wonder Konk",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wonderpiranha",
+   "name": "Wonder Piranha",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wondershova",
+   "name": "Wonder Shova",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zipzap",
+   "name": "Zip-Zap",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wonderfishbone",
+   "name": "Wonder Fish Bone",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  }
+ ]
+}
