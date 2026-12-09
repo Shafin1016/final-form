@@ -63,6 +63,7 @@ run_browser() {
   CHROME="$chrome" BASE=http://localhost:8790 python3 tests/versus_test.py
   CHROME="$chrome" BASE=http://localhost:8790 python3 tests/joint_test.py
   CHROME="$chrome" BASE=http://localhost:8790 python3 tests/mythic_test.py
+  CHROME="$chrome" python3 tests/move_test.py
 }
 
 case "$WHAT" in

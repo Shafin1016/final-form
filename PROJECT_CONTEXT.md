@@ -1,4 +1,4 @@
-# Final Form — project context
+# Obscuro (formerly Final Form) — project context
 
 Daily anime-trivia fight game. A plain HTML/JS front end with no runtime dependencies, plus a Supabase Edge Function backend.
 
@@ -10,7 +10,7 @@ Daily anime-trivia fight game. A plain HTML/JS front end with no runtime depende
 - Working rules: `CLAUDE.md`.
 - Answer depth (PR #44, Dec 9 2026): 26 new prompts, each dealt alongside the narrow prompt it broadens (Hard: Bleach swords, Eva, Metal Gear, Metroidvanias, Persona, HK+Silksong, FromSoft bosses, FF jobs, game directors; Easy anime: whole casts of One Piece, Demon Slayer, Dragon Ball, MHA, Naruto, AoT; Easy games: Mario characters/enemies, any Pokémon, Minecraft items, Nintendo series, mascots; Medium: FMA, JoJo, OP crews, space anime, arcade games). Rosters under 10 answers are tagged `off` with a `note`. Huge lists keep the best-known answers in the list and the rest in `pools/`; an answer the list would fuzzy-match to a different answer must be its own list entry. Answer filling is done by Shafin in another chat from a slim exported .xlsx, then imported and checked. Hard anime (8 prompts) is the scarcest slot.
 - No open PRs. Every remote branch is merged into `main`.
-- Live: https://shafin1016.github.io/final-form/ (GitHub Pages from `main`).
+- Live: https://playobscuro.app (Cloudflare Pages project `final-form`, deploys `main`, no build step; `_headers` sets security headers). The old https://shafin1016.github.io/final-form/ still serves `main`, but `ff-move.js` forwards it to the same page on the new domain, carrying ff_* localStorage in the #fragment (imported only with a github.io referrer, merged). Test: `tests/move_test.py`. Supabase `ALLOWED_ORIGINS` includes both. Repo, backend and storage keys keep the `final-form`/`ff_` names.
 
 ## Layout
 - `index.html`: the game (home, HUD, round panel, reveal, results). `ff-core.js` holds the shared logic. `ff-config.js` sets the backend URL and AI-check limits (safe to publish).
