@@ -768,7 +768,7 @@ async function loadExtras(prompts) { await loadPools(prompts); if (!API || CONF.
 /* ================= RARITY FROM REAL ANSWERS ================= */
 // One shared pool: real runs + a starter pool of 1,000 simulated players (seed.js).
 // The starter pool's weight fades as real people play: at 1,000 real plays of a prompt it is gone.
-const SEED = window.FF_SEED || null, SEED_FADE = 1000, MIN_SAMPLE = 50;
+const SEED = window.FF_SEED || null, SEED_FADE = 1000, MIN_SAMPLE = 50, RECENT_W = 0.7, RECENT_FULL = 50;
 // tier cutoffs = share of players who gave that answer for that prompt
 function blend(live) { live = live || emptyStats(); const out = emptyStats(), gf = SEED ? Math.max(0, 1 - live.n / SEED_FADE) : 0;
   out.liveN = live.n; out.seedW = gf; out.n = live.n + (SEED ? SEED.n * gf : 0);
@@ -776,7 +776,11 @@ function blend(live) { live = live || emptyStats(); const out = emptyStats(), gf
   const ids = new Set([...Object.keys(live.pn || {}), ...Object.keys(SEED ? SEED.pn : {})]);
   for (const id of ids) { const lp = (live.pn || {})[id] || 0, f = SEED ? Math.max(0, 1 - lp / SEED_FADE) : 0, sp = SEED ? (SEED.pn[id] || 0) : 0;
     out.pn[id] = lp + sp * f; const m = out.ans[id] = {}, la = (live.ans || {})[id] || {}, sa = SEED ? (SEED.ans[id] || {}) : {};
-    for (const k of new Set([...Object.keys(la), ...Object.keys(sa)])) m[k] = (la[k] || 0) + (sa[k] || 0) * f; }
+    for (const k of new Set([...Object.keys(la), ...Object.keys(sa)])) m[k] = (la[k] || 0) + (sa[k] || 0) * f;
+    // the last 28 days (server rpn / rans) count for up to RECENT_W of each answer's share, reached at RECENT_FULL
+    // recent plays: once players learn a prompt's rare answer and start giving it, it stops being rare within weeks
+    const rp = (live.rpn || {})[id] || 0, w = RECENT_W * Math.min(1, rp / RECENT_FULL), ra = (live.rans || {})[id] || {};
+    if (w > 0 && out.pn[id] > 0) { const N = out.pn[id]; for (const k of new Set([...Object.keys(m), ...Object.keys(ra)])) m[k] = N * ((1 - w) * (m[k] || 0) / N + w * (ra[k] || 0) / rp); } }
   return out; }
 let EFF = blend(null);
 async function refreshLive() { try { const r = await Store.stats(); EFF = blend(r && r.stats); } catch (e) { } }
@@ -1094,7 +1098,8 @@ async function resolve(ans, why, raw) {
 $('nextBtn').onclick = () => { clearTimeout(vsNextT); $('nextBtn').style.display = 'none'; nextRound(); };
 // "I don't know": end the round now, as if the clock ran out (the rival still counterattacks)
 $('idkBtn').onclick = () => { if (!G || G.locked || G.checking || G.over) return; unlockAudio(); G.sug = null; hideSug(); resolve(null, 'skip'); };
-function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Mythic', by('S')]].filter(x => x[1]);
+// the Mythic named is the current one (dynTier), so once players wear one out the reveal points at its replacement
+function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Mythic', (p.answers || []).find(a => !a.extra && !a.ai && dynTier(p, a) === 'S')]].filter(x => x[1]);
   return pick.length ? 'You could have said: ' + pick.map(([l, a]) => `<b>${esc(a.name)}</b> <small>(${l})</small>`).join(' · ') : ''; }
 function showDeath() {
   const d = $('death'), st = $('stage'), f = G.vs ? { name: vsOpp() + "'s double" } : foe(G.rvN);
@@ -1500,7 +1505,7 @@ if (Q.get('vs')) { const c = VSX && VSX.cleanCode(Q.get('vs')); if (c) setTimeou
 
 /* ================= BOOT ================= */
 mountCuts(); placeHero(); loadProgress();
-window.__ff = { DAY, vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
+window.__ff = { DAY, setStats: st => { EFF = blend(st); TT.clear(); }, dynTier: (p, a) => dynTier(p, a), vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
 })();
 </script>
 </body>
