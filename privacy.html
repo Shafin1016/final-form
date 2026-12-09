@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obscuro · Privacy</title>
+<meta name="description" content="What Obscuro collects, why, and the choices you have.">
+<link rel="canonical" href="https://playobscuro.app/privacy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#26282c;--ink:#e6e8ea;--ink2:#c3c7cc;--muted:#9aa0a7;--line:rgba(230,232,234,.12);--seal:#c9463a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink2);font:500 16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:48px 24px 80px}
+a{color:var(--ink);text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:10px;font:800 14px "Shippori Mincho B1",Georgia,serif;letter-spacing:.3em;color:var(--ink);text-decoration:none}
+.back i{font-style:normal;color:var(--seal);border:2px solid currentColor;border-radius:4px;padding:2px 4px;font-size:11px;letter-spacing:0;line-height:1.05;text-align:center}
+h1{font:800 clamp(30px,5vw,42px)/1.15 "Shippori Mincho B1",Georgia,serif;color:var(--ink);margin:40px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 32px}
+h2{font:700 19px/1.3 "Shippori Mincho B1",Georgia,serif;color:var(--ink);margin:40px 0 10px;padding-top:28px;border-top:1px solid var(--line)}
+p,li{margin:0 0 12px}
+ul{padding-left:20px;margin:0 0 12px}
+b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./"><i>幽<br>玄</i>OBSCURO</a>
+<h1>Privacy</h1>
+<p class="date">Last updated December 9, 2026</p>
+
+<p>Obscuro is a free daily trivia game. There's no sign-up, and we don't ask for your name, email or anything that identifies you. This page explains what the game does collect and why.</p>
+
+<h2>Saved on your device</h2>
+<p>Your streak, past runs, best practice scores, sound setting and your choices on this site are kept in your browser's local storage. They stay on your device. You can delete them at any time by clearing this site's data in your browser.</p>
+
+<h2>Sent to our game server</h2>
+<ul>
+<li><b>The answers you type</b> are sent to check whether they're correct. Answers the game doesn't already know may be checked by an AI model (Google Gemini), and new answers are stored so every player gets the same verdict. Answers aren't linked to you.</li>
+<li><b>Your finished runs</b> (score, rank, mode and the answers given) are stored with a random ID made by your browser, so rarity and rankings can be worked out from everyone's play.</li>
+<li><b>Your IP address</b> is used briefly to limit how often requests can be made, which keeps the game fair and stops abuse. It isn't kept with your runs.</li>
+<li><b>Versus:</b> if you play a friend, you get an anonymous account and pick a username. The username is shown to the players you face.</li>
+</ul>
+<p>The server runs on Supabase. The website is served by Cloudflare, which keeps standard security logs.</p>
+
+<h2>Play statistics (optional)</h2>
+<p>If you tap <b>Allow</b> on the statistics notice, the game sends anonymous play events (rounds, rarity tiers, timings and scores) to PostHog to help balance the game. It never includes what you type. It's off unless you allow it, and you can switch it off any time under <b>How to play</b>.</p>
+
+<h2>Advertising</h2>
+<p>Obscuro shows ads served by Google AdSense to keep the game free. Google and its partners use cookies to show ads and to measure them, and may use your visits to this and other sites to choose ads you might like.</p>
+<ul>
+<li>You can turn off personalised ads at <a href="https://adssettings.google.com" rel="noopener">Google Ad Settings</a>.</li>
+<li>Learn how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com</a>.</li>
+<li>Visitors in the European Economic Area, the UK and Switzerland are asked for consent before personalised ads are shown.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Obscuro isn't directed at children under 13, and we don't knowingly collect personal information from them.</p>
+
+<h2>Your choices</h2>
+<p>You can clear the data saved on your device, turn statistics off, and opt out of personalised ads as described above. To ask about or remove data linked to your browser's ID or your Versus username, email us and we'll handle it.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:hello@playobscuro.app">hello@playobscuro.app</a></p>
+<p>If this policy changes, the date at the top will change with it.</p>
+</main>
+</body>
+</html>
