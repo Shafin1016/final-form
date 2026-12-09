@@ -1449,7 +1449,8 @@ async function vsFinale(m) {
   G.vsD = P[me].dealt; G.vsT = P[me].taken; vsSetCount('dl', G.vsD); vsSetCount('tk', G.vsT);
   await wait(500);
   if (out === 'draw') return banner('DRAW', `${P[me].dealt} damage each`);
-  const won = out === me; await playCut('k', null, won ? 'twin' : 'twinL');
+  const won = out === me, t0 = performance.now(); while (warmingId === 'k' && performance.now() - t0 < 2500) await wait(50);   // a clip still warming in the background would end at once
+  await playCut('k', null, won ? 'twin' : 'twinL');
   if (won) { G.vsGone = true; showBackdrop(); await banner('VICTORY', m.forfeit ? `${vsOpp()} left the match` : `${P[me].dealt} to ${P[me].taken}`); } }
 function vsResults(m) {
   const me = VSM.me, op = me === 'h' ? 'g' : 'h', P = VSX.tally(m, TIERS), out = VSX.outcome(m, TIERS);
