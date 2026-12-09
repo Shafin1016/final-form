@@ -1,12 +1,12 @@
 # Versus
 
-A live 1v1 match against a friend. Both players get the same seven prompts (a random practice set of the kind the host picks: Daily, Anime or Video game) and answer each one at the same moment. Each player fights a **double** of the other: the hero with inverted colours and a crimson scarf (`?rival=twin` in every `cut/*.html`).
+A live 1v1 match against a friend. Both players get the same seven prompts (a random practice set of the kind the host picks: Daily, Anime or Video game) and answer each one at the same moment. Each player fights a **double** of the other: the same fighter in grey trousers and a red scarf (`?rival=twin` in every `cut/*.html`; `twinL` in `k.html` is the loss finale).
 
 ## Rules
-- Answer checking, rarity tiers and the damage table are the solo game's (`ff-core.js`, `TIERS`, `CFG`). Your tier hits your opponent's double (200 HP, Mythic = instant K.O.). A Common costs you 20 HP, and a miss, skip or timeout means the double counterattacks you for 25.
-- A double that's K.O.'d stays down. Later hits still score points.
-- At 0 HP you're down: you sit out the remaining rounds.
-- Who wins: a forfeit loses. Otherwise a player still standing beats one who's down, then more damage dealt wins, then points. Otherwise it's a draw (`FFVersus.outcome`).
+- Answer checking and rarity tiers are the solo game's (`ff-core.js`, `TIERS`). There is no health in Versus: each player has two counters, **+damage dealt** (over the double) and **−damage taken** (over you).
+- A hit deals its tier's points (A 75, B 50, C 35, D 25, E 20) and a Mythic deals 200 (`FFVersus.S_DMG`). The earlier of a round's two hits adds **+10** (`FIRST_BONUS`), using server time; a lone hit gets it too, and a tie gives it to nobody. A miss, skip or timeout deals nothing and costs nothing.
+- Each round: your attack clip, then the friend's attack plays as the normal counter clip, whatever their rank. Their rank letter, answer and damage (plus the first-answer bonus) then show at the top of the stage.
+- Who wins: a forfeit loses. Otherwise more damage dealt wins, and equal damage is a draw (`FFVersus.outcome`). The loser comes apart on screen like a beaten rival. When you lose, the K.O. clip is mirrored with the colours swapped, so it is your own fighter on the left that falls.
 - Disconnects: once one player is ready for a round, the other has 40 s (cutscene time plus a 30 s grace) to be ready too. After that they forfeit. Leaving a live match also forfeits it.
 - Versus saves nothing to runs, streaks, daily results, practice bests or the shared rarity stats. The only local record is `ff_vs_hist` (the last 50 matches), alongside `ff_vs_auth` (the session).
 
@@ -25,6 +25,6 @@ A live 1v1 match against a friend. Both players get the same seven prompts (a ra
 `ff-config.js` has `sb: { url, key }`, the project URL and the publishable key. Both are public by design.
 
 ## Testing
-- `bun test tests/versus.test.ts`: accounts, invites, the round clock, answer checks, forfeits and scoring.
+- `bun test tests/versus.test.ts`: accounts, invites, the round clock, answer checks, forfeits, the first-answer marker and the damage rules.
 - `tests/versus_test.py`: two browsers against `tests/dev-server.ts`, which fakes Auth and Realtime. Covers the whole match, and checks that no run is saved and no solo data changes. It runs in `npm run test:local`.
 - Dev server switches: `VS_LOG=1` logs `/vs/*` calls, `VS_NO_RT=1` drops broadcasts (polling only), and `VS_GRACE_MS` shortens the forfeit grace.

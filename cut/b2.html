@@ -439,10 +439,17 @@ function drawRivalKind(g, J, o = {}) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); if (o.ex) { const d = o.ex * Math.hypot(T0.a, T0.b); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.drawImage(_rvOff, Math.cos(a) * d, Math.sin(a) * d); } } g.drawImage(_rvOff, 0, 0); g.restore(); }
 function drawRival(g, J, o = {}) { return drawRivalKind(g, J, o); }
 
-/* ---------- Versus: ?rival=twin is the hero's double, the friend you're fighting: same body, inverted colours ---------- */
-const TWIN = { shirt: '#e4dfd4', shirtS: '#b9b3a6', shirtB: '#cfc9bc', shirtBS: '#a29c90', pants: '#2a2c33', pantsS: '#17181d', pantsB: '#22242a', pantsBS: '#121317', fold: 'rgba(0,0,0,.55)', wrap: '#e4dfd4' };
-function drawTwin(g, J) { const keep = {}; for (const k in TWIN) { keep[k] = HSTYLE[k]; HSTYLE[k] = TWIN[k]; }
-  try { g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; drawHero(g, J, {}); drawScarfWrap(g, J, '#c8283c', '#7e1424'); g.restore(); } finally { Object.assign(HSTYLE, keep); } }
+/* ---------- Versus: ?rival=twin is the hero's double, the friend you're fighting: the same fighter in grey trousers and a red scarf ---------- */
+const TWIN = { pants: '#8c9098', pantsS: '#666a72', pantsB: '#777b83', pantsBS: '#53575e', fold: 'rgba(40,42,48,.6)' }, TWIN_SCARF = ['#d42a3c', '#7e1424'];
+const TW_TAILS = [Ribbon(17, 9.5, 15, 5), Ribbon(12, 9, 12, 4)]; let twNow = null;
+function twinPal(on, fn) { if (!on) return fn(); const keep = {}; for (const k in TWIN) { keep[k] = HSTYLE[k]; HSTYLE[k] = TWIN[k]; } try { return fn(); } finally { Object.assign(HSTYLE, keep); } }
+// the double's own scarf tails: stepped once per frame, however many times it is drawn (reflection, ghosts, impact frame)
+function twinTails(J) { const ax = J.neck[0] - 9 * J.s * J.f, ay = J.neck[1] + 3.5 * J.s, n = twNow == null ? 90 : now !== twNow ? 1 : 0, dt = twNow == null ? 1 / 60 : Math.min(1 / 30, Math.max(1 / 300, now - twNow)); twNow = now;
+  for (let i = 0; i < n; i++) { stepRibbon(TW_TAILS[0], ax, ay, J.f, dt, .6); stepRibbon(TW_TAILS[1], ax, ay + 3, J.f, dt, 2.3); } }
+function drawDouble(g, J, o, pal, col, dark) { if (o.ink === 0) return twinPal(pal, () => drawHero(g, J, o));
+  if (!o.flat) twinTails(J); const c = o.flat || col, d = o.flat || dark; g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  drawScarfTails(g, c, d, TW_TAILS); twinPal(pal, () => drawHero(g, J, o)); drawScarfWrap(g, J, c, d); g.restore(); }
+function drawTwin(g, J, o = {}) { drawDouble(g, J, o, true, TWIN_SCARF[0], TWIN_SCARF[1]); }
 RIVALS.twin = drawTwin;
 
 /* ================= SCARF: wrapped around the neck, two long thick tails ================= */
@@ -458,8 +465,8 @@ function stepRibbon(R, ax, ay, f, dt, ph) {
   for (let i = 1; i < R.n; i++) { const a = R.p[i - 1], b = R.p[i], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || .01; if (d > R.len * 1.08) { const k = R.len * 1.08 / d, nx = a[0] + dx * k, ny = a[1] + dy * k; R.o[i][0] += nx - b[0]; R.o[i][1] += ny - b[1]; b[0] = nx; b[1] = ny; } }
 }
 function ribbonPoly(R) { const L = [], Rr = []; for (let i = 0; i < R.n; i++) { const a = R.p[Math.max(0, i - 1)], b = R.p[Math.min(R.n - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d; const w = lerp(R.w0, R.w1, i / (R.n - 1)) / 2 * (i === R.n - 1 ? .4 : 1); L.push([R.p[i][0] - dy * w, R.p[i][1] + dx * w]); Rr.push([R.p[i][0] + dy * w, R.p[i][1] - dx * w]); } return L.concat(Rr.reverse()); }
-function drawScarfTails(g, col, dark) {
-  for (const [R, c] of [[tails[1], dark], [tails[0], col]]) { if (!R.ok) continue; const poly = ribbonPoly(R); g.fillStyle = c; g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+function drawScarfTails(g, col, dark, T = tails) {
+  for (const [R, c] of [[T[1], dark], [T[0], col]]) { if (!R.ok) continue; const poly = ribbonPoly(R); g.fillStyle = c; g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
 }
 // the wrap sits over the neck and up to the chin, with a knot at the back where the tails leave
 function drawScarfWrap(g, J, col, dark) {
@@ -796,7 +803,7 @@ function endCard(s, L, rarity, name, dmg, col) {
   const lw = 130 * E.o(clamp((s - .15) / .5)); ctx.strokeStyle = rc(.65); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-85 - lw, 4); ctx.lineTo(-85, 4); ctx.moveTo(85, 4); ctx.lineTo(85 + lw, 4); ctx.stroke();
   ctx.font = '700 12px Inter, sans-serif'; let rf = col; if (mythic) { const sx = lerp(-160, 160, (s * .7) % 1.4 / 1.4), gg = ctx.createLinearGradient(sx - 40, 0, sx + 40, 0); gg.addColorStop(0, col); gg.addColorStop(.5, '#ffffff'); gg.addColorStop(1, col); rf = gg; } ctx.fillStyle = rf; ctx.fillText(sp(rarity), 0, 72);
   ctx.font = '500 15px Inter, sans-serif'; ctx.fillStyle = '#e9e6df'; ctx.fillText(sp(name), 0, 112);
-  ctx.font = '500 11px Inter, sans-serif'; ctx.fillStyle = rc(.92); ctx.fillText(dmg, 0, 136); if (window.__pts != null && s > .5) { const n = Math.round(window.__pts * E.o(clamp((s - .55) / .55))); ctx.globalAlpha = a * clamp((s - .5) / .2); ctx.font = '800 44px Inter, sans-serif'; const pg = ctx.createLinearGradient(-70, 160, 70, 200); pg.addColorStop(0, '#ffffff'); pg.addColorStop(.5, col); pg.addColorStop(1, '#ffffff'); ctx.fillStyle = pg; ctx.fillText('+' + n, 0, 184); ctx.font = '600 10px Inter, sans-serif'; ctx.fillStyle = 'rgba(233,230,223,.75)'; ctx.fillText('P O I N T S', 0, 214); } ctx.restore(); }
+  ctx.font = '500 11px Inter, sans-serif'; ctx.fillStyle = rc(.92); ctx.fillText(dmg, 0, 136); if (window.__pts != null && s > .5) { const n = Math.round(window.__pts * E.o(clamp((s - .55) / .55))); ctx.globalAlpha = a * clamp((s - .5) / .2); ctx.font = '800 44px Inter, sans-serif'; const pg = ctx.createLinearGradient(-70, 160, 70, 200); pg.addColorStop(0, '#ffffff'); pg.addColorStop(.5, col); pg.addColorStop(1, '#ffffff'); ctx.fillStyle = pg; ctx.fillText('+' + n, 0, 184); ctx.font = '600 10px Inter, sans-serif'; ctx.fillStyle = 'rgba(233,230,223,.75)'; ctx.fillText(window.__ptsL || 'P O I N T S', 0, 214); } ctx.restore(); }
 function lowerThird(a, title, rank, accent, titleCol, rankCol, lbPx) {
   ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   const tf = '600 22px "Shippori Mincho B1", Georgia, serif', rf = '600 10px Inter, sans-serif', ts = 4, rs = 3;
@@ -1083,7 +1090,7 @@ if (window.EMBED) { const ID = new URLSearchParams(location.search).get('id'); w
     next(); };
   addEventListener('message', e => { const m = e.data || {}; if (!m.ff) return;
     if (m.rival && window.__setRival) window.__setRival(m.rival);
-    if (m.ff === 'play') { window.__pts = m.pts; AUD.currentTime = 0; AUD.paused = true; if (window.__at) { try { window.__at(0); } catch (e) { } } window.__freeze = false; live = true; start(); clearInterval(watch); watch = setInterval(() => { if (!playing) done(); }, 100); }
+    if (m.ff === 'play') { window.__pts = m.pts; window.__ptsL = m.ptsL || null; AUD.currentTime = 0; AUD.paused = true; if (window.__at) { try { window.__at(0); } catch (e) { } } window.__freeze = false; live = true; start(); clearInterval(watch); watch = setInterval(() => { if (!playing) done(); }, 100); }
     else if (m.ff === 'clock') { AUD.currentTime = m.t; AUD.paused = !!m.paused; if (!m.paused && playing && realT - m.t > .2 && performance.now() - (window.__lastSeek || 0) > 600) { window.__lastSeek = performance.now(); parent.postMessage({ ff: 'seek', id: ID, t: realT }, '*'); } }
     else if (m.ff === 'warm') { warm(); }
     else if (m.ff === 'stop') { playing = false; done(); }

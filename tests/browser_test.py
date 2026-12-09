@@ -30,7 +30,7 @@ async def main():
             await pg.wait_for_function("(()=>{const G=__ff.state();return G.res.length===G.round&&!G.locked&&document.getElementById('ans').offsetParent})()", timeout=10000); await pg.wait_for_timeout(100)
         async def submit(txt):
             await pg.fill('#ans', txt); t = time.time(); await pg.press('#ans', 'Enter'); return t
-        state = lambda: pg.evaluate("(()=>{const G=__ff.state();return {round:G.round, strikes:G.strikes, checking:!!G.checking, left:G.timeLeft?G.timeLeft():null, res:G.res.map(r=>r&&{tier:r.tier,name:r.name,ms:r.ms})}})()")
+        state = lambda: pg.evaluate("(()=>{const G=__ff.state();return {round:G.round, strikes:G.rmiss.length, locked:!!G.locked, checking:!!G.checking, left:G.timeLeft?G.timeLeft():null, res:G.res.map(r=>r&&{tier:r.tier,name:r.name,ms:r.ms})}})()")
 
         # 1) bank answer: instant, no validate request
         n0 = len([u for u in reqs if '/validate' in u]); t = await submit('PlayStation 2')
@@ -52,7 +52,7 @@ async def main():
         ok('backend failure: no strike', s['strikes'] == 0, await pg.text_content('#fb'))
         # 4) invalid: strike
         await submit('toaster'); await pg.wait_for_function("!__ff.state().checking", timeout=8000); s = await state()
-        ok('invalid answer: strike', s['strikes'] == 1)
+        ok('invalid answer: rejected, no penalty, round goes on', s['strikes'] == 1 and not s['locked'] and s['round'] == 1)
         ok('claim button offered on AI rejection', await pg.locator('#fb .claim').count() == 1)
         # 5) obscure valid answer: attack, capped tier
         await submit('Bandai Playdia'); await pg.wait_for_function("__ff.state().res[1]", timeout=8000); s = await state()

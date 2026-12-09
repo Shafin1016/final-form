@@ -7,36 +7,34 @@
   const cleanName = s => { s = String(s == null ? '' : s).trim(); return /^[A-Za-z0-9_]{3,16}$/.test(s) ? s : null; };
   const cleanCode = s => { s = String(s == null ? '' : s).trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); return new RegExp(`^[${CODE_ABC}]{5}$`).test(s) ? s : null; };
 
-  /* ---------- rules: the same damage table as the solo fight (TIERS, CFG from index.html are passed in) ----------
-     Each player fights a double of the other. Your rarity tier hits their double (Mythic: instant K.O.), a Common
-     costs you its usual HP, and a miss means their double counterattacks you. At 0 HP you're down for the rest. */
-  function tally(match, TIERS, CFG) {
-    const side = s => ({ hp: CFG.hp, foe: CFG.rivalHP, score: 0, dealt: 0, hits: [] });
-    const P = { h: side('h'), g: side('g') };
+  /* ---------- rules: damage, not health ----------
+     Each player hits a double of the other. A hit deals the answer's tier points (TIERS from index.html, passed in),
+     except a Mythic, which deals S_DMG. The earlier of the round's hits (server time, sent as round.first) adds
+     FIRST_BONUS. Nobody loses health: damage taken is just what the other player dealt. Most damage dealt wins. */
+  const S_DMG = 200, FIRST_BONUS = 10;
+  const dmgOf = (tier, TIERS) => !tier || !TIERS[tier] ? 0 : tier === 'S' ? S_DMG : TIERS[tier].pts;
+  function tally(match, TIERS) {
+    const P = { h: { dealt: 0, taken: 0, hits: [] }, g: { dealt: 0, taken: 0, hits: [] } };
     for (const R of match.rounds || []) {
       if (R.done == null) break;
       for (const s of ['h', 'g']) {
-        const a = R.ans && R.ans[s], me = P[s];
-        if (!a || a.hidden) { me.hits.push(null); continue; }
-        if (me.hp <= 0) { me.hits.push({ tier: null, why: 'down', dealt: 0, taken: 0, pts: 0 }); continue; }
-        const T = a.tier && TIERS[a.tier];
-        const dealt = T ? Math.min(me.foe, a.tier === 'S' ? me.foe : T.pts) : 0, taken = T ? T.taken : a.why === 'down' ? 0 : CFG.missDmg, pts = T ? T.pts : 0;
-        me.foe -= dealt; me.dealt += dealt; me.hp = Math.max(0, me.hp - taken); me.score += pts;
-        me.hits.push({ tier: a.tier || null, name: a.name || null, why: a.why || null, dealt, taken, pts });
+        const a = R.ans && R.ans[s];
+        if (!a || a.hidden) { P[s].hits.push(null); continue; }
+        const base = dmgOf(a.tier, TIERS), bonus = base && R.first === s ? FIRST_BONUS : 0;
+        P[s].dealt += base + bonus;
+        P[s].hits.push({ tier: base ? a.tier : null, name: a.name || null, why: a.why || null, base, bonus, dealt: base + bonus });
       }
     }
+    P.h.taken = P.g.dealt; P.g.taken = P.h.dealt;
     return P;
   }
-  // 'h' | 'g' | 'draw' | null (not over). Forfeit loses; else standing beats down; else more damage; else score.
-  function outcome(match, TIERS, CFG) {
+  // 'h' | 'g' | 'draw' | null (not over or never started). A forfeit loses; otherwise more damage dealt wins.
+  function outcome(match, TIERS) {
     if (match.status !== 'done') return null;
     if (match.forfeit) return match.forfeit === 'h' ? 'g' : 'h';
     if (match.expired) return null;
-    const P = tally(match, TIERS, CFG), up = s => P[s].hp > 0;
-    if (up('h') !== up('g')) return up('h') ? 'h' : 'g';
-    if (P.h.dealt !== P.g.dealt) return P.h.dealt > P.g.dealt ? 'h' : 'g';
-    if (P.h.score !== P.g.score) return P.h.score > P.g.score ? 'h' : 'g';
-    return 'draw';
+    const P = tally(match, TIERS);
+    return P.h.dealt === P.g.dealt ? 'draw' : P.h.dealt > P.g.dealt ? 'h' : 'g';
   }
 
   /* ---------- account: anonymous Supabase session kept in localStorage (ff_vs_auth), refreshed when near expiry ---------- */
@@ -108,5 +106,5 @@
     return { close() { closed = true; clearInterval(hb); clearTimeout(retryT); try { ws && ws.close(); } catch (e) { } } };
   }
 
-  root.FFVersus = { CODE_ABC, cleanName, cleanCode, tally, outcome, makeClient };
+  root.FFVersus = { CODE_ABC, cleanName, cleanCode, S_DMG, FIRST_BONUS, dmgOf, tally, outcome, makeClient };
 })(typeof window !== 'undefined' ? window : globalThis);

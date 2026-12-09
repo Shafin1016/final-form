@@ -9,7 +9,6 @@ import '../ff-versus.js';
 
 const FV = (globalThis as any).FFVersus, C = (globalThis as any).FFCore;
 const TIERS: any = { S: { pts: 100, taken: 0 }, A: { pts: 75, taken: 0 }, B: { pts: 50, taken: 0 }, C: { pts: 35, taken: 0 }, D: { pts: 25, taken: 0 }, E: { pts: 20, taken: 20 } };
-const CFG = { rounds: 7, hp: 100, rivalHP: 200, missDmg: 25 };
 const SEVEN = (BANK as any[]).slice(0, 7).map(b => b.id);
 const bankKey = (pid: string) => C.parseAnswers((BANK as any[]).find(b => b.id === pid).a).answers[0].key;
 
@@ -123,7 +122,7 @@ describe('rounds', () => {
   test('a full match ends after seven rounds', async () => {
     const t = setup(), id = await t.live(); let m: any;
     for (let r = 0; r < 7; r++) { await t.startRound(id, r); await t.call('u1', '/vs/answer', { id, r, key: bankKey(SEVEN[r]), tier: 'C' }); m = (await t.call('u2', '/vs/answer', { id, r, why: 'skip' })).json.match; }
-    expect(m.status).toBe('done'); expect(FV.outcome(m, TIERS, CFG)).toBe('h');
+    expect(m.status).toBe('done'); expect(FV.outcome(m, TIERS)).toBe('h');
   });
   test('concurrent answers both count (optimistic lock retries)', async () => {
     const t = setup(), id = await t.live(); await t.startRound(id, 0);
@@ -139,41 +138,49 @@ describe('disconnects', () => {
     await t.call('u1', '/vs/ready', { id, r: 0 });
     t.advance(VS.readyGraceMs - 1000); expect((await t.call('u1', '/vs/state', { id })).json.match.status).toBe('live');
     t.advance(2000); const m = (await t.call('u1', '/vs/state', { id })).json.match;
-    expect(m.status).toBe('done'); expect(m.forfeit).toBe('g'); expect(FV.outcome(m, TIERS, CFG)).toBe('h');
+    expect(m.status).toBe('done'); expect(m.forfeit).toBe('g'); expect(FV.outcome(m, TIERS)).toBe('h');
   });
   test('leaving a live match forfeits it', async () => {
     const t = setup(), id = await t.live();
     const m = (await t.call('u2', '/vs/leave', { id })).json.match;
-    expect(m.forfeit).toBe('g'); expect(FV.outcome(m, TIERS, CFG)).toBe('h');
+    expect(m.forfeit).toBe('g'); expect(FV.outcome(m, TIERS)).toBe('h');
   });
 });
 
 describe('scoring rules (FFVersus.tally / outcome)', () => {
-  const R = (h: any, g: any) => ({ done: 1, ans: { h, g } });
+  const R = (h: any, g: any, first: any = null) => ({ done: 1, first, ans: { h, g } });
   const M = (rounds: any[], extra: any = {}) => ({ status: 'done', rounds, ...extra });
-  test('tiers hit the double with the solo damage table; Common costs HP; a miss is a counterattack', () => {
-    const P = FV.tally(M([R({ tier: 'A' }, { tier: 'E' }), R({ tier: null, why: 'time' }, { tier: 'C' })]), TIERS, CFG);
-    expect(P.h).toMatchObject({ dealt: 75, foe: 125, hp: 75, score: 75 });
-    expect(P.g).toMatchObject({ dealt: 55, foe: 145, hp: 80, score: 55 });
+  test('a hit deals its tier points; Mythic deals 200; a miss deals nothing and costs nothing', () => {
+    const P = FV.tally(M([R({ tier: 'A' }, { tier: 'E' }), R({ tier: null, why: 'time' }, { tier: 'S' }), R({ tier: 'B' }, { tier: null, why: 'skip' })]), TIERS);
+    expect(P.h).toMatchObject({ dealt: 125, taken: 220 }); expect(P.g).toMatchObject({ dealt: 220, taken: 125 });
+    expect(P.g.hits[1]).toMatchObject({ tier: 'S', base: 200, bonus: 0, dealt: 200 }); expect(P.h.hits[1]).toMatchObject({ tier: null, dealt: 0 });
   });
-  test('Mythic is an instant K.O.; damage never goes past the double', () => {
-    const P = FV.tally(M([R({ tier: 'B' }, { tier: 'D' }), R({ tier: 'S' }, { tier: 'D' }), R({ tier: 'A' }, { tier: 'D' })]), TIERS, CFG);
-    expect(P.h.dealt).toBe(200); expect(P.h.foe).toBe(0); expect(P.h.score).toBe(225);
+  test('the earlier hit of a round adds the +10 first-answer bonus', () => {
+    const P = FV.tally(M([R({ tier: 'B' }, { tier: 'C' }, 'g'), R({ tier: 'D' }, { tier: null, why: 'time' }, 'h')]), TIERS);
+    expect(P.g.hits[0]).toMatchObject({ base: 35, bonus: 10, dealt: 45 }); expect(P.h.hits[0]).toMatchObject({ base: 50, bonus: 0, dealt: 50 });
+    expect(P.h.hits[1]).toMatchObject({ base: 25, bonus: 10, dealt: 35 }); expect(P.h.dealt).toBe(85); expect(P.g.dealt).toBe(45);
+    // a server that sends no "first" (older function) gives no bonus; a "first" on a miss gives nothing
+    expect(FV.tally(M([R({ tier: 'B' }, { tier: 'C' })]), TIERS).h.dealt).toBe(50);
+    expect(FV.tally(M([R({ tier: null, why: 'time' }, { tier: 'C' }, 'h')]), TIERS).h.dealt).toBe(0);
   });
-  test('standing beats knocked out; then damage; then points; else a draw', () => {
-    const miss = { tier: null, why: 'time' };
-    const ko = FV.tally(M([R(miss, { tier: 'D' }), R(miss, { tier: 'D' }), R(miss, { tier: 'D' }), R(miss, { tier: 'D' }), R({ tier: 'S' }, { tier: 'D' })]), TIERS, CFG);
-    expect(ko.h.hp).toBe(0); expect(ko.h.hits[4]).toMatchObject({ why: 'down', dealt: 0 });   // down: the late Mythic counts for nothing
-    expect(FV.outcome(M([R(miss, { tier: 'D' }), R(miss, { tier: 'D' }), R(miss, { tier: 'D' }), R(miss, { tier: 'D' })]), TIERS, CFG)).toBe('g');
-    expect(FV.outcome(M([R({ tier: 'B' }, { tier: 'C' })]), TIERS, CFG)).toBe('h');
-    expect(FV.outcome(M([R({ tier: 'C' }, { tier: 'C' })]), TIERS, CFG)).toBe('draw');
-    expect(FV.outcome({ status: 'live', rounds: [] }, TIERS, CFG)).toBe(null);
-    expect(FV.outcome(M([], { forfeit: 'h' }), TIERS, CFG)).toBe('g');
+  test('more damage dealt wins; equal damage is a draw; a forfeit loses', () => {
+    expect(FV.outcome(M([R({ tier: 'B' }, { tier: 'C' })]), TIERS)).toBe('h');
+    expect(FV.outcome(M([R({ tier: 'C' }, { tier: 'B' }, 'h'), R({ tier: 'E' }, { tier: 'E' })]), TIERS)).toBe('g');
+    expect(FV.outcome(M([R({ tier: 'C' }, { tier: 'C' })]), TIERS)).toBe('draw');
+    expect(FV.outcome(M([R({ tier: 'C' }, { tier: 'C' }, 'g')]), TIERS)).toBe('g');   // the bonus breaks the tie
+    expect(FV.outcome({ status: 'live', rounds: [] }, TIERS)).toBe(null);
+    expect(FV.outcome(M([R({ tier: 'S' }, null)], { forfeit: 'h' }), TIERS)).toBe('g');
   });
-  test("the client's rules match the real TIERS/CFG in index.html", async () => {
+  test('the server marks the earlier hit of a finished round as first', async () => {
+    const t = setup(), id = await t.live(); await t.startRound(id, 0);
+    await t.call('u2', '/vs/answer', { id, r: 0, key: bankKey(SEVEN[0]), tier: 'D' }); t.advance(1500);
+    const m = (await t.call('u1', '/vs/answer', { id, r: 0, key: bankKey(SEVEN[0]), tier: 'C' })).json.match;
+    expect(m.rounds[0].first).toBe('g'); expect(FV.tally(m, TIERS).g.hits[0].bonus).toBe(10);
+    await t.startRound(id, 1); await t.call('u2', '/vs/answer', { id, r: 1, why: 'skip' }); t.advance(500);
+    expect((await t.call('u1', '/vs/answer', { id, r: 1, key: bankKey(SEVEN[1]), tier: 'E' })).json.match.rounds[1].first).toBe('h');
+  });
+  test("the client's tier table matches the real TIERS in index.html", async () => {
     const html = await Bun.file(new URL('../index.html', import.meta.url)).text();
-    const cfg = /const CFG = (\{[^}]+\});/.exec(html)![1];
-    expect(cfg).toContain('hp: 100'); expect(cfg).toContain('rivalHP: 200'); expect(cfg).toContain('missDmg: 25');
     for (const [k, v] of Object.entries(TIERS)) expect(html).toMatch(new RegExp(`${k}: \\{ name: '[^']+', col: '[^']+', pts: ${(v as any).pts}, taken: ${(v as any).taken},`));
   });
 });

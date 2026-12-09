@@ -249,8 +249,6 @@ button{font-family:inherit;cursor:pointer}
 .claim{background:none;border:1.5px solid var(--line2);color:var(--ink);border-radius:3px;padding:2px 9px;margin-left:8px;font:700 12px var(--sans);cursor:pointer}.claim:hover{border-color:var(--ink)}.claim.on{border-color:var(--D);color:var(--D);cursor:default}
 .misses{margin-top:6px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.misses s{color:#ff9585;text-decoration:none}
 .rep{width:100%;height:220px;background:#1a1c1f;color:var(--ink2);border:1px solid var(--line2);border-radius:3px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
-.strikes{display:flex;gap:6px;align-items:center;font:700 11px var(--sans);letter-spacing:.08em;color:var(--muted)}
-.strikes i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(230,232,234,.35)}.strikes i.x{background:var(--X);border-color:var(--X)}
 .timer{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(230,232,234,.06)}
 .timer i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left}
 .timer.low i{background:var(--X)}
@@ -345,7 +343,40 @@ button{font-family:inherit;cursor:pointer}
 .vswait{display:none;align-items:center;gap:14px;min-height:64px}.vswait.on{display:flex}
 .vswait .ring{flex:none;width:26px;height:26px;border:2px solid var(--line2);border-top-color:var(--seal-ink);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .vswait b{display:block;font:800 16px var(--serif)}.vswait span{font-size:13.5px;color:var(--muted)}
-.vsline{position:absolute;left:50%;top:62px;transform:translateX(-50%);font:700 12px var(--sans);letter-spacing:.04em;color:var(--ink2);background:rgba(10,11,14,.55);padding:4px 10px;border-radius:3px;white-space:nowrap;pointer-events:none}
+/* versus: damage counters instead of health bars. Dealt: warm count-up, pop and sparks. Taken: red snap, shake, glitch */
+.hud.vs .hpo,.hud.vs .who em{display:none}.hud.vs .score{visibility:hidden}
+.dmgc{display:none;position:relative;font:800 40px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:2px}
+.hud.vs .dmgc{display:block}.bar.r .dmgc{text-align:right}
+.dmgc span{display:inline-block}.dmgc small{display:block;font:700 9.5px var(--sans);letter-spacing:.2em;color:var(--ink2);margin-top:5px}
+.dmgc.tk{color:#ff5b4d;text-shadow:0 0 18px rgba(255,60,40,.3),0 2px 14px rgba(0,0,0,.75)}
+.dmgc.dl{color:#ffd36a;text-shadow:0 0 22px rgba(255,200,80,.3),0 2px 14px rgba(0,0,0,.75)}
+.dmgc.dl.pop span{animation:dlpop .62s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes dlpop{0%{transform:scale(1)}22%{transform:scale(1.5);filter:brightness(1.9)}100%{transform:scale(1);filter:none}}
+.dmgc.tk.hit span{animation:tkhit .5s steps(1,end),tkshake .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes tkhit{0%{color:#fff;text-shadow:3px 0 #3ad8ff,-3px 0 #ff2a2a}25%{text-shadow:-4px 0 #3ad8ff,4px 0 #ff2a2a}50%{color:#ff5b4d;text-shadow:2px 0 #3ad8ff,-2px 0 #ff2a2a}75%{text-shadow:0 0 18px rgba(255,60,40,.3)}}
+@keyframes tkshake{0%{transform:translate(0,0) scale(1.25)}15%{transform:translate(-9px,2px) skewX(-8deg) scale(1.2)}30%{transform:translate(7px,-1px) skewX(6deg)}45%{transform:translate(-5px,1px)}60%{transform:translate(3px,0)}100%{transform:none}}
+.dmgc i.spk{position:absolute;left:50%;top:22px;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff2b8;box-shadow:0 0 8px #ffc94a;animation:spk .6s cubic-bezier(.15,.8,.3,1) forwards}
+.bar.r .dmgc i.spk{left:auto;right:30%}
+@keyframes spk{0%{transform:translate(0,0) scale(1.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.vfl{position:absolute;top:34%;font:800 46px var(--sans);font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 3px 22px rgba(0,0,0,.75);z-index:3}
+.vfl.dl{left:72%;color:#ffd36a;animation:vfldl 1.5s cubic-bezier(.2,.9,.3,1) forwards}
+.vfl.dl.bonus{top:24%;font-size:24px;letter-spacing:.06em;color:#fff6d6}
+.vfl.tk{left:27%;color:#ff5b4d;animation:vfltk 1.5s ease-out forwards}
+@keyframes vfldl{0%{opacity:0;transform:translate(-50%,16px) scale(.6)}14%{opacity:1;transform:translate(-50%,0) scale(1.25)}28%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+@keyframes vfltk{0%{opacity:0;transform:translate(-50%,-18px) scale(1.5)}10%{opacity:1;transform:translate(-50%,0) scale(1)}16%{transform:translate(calc(-50% - 8px),3px)}22%{transform:translate(calc(-50% + 6px),-2px)}30%{transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,26px)}}
+.hurtv{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 80% at 50% 50%,rgba(255,40,30,0) 50%,rgba(255,30,20,.5) 100%),linear-gradient(90deg,rgba(255,40,30,.22),rgba(255,40,30,0) 45%);z-index:2}
+.hurtv.on{animation:hurtv .7s ease-out}@keyframes hurtv{0%{opacity:1}100%{opacity:0}}
+.vscall{position:absolute;left:50%;top:70px;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:rgba(10,11,14,.82);border:1px solid rgba(255,255,255,.08);border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-10px) scale(.96);transition:opacity .25s,transform .4s cubic-bezier(.2,.9,.3,1.3);z-index:3;max-width:calc(100% - 24px)}
+.vscall.on{opacity:1;transform:translate(-50%,0)}
+.vscall .vct{flex:none;width:40px;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;font:800 22px var(--serif);color:#141517}
+.vscall.on .vct{animation:stampIn .45s cubic-bezier(.2,.9,.3,1.4)}
+.vscall .vcn{min-width:0}.vscall .vcn small,.vscall .vcd small{display:block;font:700 10px var(--sans);letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.vscall .vcn b{display:block;font:800 16px var(--serif);overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.vscall .vcd{text-align:right}.vscall .vcd b{display:block;font:800 22px var(--sans);color:#ff5b4d;font-variant-numeric:tabular-nums}.vscall .vcd small{color:#ffd36a}
+.stage iframe.mir{transform:scaleX(-1)}
+.stamp{animation:stampIn .42s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes stampIn{0%{transform:scale(1.9) rotate(-10deg);opacity:0}55%{transform:scale(.9) rotate(2deg);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.dmgc span,.vfl,.vscall .vct,.stamp{animation-duration:.01s!important}}
 .vsopp{margin-top:6px;font-size:13.5px;color:var(--muted)}.vsopp b{color:var(--ink)}
 .vres{text-align:center;padding:34px 24px 26px}
 .vres .vhead{font:700 13px var(--sans);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
@@ -411,7 +442,7 @@ button{font-family:inherit;cursor:pointer}
       <section class="steps" aria-label="How a round works">
         <div class="step"><span class="num">一</span><div><h3>Read the prompt</h3><p>One prompt a round and 30 seconds on the clock. Prompts get harder every round.</p></div></div>
         <div class="step"><span class="num">二</span><div><h3>Name something</h3><p>Any answer that fits counts, and close spellings do too.</p></div></div>
-        <div class="step"><span class="num">三</span><div><h3>Strike or get hit</h3><p>Three misses or the clock, and the rival counterattacks for 25 HP.</p></div></div>
+        <div class="step"><span class="num">三</span><div><h3>Strike or get hit</h3><p>Wrong guesses cost nothing. Let the clock run out or skip, and the rival counterattacks for 25 HP.</p></div></div>
       </section>
     </div>
   </section>
@@ -421,11 +452,12 @@ button{font-family:inherit;cursor:pointer}
     <div class="stagewrap">
       <div class="stage" id="stage"><div class="say" id="say"><small id="sayWho"></small><span id="sayTxt"></span></div>
         <div class="hud" id="hud">
-          <div class="bar"><div class="who"><span id="meName">You</span> <em id="hpTxt">100 / 100</em></div><div class="hpo"><i class="lag" id="hpLag"></i><i class="fill" id="hpFill"></i></div></div>
+          <div class="bar"><div class="who"><span id="meName">You</span> <em id="hpTxt">100 / 100</em></div><div class="hpo"><i class="lag" id="hpLag"></i><i class="fill" id="hpFill"></i></div><b class="dmgc tk" id="vsTk"><span>−0</span><small>DAMAGE TAKEN</small></b></div>
           <div class="score"><b id="scoreTxt">0</b><span>POINTS</span></div>
-          <div class="bar r"><div class="who"><em id="rvTxt">200 / 200</em><span id="rvName">Oni Brute</span></div><div class="hpo"><i class="lag" id="rvLag"></i><i class="fill" id="rvFill"></i></div></div>
+          <div class="bar r"><div class="who"><em id="rvTxt">200 / 200</em><span id="rvName">Oni Brute</span></div><div class="hpo"><i class="lag" id="rvLag"></i><i class="fill" id="rvFill"></i></div><b class="dmgc dl" id="vsDl"><span>+0</span><small>DAMAGE DEALT</small></b></div>
         </div>
-        <div class="vsline" id="vsLine2" hidden></div>
+        <div class="vscall" id="vsCall" aria-live="polite"><span class="vct" id="vcT">B</span><div class="vcn"><small id="vcWho"></small><b id="vcName"></b></div><div class="vcd"><b id="vcDmg"></b><small id="vcBonus"></small></div></div>
+        <div class="hurtv" id="hurtV"></div>
         <div class="banner" id="banner"><b id="bannerB">K.O.</b><span id="bannerS">A new rival steps in</span></div>
         <button class="skip" id="skipBtn">Skip ▸</button>
         <div class="death" id="death" aria-live="assertive"><i class="cutline"></i><h2>DEFEATED</h2><div class="dsub" id="deathSub"></div>
@@ -438,10 +470,10 @@ button{font-family:inherit;cursor:pointer}
       <div id="askView">
         <div class="meta"><span id="roundTxt">Round 1 / 7</span><span class="pips" id="pips"></span><span class="chip" id="catTxt">Anime</span></div>
         <div class="q" id="qTxt">—</div>
-          <div class="coach" id="coach" hidden><b>How it works</b><ol><li>Type anything that fits the prompt. Close spellings count.</li><li>Rarer answers hit harder. Common ones land a quick hit but cost you some HP.</li><li>Three wrong guesses or the 30-second clock, and the rival hits you.</li></ol><button class="btn main" type="button" id="coachOk">Got it, start the clock</button></div>
+          <div class="coach" id="coach" hidden><b>How it works</b><ol><li>Type anything that fits the prompt. Close spellings count.</li><li>Rarer answers hit harder. Common ones land a quick hit but cost you some HP.</li><li>Wrong guesses cost nothing: keep trying until the 30-second clock runs out. Then the rival hits you.</li></ol><button class="btn main" type="button" id="coachOk">Got it, start the clock</button></div>
         <form class="ansrow" id="ansForm" autocomplete="off"><input id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn ghost idk" type="button" id="idkBtn" title="Skip this prompt: the rival counterattacks">I don't know</button><button class="btn main" type="submit">Attack</button></form>
         <div class="sugbox" id="sugBox" role="status" aria-live="polite"><div class="st"><small>Did you mean</small><b id="sugName"></b></div><div class="sa"><button class="btn ghost" type="button" id="sugNo"></button><button class="btn main" type="button" id="sugYes">Use this<kbd>↵</kbd></button></div></div>
-        <div class="under"><span class="fb" id="fb">Rarer answers hit harder.</span><span style="display:flex;gap:16px;align-items:center"><span class="strikes" id="strikes">MISSES <i></i><i></i><i></i></span><span class="tleft" id="tleft">30</span></span></div>
+        <div class="under"><span class="fb" id="fb">Rarer answers hit harder.</span><span style="display:flex;gap:16px;align-items:center"><span class="tleft" id="tleft">30</span></span></div>
       </div>
       <div class="reveal" id="reveal">
         <div class="tierbig" id="rvTier">S</div>
@@ -517,7 +549,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="modal" id="howModal"><div class="card"><h3>How to play</h3>
 <p>You get seven prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
 <p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. A Common attack trades blows: you lose 20 HP in the exchange.</p>
-<p style="margin-top:10px">Three answers we don't recognise, the timer running out, or pressing <b>I don't know</b>, and the rival counterattacks for 25 HP. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
+<p style="margin-top:10px">Answers we don't recognise cost nothing. The timer running out, or pressing <b>I don't know</b>, and the rival counterattacks for 25 HP. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
 <p style="margin-top:10px">Your score is the total damage you deal. It sets your rank: Bronze, Silver, Gold or Platinum.</p>
 <p style="margin-top:10px;font-size:13px;color:var(--muted)">Anonymous play statistics: <button type="button" class="linkbtn" id="phToggle">off</button></p>
   <div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
@@ -547,7 +579,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="prompts-auto.js"></script>
 <script src="daily-sets.js"></script>
 <script src="seed.js"></script>
-<script src="ff-versus.js"></script>
+<script src="ff-versus.js?v=2"></script>
 <script>
 (() => {
 /* ================= ANALYTICS (opt-in) =================
@@ -572,7 +604,7 @@ function showStreak() { const n = streakNow(), c = $('streakChip'); c.hidden = n
 function untilNext() { const t = new Date(); t.setHours(24, 0, 0, 0); const ms = t - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3); return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':'); }
 
 /* ================= CONFIG ================= */
-const CFG = { rounds: 7, time: 30, strikes: 3, hp: 100, rivalHP: 200, missDmg: 25, counterDmg: 20 };
+const CFG = { rounds: 7, time: 30, hp: 100, rivalHP: 200, missDmg: 25, counterDmg: 20 };
 const TIERS = {
   S: { name: 'Mythic', col: '#f0c75a', pts: 100, taken: 0, cuts: ['s'], abil: { s: 'Silver Instinct' } },
   A: { name: 'Legendary', col: '#f0883e', pts: 75, taken: 0, cuts: ['a'], abil: { a: 'Rock' } },
@@ -752,7 +784,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202612082100';   // moves.html has its own copy (V): keep them equal
+const CUT_V = '202612090100';   // moves.html has its own copy (V): keep them equal
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
@@ -775,8 +807,23 @@ function sfx(type, o = {}) { if (!soundOn || !AC) return; try { const t0 = AC.cu
   if (type === 'tick') note(t0, 'sine', o.hi ? 1175 : 988, o.hi ? 1175 : 988, .004, .025, .05);
   else if (type === 'strike') note(t0, 'triangle', 294, 247, .008, .04, .12);   // a soft "nope"
   else if (type === 'miss') note(t0, 'triangle', 262, 196, .01, .045, .25);
+  else if (type === 'key') { const f = (o.del ? 820 : 1320) * jit(.07); note(t0, 'sine', f, f * .62, .002, .022, .03); note(t0, 'triangle', f * 2, f * 1.4, .001, .006, .018); }   // a soft key tick
+  else if (type === 'lock') { note(t0, 'sine', 210, 72, .004, .16, .14); note(t0, 'triangle', 1046, 1046, .004, .05, .22); note(t0 + .045, 'triangle', 1568, 1568, .004, .045, .3); note(t0 + .045, 'sine', 3136, 3136, .002, .012, .2); }   // answer locked in: a thump and a bright two-note chime, the same for every tier
+  else if (type === 'sug') { note(t0, 'sine', 880, 1320, .004, .03, .08); }
+  else if (type === 'dealt') { note(t0, 'sine', 180, 90, .004, .13, .12); pluck(t0 + .02, o.big ? 1046 : 784, 1, .3); pluck(t0 + .09, o.big ? 1568 : 1175, .8, .34); }
+  else if (type === 'taken') { note(t0, 'sine', 150, 52, .003, .2, .22); note(t0, 'triangle', 330, 233, .004, .05, .2); note(t0 + .03, 'square', 98, 82, .004, .02, .12); }
   else if (type === 'tier') { const step = Math.min(o.streak || 0, 5); pluck(t0, deg(step)); if ('BAS'.includes(o.tier)) pluck(t0 + .07, deg(step + 2), .8, o.tier === 'S' ? .4 : .26); }
 } catch (e) { } }
+/* ================= HAPTICS =================
+   navigator.vibrate (Android Chrome and most non-Apple browsers). iOS Safari has no vibrate(): there, flipping a hidden
+   native switch from a tap gives one system tick (iOS 18+); it is only used where the answer box loses focus anyway. */
+const CAN_BUZZ = typeof navigator.vibrate === 'function'; let buzzT = 0;
+function buzz(p, gap = 0) { if (!CAN_BUZZ || FAST) return; const t = performance.now(); if (gap && t - buzzT < gap) return; buzzT = t; try { navigator.vibrate(p); } catch (e) { } }
+const iosTap = (() => { if (CAN_BUZZ || !/iP(hone|ad|od)/.test(navigator.userAgent)) return () => { }; const l = document.createElement('label'), c = document.createElement('input');
+  c.type = 'checkbox'; c.setAttribute('switch', ''); c.tabIndex = -1; l.append(c); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-200px;top:0;opacity:0;pointer-events:none'; document.body.append(l);
+  return () => { try { l.click(); } catch (e) { } }; })();
+// the answer registered: one rewarding hit, whatever its rank
+function lockIn() { sfx('lock'); buzz([14, 40, 24]); iosTap(); }
 // points count up quietly; the number gives a small bump
 function countUp(from, to) { const el = $('scoreTxt'); if (FAST || to <= from) { el.textContent = to; return; } const ms = Math.min(700, 250 + (to - from) * 2.5), t0 = performance.now();
   el.classList.remove('bump'); el.offsetWidth; el.classList.add('bump');
@@ -813,17 +860,17 @@ function warmNext() { if (warmingId || activeCut || FAST) return; const id = [wa
   setTimeout(() => { if (warmingId === id) { warmingId = null; warmNext(); } }, 8000); }
 function prewarm(id) { if (FAST || warmed[id]) return; warmFirst = id; if (!warmingId) warmNext(); }
 function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); } catch (e) { } }
-function curFoe() { return G && G.vs ? (G.rv > 0 ? 'twin' : 'none') : foe(G ? G.rvN : 0).id; }
+function curFoe() { return G && G.vs ? (G.vsGone ? 'none' : 'twin') : foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
 function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; if ($('home').classList.contains('on')) { if (f.parentNode !== hs) { hs.appendChild(f); post('x', { ff: 'still', t: .3, rival: curFoe() }); } f.classList.add('vis'); } else if (f.parentNode !== $('stage')) { $('stage').insertBefore(f, $('stage').firstChild); post('x', { ff: 'still', t: .3, rival: curFoe() }); } }
 async function waitCut(id, ms = 6000) { if (!frames[id]) mountCuts([id]); const t0 = performance.now(); while (!ready[id] && performance.now() - t0 < ms) await wait(100); return !!ready[id]; }
-function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival) : undefined);
+function playCut(id, pts, rival, extra) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival, extra) : undefined);
   return new Promise(res => { if (FAST || !frames[id]) return res();
   if (skipNext) { skipNext = false; track('cutscene_skipped', { cut: id }); return res(); }   // Enter was pressed before the clip began
-  const rv = rival || curFoe(), rs = rv === 'twin' ? 'hollow' : rv, ak = id === 'k' ? 'k_' + rs : id;   // the Versus double falls with the Hollow's sound
+  const rv = rival || curFoe(), rs = rv === 'twin' || rv === 'twinL' ? 'hollow' : rv, ak = id === 'k' ? 'k_' + rs : id;   // the Versus double falls with the Hollow's sound
   placeHero(); activeCut = id; cutLive = false; cutResolve = res; const el = soundOn && cutSrc[id] ? (AUDS[ak] || cutAudio(ak, cutSrc[id].replace(/k\.mp3$/, `k_${rs}.mp3`))) : null;
   if (CUR && CUR !== el) fadeOut(CUR); CUR = el; if (el) { el.__fade = (el.__fade || 0) + 1; try { el.volume = 1; } catch (e) { } }
-  const go = () => { if (activeCut !== id) return; if (skipNext) { skipNext = false; skipping = true; return finishCut(); } cutLive = true; post(id, { ff: 'play', pts, rival: rv }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
+  const go = () => { if (activeCut !== id) return; if (skipNext) { skipNext = false; skipping = true; return finishCut(); } cutLive = true; frames[id].classList.toggle('mir', rv === 'twinL'); post(id, { ff: 'play', pts, rival: rv, ...(extra || {}) }); setTimeout(() => { for (const k of CUT_IDS) frames[k] && frames[k].classList.toggle('vis', k === id); }, 50);
     const clock = () => { if (activeCut !== id) return; post(id, { ff: 'clock', t: el ? el.currentTime : 0, paused: !el || el.paused || !soundOn }); requestAnimationFrame(clock); }; requestAnimationFrame(clock); };
   if (el) { let started = false; const ok = () => { if (started) return; started = true; el.removeEventListener('playing', ok); go(); };
     try { el.muted = false; el.currentTime = 0; const pr = el.play(); if (pr && pr.catch) pr.catch(() => ok()); } catch (e) { } el.addEventListener('playing', ok); setTimeout(ok, 450); }
@@ -831,7 +878,7 @@ function playCut(id, pts, rival) { if (!FAST && CUT_IDS.includes(id) && !ready[i
   $('skipBtn').classList.add('on'); $('hud').classList.add('hide');
   clearTimeout(cutGuard); cutGuard = setTimeout(() => { if (activeCut === id) finishCut(); }, 30000); }); }
 // a clip that plays to its end lets its sound ring out (each mp3 ends on its own fade); a skipped one fades quickly
-function finishCut() { const id = activeCut; activeCut = null; cutLive = false; if (id) warmed[id] = 1; if (warmFirst === id) warmFirst = null; setTimeout(warmNext, 300); clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR && skipping) fadeOut(CUR); } catch (e) { } skipping = false; $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
+function finishCut() { const id = activeCut; activeCut = null; cutLive = false; if (id) warmed[id] = 1; if (id && frames[id]) frames[id].classList.remove('mir'); if (warmFirst === id) warmFirst = null; setTimeout(warmNext, 300); clearTimeout(cutGuard); try { AUDIO.pause(); if (CUR && skipping) fadeOut(CUR); } catch (e) { } skipping = false; $('skipBtn').classList.remove('on'); $('hud').classList.remove('hide'); const r = cutResolve; cutResolve = null;
   setTimeout(() => { if (activeCut) return; showBackdrop(); }, 60); r && r(); }
 // skip button and Enter: skips the clip on screen; Enter on the reveal card (after an answer) skips the clip that's coming.
 // One press skips one clip, so a K.O. (rival down, next one drops in) takes a press for each.
@@ -887,9 +934,9 @@ let G = null, timerRAF = 0;
 function startGame(mode, prac) {
   refreshLive(); track('game_started', { mode, day: DAYNO }); $('death').classList.remove('on'); $('stage').classList.remove('quake');
   const r = isDaily(mode) ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
-  G = { mode, vs: mode === 'versus' ? VSM : null, prompts: mode === 'versus' ? VSM.m.prompts.map(id => PROMPTS.find(p => p.id === id)) : mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : (prac && pracSet(prac.kind, prac.n)) || pickSet(r), prac: prac && pracSet(prac.kind, prac.n) ? prac : null, round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], strikes: 0, kos: 0, over: false };
+  G = { mode, vs: mode === 'versus' ? VSM : null, prompts: mode === 'versus' ? VSM.m.prompts.map(id => PROMPTS.find(p => p.id === id)) : mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : (prac && pracSet(prac.kind, prac.n)) || pickSet(r), prac: prac && pracSet(prac.kind, prac.n) ? prac : null, round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], kos: 0, over: false, vsD: 0, vsT: 0 };
   loadExtras(G.prompts); if (AI_DOWN || aiFails) aiHealth();
-  setHP(true); $('scoreTxt').textContent = '0'; $('rvName').textContent = G.vs ? vsOpp() : foe(0).name; $('meName').textContent = G.vs ? VSM.name || 'You' : 'You'; $('vsLine2').hidden = !G.vs; $('vsWait').classList.remove('on'); if (G.vs) vsHud(); showBackdrop();
+  setHP(true); $('scoreTxt').textContent = '0'; $('rvName').textContent = G.vs ? vsOpp() : foe(0).name; $('meName').textContent = G.vs ? VSM.name || 'You' : 'You'; $('hud').classList.toggle('vs', !!G.vs); $('vsCall').classList.remove('on'); $('vsWait').classList.remove('on'); if (G.vs) { vsSetCount('dl', 0); vsSetCount('tk', 0); } showBackdrop();
   show('play'); placeHero(); drawTrack(); $('askView').style.display = 'none'; $('reveal').classList.remove('on');
   (async () => { if (!FAST) { await wait(250); await playCut('i', null); if (!G.vs) await rivalSay(foe(0)); showBackdrop(); } if (G.mode === mode && G.round === 0 && !G.over) nextRound(true); })();
 }
@@ -902,10 +949,10 @@ function drawTrack() { $('track').innerHTML = G.prompts.map((p, i) => { const r 
 function nextRound(first) {
   if (G.vs && vsGate()) return;   // versus: both players start each round together
   if (G.round >= CFG.rounds || G.hp <= 0) return endGame();
-  const p = G.prompts[G.round]; G.strikes = 0; G.locked = false; skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
+  const p = G.prompts[G.round]; G.locked = false; skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
   $('roundTxt').textContent = `Round ${G.round + 1} / ${CFG.rounds}`; $('pips').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < p.lvl ? 'on' : ''}"></i>`).join('');
   $('catTxt').textContent = `${p.cat} · ${p.src}`; $('qTxt').textContent = p.q; $('ans').value = ''; $('fb').textContent = G.round === 0 ? 'Rarer answers hit harder.' : 'Any valid answer attacks.'; $('fb').className = 'fb';
-  drawStrikes(); drawTrack(); $('askView').style.display = ''; $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
+  drawTrack(); $('askView').style.display = ''; if (G.vs) $('vsCall').classList.remove('on'); $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
   setTimeout(() => $('ans').focus(), first ? 300 : 50);
   let guided = true; try { guided = !!localStorage.getItem('ff_guided'); } catch (e) { }
   if (G.round === 0 && !guided && !FAST && !G.vs) {   // (versus: both clocks start together, no guide)   // first round ever: explain, and start the clock only when they're ready
@@ -914,7 +961,6 @@ function nextRound(first) {
     $('coachOk').onclick = () => { track('guide_dismissed', { how: 'button' }); start(); $('ans').focus(); }; $('ans').addEventListener('input', start);
   } else { $('coach').hidden = true; startTimer(); }
 }
-function drawStrikes() { $('strikes').innerHTML = 'MISSES ' + Array.from({ length: CFG.strikes }, (_, i) => `<i class="${i < G.strikes ? 'x' : ''}"></i>`).join(''); }
 function startTimer(leftMs) { cancelAnimationFrame(timerRAF); const dur = CFG.time * 1000, t0 = performance.now() - (leftMs == null ? 0 : dur - leftMs); let lastSec = Math.ceil((leftMs == null ? dur : leftMs) / 1000);
   const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); if (low && sec !== lastSec && sec > 0) sfx('tick', { hi: sec <= 2 }); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
   G.timeLeft = () => Math.max(0, dur - (performance.now() - t0)); timerRAF = requestAnimationFrame(tick); }
@@ -926,9 +972,9 @@ $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.check
   // the way Krillion quietly fixes typos; the reveal shows the answer it counted as
   if (m.ans) return resolve(m.ans, null, raw);
   // not on the list: a plain misspelling of one answer counts too; a looser guess (part of a name) is offered as
-  // "Did you mean …?" first, with no miss and nothing sent anywhere; Enter/click confirms
+  // "Did you mean …?" first, with nothing sent anywhere; Enter/click confirms
   if (m.none && G.sugSkip !== raw) { const s = window.FFCore.suggestInfo(p, raw); if (s && s.sure) return resolve(s.ans, null, raw); if (s) return offerSug(p, raw, s.ans); }
-  // not on the list: ask the backend (shared validated answers, then the model) before counting a miss
+  // not on the list: ask the backend (shared validated answers, then the model) before saying no
   // the player turned down the correction: judge the guess as typed
   const mm = m;
   if (mm.none && API && !AI_DOWN && CONF.aiCheck !== false && (G.aiN || 0) < (CONF.aiPerRound || 5)) return aiCheck(p, raw);
@@ -936,21 +982,23 @@ $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.check
 function offerSug(p, raw, ans) {
   G.sug = { raw, ans, round: G.round }; $('fb').className = 'fb'; $('fb').textContent = '';
   $('sugName').textContent = ans.name; $('sugNo').textContent = `No, “${raw}”`; $('sugNo').title = `Check “${raw}” as typed`;
-  const box = $('sugBox'); box.classList.remove('on'); box.offsetWidth; box.classList.add('on'); $('ans').focus(); }
+  const box = $('sugBox'); box.classList.remove('on'); box.offsetWidth; box.classList.add('on'); $('ans').focus(); sfx('sug'); buzz(10); }
 function hideSug() { $('sugBox').classList.remove('on'); }
 $('sugYes').onclick = () => takeSug();
 $('sugNo').onclick = () => { if (!G || !G.sug) return; const raw = G.sug.raw; G.sug = null; hideSug(); G.sugSkip = raw; $('ans').value = raw; $('ansForm').requestSubmit(); };
-$('ans').addEventListener('input', () => { if (G && G.sug && $('ans').value.trim() !== G.sug.raw) { G.sug = null; hideSug(); } });
+$('ans').addEventListener('input', e => { if (G && G.sug && $('ans').value.trim() !== G.sug.raw) { G.sug = null; hideSug(); }
+  if (G && !G.locked && !G.checking) { unlockAudio(); sfx('key', { del: /^delete/.test(e.inputType || '') }); buzz(6, 45); } });   // every keystroke: a soft tick and a tiny buzz
 function takeSug() { const s = G.sug; if (!s || G.locked) return; G.sug = null; hideSug(); G.sugUsed = (G.sugUsed || 0) + 1; G.lastSug = s.raw; resolve(s.ans, null, s.raw); }
+// a guess that isn't an answer costs nothing: a shake, a soft "nope", and the clock keeps going
 function miss(p, raw, m) {
-  G.strikes++; drawStrikes(); sfx('strike'); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
-  $('fb').className = 'fb bad'; $('fb').textContent = m.ambiguous ? `“${raw}” could be more than one answer — be more specific.` : `“${raw}” isn't on our list. ${CFG.strikes - G.strikes > 0 ? (CFG.strikes - G.strikes) + ' miss' + (CFG.strikes - G.strikes > 1 ? 'es' : '') + ' left.' : ''}`;
+  sfx('strike'); buzz([8, 50, 8]); const f = $('ansForm'); f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake');
+  $('fb').className = 'fb bad'; $('fb').textContent = m.ambiguous ? `“${raw}” could be more than one answer — be more specific.` : `“${raw}” isn't on our list. Try another.`;
   if (!m.ambiguous) claimBtn(p, raw);
-  (G.missed = G.missed || []).push(raw); G.rmiss.push(raw); $('ans').select(); if (G.strikes >= CFG.strikes) resolve(null, 'strikes'); }
+  (G.missed = G.missed || []).push(raw); G.rmiss.push(raw); $('ans').select(); }
 function claimBtn(p, raw, label) { const b = document.createElement('button'); b.type = 'button'; b.className = 'claim'; b.textContent = label || 'I think this is an answer'; b.onclick = () => { addClaim(p.id, raw); b.classList.add('on'); b.textContent = 'Flagged for review ✓'; $('ans').focus(); }; $('fb').appendChild(b); }
-// soft notice: no miss counted, timer keeps going
+// soft notice: the timer keeps going
 function notice(text) { $('fb').className = 'fb'; $('fb').textContent = text; $('ans').select(); }
-// If the answer checker isn't answering, stop asking: no spinner, unknown answers are plain misses (the pre-AI game).
+// If the answer checker isn't answering, stop asking: no spinner, unknown answers are simply not on the list (the pre-AI game).
 // Checked when a game starts (GET /health) and paused after 2 failed checks in a row. While a game is on,
 // /health is asked again every minute and checking comes back as soon as it answers, so a provider blip costs a minute, not the game.
 let AI_DOWN = false, aiFails = 0, aiRetryT = 0;
@@ -981,22 +1029,23 @@ async function aiCheck(p, raw) {
   startTimer(left); $('ans').focus();
   if (r.status === 'invalid') return miss(p, raw, { none: true });
   if (r.status === 'ambiguous') return miss(p, raw, { ambiguous: true });
-  if (r.status === 'uncertain') { (G.unsure = G.unsure || []).push({ p: p.id, raw }); return notice(`We couldn't confirm “${raw}” yet — it's been sent for review. No miss counted.`); }
-  notice(AI_DOWN ? `Couldn't check “${raw}” — no miss counted. Answer checking is offline for now, so only listed answers count until it's back (we'll try again in a minute).` : `Couldn't check “${raw}” right now — no miss counted. Try another answer.`); }
+  if (r.status === 'uncertain') { (G.unsure = G.unsure || []).push({ p: p.id, raw }); return notice(`We couldn't confirm “${raw}” yet — it's been sent for review. Try another.`); }
+  notice(AI_DOWN ? `Couldn't check “${raw}”. Answer checking is offline for now, so only listed answers count until it's back (we'll try again in a minute).` : `Couldn't check “${raw}” right now. Try another answer.`); }
 async function resolve(ans, why, raw) {
-  if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug();
+  if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug(); if (ans) lockIn();
   G.via = !ans ? null : G.viaModel ? 'model' : ans.status === 'pool' ? 'pool' : ans.extra ? 'shared' : 'list'; G.viaModel = false;   // where the answer was found, for the hit-rate measure
   const p = G.prompts[G.round]; let tier = ans ? dynTier(p, ans) : null;
   if (G.vs) { tier = await vsSubmit(G.round, ans, tier, why); if (!tier && ans) why = why || 'unverified'; }   // the server checks the hit
   const T = tier ? TIERS[tier] : null;
-  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : 'x'; prewarm(cut); const cut0 = performance.now(), abil = tier ? T.abil[cut] : 'Enemy Counter';
-  const pts = tier ? T.pts : 0, dealt = tier ? (tier === 'S' ? G.rv : G.vs ? Math.min(G.rv, T.pts) : T.pts) : 0, taken = tier ? T.taken : CFG.missDmg;
+  // versus: no clip for a round without a hit (the friend's counter comes after); damage instead of health
+  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : G.vs ? null : 'x'; if (cut) prewarm(cut); const cut0 = performance.now(), abil = tier ? T.abil[cut] : 'Enemy Counter';
+  const pts = tier ? T.pts : 0, dealt = tier ? (G.vs ? VSX.dmgOf(tier, TIERS) : tier === 'S' ? G.rv : T.pts) : 0, taken = G.vs ? 0 : tier ? T.taken : CFG.missDmg;
   // reveal panel
-  $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier);
-  $('rvT1').textContent = tier ? `${T.name} · ${abil}` : (why === 'time' ? "Time's up" : why === 'skip' ? 'Skipped' : why === 'unverified' ? 'Not confirmed' : 'Out of guesses');
+  $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier); tb.classList.remove('stamp'); tb.offsetWidth; tb.classList.add('stamp');
+  $('rvT1').textContent = tier ? `${T.name} · ${abil}` : (why === 'time' ? "Time's up" : why === 'skip' ? 'Skipped' : why === 'unverified' ? 'Not confirmed' : 'No attack');
   $('rvT2').textContent = tier ? ans.name : 'No attack';
   if (tier && raw && window.FFCore.norm(raw) !== window.FFCore.norm(ans.name) && !(ans.alts || []).some(x => window.FFCore.norm(x) === window.FFCore.norm(raw))) $('rvT2').insertAdjacentHTML('beforeend', ` <small class="typed">you typed “${esc(raw)}”</small>`);
-  $('rvT3').textContent = tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `${G.vs ? vsOpp() + "'s double" : 'The rival'} counterattacks for ${taken} HP.`; $('vsOpp').hidden = true;
+  $('rvT3').textContent = G.vs ? (tier ? `+${dealt} damage to ${vsOpp()}'s double` : 'No damage this round.') : tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`; $('vsOpp').hidden = true;
   // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
   if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
@@ -1004,16 +1053,17 @@ async function resolve(ans, why, raw) {
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, src: G.via, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
   // cover-up: a clip that hasn't been warmed yet finishes warming behind the reveal card (at most .7 s more)
-  while (!FAST && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
-  await playCut(cut, pts);
+  while (!FAST && cut && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
+  if (cut) await playCut(cut, G.vs ? dealt : pts, null, G.vs ? { ptsL: 'D A M A G E' } : null);
   // apply results after the cutscene
-  const s0 = G.score; G.score += pts; G.hp -= taken; G.rv -= dealt; countUp(s0, G.score); setHP();
-  if (pts) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
+  const s0 = G.score; G.score += pts; countUp(s0, G.score);
+  if (G.vs) await vsAfterHit(dealt);   // the friend's round shows up here: their counter, their answer, the damage
+  else { G.hp -= taken; G.rv -= dealt; setHP(); }
+  if (pts && !G.vs) { const fl = document.createElement('div'); fl.className = 'float' + MYT(tier); fl.textContent = '+' + pts; fl.style.color = T.col; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
   let note = '';
   // a Common attack trades blows: the hit the hero takes in the clip comes off the HP bar, no extra scene
-  if (tier && taken && !FAST) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
-  if (G.vs) await vsAfterHit(tier);   // the double stays down once K.O.'d; the opponent's round shows up here
-  else if (G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
+  if (tier && taken && !FAST && !G.vs) { const fl = document.createElement('div'); fl.className = 'float hurt'; fl.textContent = '−' + taken; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600); }
+  if (!G.vs && G.rv <= 0) { G.kos++; note = 'ko'; const dead = foe(G.rvN);
     // the beaten rival dies on screen (Mythic's own scene already blasts him away), the stage stays empty through the
     // K.O. banner, and the next rival only appears by leaping in
     G.emptyStage = tier === 'S'; if (tier !== 'S') await playCut('k', null, dead.id);
@@ -1259,7 +1309,7 @@ function vsWait(pred) { return new Promise(res => { VSM.waits.push({ pred, res }
 function vsKick() {
   VSM.waits = VSM.waits.filter(w => { let ok = false; try { ok = !!(VSM.m && w.pred(VSM.m)); } catch (e) { } if (ok) w.res(VSM.m); return !ok; });
   if (VSM.waits.length && !VSM.poll && VSM.m) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 15000 : 2500);
-  if (G && G.vs) { vsHud(); vsWaitText(); } }
+  if (G && G.vs) vsWaitText(); }
 async function vsPoll() { VSM.poll = 0; if (!VSM.m || !VSM.waits.length) return; try { vsSet((await VSC.state(VSM.m.id)).match); } catch (e) { }
   if (VSM.waits.length && !VSM.poll) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 15000 : 2500); }
 function vsListen(id) { vsClose(); VSM.chan = VSC.listen('ffvs-' + id, (ev, p) => { if (ev === 'state' && p && p.id === id) vsSet(p); }, st => { VSM.rt = st; }); }
@@ -1314,9 +1364,27 @@ async function vsJoin(raw) { const code = VSX.cleanCode(raw); if (!code) return 
 function vsBegin() { track('versus_started', { kind: VSM.m.kind }); startGame('versus'); }
 
 /* ---------- the fight ---------- */
-// the HUD line: what the opponent has done to your double so far
-function vsHud() { if (!VSM.m || !G || !G.vs) return; const P = VSX.tally(VSM.m, TIERS, CFG), o = P[VSM.me === 'h' ? 'g' : 'h'];
-  $('vsLine2').textContent = `${vsOpp()} · ${o.hp} HP · has hit your double for ${o.dealt}`; }
+// the two counters: +damage you dealt (over the double), −damage you took (over you)
+function vsSetCount(which, v) { $(which === 'dl' ? 'vsDl' : 'vsTk').firstChild.textContent = (which === 'dl' ? '+' : '−') + v; }
+function vsBump(which, add, label) {
+  if (!add || !G) return; const k = which === 'dl' ? 'vsD' : 'vsT', from = G[k], to = from + add; G[k] = to;
+  if (FAST) return vsSetCount(which, to);
+  const el = $(which === 'dl' ? 'vsDl' : 'vsTk'), fl = document.createElement('div'); fl.className = 'vfl ' + which + (label ? ' bonus' : ''); fl.textContent = label || (which === 'dl' ? '+' : '−') + add; $('stage').appendChild(fl); setTimeout(() => fl.remove(), 1600);
+  el.classList.remove('pop', 'hit'); el.offsetWidth; el.classList.add(which === 'dl' ? 'pop' : 'hit');
+  if (which === 'dl') {   // warm: counts up, pops, throws sparks
+    sfx('dealt', { big: add >= 75 }); buzz(add >= 75 ? [18, 40, 28] : 16);
+    for (let i = 0; i < 12; i++) { const sp = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 34; sp.className = 'spk'; sp.style.setProperty('--dx', Math.cos(a) * r + 'px'); sp.style.setProperty('--dy', Math.sin(a) * r * .7 + 'px'); el.appendChild(sp); setTimeout(() => sp.remove(), 650); }
+    const t0 = performance.now(), ms = 520, f = () => { if (G && G[k] !== to) return; const q = Math.min(1, (performance.now() - t0) / ms); vsSetCount('dl', Math.round(from + add * (1 - Math.pow(1 - q, 3)))); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  } else {   // hurt: the number snaps over after a glitch, the screen edge flashes red
+    sfx('taken'); buzz([30, 30, 60]); const v = $('hurtV'); v.classList.remove('on'); v.offsetWidth; v.classList.add('on');
+    let n = 0; const scr = setInterval(() => { vsSetCount('tk', from + Math.floor(Math.random() * add)); if (++n >= 4) { clearInterval(scr); vsSetCount('tk', to); } }, 45);
+  } }
+// the friend's answer, at the top of the stage: rank letter, the answer, the damage (and the first-answer bonus)
+function vsCallout(h) { const c = $('vsCall'), T = h && h.tier ? TIERS[h.tier] : null, lt = $('vcT');
+  lt.textContent = T ? h.tier : '✕'; lt.style.background = T ? T.col : 'var(--X)'; lt.className = 'vct' + MY(T ? h.tier : '');
+  $('vcWho').textContent = `${vsOpp()}'s answer`; $('vcName').textContent = T ? h.name || T.name : !h ? 'Left the match' : h.why === 'time' ? 'Ran out of time' : h.why === 'skip' ? 'Skipped' : 'No attack';
+  $('vcDmg').textContent = T ? `+${h.base} damage` : 'No damage'; $('vcBonus').textContent = T && h.bonus ? `+${h.bonus} bonus · answered first` : '';
+  c.classList.remove('on'); c.offsetWidth; c.classList.add('on'); (G.vsCalls = G.vsCalls || []).push([lt.textContent, $('vcWho').textContent, $('vcName').textContent, $('vcDmg').textContent, $('vcBonus').textContent].join('|')); }
 function vsShowWait(on, b, sub) { $('vsWait').classList.toggle('on', on); if (on) { $('askView').style.display = 'none'; $('reveal').classList.remove('on'); $('timer').classList.remove('low'); $('vsWaitB').textContent = b; $('vsWaitS').textContent = sub || ''; } }
 // waiting for the other player to be ready: after a while, say how long until the forfeit
 function vsWaitText() { const m = VSM.m; if (!$('vsWait').classList.contains('on') || !m || !G || !G.vsWaitR) return;
@@ -1329,8 +1397,8 @@ function vsGate() {
   if (G.vsGo === G.round) return false;
   const m = VSM.m, g = G, r = G.round;
   if (!m || m.status === 'done' || r >= CFG.rounds) { endGame(); return true; }
-  const down = G.hp <= 0, sub = down ? `You're down, so you sit this round out · Round ${r + 1} / ${CFG.rounds}` : `Round ${r + 1} / ${CFG.rounds} starts when you're both in.`;
-  G.vsWaitR = { r, sub }; vsShowWait(true, down ? `${vsOpp()} is still fighting…` : `Waiting for ${vsOpp()}…`, sub); drawTrack();
+  const sub = `Round ${r + 1} / ${CFG.rounds} starts when you're both in.`;
+  G.vsWaitR = { r, sub }; vsShowWait(true, `Waiting for ${vsOpp()}…`, sub); $('vsCall').classList.remove('on'); drawTrack();
   (async () => {
     // the server moves to round r once both answers of r-1 are in; ready for r only counts from then
     if ((await vsWait(x => x.status === 'done' || x.r >= r)).status === 'done' && VSM.m.r < r) { if (G === g) endGame(); return; }
@@ -1339,12 +1407,6 @@ function vsGate() {
     const mm = await vsWait(x => x.status === 'done' || x.r > r || (x.rounds[r] && x.rounds[r].start != null));
     if (G !== g || g.over) return;
     if (mm.status === 'done' && mm.r <= r && !(mm.rounds[r] && mm.rounds[r].start != null)) return endGame();   // forfeit before this round
-    if (down) {   // knocked out: answer "down" straight away and wait the round out
-      await vsTry(() => VSC.answer(m.id, r, { why: 'down' }));
-      await vsWait(x => x.status === 'done' || x.r > r);
-      if (G !== g) return; G.res[r] = { miss: [], p: G.prompts[r].id, a: null, name: null, raw: null, tier: null, pts: 0, dealt: 0, taken: 0, cut: null, why: 'down', ms: 0 };
-      G.round++; vsHud(); return nextRound();
-    }
     vsShowWait(false); G.vsGo = r; nextRound();
   })();
   return true;
@@ -1354,46 +1416,62 @@ async function vsSubmit(r, ans, tier, why) {
   await vsTry(() => VSC.answer(VSM.m.id, r, tier ? { key: ans.key, tier } : { why: why || 'time' }));
   const R = VSM.m && VSM.m.rounds[r], mine = R && R.ans[VSM.me];
   $('fb').className = 'fb'; return mine && !mine.hidden ? mine.tier || null : null; }
-// after my hit lands: the double's K.O. (once), then the opponent's round as soon as it's in
-async function vsAfterHit(tier) {
-  if (G.rv <= 0 && !G.vsKO) { G.vsKO = true; G.kos++; G.emptyStage = tier === 'S'; if (tier !== 'S') await playCut('k', null, 'twin');
-    G.emptyStage = true; showBackdrop(); await banner('K.O.', `${vsOpp()}'s double is down`); G.emptyStage = false; showBackdrop(); }
-  const r = G.round, g = G, el = $('vsOpp'); el.hidden = false; el.textContent = `${vsOpp()} is still answering…`;
-  vsWait(x => x.r > r || x.status === 'done' || (x.rounds[r] && x.rounds[r].done != null)).then(m => { if (G !== g) return;
-    const R = m.rounds[r], a = R && R.ans[VSM.me === 'h' ? 'g' : 'h'], P = VSX.tally(m, TIERS, CFG), hit = P[VSM.me === 'h' ? 'g' : 'h'].hits[r];
-    if (!a || a.hidden) return; el.innerHTML = '';
-    const b = document.createElement('b'); b.textContent = vsOpp(); el.append(b);
-    if (a.tier) { const t = document.createElement('b'); t.textContent = TIERS[a.tier].name; t.style.color = TIERS[a.tier].col; el.append(' landed ', t, ` with ${a.name || 'an answer'}${hit && hit.dealt ? ` · ${hit.dealt} to your double` : ''}`); }
-    else el.append(a.why === 'down' ? ' is down' : a.why === 'time' ? ' ran out of time' : a.why === 'skip' ? ' skipped' : ' missed', ' · no hit on your double');
-    vsHud(); }); }
-function vsAutoNext() { clearTimeout(vsNextT); const g = G; let n = 8; const b = $('nextBtn'), label = b.textContent;
+// after my hit lands: my damage, then the friend's round as soon as it's in — their counterattack (the same
+// counter clip whatever their rank), their answer at the top, and what it did to me
+async function vsAfterHit(dealt) {
+  const r = G.round, g = G, el = $('vsOpp');
+  if (dealt) { vsBump('dl', dealt); await wait(FAST ? 0 : 650); }
+  el.hidden = false; el.textContent = `${vsOpp()} is still answering…`;
+  const m = await vsWait(x => x.r > r || x.status === 'done' || (x.rounds[r] && x.rounds[r].done != null));
+  if (G !== g) return; el.hidden = true;
+  const R = m.rounds[r]; if (!R || R.done == null) return;   // the match ended (a forfeit) before this round did
+  const me = VSM.me, op = me === 'h' ? 'g' : 'h', P = VSX.tally(m, TIERS), mine = P[me].hits[r], th = P[op].hits[r];
+  if (mine && mine.bonus) { vsBump('dl', mine.bonus, `+${mine.bonus} FIRST`); await wait(FAST ? 0 : 750); }
+  if (th && th.dealt) { const T = TIERS[th.tier], sp = x => [...String(x)].join(' ');
+    await playCut('x', null, 'twin', { hit: th.dealt, card: { L: th.tier, rarity: sp(T.name.toUpperCase()), name: (th.name || '').toUpperCase(), dmg: sp(`${th.base} DAMAGE${th.bonus ? ` + ${th.bonus} FIRST` : ''}`), col: T.col } });
+    if (G !== g) return; vsCallout(th); vsBump('tk', th.dealt); }
+  else vsCallout(th);
+  // settle on the shared totals (both screens count the same rounds the same way)
+  setTimeout(() => { if (G !== g) return; G.vsD = P[me].dealt; G.vsT = P[me].taken; vsSetCount('dl', G.vsD); vsSetCount('tk', G.vsT); }, FAST ? 0 : 700);
+  if (!FAST) await wait(900); }
+function vsAutoNext() { clearTimeout(vsNextT); const g = G; let n = 6; const b = $('nextBtn'), label = b.textContent;
   const step = () => { if (G !== g || b.style.display === 'none') return; if (n <= 0) return b.click(); b.textContent = `${label.replace(/ ▸$/, '')} (${n}) ▸`; n--; vsNextT = setTimeout(step, 1000); }; step(); }
 async function vsEnd() {
   G.over = true; clearTimeout(vsNextT); const g = G;
   if (VSM.m.status !== 'done') vsShowWait(true, `Waiting for ${vsOpp()} to finish…`, 'The result shows when you\'re both done.');
   const m = await vsWait(x => x.status === 'done'); if (G !== g) return;
-  vsShowWait(false); vsClose(); vsResults(m);
+  vsShowWait(false); vsClose(); await vsFinale(m); if (G !== g) return; vsResults(m);
 }
+// the loser comes apart on screen, like a beaten rival: the double if you won, your own fighter if you lost
+async function vsFinale(m) {
+  const out = VSX.outcome(m, TIERS), me = VSM.me, P = VSX.tally(m, TIERS); if (!out || FAST) return;
+  $('askView').style.display = 'none'; $('reveal').classList.remove('on'); $('vsCall').classList.remove('on'); $('nextBtn').style.display = 'none';
+  G.vsD = P[me].dealt; G.vsT = P[me].taken; vsSetCount('dl', G.vsD); vsSetCount('tk', G.vsT);
+  await wait(500);
+  if (out === 'draw') return banner('DRAW', `${P[me].dealt} damage each`);
+  const won = out === me; await playCut('k', null, won ? 'twin' : 'twinL');
+  if (won) { G.vsGone = true; showBackdrop(); await banner('VICTORY', m.forfeit ? `${vsOpp()} left the match` : `${P[me].dealt} to ${P[me].taken}`); } }
 function vsResults(m) {
-  const me = VSM.me, op = me === 'h' ? 'g' : 'h', P = VSX.tally(m, TIERS, CFG), out = VSX.outcome(m, TIERS, CFG);
+  const me = VSM.me, op = me === 'h' ? 'g' : 'h', P = VSX.tally(m, TIERS), out = VSX.outcome(m, TIERS);
   const res = out === 'draw' ? 'draw' : out === me ? 'win' : out ? 'lose' : 'void';
   $('vrHead').textContent = `Versus · ${vsSetLabel(m)}`;
   const v = $('vrVerdict'); v.textContent = res === 'win' ? 'VICTORY' : res === 'lose' ? 'DEFEAT' : res === 'draw' ? 'DRAW' : 'NO CONTEST'; v.className = 'hanko verdict ' + res;
   const side = (el, s, won) => { const p = P[s], who = m.names[s] || 'Friend'; el.className = 'vside' + (won ? ' won' : ''); el.innerHTML = '';
     const nm = document.createElement('b'); nm.className = 'nm'; nm.textContent = who + (s === me ? ' (you)' : '');
-    const sc = document.createElement('div'); sc.className = 'sc'; sc.textContent = p.score;
-    const sm = document.createElement('small'); sm.textContent = `${p.dealt} damage to the double · ${p.hp > 0 ? p.hp + ' HP left' : 'knocked out'}`;
+    const sc = document.createElement('div'); sc.className = 'sc'; sc.textContent = '+' + p.dealt;
+    const sm = document.createElement('small'); sm.textContent = `damage dealt · ${p.taken} taken`;
     const ch = document.createElement('div'); ch.className = 'vchips'; ch.innerHTML = p.hits.map(h => h && h.tier ? `<span class="${MY(h.tier).trim()}" style="background:${TIERS[h.tier].col}">${h.tier}</span>` : '<span class="x">✕</span>').join('');
     el.append(nm, sc, sm, ch); };
   side($('vrMe'), me, out === me); side($('vrOpp'), op, out === op);
+  const W = out === me ? me : op, L = W === me ? op : me;
   $('vrWhy').textContent = m.forfeit ? (m.forfeit === me ? 'You left the match, so it counts as a forfeit.' : `${m.names[op]} left the match. You win by forfeit.`)
-    : res === 'void' ? 'The match ended before it started.' : P[me].hp > 0 !== P[op].hp > 0 ? (P[me].hp > 0 ? `${m.names[op]} was knocked out.` : 'You were knocked out.')
-    : P[me].dealt !== P[op].dealt ? `${out === me ? 'You' : m.names[op]} hit the other's double harder.` : res === 'draw' ? 'Same damage, same score.' : 'Same damage: points decide it.';
-  const nm = (a, h) => !a || a.hidden ? '—' : a.tier ? `<span class="tc${MY(a.tier)}" style="background:${TIERS[a.tier].col}">${a.tier}</span> ${esc(a.name || '')}${h && h.dealt ? ` <small>−${h.dealt}</small>` : ''}` : `<small>${a.why === 'down' ? 'down' : a.why === 'time' ? 'time' : a.why === 'skip' ? 'skipped' : 'miss'}</small>`;
+    : res === 'void' ? 'The match ended before it started.' : res === 'draw' ? `Same damage on both sides: ${P[me].dealt} each.`
+    : `${W === me ? 'You' : m.names[op]} dealt more damage: ${P[W].dealt} to ${P[L].dealt}.`;
+  const nm = (a, h) => !a || a.hidden ? '—' : a.tier ? `<span class="tc${MY(a.tier)}" style="background:${TIERS[a.tier].col}">${a.tier}</span> ${esc(a.name || '')}${h && h.dealt ? ` <small>+${h.dealt}${h.bonus ? ' · first' : ''}</small>` : ''}` : `<small>${a.why === 'time' ? 'time' : a.why === 'skip' ? 'skipped' : 'no attack'}</small>`;
   $('vrRecap').innerHTML = `<tr><td></td><td class="qq"><small>Prompt</small></td><td><small>${esc(m.names[me] || 'You')}</small></td><td><small>${esc(m.names[op] || '')}</small></td></tr>` + m.prompts.map((id, i) => { const p = PROMPTS.find(x => x.id === id) || { q: id }, R = m.rounds[i] || { ans: {} };
     return `<tr><td class="n">${i + 1}</td><td class="qq">${esc(p.q)}</td><td>${nm(R.ans[me], P[me].hits[i])}</td><td>${nm(R.ans[op], P[op].hits[i])}</td></tr>`; }).join('');
-  try { const H = JSON.parse(localStorage.getItem('ff_vs_hist') || '[]'); if (!H.some(x => x.id === m.id)) { H.push({ id: m.id, ts: Date.now(), kind: m.kind, set: m.set, opp: m.names[op], res, me: P[me].score, them: P[op].score }); localStorage.setItem('ff_vs_hist', JSON.stringify(H.slice(-50))); } } catch (e) { }
-  track('versus_finished', { kind: m.kind, result: res, forfeit: !!m.forfeit, score: P[me].score });
+  try { const H = JSON.parse(localStorage.getItem('ff_vs_hist') || '[]'); if (!H.some(x => x.id === m.id)) { H.push({ id: m.id, ts: Date.now(), kind: m.kind, set: m.set, opp: m.names[op], res, me: P[me].dealt, them: P[op].dealt }); localStorage.setItem('ff_vs_hist', JSON.stringify(H.slice(-50))); } } catch (e) { }
+  track('versus_finished', { kind: m.kind, result: res, forfeit: !!m.forfeit, dealt: P[me].dealt, taken: P[me].taken });
   window.__vsResult = { res, me: P[me], them: P[op], names: m.names };
   show('vsres');
 }

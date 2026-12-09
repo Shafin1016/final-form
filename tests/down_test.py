@@ -33,7 +33,7 @@ async def run(b, health_ok, fails=None, retry_ms=None, pause=0):
         if await pg.evaluate("__ff.state().locked || __ff.state().round > 0"): break
         await pg.fill('#ans', g); await pg.press('#ans', 'Enter'); await pg.wait_for_timeout(80)
         spin = await pg.evaluate("__ff.state().checking"); await pg.wait_for_function("!__ff.state().checking", timeout=8000)
-        out.append({'spinner': spin, 'strikes': await pg.evaluate("__ff.state().strikes"), 'fb': await pg.text_content('#fb'), 'won': bool(await pg.evaluate("__ff.state().res[0]"))})
+        out.append({'spinner': spin, 'strikes': await pg.evaluate("__ff.state().rmiss.length"), 'live': await pg.evaluate("!__ff.state().locked && __ff.state().round === 0"), 'fb': await pg.text_content('#fb'), 'won': bool(await pg.evaluate("__ff.state().res[0]"))})
     await pg.close(); return out, calls, errs
 async def main():
     fails = []
@@ -42,6 +42,7 @@ async def main():
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
         out, calls, errs = await run(b, False)
         ok('A: backend down -> no spinner, instant misses', [o['spinner'] for o in out] == [False] * 3 and [o['strikes'] for o in out[:2]] == [1, 2] and "isn't on our list" in out[0]['fb'], str(out))
+        ok('A: wrong guesses cost nothing: three of them and the round goes on', len(out) == 3 and all(o['live'] for o in out) and out[2]['strikes'] == 3, str(out))
         ok('A: no validate calls attempted', not any('/validate' in c for c in calls), str(calls)); ok('A: no page errors', not errs, '; '.join(errs))
         out, calls, errs = await run(b, True)
         ok('B: first two failures are not misses', [o['strikes'] for o in out[:2]] == [0, 0], str(out))
