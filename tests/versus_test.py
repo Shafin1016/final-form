@@ -45,6 +45,7 @@ async def main():
         ok('the set is an anime practice set', await pa.evaluate("FF_SETS.practice.anime.some(s => s.join() === __ff.state().prompts.map(p=>p.id).join())"))
         ok("A's HUD: own name and B as the rival", await pa.inner_text('#meName') == A and await pa.inner_text('#rvName') == B, await pa.inner_text('#rvName'))
         ok("B's HUD: own name and A as the rival", await pb.inner_text('#meName') == B and await pb.inner_text('#rvName') == A)
+        ok('name tags: own name over you, friend over the double', [await pa.inner_text('#tagMe'), await pa.inner_text('#tagOp'), await pb.inner_text('#tagMe'), await pb.inner_text('#tagOp')] == [A, B, B, A])
         ok('the rival on screen is the double', await pa.evaluate("__ff.curFoe()") == 'twin')
         # play it out: A answers every round with a listed answer, B lets every round go
         async def play(pg, answer):
@@ -57,16 +58,20 @@ async def main():
                 else: await pg.click('#idkBtn')
         both = asyncio.gather(play(pa, True), play(pb, False))
         await pa.wait_for_function("__ff.state().round >= 1 || __ff.state().over", timeout=60000)
-        await pa.wait_for_function("!document.getElementById('vsOpp').hidden && /(skipped|missed|ran out|is down|landed)/.test(document.getElementById('vsOpp').textContent)", timeout=30000)
-        ok("A sees B's round result", True, await pa.inner_text('#vsOpp'))
+        await pa.wait_for_function("(__ff.state().vsCalls || []).length >= 1", timeout=30000)
+        ok("A sees B's round at the top: skipped, no damage", await pa.evaluate("__ff.state().vsCalls[0]") == f"✕|{B}'s answer|Skipped|No damage|", await pa.evaluate("__ff.state().vsCalls[0]"))
+        ok('the versus HUD shows damage counters, not health bars', await pa.evaluate("getComputedStyle(document.getElementById('vsDl')).display !== 'none' && getComputedStyle(document.querySelector('.hpo')).display === 'none'"))
         await both
         for pg in pages: await pg.wait_for_selector('#vsres.on', timeout=60000)
         va, vb = await pa.inner_text('#vrVerdict'), await pb.inner_text('#vrVerdict')
         ok('A wins, B loses', va == 'VICTORY' and vb == 'DEFEAT', f'{va} / {vb} ' + await pa.evaluate("JSON.stringify([document.getElementById('vrWhy').textContent, __ff.vs().m.forfeit, __ff.vs().m.r, __ff.vs().m.rounds.map(r=>[r.start,r.done,r.readyAt])])"))
         ok("A's result names both players", A in await pa.inner_text('#vrMe') and B in await pa.inner_text('#vrOpp'))
         ok("B's result names both players", B in await pb.inner_text('#vrMe') and A in await pb.inner_text('#vrOpp'))
-        ok('both screens agree on the scores', await pa.evaluate("[__vsResult.me.score, __vsResult.them.score].join()") == await pb.evaluate("[__vsResult.them.score, __vsResult.me.score].join()"))
-        ok('B was knocked out (four counterattacks)', 'knocked out' in (await pb.inner_text('#vrMe')))
+        ok('both screens agree on the damage', await pa.evaluate("[__vsResult.me.dealt, __vsResult.them.dealt].join()") == await pb.evaluate("[__vsResult.them.dealt, __vsResult.me.dealt].join()"))
+        ok('A answered first every round: +10 bonus on each hit', await pa.evaluate("__vsResult.me.hits.every(h => h.tier && h.bonus === 10 && h.dealt === h.base + 10)"), await pa.evaluate("JSON.stringify(__vsResult.me.hits)"))
+        ok("B took exactly A's damage, A took none", await pb.evaluate("__vsResult.me.taken") == await pa.evaluate("__vsResult.me.dealt") and await pa.evaluate("__vsResult.me.taken") == 0)
+        dl = await pa.evaluate("__vsResult.me.dealt")
+        ok("counters: +dealt over A's rival, −taken over B", await pa.inner_text('#vsDl span') == f'+{dl}' and await pb.inner_text('#vsTk span') == f'−{dl}', f"{await pa.inner_text('#vsDl span')} / {await pb.inner_text('#vsTk span')}")
         ok('match kept in the versus history', await pa.evaluate("JSON.parse(localStorage.getItem('ff_vs_hist')).length") == 1)
         # player data: no run saved, no streak/practice/daily keys changed
         ok('no run was sent to the leaderboard', not runs, runs[:2])

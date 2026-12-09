@@ -70,12 +70,17 @@ function finishRound(m: Match, at: number) {
   if (st.r >= VS.rounds - 1) { m.status = 'done'; st.ended = at; return; }
   st.r++; st.rounds.push(newRound());
 }
+// who landed the round's earlier hit (the first-answer bonus); a tie or no hit at all gives nobody the bonus
+export function firstHit(R: Round): Side | null {
+  const t = (s: Side) => R.ans[s] && R.ans[s]!.tier ? R.ans[s]!.at : Infinity, h = t('h'), g = t('g');
+  return h < g ? 'h' : g < h ? 'g' : null;
+}
 // the state a player sees: the opponent's answer stays hidden until the round is over
 export function pub(m: Match, uid: string | null, now: number) {
   const st = m.state, me: Side | null = uid === m.host ? 'h' : uid && uid === m.guest ? 'g' : null;
   const rounds = st.rounds.map((R: Round) => {
     const ans: any = {}; for (const s of ['h', 'g'] as Side[]) { const a = R.ans[s]; if (!a) continue; ans[s] = R.done != null || s === me ? { tier: a.tier, name: a.name, why: a.why } : { hidden: true }; }
-    return { start: R.start, deadline: R.deadline, ready: { h: R.ready.h != null, g: R.ready.g != null }, readyAt: R.ready, ans, done: R.done };
+    return { start: R.start, deadline: R.deadline, ready: { h: R.ready.h != null, g: R.ready.g != null }, readyAt: R.ready, ans, done: R.done, first: R.done != null ? firstHit(R) : null };
   });
   return { id: m.id, code: m.code, status: m.status, v: m.v, me, kind: st.kind, set: st.set ?? null, prompts: st.prompts, names: st.names, r: st.r, rounds, forfeit: st.forfeit || null, expired: !!st.expired, ended: st.ended || null, now };
 }
