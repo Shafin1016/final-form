@@ -13,6 +13,7 @@ on:
   workflow_dispatch: {}      # "Run workflow" button for a manual run
 permissions:
   contents: write
+  issues: write      # the weekly answer review issue (tools/review-issue.mjs)
 concurrency: nightly
 jobs:
   autopilot:
@@ -32,8 +33,17 @@ jobs:
           AUTO_APPROVE: ${{ vars.AUTO_APPROVE }}
           AUTO_PROMPTS: ${{ vars.AUTO_PROMPTS }}
         run: node tools/nightly.mjs
-      # wide answer pools (docs/ANSWER_ALGORITHM.md): build one for any open prompt that has none, then refresh pools
-      # older than 30 days, a few per night. A failure here never stops the rest of the night.
+      # the weekly review: apply the last review issue Shafin closed (ticked = wrong, dropped), then move reviewed pool
+      # answers into the lists and re-plan the dailies from a week ahead (tools/answer-sheet.mjs --promote)
+      - name: Apply the answer review and promote reviewed answers
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/review-issue.mjs --apply
+          node tools/answer-sheet.mjs --promote
+      # wide answer pools (docs/ANSWER_ALGORITHM.md): build one for any open prompt that has none, then for dealable
+      # prompts with short lists (scarcest daily slot first), then refresh pools older than 30 days, a few per night. A failure here never stops the rest of the night.
       - name: Answer pools
         continue-on-error: true
         timeout-minutes: 40
@@ -42,10 +52,12 @@ jobs:
         run: node tools/build-pools.mjs --auto --limit 4 --per 120 --rounds 3 --minutes 25
       - name: Anything new?
         id: diff
+        env:
+          BANK: prompts.js prompts2.js prompts3.js prompts-auto.js tools/prompt-tags.json tests/fixtures/panel_expected.json daily-sets.js supabase/functions/_shared pools
         run: |
           node tools/build-sets.mjs --top-up 300
           node tools/build-server-data.mjs
-          if [ -z "$(git status --porcelain -- prompts-auto.js daily-sets.js supabase/functions/_shared pools)" ]; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$(git status --porcelain -- $BANK)" ]; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       # Pushes made by this job don't start the "tests" workflow (GitHub never triggers workflows from them),
       # so run the same checks here: if new prompts break anything, nothing is deployed or published and
       # the run fails (GitHub emails the repo owner). The next night tries again.
@@ -68,10 +80,20 @@ jobs:
         run: supabase functions deploy ff --project-ref "$SUPABASE_REF" --no-verify-jwt
       - name: Publish
         if: steps.diff.outputs.changed == 'yes'
+        env:
+          BANK: prompts.js prompts2.js prompts3.js prompts-auto.js tools/prompt-tags.json tests/fixtures/panel_expected.json daily-sets.js supabase/functions/_shared pools
         run: |
           git config user.name "final-form-autopilot"
           git config user.email "autopilot@users.noreply.github.com"
-          git add prompts-auto.js daily-sets.js supabase/functions/_shared pools
-          git commit -m "Autopilot: new daily prompts and answer pools"
+          git add $BANK
+          git commit -m "Autopilot: new daily prompts, answer pools and reviewed answers"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      # once a week: a checklist issue of new pool answers to look over (wrong ones get ticked, then the issue closed)
+      - name: Weekly review issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/review-issue.mjs --mark
+          node tools/review-issue.mjs --open

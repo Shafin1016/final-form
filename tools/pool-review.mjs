@@ -15,11 +15,13 @@ const files = () => fs.existsSync(POOL_DIR) ? fs.readdirSync(POOL_DIR).filter(f 
 const read = f => JSON.parse(fs.readFileSync(path.join(POOL_DIR, f), 'utf8'));
 const MARK = /<!--\s*pool:([a-z0-9-]+):([^\s>]+)\s*-->/;
 
-export function checklist(max = 400) {
+// shortest lists first (their pool answers are promoted soonest), at most `per` answers from one prompt
+export function checklist(max = 400, per = 25) {
   const out = []; let n = 0, left = 0;
-  for (const f of files()) {
+  const size = f => { const p = prompts.find(x => x.id === f.replace(/\.json$/, '')); return p ? p.answers.length : 1e9; };
+  for (const f of files().sort((a, b) => size(a) - size(b))) {
     const j = read(f), todo = j.answers.filter(a => !a.reviewed); if (!todo.length) continue;
-    const p = prompts.find(x => x.id === j.id), take = todo.slice(0, Math.max(0, max - n)); left += todo.length - take.length;
+    const p = prompts.find(x => x.id === j.id), take = todo.slice(0, Math.max(0, Math.min(per, max - n))); left += todo.length - take.length;
     if (!take.length) continue;
     out.push(`\n### ${p ? p.q : j.id}  (\`${j.id}\`, ${take.length})`);
     for (const a of take) out.push(`- [ ] **${a.name}**${a.meta && a.meta.series && a.meta.series !== a.name ? ' · ' + a.meta.series : ''}${a.aliases.length ? ' — also ' + a.aliases.slice(0, 3).join(', ') : ''} <!-- pool:${j.id}:${a.key} -->`);

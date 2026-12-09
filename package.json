@@ -12,6 +12,8 @@
     "bench": "bun tests/bench.ts",
     "dev": "bun tests/dev-server.ts",
     "expand": "node tools/expand-bank.mjs",
-    "apply-expansion": "node tools/apply-expansion.mjs"
+    "apply-expansion": "node tools/apply-expansion.mjs",
+    "sheet:export": "node tools/answer-sheet.mjs --export --desktop",
+    "sheet:import": "node tools/answer-sheet.mjs --import"
   }
 }

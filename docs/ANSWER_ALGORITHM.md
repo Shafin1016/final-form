@@ -96,3 +96,19 @@ Guards:
 5. **Canonical names and aliases on store** (step 5): backend `handler.ts` and `store.ts`.
 
 Each step ships alone. Steps 1–3 remove the wait; steps 4–5 make new answers rank fairly.
+
+## Growing the lists (answer pipeline)
+- **Answer sheet** (`npm run sheet:export`, then `npm run sheet:import -- FILE.xlsx`). Export picks the dealable prompts with short lists in the scarcest daily slots and writes a small .xlsx (copied to the Desktop). Fill it by hand or in a chat. Import does the rest in one run:
+  - creates and tags new prompts, and retires the prompts they replace;
+  - adds answers through `tools/bank-write.mjs` and checks each name against the prompt's wiki (tag `wiki`, else the series' Fandom wiki, else Wikipedia);
+  - rebuilds the server data and re-plans the dailies from a week ahead when a prompt becomes dealable or is retired;
+  - writes a report next to the file listing every answer it put in the pool or skipped.
+- **`tools/bank-write.mjs`** is the one writer for answers:
+  - a name the list would fuzzily read as a different answer becomes its own exact entry;
+  - an answer or alias that would change how a recorded player answer (`tests/fixtures/panel_expected.json`) or a pool answer is read is skipped;
+  - a new answer never adds a second Mythic;
+  - unconfirmed answers go to the pool.
+- **Nightly**:
+  - `build-pools --auto` also builds pools for dealable prompts with fewer than 60 listed answers, scarcest slot first.
+  - Once a week `tools/review-issue.mjs` opens a GitHub issue that lists new pool answers, shortest lists first, at most 25 per prompt. Tick the wrong ones and close the issue as completed (only the repo owner's close counts; "not planned" discards it).
+  - The next night drops the ticked answers, moves the rest into the lists (`answer-sheet.mjs --promote`, up to 250 per list), re-plans from a week ahead, tests and publishes.

@@ -28,7 +28,9 @@ test('re-planning the same dates from the same history gives the same sets', () 
   const hist = () => { const H = J.newHistory(); F.sets.forEach((s: string[], k: number) => J.record(H, F.from + k, { mixed: s }));
     for (const c of ['anime', 'games']) F.cats[c].sets.forEach((s: string[], k: number) => J.record(H, F.cats[c].from + k, { [c]: s })); return H; };
   const a = J.planRange(bank, hist(), F.joint.from, F.joint.from + 6), b = J.planRange(bank, hist(), F.joint.from, F.joint.from + 6);
-  expect(a.days).toEqual(b.days); expect(a.days).toEqual(F.joint.days.slice(0, 7));
+  // deterministic only: the stored days were planned from the bank as it was then (the nightly job grows lists and
+  // re-plans a week ahead), so they are checked against the rules below, not against a re-plan from today's bank
+  expect(a.days).toEqual(b.days);
 }, 60000);
 test('the stored plan never brings a prompt back within MIN_REST days', () => {
   const last = new Map<string, number>();
