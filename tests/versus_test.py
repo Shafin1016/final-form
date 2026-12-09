@@ -45,6 +45,7 @@ async def main():
         ok('the set is an anime practice set', await pa.evaluate("FF_SETS.practice.anime.some(s => s.join() === __ff.state().prompts.map(p=>p.id).join())"))
         ok("A's HUD: own name and B as the rival", await pa.inner_text('#meName') == A and await pa.inner_text('#rvName') == B, await pa.inner_text('#rvName'))
         ok("B's HUD: own name and A as the rival", await pb.inner_text('#meName') == B and await pb.inner_text('#rvName') == A)
+        ok('name tags: own name over you, friend over the double', [await pa.inner_text('#tagMe'), await pa.inner_text('#tagOp'), await pb.inner_text('#tagMe'), await pb.inner_text('#tagOp')] == [A, B, B, A])
         ok('the rival on screen is the double', await pa.evaluate("__ff.curFoe()") == 'twin')
         # play it out: A answers every round with a listed answer, B lets every round go
         async def play(pg, answer):

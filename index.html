@@ -374,6 +374,12 @@ button{font-family:inherit;cursor:pointer}
 .vscall .vcn b{display:block;font:800 16px var(--serif);overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 .vscall .vcd{text-align:right}.vscall .vcd b{display:block;font:800 22px var(--sans);color:#ff5b4d;font-variant-numeric:tabular-nums}.vscall .vcd small{color:#ffd36a}
 .stage iframe.mir{transform:scaleX(-1)}
+/* versus: who's who, over each fighter (blue like your scarf, red like the double's); hidden while a clip plays */
+.vtag{display:none;position:absolute;transform:translate(-50%,-100%);padding:3px 9px 4px;border-radius:3px;font:800 13px var(--sans);letter-spacing:.04em;white-space:nowrap;pointer-events:none;background:rgba(10,11,14,.72);transition:opacity .3s;z-index:2;max-width:30%;overflow:hidden;text-overflow:ellipsis}
+.vtag::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(10,11,14,.72)}
+.vtag.me{left:30.6%;top:51.5%;color:#7fa6ff;box-shadow:inset 0 -2px 0 #3f6fe8}
+.vtag.op{left:66.8%;top:35%;color:#ff6b62;box-shadow:inset 0 -2px 0 #d42a3c}
+.vtag.on{display:block}.hud.hide~.vtag{opacity:0}
 .stamp{animation:stampIn .42s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes stampIn{0%{transform:scale(1.9) rotate(-10deg);opacity:0}55%{transform:scale(.9) rotate(2deg);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.dmgc span,.vfl,.vscall .vct,.stamp{animation-duration:.01s!important}}
@@ -458,6 +464,7 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <div class="vscall" id="vsCall" aria-live="polite"><span class="vct" id="vcT">B</span><div class="vcn"><small id="vcWho"></small><b id="vcName"></b></div><div class="vcd"><b id="vcDmg"></b><small id="vcBonus"></small></div></div>
         <div class="hurtv" id="hurtV"></div>
+        <div class="vtag me" id="tagMe"></div><div class="vtag op" id="tagOp"></div>
         <div class="banner" id="banner"><b id="bannerB">K.O.</b><span id="bannerS">A new rival steps in</span></div>
         <button class="skip" id="skipBtn">Skip ▸</button>
         <div class="death" id="death" aria-live="assertive"><i class="cutline"></i><h2>DEFEATED</h2><div class="dsub" id="deathSub"></div>
@@ -936,7 +943,7 @@ function startGame(mode, prac) {
   const r = isDaily(mode) ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
   G = { mode, vs: mode === 'versus' ? VSM : null, prompts: mode === 'versus' ? VSM.m.prompts.map(id => PROMPTS.find(p => p.id === id)) : mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : (prac && pracSet(prac.kind, prac.n)) || pickSet(r), prac: prac && pracSet(prac.kind, prac.n) ? prac : null, round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], kos: 0, over: false, vsD: 0, vsT: 0 };
   loadExtras(G.prompts); if (AI_DOWN || aiFails) aiHealth();
-  setHP(true); $('scoreTxt').textContent = '0'; $('rvName').textContent = G.vs ? vsOpp() : foe(0).name; $('meName').textContent = G.vs ? VSM.name || 'You' : 'You'; $('hud').classList.toggle('vs', !!G.vs); $('vsCall').classList.remove('on'); $('vsWait').classList.remove('on'); if (G.vs) { vsSetCount('dl', 0); vsSetCount('tk', 0); } showBackdrop();
+  setHP(true); $('scoreTxt').textContent = '0'; $('rvName').textContent = G.vs ? vsOpp() : foe(0).name; $('meName').textContent = G.vs ? VSM.name || 'You' : 'You'; $('hud').classList.toggle('vs', !!G.vs); $('vsCall').classList.remove('on'); vsTags(); $('vsWait').classList.remove('on'); if (G.vs) { vsSetCount('dl', 0); vsSetCount('tk', 0); } showBackdrop();
   show('play'); placeHero(); drawTrack(); $('askView').style.display = 'none'; $('reveal').classList.remove('on');
   (async () => { if (!FAST) { await wait(250); await playCut('i', null); if (!G.vs) await rivalSay(foe(0)); showBackdrop(); } if (G.mode === mode && G.round === 0 && !G.over) nextRound(true); })();
 }
@@ -1364,6 +1371,8 @@ async function vsJoin(raw) { const code = VSX.cleanCode(raw); if (!code) return 
 function vsBegin() { track('versus_started', { kind: VSM.m.kind }); startGame('versus'); }
 
 /* ---------- the fight ---------- */
+// name tags over the two fighters
+function vsTags() { const on = !!(G && G.vs && !G.vsGone); $('tagMe').textContent = on ? VSM.name || 'You' : ''; $('tagOp').textContent = on ? vsOpp() : ''; $('tagMe').classList.toggle('on', on); $('tagOp').classList.toggle('on', on); }
 // the two counters: +damage you dealt (over the double), −damage you took (over you)
 function vsSetCount(which, v) { $(which === 'dl' ? 'vsDl' : 'vsTk').firstChild.textContent = (which === 'dl' ? '+' : '−') + v; }
 function vsBump(which, add, label) {
@@ -1440,7 +1449,7 @@ async function vsEnd() {
   G.over = true; clearTimeout(vsNextT); const g = G;
   if (VSM.m.status !== 'done') vsShowWait(true, `Waiting for ${vsOpp()} to finish…`, 'The result shows when you\'re both done.');
   const m = await vsWait(x => x.status === 'done'); if (G !== g) return;
-  vsShowWait(false); vsClose(); await vsFinale(m); if (G !== g) return; vsResults(m);
+  vsShowWait(false); vsClose(); await vsFinale(m); if (G !== g) return; G.vsGone = true; vsTags(); vsResults(m);
 }
 // the loser comes apart on screen, like a beaten rival: the double if you won, your own fighter if you lost
 async function vsFinale(m) {
@@ -1451,7 +1460,7 @@ async function vsFinale(m) {
   if (out === 'draw') return banner('DRAW', `${P[me].dealt} damage each`);
   const won = out === me, t0 = performance.now(); while (warmingId === 'k' && performance.now() - t0 < 2500) await wait(50);   // a clip still warming in the background would end at once
   await playCut('k', null, won ? 'twin' : 'twinL');
-  if (won) { G.vsGone = true; showBackdrop(); await banner('VICTORY', m.forfeit ? `${vsOpp()} left the match` : `${P[me].dealt} to ${P[me].taken}`); } }
+  if (won) { G.vsGone = true; vsTags(); showBackdrop(); await banner('VICTORY', m.forfeit ? `${vsOpp()} left the match` : `${P[me].dealt} to ${P[me].taken}`); } }
 function vsResults(m) {
   const me = VSM.me, op = me === 'h' ? 'g' : 'h', P = VSX.tally(m, TIERS), out = VSX.outcome(m, TIERS);
   const res = out === 'draw' ? 'draw' : out === me ? 'win' : out ? 'lose' : 'void';
