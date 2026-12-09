@@ -63,6 +63,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     const examples = [...parsed.answers].sort((x: any, y: any) => C.TIER_ORDER.indexOf(y.tier) - C.TIER_ORDER.indexOf(x.tier)).slice(0, 6).map((x: any) => x.name);
     PROMPTS.set(b.id, { id: b.id, q: b.q, cat: b.cat, src: b.src, examples, ...parsed });
   }
+  C.setKnown([...PROMPTS.values()]);   // known-name guard for loose matching (same set as the game)
   const views = new Map<string, View>();
   const inflight = new Map<string, Promise<any>>();
   let statsCache: { at: number; v: unknown } | null = null;

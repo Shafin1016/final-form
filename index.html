@@ -679,6 +679,7 @@ const $ = id => document.getElementById(id);
 /* ================= PROMPTS + MATCHING ================= */
 const { norm, osa, match, capTier } = window.FFCore;
 const PROMPTS = window.FF_PROMPTS.map(p => Object.assign({}, p, window.FFCore.parseAnswers(p.a, TIERS)));
+window.FFCore.setKnown(PROMPTS);   // known-name guard for loose matching (same set as the server)
 
 /* ================= DAILY SELECTION ================= */
 const EPOCH = new Date(2026, 10, 17); const today = new Date(); today.setHours(0, 0, 0, 0);
