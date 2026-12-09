@@ -432,6 +432,12 @@ function drawRivalKind(g, J, o = {}) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); if (o.ex) { const d = o.ex * Math.hypot(T0.a, T0.b); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.drawImage(_rvOff, Math.cos(a) * d, Math.sin(a) * d); } } g.drawImage(_rvOff, 0, 0); g.restore(); }
 function drawRival(g, J, o = {}) { return drawRivalKind(g, J, o); }
 
+/* ---------- Versus: ?rival=twin is the hero's double, the friend you're fighting: same body, inverted colours ---------- */
+const TWIN = { shirt: '#e4dfd4', shirtS: '#b9b3a6', shirtB: '#cfc9bc', shirtBS: '#a29c90', pants: '#2a2c33', pantsS: '#17181d', pantsB: '#22242a', pantsBS: '#121317', fold: 'rgba(0,0,0,.55)', wrap: '#e4dfd4' };
+function drawTwin(g, J) { const keep = {}; for (const k in TWIN) { keep[k] = HSTYLE[k]; HSTYLE[k] = TWIN[k]; }
+  try { g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; drawHero(g, J, {}); drawScarfWrap(g, J, '#c8283c', '#7e1424'); g.restore(); } finally { Object.assign(HSTYLE, keep); } }
+RIVALS.twin = drawTwin;
+
 /* ================= SCARF: wrapped around the neck, two long thick tails ================= */
 function Ribbon(n, len, w0, w1) { return { n, len, w0, w1, p: [], o: [], ok: false }; }
 const tails = [Ribbon(17, 9.5, 15, 5), Ribbon(12, 9, 12, 4)];

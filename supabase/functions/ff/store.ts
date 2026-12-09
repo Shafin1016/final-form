@@ -22,7 +22,15 @@ export interface Store {
   setVerdict(promptId: string, norm: string, patch: Partial<Verdict>): Promise<void>;
   approved(): Promise<Answer[]>;
   metrics(hours: number): Promise<unknown>;
+  // versus (see versus.ts): usernames and matches
+  profile(uid: string): Promise<{ name: string } | null>;
+  setProfile(uid: string, name: string): Promise<'ok' | 'taken'>;
+  createMatch(m: Match): Promise<boolean>;                         // false: the invite code is already open
+  getMatch(id: string): Promise<Match | null>;
+  findMatch(code: string): Promise<Match | null>;                  // open (lobby or live) match with this code
+  saveMatch(m: Match, prevV: number): Promise<boolean>;            // false: someone else wrote first (retry)
 }
+export type Match = { id: string; code: string; host: string; guest: string | null; status: 'lobby' | 'live' | 'done'; state: any; v: number; created_at?: string };
 
 export function pgStore(url: string, key: string, fetchFn: typeof fetch = fetch): Store {
   const base = url.replace(/\/$/, '') + '/rest/v1';
@@ -62,5 +70,17 @@ export function pgStore(url: string, key: string, fetchFn: typeof fetch = fetch)
     setVerdict: async (p, n, patch) => { await call('PATCH', `/ff_verdicts?prompt_id=eq.${q(p)}&norm=eq.${q(n)}`, patch, 'return=minimal'); },
     approved: () => call('GET', `/ff_answers?status=eq.approved&order=prompt_id,key`),
     metrics: h => rpc('ff_metrics', { p_hours: h }),
+    profile: async uid => (await call('GET', `/ff_profiles?select=name&uid=eq.${q(uid)}&limit=1`))[0] || null,
+    setProfile: async (uid, name) => {
+      try { await call('POST', '/ff_profiles?on_conflict=uid', { uid, name, name_key: name.toLowerCase(), updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal'); return 'ok'; }
+      catch (e) { if (/\b23505\b/.test((e as Error).message)) return 'taken'; throw e; }
+    },
+    createMatch: async m => {
+      try { await call('POST', '/ff_matches', { id: m.id, code: m.code, host: m.host, guest: m.guest, status: m.status, state: m.state, v: m.v }, 'return=minimal'); return true; }
+      catch (e) { if (/\b23505\b/.test((e as Error).message)) return false; throw e; }
+    },
+    getMatch: async id => (await call('GET', `/ff_matches?id=eq.${q(id)}&limit=1`))[0] || null,
+    findMatch: async code => (await call('GET', `/ff_matches?code=eq.${q(code)}&status=in.(lobby,live)&order=created_at.desc&limit=1`))[0] || null,
+    saveMatch: async (m, prevV) => ((await call('PATCH', `/ff_matches?id=eq.${q(m.id)}&v=eq.${prevV}`, { guest: m.guest, status: m.status, state: m.state, v: prevV + 1, updated_at: new Date().toISOString() }, 'return=representation')) || []).length > 0,
   };
 }

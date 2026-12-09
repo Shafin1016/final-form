@@ -5,12 +5,14 @@
 //   GET  /stats      shared stats in the shape the game already uses
 //   POST /claim      "I think this is an answer"
 //   /admin/*         review queue, decisions, metrics, export (needs ADMIN_TOKEN)
+//   /vs/*            Versus: usernames and live 1v1 matches (needs the player's Supabase Auth token; see versus.ts)
 import '../_shared/ff-core.js';
 import { BANK } from '../_shared/bank.js';
 import { POOLS } from '../_shared/pools.js';
 import { askAi, cleanInput, type AiConfig } from './ai.ts';
 import type { Store, Answer } from './store.ts';
 import { classify, redact, OUTCOME, REASON } from './errors.ts';
+import { makeVersus, type VersusDeps } from './versus.ts';
 
 const C = (globalThis as any).FFCore;
 const BIN = 25, NBINS = 28;
@@ -42,7 +44,7 @@ export function looksLikeInstructions(raw: string): boolean {
 
 type View = { at: number; rows: Answer[]; keys: Map<string, any>; extraKeys: Map<string, any>; answers: any[]; rejected: Set<string> };
 
-export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Settings> = {}, deps: { pools?: Record<string, any[]>; fetchFn?: typeof fetch; now?: () => number; bg?: (p: Promise<unknown>) => void; secrets?: string[]; logger?: (line: string) => void } = {}) {
+export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Settings> = {}, deps: { pools?: Record<string, any[]>; fetchFn?: typeof fetch; now?: () => number; bg?: (p: Promise<unknown>) => void; secrets?: string[]; logger?: (line: string) => void; versus?: VersusDeps | null } = {}) {
   const S: Settings = { ...DEFAULTS, ...settings };
   const now = deps.now || (() => Date.now());
   const secrets = [S.adminToken, ai ? ai.apiKey : '', ...(deps.secrets || [])].filter(Boolean);
@@ -84,6 +86,8 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     }
     return out;
   }
+  const versus = makeVersus({ store, now, prompts: PROMPTS, bg, deps: deps.versus || null,
+    view: async (pid, fresh) => { if (fresh) views.delete(pid); return (await getViews([pid])).get(pid); } });
   const pubAnswer = (a: any, status: string, alias = false) => ({ key: a.key, name: a.name, tier: a.tier || null, status, alias });
   const elapsed = (t0: number) => now() - t0;
 
@@ -245,6 +249,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
         if (!safeEq(tok, S.adminToken)) return send({ http: 401, error: 'unauthorized' });
         return send(await admin(path, req, body), { 'Cache-Control': 'no-store' });
       }
+      if (path.startsWith('/vs/')) return send(await versus(path, req, body, url), { 'Cache-Control': 'no-store' });
       if (path === '/validate' && req.method === 'POST') return send(await validate(String(body.p || ''), String(body.raw || ''), String(body.player || 'anon').slice(0, 64), ip), { 'Cache-Control': 'no-store' });
       if (path === '/answers' && req.method === 'GET') return send(await answers((url.searchParams.get('p') || '').split(',').filter(Boolean)), { 'Cache-Control': 'public, max-age=15' });
       if (path === '/run' && req.method === 'POST') return send(await recordRun(body, ip));

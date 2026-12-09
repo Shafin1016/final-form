@@ -62,7 +62,7 @@ q "insert into ff_log (outcome, latency_ms) values ('cache', 10), ('cache', 30),
 ok "percentiles" "$(q "select ff_metrics(24)->'cache'->>'n', ff_metrics(24)->'cache'->>'p50', ff_metrics(24)->'ai-valid'->>'p95'")" "2|20|900"
 
 echo "public key can't touch anything"
-for t in ff_answers ff_verdicts ff_runs ff_counts ff_bins ff_rate ff_log; do
+for t in ff_answers ff_verdicts ff_runs ff_counts ff_bins ff_rate ff_log ff_profiles ff_matches; do
   out=$(psql -X -q -t -A -d "$DB" -c "set role anon; select count(*) from $t" 2>&1 || true); ok "anon select $t denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 done
 out=$(psql -X -q -t -A -d "$DB" -c "set role anon; select ff_stats(28)" 2>&1 || true); ok "anon rpc denied" "$(echo "$out" | grep -c 'permission denied')" "1"
@@ -70,6 +70,16 @@ out=$(psql -X -q -t -A -d "$DB" -c "set role authenticated; insert into ff_answe
 out=$(asrole anon "select ff_record_run('a',1,1,'d',1,'r','{}',0,'[]')"); ok "anon rpc write denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 out=$(asrole anon "select nextval('ff_log_id_seq')"); ok "anon sequence denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 ok "no anon/authenticated table grants" "$(q "select count(*) from information_schema.role_table_grants where table_name like 'ff\_%' and grantee in ('anon','authenticated','PUBLIC')")" "0"
-ok "rls on every table" "$(q "select count(*) from pg_class where relname like 'ff\_%' and relkind = 'r' and relrowsecurity")" "7"
+ok "rls on every table" "$(q "select count(*) from pg_class where relname like 'ff\_%' and relkind = 'r' and relrowsecurity")" "9"
+
+echo "versus: usernames and matches (service role only)"
+U1=00000000-0000-0000-0000-000000000001; U2=00000000-0000-0000-0000-000000000002
+ok "profile insert" "$(asrole service_role "insert into ff_profiles (uid,name,name_key) values ('$U1','Alice','alice') returning name" | head -1)" "Alice"
+ok "username unique ignoring case" "$(asrole service_role "insert into ff_profiles (uid,name,name_key) values ('$U2','ALICE','alice')" | grep -c 'ff_profiles_name_key_key')" "1"
+ok "username charset enforced" "$(asrole service_role "insert into ff_profiles (uid,name,name_key) values ('$U2','a b','a b')" | grep -c 'check constraint')" "1"
+ok "match insert + version bump" "$(asrole service_role "insert into ff_matches (id,code,host,status,state) values ('$U1','ABCDE','$U1','lobby','{}'); update ff_matches set v = v + 1 where id = '$U1' and v = 0 returning v" | head -1)" "1"
+ok "open code unique" "$(asrole service_role "insert into ff_matches (id,code,host,status,state) values ('$U2','ABCDE','$U2','live','{}')" | grep -c 'ff_matches_code_open')" "1"
+ok "finished match frees its code" "$(asrole service_role "update ff_matches set status = 'done' where id = '$U1'; insert into ff_matches (id,code,host,status,state) values ('$U2','ABCDE','$U2','lobby','{}') returning code" | tail -1)" "ABCDE"
+out=$(asrole authenticated "select count(*) from ff_profiles"); ok "signed-in players can't read profiles directly" "$(echo "$out" | grep -c 'permission denied')" "1"
 
 [ $fail == 0 ] && echo "SQL: all passed" || { echo "SQL: FAILURES"; exit 1; }

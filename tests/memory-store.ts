@@ -1,16 +1,17 @@
 // In-memory Store with the same behaviour as the SQL functions, plus optional artificial DB latency.
-import type { Store, Answer, Verdict } from '../supabase/functions/ff/store.ts';
+import type { Store, Answer, Verdict, Match } from '../supabase/functions/ff/store.ts';
 
 export function memoryStore(opts: { latencyMs?: number; now?: () => number } = {}) {
   const now = opts.now || (() => Date.now());
   const wait = () => new Promise(r => setTimeout(r, opts.latencyMs || 0));
   const A = new Map<string, Answer>(), V = new Map<string, Verdict>(), R = new Map<string, { start: number; n: number }>();
   const runs = new Map<string, any>(), counts = new Map<string, number>(), bins = new Map<number, number>(), logs: any[] = [];
+  const profiles = new Map<string, { name: string }>(), matches = new Map<string, Match>();
   const k2 = (a: string, b: string) => a + '\u0000' + b;
   const calls: Record<string, number> = {};
   const hit = (m: string) => { calls[m] = (calls[m] || 0) + 1; };
   const store: Store & { _: any } = {
-    _: { A, V, runs, counts, bins, logs, calls },
+    _: { A, V, runs, counts, bins, logs, calls, profiles, matches },
     async answers(ids) { hit('answers'); await wait(); return [...A.values()].filter(a => ids.includes(a.prompt_id)).map(a => ({ ...a, aliases: [...a.aliases] })); },
     async verdict(p, n) { hit('verdict'); await wait(); const v = V.get(k2(p, n)); return v ? { ...v } : null; },
     async noteVerdict(p, n, raw, verdict, ai, c, ttl) { hit('noteVerdict'); await wait(); const k = k2(p, n), cur = V.get(k), exp = ttl == null ? null : new Date(now() + ttl * 1000).toISOString();
@@ -32,6 +33,13 @@ export function memoryStore(opts: { latencyMs?: number; now?: () => number } = {
     async approved() { return [...A.values()].filter(a => a.status === 'approved'); },
     async metrics() { const m: any = {}; for (const l of logs) { const x = m[l.o] = m[l.o] || { n: 0, ms: [] as number[] }; x.n++; if (l.ms != null) x.ms.push(l.ms); }
       for (const o in m) { const s = m[o].ms.sort((a: number, b: number) => a - b); m[o] = { n: m[o].n, p50: s[Math.floor(s.length * .5)] ?? null, p95: s[Math.floor(s.length * .95)] ?? null }; } return m; },
+    // versus: same rules as the tables (unique name ignoring case, open-code uniqueness, optimistic version check)
+    async profile(uid) { hit('profile'); await wait(); const r = profiles.get(uid); return r ? { name: r.name } : null; },
+    async setProfile(uid, name) { hit('setProfile'); await wait(); for (const [u, r] of profiles) if (u !== uid && r.name.toLowerCase() === name.toLowerCase()) return 'taken'; profiles.set(uid, { name }); return 'ok'; },
+    async createMatch(m) { hit('createMatch'); await wait(); for (const x of matches.values()) if (x.code === m.code && x.status !== 'done') return false; matches.set(m.id, structuredClone(m)); return true; },
+    async getMatch(id) { hit('getMatch'); await wait(); const m = matches.get(id); return m ? structuredClone(m) : null; },
+    async findMatch(code) { hit('findMatch'); await wait(); for (const x of matches.values()) if (x.code === code && x.status !== 'done') return structuredClone(x); return null; },
+    async saveMatch(m, prevV) { hit('saveMatch'); await wait(); const cur = matches.get(m.id); if (!cur || cur.v !== prevV) return false; matches.set(m.id, { ...structuredClone(m), v: prevV + 1 }); return true; },
   };
   return store;
 }
