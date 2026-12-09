@@ -768,7 +768,7 @@ async function loadExtras(prompts) { await loadPools(prompts); if (!API || CONF.
 /* ================= RARITY FROM REAL ANSWERS ================= */
 // One shared pool: real runs + a starter pool of 1,000 simulated players (seed.js).
 // The starter pool's weight fades as real people play: at 1,000 real plays of a prompt it is gone.
-const SEED = window.FF_SEED || null, SEED_FADE = 1000, MIN_SAMPLE = 50;
+const SEED = window.FF_SEED || null, SEED_FADE = 1000, MIN_SAMPLE = 50, RECENT_W = 0.7, RECENT_FULL = 50;
 // tier cutoffs = share of players who gave that answer for that prompt
 function blend(live) { live = live || emptyStats(); const out = emptyStats(), gf = SEED ? Math.max(0, 1 - live.n / SEED_FADE) : 0;
   out.liveN = live.n; out.seedW = gf; out.n = live.n + (SEED ? SEED.n * gf : 0);
@@ -776,7 +776,11 @@ function blend(live) { live = live || emptyStats(); const out = emptyStats(), gf
   const ids = new Set([...Object.keys(live.pn || {}), ...Object.keys(SEED ? SEED.pn : {})]);
   for (const id of ids) { const lp = (live.pn || {})[id] || 0, f = SEED ? Math.max(0, 1 - lp / SEED_FADE) : 0, sp = SEED ? (SEED.pn[id] || 0) : 0;
     out.pn[id] = lp + sp * f; const m = out.ans[id] = {}, la = (live.ans || {})[id] || {}, sa = SEED ? (SEED.ans[id] || {}) : {};
-    for (const k of new Set([...Object.keys(la), ...Object.keys(sa)])) m[k] = (la[k] || 0) + (sa[k] || 0) * f; }
+    for (const k of new Set([...Object.keys(la), ...Object.keys(sa)])) m[k] = (la[k] || 0) + (sa[k] || 0) * f;
+    // the last 28 days (server rpn / rans) count for up to RECENT_W of each answer's share, reached at RECENT_FULL
+    // recent plays: once players learn a prompt's rare answer and start giving it, it stops being rare within weeks
+    const rp = (live.rpn || {})[id] || 0, w = RECENT_W * Math.min(1, rp / RECENT_FULL), ra = (live.rans || {})[id] || {};
+    if (w > 0 && out.pn[id] > 0) { const N = out.pn[id]; for (const k of new Set([...Object.keys(m), ...Object.keys(ra)])) m[k] = N * ((1 - w) * (m[k] || 0) / N + w * (ra[k] || 0) / rp); } }
   return out; }
 let EFF = blend(null);
 async function refreshLive() { try { const r = await Store.stats(); EFF = blend(r && r.stats); } catch (e) { } }
@@ -1061,7 +1065,7 @@ async function resolve(ans, why, raw) {
   $('rvT2').textContent = tier ? ans.name : 'No attack';
   if (tier && raw && window.FFCore.norm(raw) !== window.FFCore.norm(ans.name) && !(ans.alts || []).some(x => window.FFCore.norm(x) === window.FFCore.norm(raw))) $('rvT2').insertAdjacentHTML('beforeend', ` <small class="typed">you typed “${esc(raw)}”</small>`);
   $('rvT3').textContent = G.vs ? (tier ? `+${dealt} damage to ${vsOpp()}'s double` : 'No damage this round.') : tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`; $('vsOpp').hidden = true;
-  // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
+  // a round with no answer teaches something: a common, a rare and a Legendary answer it could have been (never the Mythic)
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
   if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
@@ -1094,7 +1098,9 @@ async function resolve(ans, why, raw) {
 $('nextBtn').onclick = () => { clearTimeout(vsNextT); $('nextBtn').style.display = 'none'; nextRound(); };
 // "I don't know": end the round now, as if the clock ran out (the rival still counterattacks)
 $('idkBtn').onclick = () => { if (!G || G.locked || G.checking || G.over) return; unlockAudio(); G.sug = null; hideSug(); resolve(null, 'skip'); };
-function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Mythic', by('S')]].filter(x => x[1]);
+// the Mythic is never named before a player finds it (prompts come back, and a told Mythic would be free points):
+// a missed round shows a Common, a Rare and a Legendary instead
+function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra && !a.ai && dynTier(p, a) !== 'S'), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Legendary', by('A') || by('B')]].filter(x => x[1]);
   return pick.length ? 'You could have said: ' + pick.map(([l, a]) => `<b>${esc(a.name)}</b> <small>(${l})</small>`).join(' · ') : ''; }
 function showDeath() {
   const d = $('death'), st = $('stage'), f = G.vs ? { name: vsOpp() + "'s double" } : foe(G.rvN);
@@ -1152,14 +1158,14 @@ async function endGame() {
 function answerBrowser(box) {
   if (box.dataset.ready) return; box.dataset.ready = 1;
   const p = PROMPTS.find(x => x.id === box.dataset.p), mine = box.dataset.a;
-  const list = p.answers.filter(x => !x.ai || x.key === mine).map(x => ({ x, t: dynTier(p, x), sh: shareOf(p.id, x.key) }))
+  const list = p.answers.filter(x => !x.ai || x.key === mine).map(x => ({ x, t: dynTier(p, x), sh: shareOf(p.id, x.key) })).map(r => ({ ...r, hide: r.t === 'S' && r.x.key !== mine }))
     .sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t) || (a.sh || 0) - (b.sh || 0) || a.x.name.localeCompare(b.x.name));
   const cnt = {}; list.forEach(r => cnt[r.t] = (cnt[r.t] || 0) + 1);
   let tier = 'all', q = '';
   box.innerHTML = `<div class="ab-chips"><button type="button" class="ab-chip on" data-t="all">All<b>${list.length}</b></button>${ORDER.filter(k => cnt[k]).map(k => `<button type="button" class="ab-chip" data-t="${k}" style="--c:${TIERS[k].col}"><span class="${MYT(k).trim()}">${TIERS[k].name}</span><b>${cnt[k]}</b></button>`).join('')}</div><input class="ab-q" type="search" placeholder="Search all answers…" autocomplete="off"><div class="ab-list"></div><div class="ab-foot"></div>`;
   const L = box.querySelector('.ab-list'), F = box.querySelector('.ab-foot'), I = box.querySelector('.ab-q');
-  const draw = () => { const nq = q.toLowerCase().trim(), rows = list.filter(r => (tier === 'all' || r.t === tier) && (!nq || r.x.name.toLowerCase().includes(nq) || (r.x.alts || []).some(a => String(a).toLowerCase().includes(nq))));
-    L.innerHTML = rows.map(r => { const T = TIERS[r.t]; return `<div class="ab-it${r.x.key === mine ? ' me' : ''}"><span class="tc${MY(r.t)}" style="background:${T.col}">${r.t}</span><span class="nm">${esc(r.x.name)}</span><span class="pt" style="color:${T.col}">+${T.pts}</span></div>`; }).join('') || '<div class="ab-foot">No answers match.</div>';
+  const draw = () => { const nq = q.toLowerCase().trim(), rows = list.filter(r => (tier === 'all' || r.t === tier) && (!nq || (!r.hide && (r.x.name.toLowerCase().includes(nq) || (r.x.alts || []).some(a => String(a).toLowerCase().includes(nq))))));
+    L.innerHTML = rows.map(r => { const T = TIERS[r.t]; return `<div class="ab-it${r.x.key === mine ? ' me' : ''}"><span class="tc${MY(r.t)}" style="background:${T.col}">${r.t}</span><span class="nm">${r.hide ? '<i style="color:var(--muted)">Hidden until you find it</i>' : esc(r.x.name)}</span><span class="pt" style="color:${T.col}">+${T.pts}</span></div>`; }).join('') || '<div class="ab-foot">No answers match.</div>';
     F.textContent = `${rows.length} of ${list.length} answers`; };
   box.querySelectorAll('.ab-chip').forEach(c => c.onclick = () => { tier = c.dataset.t; box.querySelectorAll('.ab-chip').forEach(o => o.classList.toggle('on', o === c)); I.placeholder = `Search ${tier === 'all' ? 'all' : TIERS[tier].name} answers…`; draw(); });
   I.oninput = () => { q = I.value; draw(); }; draw();
@@ -1185,7 +1191,7 @@ function renderResults(run, all, where) {
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
   $('recap').innerHTML = run.ans.map((a, i) => { const p = P(a.p), T = a.t ? TIERS[a.t] : null;
-    const ansName = a.a ? (p.answers.find(x => x.key === a.a) || {}).name : null, rare = p.answers.filter(x => x.key !== a.a && !x.ai && ['S', 'A'].includes(dynTier(p, x))).sort((x, y) => (shareOf(p.id, x.key) || 0) - (shareOf(p.id, y.key) || 0) || 'SABCDE'.indexOf(x.tier) - 'SABCDE'.indexOf(y.tier)).slice(0, 3).map(x => x.name);
+    const ansName = a.a ? (p.answers.find(x => x.key === a.a) || {}).name : null, rare = p.answers.filter(x => x.key !== a.a && !x.ai && dynTier(p, x) === 'A').sort((x, y) => (shareOf(p.id, x.key) || 0) - (shareOf(p.id, y.key) || 0) || 'SABCDE'.indexOf(x.tier) - 'SABCDE'.indexOf(y.tier)).slice(0, 3).map(x => x.name);
     return `<tr><td class="n">${i + 1}</td><td><div class="qq">${p.q}<small>${p.cat} · ${p.src}</small></div><div class="rare">Rarest picks: <em>${rare.join(', ') || '—'}</em></div><button type="button" class="abtog" data-i="${i}">All answers ▾</button></td><td class="aa">${ansName ? (a.t === 'S' ? `<span class="mythT">${ansName}</span>` : ansName) : '<span style="color:var(--muted)">No answer</span>'}${a.miss && a.miss.length ? `<div class="misses">${a.miss.map(m => { const on = (run.claims || []).some(c => c.p === a.p && c.raw === m); return `<span><s>✕ ${esc(m)}</s><button type="button" class="claim${on ? ' on' : ''}" data-p="${a.p}" data-raw="${esc(m)}">${on ? 'Flagged ✓' : 'I think this is an answer'}</button></span>`; }).join('')}</div>` : ''}</td><td><span class="tc${T ? MY(a.t) : ''}" style="background:${T ? T.col : 'var(--X)'}">${a.t || '✕'}</span></td><td class="pp" style="color:${T ? T.col : 'var(--muted)'}">+${a.pts}</td></tr><tr class="ab-row" hidden><td colspan="5"><div class="ab" data-p="${a.p}" data-a="${a.a || ''}"></div></td></tr>`; }).join('');
   $('recap').querySelectorAll('.abtog').forEach(b => b.onclick = () => { const row = b.closest('tr').nextElementSibling, open = row.hidden; row.hidden = !open; b.textContent = open ? 'Hide answers ▴' : 'All answers ▾'; if (open) answerBrowser(row.querySelector('.ab')); });
   $('recap').querySelectorAll('.claim').forEach(b => b.onclick = () => { if (b.classList.contains('on')) return; const raw = b.dataset.raw, pid = b.dataset.p; addClaim(pid, raw); run.claims = run.claims || []; if (!run.claims.some(c => c.p === pid && c.raw === raw)) run.claims.push({ p: pid, raw }); b.classList.add('on'); b.textContent = 'Flagged ✓'; Store.patch(run); toast('Thanks — flagged for review'); });
@@ -1500,7 +1506,7 @@ if (Q.get('vs')) { const c = VSX && VSX.cleanCode(Q.get('vs')); if (c) setTimeou
 
 /* ================= BOOT ================= */
 mountCuts(); placeHero(); loadProgress();
-window.__ff = { DAY, vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
+window.__ff = { DAY, setStats: st => { EFF = blend(st); TT.clear(); }, dynTier: (p, a) => dynTier(p, a), vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
 })();
 </script>
 </body>

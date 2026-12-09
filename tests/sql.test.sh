@@ -28,12 +28,17 @@ ok "insert log (sequence)" "$(asrole service_role "insert into ff_log (outcome) 
 ok "insert run via rpc (sequence)" "$(asrole service_role "select ff_record_run('svc', 999, 1, 'daily', 10, 'b', '{}', 0, '[]')")" "t"
 ok "rpc execute" "$(asrole service_role "select ff_rate_hit('svc', 5, 60)::text || (ff_stats(28)->>'n')" )" "true1"
 ok "verdict + answer rpcs" "$(asrole service_role "select ff_note_verdict('c','x','x','claim',null,null,null); select (ff_add_answer('c','y','Y','{y}','ai',null,null)).key; select ff_bump_hit('c','y'); select ff_metrics(1) is not null; select ff_prune();" | grep -v '^$' | tr '\n' ' ')" "y t "
-q "delete from ff_runs where player = 'svc'; delete from ff_bins; delete from ff_counts; delete from ff_verdicts; delete from ff_answers; delete from ff_log; delete from ff_rate"
+q "delete from ff_runs where player = 'svc'; delete from ff_bins; delete from ff_counts; delete from ff_counts_day; delete from ff_verdicts; delete from ff_answers; delete from ff_log; delete from ff_rate"
 
 echo "runs + stats"
 ok "first run recorded"  "$(q "select ff_record_run('u1', 1, 3, 'daily', 420, 'gold', '{}', 16, '[{\"p\":\"consoles\",\"a\":\"ps2\"},{\"p\":\"op\",\"a\":null}]')")" "t"
 ok "duplicate ignored"   "$(q "select ff_record_run('u1', 1, 3, 'daily', 420, 'gold', '{}', 16, '[{\"p\":\"consoles\",\"a\":\"ps2\"}]')")" "f"
 ok "stats shape"         "$(q "select ff_stats(28)->>'n', ff_stats(28)->'pn'->>'consoles', ff_stats(28)->'ans'->'consoles'->>'ps2', jsonb_array_length(ff_stats(28)->'bins'), ff_stats(28)->'bins'->>16, ff_stats(28)->'pn'->>'op'")" "1|1|1|28|1|1"
+
+ok "recent counts (last 28 days)" "$(q "select ff_stats(28)->'rpn'->>'consoles', ff_stats(28)->'rans'->'consoles'->>'ps2', ff_stats(28)->'rpn'->>'op'")" "1|1|1"
+q "update ff_counts_day set d = d - 40"
+ok "older days drop out of the window, all-time kept" "$(q "select coalesce(ff_stats(28)->'rpn'->>'consoles','none'), ff_stats(28)->'pn'->>'consoles'")" "none|1"
+q "select ff_prune()"; ok "prune clears old day rows" "$(q "select count(*) from ff_counts_day")" "0"
 
 echo "concurrent runs (40 at once)"
 for i in $(seq 1 40); do psql -X -q -t -d "$DB" -c "select ff_record_run('c$i', $i, 3, 'daily', 100, 'b', '{}', 4, '[{\"p\":\"consoles\",\"a\":\"ps2\"}]')" >/dev/null & done; wait
@@ -62,7 +67,7 @@ q "insert into ff_log (outcome, latency_ms) values ('cache', 10), ('cache', 30),
 ok "percentiles" "$(q "select ff_metrics(24)->'cache'->>'n', ff_metrics(24)->'cache'->>'p50', ff_metrics(24)->'ai-valid'->>'p95'")" "2|20|900"
 
 echo "public key can't touch anything"
-for t in ff_answers ff_verdicts ff_runs ff_counts ff_bins ff_rate ff_log ff_profiles ff_matches; do
+for t in ff_answers ff_verdicts ff_runs ff_counts ff_counts_day ff_bins ff_rate ff_log ff_profiles ff_matches; do
   out=$(psql -X -q -t -A -d "$DB" -c "set role anon; select count(*) from $t" 2>&1 || true); ok "anon select $t denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 done
 out=$(psql -X -q -t -A -d "$DB" -c "set role anon; select ff_stats(28)" 2>&1 || true); ok "anon rpc denied" "$(echo "$out" | grep -c 'permission denied')" "1"
@@ -70,7 +75,7 @@ out=$(psql -X -q -t -A -d "$DB" -c "set role authenticated; insert into ff_answe
 out=$(asrole anon "select ff_record_run('a',1,1,'d',1,'r','{}',0,'[]')"); ok "anon rpc write denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 out=$(asrole anon "select nextval('ff_log_id_seq')"); ok "anon sequence denied" "$(echo "$out" | grep -c 'permission denied')" "1"
 ok "no anon/authenticated table grants" "$(q "select count(*) from information_schema.role_table_grants where table_name like 'ff\_%' and grantee in ('anon','authenticated','PUBLIC')")" "0"
-ok "rls on every table" "$(q "select count(*) from pg_class where relname like 'ff\_%' and relkind = 'r' and relrowsecurity")" "9"
+ok "rls on every table" "$(q "select count(*) from pg_class where relname like 'ff\_%' and relkind = 'r' and relrowsecurity")" "10"
 
 echo "versus: usernames and matches (service role only)"
 U1=00000000-0000-0000-0000-000000000001; U2=00000000-0000-0000-0000-000000000002
