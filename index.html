@@ -1258,10 +1258,10 @@ function vsSet(m) {
 function vsWait(pred) { return new Promise(res => { VSM.waits.push({ pred, res }); vsKick(); }); }
 function vsKick() {
   VSM.waits = VSM.waits.filter(w => { let ok = false; try { ok = !!(VSM.m && w.pred(VSM.m)); } catch (e) { } if (ok) w.res(VSM.m); return !ok; });
-  if (VSM.waits.length && !VSM.poll && VSM.m) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 5000 : 2000);
+  if (VSM.waits.length && !VSM.poll && VSM.m) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 15000 : 2500);
   if (G && G.vs) { vsHud(); vsWaitText(); } }
 async function vsPoll() { VSM.poll = 0; if (!VSM.m || !VSM.waits.length) return; try { vsSet((await VSC.state(VSM.m.id)).match); } catch (e) { }
-  if (VSM.waits.length && !VSM.poll) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 5000 : 2000); }
+  if (VSM.waits.length && !VSM.poll) VSM.poll = setTimeout(vsPoll, VSM.rt === 'live' ? 15000 : 2500); }
 function vsListen(id) { vsClose(); VSM.chan = VSC.listen('ffvs-' + id, (ev, p) => { if (ev === 'state' && p && p.id === id) vsSet(p); }, st => { VSM.rt = st; }); }
 function vsClose() { if (VSM.chan) VSM.chan.close(); VSM.chan = null; VSM.rt = 'off'; clearTimeout(VSM.poll); VSM.poll = 0; VSM.waits = []; }
 // a call that matters (ready, answer) is retried through a network blip
