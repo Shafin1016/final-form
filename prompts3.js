@@ -3808,7 +3808,56 @@ C Euphemia li Britannia | euphemia | euphie
 C Perona
 C Rebecca (One Piece) | rebecca
 C Shirahoshi
-S Szayelaporro Granz | szayelaporro | szayel` },
+S Szayelaporro Granz | szayelaporro | szayel
+D Yuji Itadori | Itadori | Yuji
+D Saiki Kusuo | Kusuo Saiki | Saiki
+D Reiju Vinsmoke | Vinsmoke Reiju | Reiju
+D Charlotte Linlin | Big Mom
+D Mei Hatsume | Hatsume
+C Trish Una | Trish
+C Diavolo
+C Vinegar Doppio | Doppio
+C Anemone (Eureka Seven) | Anemone
+C Moka Akashiya | Moka
+C Amu Hinamori | Amu
+C Sanetoshi Watase | Sanetoshi
+C Miyuki Takara
+C Kofuku Ebisu | Kofuku
+C Kougyoku Ren | Kougyoku
+C Jibril
+C Shuna
+C Milim Nava | Milim
+C Yui (Angel Beats!) | Yui
+C Chibi Chibi
+B Utena Tenjou | Utena
+B Hime Shiraki | Hime (Yuri Is My Job!)
+B Shikimori | Miyako Shikimori
+B Inori Yuzuriha | Inori
+B Momo Chiyoda
+B Nonon Jakuzure | Nonon
+B Rumiho Akiha | Faris NyanNyan | Feyris Nyannyan
+B Nana Astar Deviluke
+B Machi Komacine | Machi
+B Hisoka Morow | Hisoka
+B Meredy
+B Chelia Blendy | Sherria Blendy
+B Aries (Fairy Tail) | Aries
+B Aya Maruyama
+B Emu Otori
+B Mizuki Akiyama
+B Riamu Yumemi
+B Momoko Hanasaki | Wedding Peach
+B Ichigo Momomiya | Mew Ichigo
+A Hinagiku Katsura | Hinagiku
+A Louise Françoise Le Blanc de La Vallière | Louise the Zero
+A Kosuri Onigashira
+A Cure Happy | Miyuki Hoshizora
+A Cure Blossom | Tsubomi Hanasaki
+A Cure Yell | Hana Nono
+A Cure Dream | Nozomi Yumehara
+A Cure Flora | Haruka Haruno
+A Cure Grace | Nodoka Hanadera
+A Cure Precious | Yui Nagomi` },
 
 /* ───────────── Hard companions (Dec 2026): broader versions of narrow Hard prompts, dealt alongside them ───────────── */
 { id: 'bleach-swords', lvl: 6, cat: 'Anime', src: 'Bleach', q: 'Name a sword (Zanpakutō) from Bleach', a: `
@@ -5524,4 +5573,2386 @@ C Lynne
 C Henning
 C Ilse Langnar | ilse
 S Traute Carven | traute` },
+
+/* ───────────── Filled from the answer sheet (Dec 2026): widened rosters and new Easy games prompts ───────────── */
+
+{ id: 'mario-enemies', lvl: 2, cat: 'Video games', src: "Super Mario", q: "Name an enemy from the Super Mario games", a: `
+E Goomba | Little Goomba
+E Koopa Troopa | Koopa
+E Bowser | King Koopa
+E Piranha Plant
+E Boo | Boo Diddly
+E Bullet Bill
+E Shy Guy
+E Bob-omb
+E Chain Chomp | Chomp
+E Thwomp
+E Hammer Bro | Hammer Brother
+E Dry Bones
+E Lakitu
+E Cheep Cheep
+E Blooper | Bloober
+E Monty Mole
+E Spiny
+E Wiggler
+E Boom Boom
+E Bowser Jr. | Bowser Junior
+E Koopa Paratroopa | Paratroopa
+E Banzai Bill | Bomber Bill
+E Magikoopa
+E Kamek
+E Buzzy Beetle
+E Pokey
+E Chargin' Chuck
+E Birdo
+E Wart
+E Ninji
+E Snifit
+E Mechakoopa
+E Reznor
+E Big Boo
+E King Boo
+E Angry Sun
+E Sledge Bro
+E Boomerang Bro
+E Fire Bro
+E Muncher
+E Rocky Wrench
+E Para-Beetle
+E Paragoomba
+E Nipper Plant
+E Ptooie
+E Fire Snake
+E Flame Chomp
+E Jelectro
+E Torpedo Ted
+E Dino Rhino
+E Dino Torch
+E Rex
+E Sumo Bro
+E Super Koopa
+E Fishin' Boo
+E Fishin' Lakitu
+E Amazing Flyin' Hammer Brother
+E Rip Van Fish
+E Blurp
+E Eerie
+E Grinder
+E Fuzzy
+E Swoop | Swooper
+E Bully
+E Big Bully
+E Whomp
+E King Bob-omb | Big Bob-omb
+E Whomp King | King Whomp
+E Klepto
+E Mr. I
+E Scuttlebug
+E Amp
+E Moneybag
+E Snufit
+E Skeeter
+E Spindrift
+E Bubba
+E Heave-Ho
+E Petey Piranha
+E Gooper Blooper
+E Shadow Mario
+E Il Piantissimo
+E Eely-Mouth
+E Phantamanta
+E Cataquack
+E Strollin' Stu
+E Swoopin' Stu
+E Polluted Piranha Plant
+E Mecha-Bowser
+E Electro-Koopa
+E Chuckya
+E Fly Guy
+E Unagi
+E Lemmy Koopa | Lemmy
+E Larry Koopa | Larry
+E Morton Koopa Jr. | Morton
+E Wendy O. Koopa | Wendy
+E Iggy Koopa | Iggy
+E Roy Koopa | Roy
+E Ludwig von Koopa | Ludwig
+E Pom Pom
+E Madame Broode
+E Topper
+E Hariet
+E Spewart
+E Rango
+E Uproot
+E Tropical Wiggler
+E Sherm
+E Stingby
+E Fuzzler
+E Hop-Chops
+E Ant Trooper
+E Coin Coffer
+E Conkdor
+E Skipsqueak
+E Piranha Creeper
+E Cat Goomba
+E Cat Bullet Bill
+E Fire Piranha Plant
+E Biddybud
+E Peepa
+E Ty-Foo
+E Octoomba
+E Mandibug
+E Undergrunt Gunner
+E Dino Piranha
+E Fiery Dino Piranha
+E King Kaliente
+E Bouldergeist
+E Kamella
+E Tarantox
+E Megaleg
+E Gobblegut
+E Digga
+E Flipbug
+E Goombrat
+E Bramball
+E Foo
+E Broozer
+E Crowber
+E Scaredy Rat
+E Dragoneel
+E Waddlewing
+E Nabbit
+E Outmaway
+E Hoppo
+E Bulrush
+E Hoppycat
+E Swirlypod
+E Skedaddler
+E Smackerel
+E Maw-Maw
+E Melon Piranha Plant
+E Bloomp
+E Phanto
+E Albatoss
+E Autobomb
+E Beezo
+E Cobrat
+E Flurry
+E Hoopster
+E Ostro
+E Panser
+E Pidgit
+E Porcupo
+E Trouter
+D Tweeter
+D Mouser
+D Tryclyde
+D Clawgrip
+D Fryguy
+D Pionpi
+D Batadon
+D Tokotoko
+D Gao
+D Ganchan
+D Honensu
+D Pompon Flower
+D Tatanga
+D Antotto
+D Tamao
+D Yurarin Boo
+D Suu
+D Nyololin
+D Lava Bubble
+D Spiny Egg
+D Whale
+D Baby Cheep
+D Big Cheep Cheep
+D Big Koopa Paratroopa
+D Big Koopa Troopa
+D Big Piranha Plant
+D Blooper Baby
+D Blooper Nanny
+D Bull's-Eye Bill
+D Buster Beetle
+D Fire Nipper Plant
+S Yurarin
+D Bowser's Brother
+D Mega Goomba
+D Mini Goomba
+D Pile Driver Micro-Goomba
+D Shoe Goomba
+D Spiny Cheep Cheep
+D Bombshell Koopa
+D Bullet Biff
+D Goombo
+D Climbing Koopa
+D Fire Snake (Super Mario World)
+D Fishing Boo
+D Jumping Fire Piranha Plant
+D Jumping Piranha Plant
+D Lakitu in a Pipe
+D Paragaloomba
+D Thwimp
+D Unshelled Koopa
+D Aqua Goomba
+D Ghost Goomba
+D Cheep Chomp
+D Flame thrower (Flame Chomp)
+D Grindel
+D Snifit (Super Mario 64)
+C Blue Electro-Koopa
+C Cheep Cheep (bird)
+C Electro-Koopa King
+C Gold Bullet Bill
+C Lava Cheep Cheep
+C Plurp
+C Pokey Head
+C Puncher
+C Red Electro-Koopa
+C Snooza Koopa
+C Big Deep Cheep
+C Big Whomp
+C Deep Cheep
+C Mega Dry Bones
+C Gold Chomp
+C Jack O'Goomba
+C Small Chomp
+C Spiny Piranha Plant
+C Undergrunt
+C Big Chain Chomp
+C Big Fuzzy
+C Eep Cheep
+C Heavy Para-Beetle
+C Hefty Goomba
+C Prickly Goomba
+C River Piranha Plant
+C Stalking Piranha Plant
+C Big Paragoomba
+C Elite Octoomba
+C Homing Chomp
+C Magmaw
+C Prickly Piranha Plant
+C Rhomp
+B Whimp
+B Big Tail Goomba
+B Goomba Tower
+B Inky Piranha Plant
+B Morty Mole
+B Para-Biddybud
+B Tail Bob-omb
+B Tail Bullet Bill
+B Tail Goomba
+B Tail Thwomp
+B Big Bone Piranha Plant
+B Bone Goomba
+B Bone Piranha Plant
+B Gold Koopa
+B Gold Koopa Paratroopa
+B Gold Lakitu
+B Gold Paragoomba
+B Gold Piranha Plant
+B Big Ant Trooper
+B Cat Banzai Bill
+B Horned Ant Trooper
+B Innertube Goomba
+B Skating Goomba
+B Snow Pokey
+B Spiny Skipsqueak
+B Hefty Goombrat
+B Big Poison Piranha Plant
+B Poison Piranha Plant
+B Snow Cheep Cheep
+B Urban Stingby
+B Blasta Mechakoopa
+B Heavy Fire Bro
+B Zappa Mechakoopa
+B Big Hoppycat
+A Big Seeker Bullet Bill
+A Big Trottin' Piranha Plant
+A Fire Spike
+A Flying Mechakoopa
+A Hefty Swirlypod
+A Lakitu trio
+A Lava Blobble
+A Rift Koopa
+A Rolla Koopa
+A Seeker Bullet Bill
+A Trottin' Piranha Plant
+A Trottin' Bone Piranha Plant
+A Wonder Bloomp
+A Wonder Hoppo
+A Wonder Hoppycat
+A Wonder Smackerel
+A Wubba
+A Cloud Cheep Cheep
+A Cross Bob-omb` },
+
+{ id: 'fma-chars', lvl: 3, cat: 'Anime', src: "Fullmetal Alchemist", q: "Name a Fullmetal Alchemist character", a: `
+E Edward Elric | Ed | Fullmetal Alchemist
+E Alphonse Elric | Al
+E Roy Mustang | Flame Alchemist | Colonel Mustang
+E Winry Rockbell | Winry
+E Maes Hughes | Hughes
+E Riza Hawkeye | Hawkeye
+E Scar
+E King Bradley | Bradley | Fuhrer Bradley | Brotherhood Wrath | 2003 Pride
+E Alex Louis Armstrong | Strong Arm Alchemist | Major Armstrong
+E Olivier Mira Armstrong | Olivier Armstrong | General Armstrong
+E Hohenheim | Van Hohenheim | Hohenheim of Light
+E Izumi Curtis | Izumi
+E Shou Tucker | Shou | Sewing-Life Alchemist
+E Nina Tucker | Nina
+E Alexander | Alexander Tucker
+E Father | Dwarf in the Flask
+E Lust
+E Gluttony
+E Envy
+E Greed
+E Sloth (Brotherhood) | Brotherhood Sloth
+E Wrath (2003 anime) | 2003 Wrath | Wrath
+E Pride (Brotherhood) | Selim Bradley | Selim | Pride
+D Sloth (2003 anime) | Juliet Douglas | Secretary Douglas
+D Ling Yao | Lin Yao | Ling
+D Lan Fan
+D May Chang | Mei Chang | May
+D Tim Marcoh | Dr. Marcoh | Crystal Alchemist
+D Jean Havoc | Havoc
+D Maria Ross
+D Denny Brosh | Brosh
+D Trisha Elric | Trisha
+D Pinako Rockbell | Pinako
+D Den
+D Sig Curtis | Sig
+D Solf J. Kimblee | Kimblee | Crimson Alchemist
+D Basque Grand | Iron Blood Alchemist
+D Isaac McDougal | Freezing Alchemist
+D Yoki
+D Barry the Chopper | Number 66
+D Slicer Brothers | Number 48
+D Fu | Fuu
+D Xiao-Mei | Shao May
+C Zampano
+C Jerso
+C Darius
+C Heinkel
+C Bido
+C Martel | Marta
+C Dolcetto | Dorochet
+C Roa | Loa
+C Kain Fuery | Fuery
+C Heymans Breda | Breda
+C Vato Falman | Falman
+C Grumman | General Grumman
+C Miles | Major Miles
+C Buccaneer | Captain Buccaneer
+C Sheska | Scieszka
+C Rose Thomas | Rosé
+C Father Cornello | Cornello
+B Russell Tringham
+B Fletcher Tringham
+B Dante
+B Lyra
+B Frank Archer | Archer
+B Giolio Comanche | Silver Alchemist
+B Paninya
+B Dominic LeCoulte | Dominic
+B Garfiel
+B Rebecca Catalina
+B Gracia Hughes
+B Elicia Hughes
+A Ridel LeCoulte
+A Belsio
+A Majhal
+A Clara | Psiren
+A Nash Tringham
+A Mason
+S Mugear` },
+
+{ id: 'jojo-chars', lvl: 3, cat: 'Anime', src: "JoJo's Bizarre Adventure", q: "Name a JoJo's Bizarre Adventure character", a: `
+E Jotaro Kujo | Jotaro | Kujo Jotaro
+E Dio Brando | DIO
+E Joseph Joestar | Joseph | Old Joseph
+E Jonathan Joestar | Jonathan
+E Giorno Giovanna | Giorno | Haruno Shiobana
+E Josuke Higashikata (Part 4) | Diamond Is Unbreakable Josuke
+E Jolyne Cujoh | Jolyne | Jolyne Kujo
+E Johnny Joestar | Johnny
+E Robert E. O. Speedwagon | Speedwagon | REO Speedwagon
+E Noriaki Kakyoin | Kakyoin
+E Jean Pierre Polnareff | Polnareff
+E Yoshikage Kira (Part 4) | Kira | Diamond Is Unbreakable Kira
+E Bruno Bucciarati | Bruno | Bruno Buccellati
+E Guido Mista | Mista
+E Muhammad Avdol | Avdol | Abdul
+E Iggy
+E Rohan Kishibe | Rohan
+E Koichi Hirose | Koichi
+E Okuyasu Nijimura | Okuyasu
+E Lisa Lisa | Elizabeth Joestar
+E Caesar Anthonio Zeppeli | Caesar Zeppeli | Caesar
+E Enrico Pucci | Pucci | Father Pucci
+E Diavolo
+E Vinegar Doppio | Doppio
+E Leone Abbacchio | Abbacchio
+E Narancia Ghirga | Narancia
+E Pannacotta Fugo | Fugo
+E Trish Una | Trish
+E Gyro Zeppeli | Gyro | Julius Caesar Zeppeli
+E Funny Valentine | President Valentine
+E Diego Brando | Diego
+E Josuke Higashikata (Part 8) | Gappy | JoJolion Josuke
+E Yasuho Hirose | Yasuho
+E Tooru | Toru
+E Jodio Joestar | Jodio
+E Dragona Joestar | Dragona
+E Paco Laburantes | Paco
+E Usagi Alohaoe | Usagi
+E Charming Man
+E Ermes Costello | Hermes Costello | Ermes
+E Foo Fighters | F.F.
+E Weather Report | Wes Bluemarine | Domenico Pucci
+E Narciso Anasui | Anasui | Narciso Anastasia
+E Emporio Alniño | Emporio
+E Kars
+E Wamuu | Wham
+E Esidisi | ACDC
+E Santana | Santviento
+E Rudol von Stroheim | Stroheim
+D Suzi Q | Suzie Q
+D Smokey Brown | Smokey
+D Erina Pendleton | Erina Joestar | Erina
+D Will Anthonio Zeppeli | Will Zeppeli | Baron Zeppeli
+D Danny (JoJo) | Danny
+D George Joestar I | Jonathan's father
+D George Joestar II | Joseph's father
+D Dario Brando | Dario
+D Wang Chan
+D Tonpetty
+D Dire (JoJo) | Dire
+D Straizo | Straits
+D Bruford | Blueford
+D Tarkus | Tarukus
+D Poco
+D Messina
+D Donovan
+D Holly Kujo | Holy Kujo | Holly Joestar
+D Enya the Hag | Enya Geil
+D Hol Horse
+D J. Geil | Centerfold
+D Vanilla Ice | Cool Ice
+D N'Doul
+D Telence T. D'Arby | Terence T. D'Arby | Younger D'Arby
+D Daniel J. D'Arby | Elder D'Arby
+D Pet Shop
+D Mannish Boy
+D Forever (JoJo) | Forever
+D Captain Tennille | Impostor Captain Tennille
+D Gray Fly
+D Devo the Cursed | Devo | Soul Sacrifice
+D Rubber Soul
+D ZZ (JoJo) | ZZ
+D Oingo
+D Boingo
+D Mariah
+D Alessi
+D Midler
+D Steely Dan | Dan of Steel
+D Khan (JoJo) | Khan
+D Anubis (JoJo) | Anubis
+D Keicho Nijimura | Keicho
+D Yukako Yamagishi | Yukako
+C Shigekiyo Yangu | Shigechi
+C Tonio Trussardi | Tonio
+C Mikitaka Hazekura | Mikitaka
+C Yuya Fungami | Yuya
+C Tamami Kobayashi | Tamami
+C Toshikazu Hazamada | Hazamada
+C Akira Otoishi | Otoishi
+C Tomoko Higashikata | Tomoko
+C Hayato Kawajiri | Hayato
+C Shinobu Kawajiri | Shinobu
+C Reimi Sugimoto | Reimi
+C Arnold (JoJo) | Arnold
+C Terunosuke Miyamoto | Terunosuke
+C Toyohiro Kanedaichi
+C Shizuka Joestar | Shizuka
+C Risotto Nero | Risotto
+C Prosciutto
+C Pesci
+C Ghiaccio
+C Melone
+C Illuso
+C Formaggio
+C Sorbet
+C Gelato
+C Cioccolata
+C Secco
+C Squalo
+C Tiziano
+C Carne
+C Polpo
+C Mario Zucchero | Zucchero
+C Sale
+C Pericolo
+C Sports Maxx | Sports Maximum
+C Gwess
+B Johngalli A. | Johngalli
+B Lang Rangler
+B Viviano Westwood | Westwood
+B Kenzo | Kenzou
+B Guccio
+B Ungalo
+B Rikiel
+B Donatello Versus | Versus
+B Miuccia Miuller | Miu Miu
+B Hot Pants
+B Lucy Steel
+B Steven Steel
+B Mountain Tim
+B Sandman | Soundman
+B Pocoloco
+B Ringo Roadagain | Ringo
+B Blackmore
+B Wekapipo
+B Magenta Magenta
+B Axl RO
+B Mike O.
+B Pork Pie Hat Kid
+B Dr. Ferdinand
+B Oyecomova
+B Sugar Mountain
+B Scarlet Valentine
+B Norisuke Higashikata IV | Norisuke
+B Jobin Higashikata | Jobin
+A Mitsuba Higashikata | Mitsuba
+A Tsurugi Higashikata | Tsurugi
+A Joshu Higashikata | Joshu
+A Daiya Higashikata | Daiya
+A Hato Higashikata | Hato
+A Kaato Higashikata | Kaato
+A Kei Nijimura | Kyo Nijimura
+A Yoshikage Kira (Part 8) | JoJolion Kira
+A Josefumi Kujo | Josefumi
+A Rai Mamezuku | Mamezuku
+A Tamaki Damo | Damo
+A Yotsuyu Yagiyama
+A Aisho Dainenjiyama
+A Dolomite | Masaji Dorokoma
+A Wu Tomoki | Doctor Wu
+A Urban Guerrilla | Ryo Shimosato
+A Poor Tom
+A Meryl Mei Qi
+A Barbara Ann Joestar
+S Loggins | Loggs` },
+
+{ id: 'op-crews', lvl: 4, cat: 'Anime', src: "One Piece", q: "Name a pirate crew from One Piece", a: `
+E Straw Hat Pirates | Straw Hats | Monkey D. Luffy | Luffy
+E Red Hair Pirates | Red-Haired Pirates | Shanks
+E Blackbeard Pirates | Marshall D. Teach | Blackbeard
+E Whitebeard Pirates | Edward Newgate | Whitebeard
+E Big Mom Pirates | Charlotte Linlin | Big Mom
+E Beasts Pirates | Animal Kingdom Pirates | Kaido
+E Roger Pirates | Gol D. Roger
+E Heart Pirates | Trafalgar Law | Trafalgar D. Water Law
+E Kid Pirates | Eustass Kid | Eustass Captain Kid
+E Buggy Pirates | Buggy
+E Rocks Pirates | Rocks D. Xebec
+E Arlong Pirates | Arlong
+E Donquixote Pirates | Donquixote Doflamingo | Doflamingo
+E Thriller Bark Pirates
+E Kuja Pirates | Boa Hancock
+E Sun Pirates | Fisher Tiger
+E Black Cat Pirates | Kuro | Captain Kuro
+E Krieg Pirates | Don Krieg | Krieg
+E Foxy Pirates | Foxy
+E Spade Pirates | Portgas D. Ace | Fire Fist Ace
+E Rumbar Pirates | Yorki
+E Fire Tank Pirates | Capone Bege
+E Bonney Pirates | Jewelry Bonney
+E Hawkins Pirates | Basil Hawkins
+E Fallen Monk Pirates | Urouge
+D On Air Pirates | Scratchmen Apoo
+D Drake Pirates | X Drake
+D Caribou Pirates | Caribou
+D New Giant Warrior Pirates | Hajrudin
+D Giant Warrior Pirates | Dorry and Brogy
+D Alvida Pirates | Alvida
+D Golden Lion Pirates | Shiki
+D Bellamy Pirates | Bellamy
+D New Fish-Man Pirates | Hody Jones
+D Flying Pirates | Vander Decken IX
+D Nox Pirates | Pedro
+D Cook Pirates | Zeff
+D Beautiful Pirates | Cavendish
+D Bartolomeo Club | Barto Club | Bartolomeo
+D Bluejam Pirates | Bluejam
+D Rolling Pirates | Lola
+D Brownbeard Pirates | Brownbeard
+D Gecko Pirates | Gecko Moria
+D Yonta Maria Grand Fleet | Orlumbus | Yonta Maria Fleet
+D Tontatta Pirates | Leo
+D Ideo Pirates | Ideo
+D Happo Navy | Happo Suigun
+C Macro Pirates | Macro
+C Gyro Pirates | Gyro
+C Bliking Pirates | Wapol
+C Maelstrom Spider Pirates | Squard
+C Little Pirates | Little Oars Jr.
+C Masira Pirates | Masira
+C Shoujou Pirates | Shoujou
+C Barrels Pirates | Diez Barrels
+C Sasaki Pirates | Sasaki
+C Who's-Who Pirates | Who's-Who
+C Usopp Pirates | Usopp
+C Tulip Pirates
+C A O Pirates
+C Takotopus Pirates
+C Peachbeard Pirates | Peachbeard
+C Candy Pirates
+C Gally Pirates | Gally
+B Night Butterfly Pirates
+B Puddle Pirates
+B Bourgeois Pirates
+B Roshio Pirates | Roshio
+B Space Pirates
+B Yes Pirates
+B Eraser Pirates
+B Hokahoka Pirates
+B Fanged Toad Pirates
+B Big Helmet Pirates
+B Acumate Pirates
+B Germ Pirates
+B Polo Pirates
+B Colon Pirates
+A Phoenix Pirates | Puzzle
+A Amigo Pirates | Largo
+A Gasparde Pirates | Gasparde
+A Trump Pirates | Bear King
+A World Pirates | Byrnndi World
+A Ganzack Pirates | Ganzack
+A Eldoraggo Pirates | Eldoraggo
+A Long Long Pirates
+S Endurance Curry Pirates` },
+
+{ id: 'space-anime', lvl: 4, open: true, cat: 'Anime', src: "Any series", q: "Name an anime set in space", a: `
+E Cowboy Bebop | Bebop
+E Mobile Suit Gundam | Gundam 0079 | First Gundam
+E Space Dandy
+E Gurren Lagann | Tengen Toppa Gurren Lagann | TTGL
+E Mobile Suit Gundam: The Witch from Mercury | Witch from Mercury | G Witch
+E Legend of the Galactic Heroes | Ginga Eiyuu Densetsu | LOGH
+E Outlaw Star | Seihou Bukyou Outlaw Star
+E Space Battleship Yamato | Uchuu Senkan Yamato | Star Blazers
+E Knights of Sidonia | Sidonia no Kishi
+E Astra Lost in Space | Kanata no Astra
+E Planetes
+E Space Brothers | Uchuu Kyoudai
+E The Super Dimension Fortress Macross | SDF Macross | Macross
+E Galaxy Express 999 | Ginga Tetsudou 999
+E Space Pirate Captain Harlock | Uchuu Kaizoku Captain Harlock | Captain Harlock
+E Mobile Suit Gundam: Iron-Blooded Orphans | Iron Blooded Orphans | Gundam IBO
+E Mobile Suit Gundam Wing | Gundam Wing
+E Mobile Suit Gundam SEED | Gundam Seed
+E Mobile Suit Gundam 00 | Gundam 00 | Gundam Double O
+E Mobile Suit Zeta Gundam | Zeta Gundam
+E Mobile Suit Gundam ZZ | Double Zeta | Gundam ZZ
+D Mobile Suit Gundam Unicorn | Gundam Unicorn
+D Mobile Suit Gundam 0083: Stardust Memory | Stardust Memory
+D Mobile Suit Gundam 0080: War in the Pocket | War in the Pocket
+D Mobile Suit Gundam: Char's Counterattack | Char's Counterattack
+D Mobile Suit Gundam: Hathaway | Gundam Hathaway | Hathaway's Flash
+D Mobile Suit Victory Gundam | Victory Gundam
+D Macross Frontier | Macross F
+D Macross Delta
+D Macross 7
+D Macross Plus
+D Tenchi Muyo! Ryo-Ohki | Tenchi Muyo
+D Tenchi Universe
+D Gunbuster | Top wo Nerae | Aim for the Top
+D Diebuster | Gunbuster 2 | Top wo Nerae 2
+D Crest of the Stars | Seikai no Monshou
+D Banner of the Stars | Seikai no Senki
+D Toward the Terra | Terra e
+D Bodacious Space Pirates | Mouretsu Pirates
+C The Irresponsible Captain Tylor | Captain Tylor
+C RobiHachi
+C Edens Zero
+C Aldnoah.Zero
+C Martian Successor Nadesico | Kidou Senkan Nadesico
+C Vandread
+C Infinite Ryvius | Mugen no Ryvius
+C Heroic Age
+C Stellvia of the Universe | Uchuu no Stellvia
+C Strain: Strategic Armored Infantry | Soukou no Strain
+C Starship Operators
+C Dirty Pair
+C Lost Universe
+C Gall Force: Eternal Story | Gall Force
+C Space Runaway Ideon | Densetsu Kyojin Ideon
+B Armored Trooper Votoms | Votoms
+B The Super Dimension Cavalry Southern Cross | Southern Cross
+B The Orbital Children | Chikyuugai Shounen Shoujo
+B Moonlight Mile
+B Space Odyssey 2001 Nights | 2001 Ya Monogatari
+B Legend of the Galactic Heroes: Die Neue These | Die Neue These
+B Tytania
+B Heavy Metal L-Gaim | L-Gaim
+B Freedom | Freedom Project
+B Space Patrol Luluco | Uchuu Patrol Luluco
+A Space Adventure Cobra | Space Cobra
+A Space Warrior Baldios | Baldios
+A Metal Armor Dragonar | Dragonar
+A Dallos
+A Odin: Photon Sailer Starlight | Odin: Starlight Mutiny
+A Roots Search
+A Ginga Hyouryuu Vifam | Round Vernian Vifam
+S Cosmo Police Justy` },
+
+{ id: 'arcade-games', lvl: 4, open: true, cat: 'Video games', src: "Any series", q: "Name an arcade game", a: `
+E Pac-Man | Puck Man
+E Donkey Kong | DK Arcade
+E Space Invaders
+E Galaga
+E Street Fighter II: The World Warrior | Street Fighter II | Street Fighter 2 | SF2
+E Mortal Kombat | MK1
+E Dance Dance Revolution | DDR
+E Ms. Pac-Man | Miss Pac Man
+E Asteroids
+E Centipede
+E Frogger
+E Defender
+E Dig Dug
+E Q*bert
+E NBA Jam
+E Teenage Mutant Ninja Turtles | TMNT Arcade
+E The Simpsons | The Simpsons Arcade Game
+E Time Crisis
+E Daytona USA | Daytona
+E Out Run
+E Metal Slug
+E Marvel vs. Capcom 2: New Age of Heroes | Marvel vs Capcom 2 | MvC2
+E Tekken 3
+E Crazy Taxi
+E Gauntlet
+E Joust
+E Rampage
+E BurgerTime
+E Galaxian
+E Dragon's Lair
+E Pong
+E Breakout
+E Arkanoid
+E Tempest
+E Robotron: 2084 | Robotron
+E Double Dragon
+E Final Fight
+E Golden Axe
+E Killer Instinct
+E Virtua Fighter
+E Virtua Cop
+E Ridge Racer
+E Sega Rally Championship | Sega Rally
+E The House of the Dead
+E Point Blank | Gun Bullet
+E Silent Scope
+E Area 51
+E Cruis'n USA | Cruisin USA
+E GuitarFreaks
+E DrumMania
+E Beatmania
+E Beatmania IIDX | IIDX
+E Pump It Up
+E Taiko no Tatsujin | Taiko Drum Master
+E Initial D Arcade Stage | Initial D Arcade
+E Wangan Midnight Maximum Tune | Maximum Tune
+E NFL Blitz
+E NBA Hangtime
+E NBA Showtime: NBA on NBC | NBA Showtime
+E Indianapolis 500
+E After Burner
+E After Burner II | After Burner 2
+E Space Harrier
+E Thunder Blade
+E Super Hang-On
+E Hang-On
+E Paperboy
+E Marble Madness
+E 720 Degrees | 720
+E Spy Hunter
+E Missile Command
+E Battlezone
+E Berzerk | Berserk
+E Bosconian
+E Zaxxon
+E Xevious
+E Gradius | Nemesis
+E Salamander | Life Force
+E R-Type
+E Darius
+E Darius Gaiden
+E 1942
+E 1943: The Battle of Midway | 1943
+E Commando | Senjou no Ookami
+E Ghosts 'n Goblins | Ghosts and Goblins
+E Ghouls 'n Ghosts | Ghouls and Ghosts
+E Bubble Bobble
+E Puzzle Bobble | Bust-a-Move
+E Puyo Puyo
+E Tetris The Grand Master | TGM
+E Tetris (Atari Games) | Atari Tetris | Tetris
+E Super Puzzle Fighter II Turbo | Puzzle Fighter
+E Magical Drop III | Magical Drop 3
+E Windjammers | Flying Power Disc
+E Neo Turf Masters | Big Tournament Golf
+E Baseball Stars 2
+E Garou: Mark of the Wolves | Mark of the Wolves
+E Fatal Fury: King of Fighters | Fatal Fury
+E Fatal Fury Special
+E Samurai Shodown | Samurai Spirits
+E Samurai Shodown II | Samurai Shodown 2
+E The King of Fighters '94 | KOF 94
+E The King of Fighters '98 | KOF 98
+E The King of Fighters 2002 | KOF 2002
+E Art of Fighting
+D World Heroes
+D Street Fighter
+D Street Fighter Alpha: Warriors' Dreams | Street Fighter Alpha | Street Fighter Zero
+D Street Fighter Alpha 2 | Street Fighter Zero 2
+D Street Fighter Alpha 3 | Street Fighter Zero 3
+D Super Street Fighter II Turbo | Super Turbo | SSF2T
+D Street Fighter III: 3rd Strike | Third Strike | 3rd Strike
+D Darkstalkers: The Night Warriors | Darkstalkers | Vampire The Night Warriors
+D Vampire Savior: The Lord of Vampire | Vampire Savior | Darkstalkers 3
+D X-Men: Children of the Atom | Children of the Atom
+D Marvel Super Heroes
+D X-Men vs. Street Fighter | XMVSF
+D Marvel vs. Capcom: Clash of Super Heroes | Marvel vs Capcom 1 | MvC1
+D Capcom vs. SNK 2 | CvS2
+D JoJo's Bizarre Adventure: Heritage for the Future | Heritage for the Future | HFTF
+D Guilty Gear X
+D Guilty Gear XX Accent Core
+D BlazBlue: Calamity Trigger | Calamity Trigger
+D Soulcalibur
+D Soul Edge | Soul Blade
+D Virtua Fighter 2
+D Tekken
+D Tekken 2
+D Tekken Tag Tournament | TTT
+D Mortal Kombat II | Mortal Kombat 2 | MK2
+D Mortal Kombat 3 | MK3
+D Ultimate Mortal Kombat 3 | UMK3
+D Killer Instinct 2
+D Primal Rage
+D Teenage Mutant Ninja Turtles: Turtles in Time | Turtles in Time | TMNT Turtles in Time
+D X-Men (1992 arcade game) | X-Men Arcade | X-Men
+D Captain America and the Avengers
+D Cadillacs and Dinosaurs
+D Alien vs. Predator (1994 arcade game) | Alien vs Predator Arcade | Alien vs. Predator
+D Dungeons & Dragons: Tower of Doom | Tower of Doom
+D Dungeons & Dragons: Shadow over Mystara | Shadow over Mystara
+D The Punisher (1993 arcade game) | The Punisher Arcade | The Punisher
+D The King of Dragons
+D Knights of the Round
+D Warriors of Fate
+D Vendetta | Crime Fighters 2
+D Sunset Riders
+D Mystic Warriors
+D Captain Commando
+D Undercover Cops
+D Golden Axe: The Revenge of Death Adder | Revenge of Death Adder
+D Altered Beast
+D Alien Syndrome
+D Ninja Gaiden (arcade game) | Shadow Warriors Arcade | Ninja Gaiden
+D Shinobi
+D Shadow Dancer
+D Rolling Thunder
+D Contra | Gryzor
+D Super Contra
+D Green Beret | Rush'n Attack
+D Jackal | Top Gunner
+D Moon Patrol
+D Bump 'n' Jump | Burnin' Rubber
+D Elevator Action
+D Elevator Action Returns
+D Mappy
+D Rally-X
+D New Rally-X
+D Dig Dug II | Dig Dug 2
+D Pac-Mania
+D Super Pac-Man
+D Pac & Pal
+D Junior Pac-Man | Jr Pac Man
+D Donkey Kong Jr. | Donkey Kong Junior
+D Donkey Kong 3
+D Mario Bros. | Mario Brothers
+D Popeye (Nintendo arcade game) | Popeye Arcade
+D Vs. Super Mario Bros. | VS Super Mario Brothers
+D Red Baron
+D Star Wars (1983 arcade game) | Atari Star Wars | Star Wars
+D Star Wars Trilogy Arcade
+D Star Wars: Racer Arcade
+D Star Trek: Strategic Operations Simulator | Star Trek Arcade
+D Pole Position
+D Pole Position II | Pole Position 2
+D Hard Drivin' | Hard Driving
+D Race Drivin' | Race Driving
+D San Francisco Rush: Extreme Racing | San Francisco Rush
+D Rush 2049 | San Francisco Rush 2049
+D Hydro Thunder
+D Off Road Thunder
+D S.T.U.N. Runner
+D RoadBlasters
+D Super Sprint
+D Championship Sprint
+D Super Off Road | Ivan Ironman Stewart's Super Off Road
+D Virtua Racing
+D Sega Rally 2
+D Scud Race | Sega Super GT
+S Sundance
+D Daytona USA 2
+D Time Crisis II
+D Time Crisis 3
+D Time Crisis 4
+D Virtua Cop 2
+D The House of the Dead 2
+D The House of the Dead III
+D The House of the Dead 4
+C Super Cobra
+C Galaga '88
+C Metal Slug 2
+C Metal Slug X
+C Metal Slug 3
+C Metal Slug 4
+C Metal Slug 5
+C Metal Slug 6
+C Rainbow Islands: The Story of Bubble Bobble 2
+C Darius II
+C 1943: The Battle of Midway Mark II
+C Arkanoid - Revenge of DOH
+C Arkanoid Returns
+C Art of Fighting 2
+C Art of Fighting 3 - The Path of the Warrior
+C Asteroids Deluxe
+C Bionic Commando
+C Blasteroids
+C Bosconian - Star Destroyer
+C Bubble Memories: The Story Of Bubble Bobble III
+C Crime Fighters
+C Cyber Commando
+C Darius Gaiden - Silver Hawk
+C Double Dragon 3: The Rosetta Stone
+C Double Dragon II: The Revenge
+B Fatal Fury 2
+B Fatal Fury 3 - Road to the Final Victory
+B Final Tetris
+B Gauntlet II
+B Gradius III
+B Hang-On Jr.
+B Hopping Mappy
+B Hyper Pacman
+B Hyper Street Fighter II: The Anniversary Edition
+B Ironman Ivan Stewart's Super Off-Road
+B Ironman Ivan Stewart's Super Off-Road Track-Pak
+B JoJo's Bizarre Adventure
+B Konami's Ping-Pong
+B Magical Drop II
+B Marvel Super Heroes Vs. Street Fighter
+B Mat Mania
+B Metal Slug - Super Vehicle-001
+B Metal Slug 2 - Super Vehicle-001/II
+B Metal Slug X - Super Vehicle-001
+B NBA Jam Tournament Edition
+B Night Warriors: Darkstalkers' Revenge
+B Ninja Commando
+B Orbitron
+B Pac-Man Plus
+B Popeye
+B Professor Pac-Man
+B Puyo Puyo 2
+B Puzzle Bobble 2
+B Puzzle Bobble 3
+B Puzzle Bobble 4
+B Q*bert's Qubes
+B R-Type II
+B R-Type Leo
+B Rampage: World Tour
+B Real Bout Fatal Fury
+B Real Bout Fatal Fury 2 - The Newcomers
+B Real Bout Fatal Fury Special
+B Ridge Racer 2
+B Rolling Thunder 2
+B Salamander 2
+B Samurai
+B Samurai Shodown III
+B Samurai Shodown IV - Amakusa's Revenge
+B Samurai Shodown V
+B Samurai Shodown V Special
+B SD Gundam Psycho Salamander no Kyoui
+B Sega Rally Championship - Twin/DX
+B Shadow Warriors
+B Space Invaders '95: The Attack Of Lunar Loonies
+B Space Invaders DX
+B Space Invaders II
+B Space Invaders Part II
+B Spy Hunter II
+B Star Trek
+B Street Fighter II': Champion Edition
+B Street Fighter II': Hyper Fighting
+B Street Fighter III: New Generation
+B Street Fighter Zero 2 Alpha
+B Street Fighter: The Movie
+B Super Bagman
+B Super Bubble Bobble
+B Super Burger Time
+A Super Space Invaders '91
+A Super Street Fighter II: The New Challengers
+A Super Trio
+A Super Xevious
+A Super Zaxxon
+A Tetris Plus
+A Tetris Plus 2
+A The King of Fighters '98 - The Slugfest
+A The King of Fighters '98: Ultimate Match HERO
+A Thundercade
+A Tournament Arkanoid
+A Turbo Out Run
+A Turtles
+A Vampire Savior 2: The Lord of Vampire
+A VS. Gradius
+A VS. Super Xevious ~ Gump no Nazo
+A VS. Tetris
+A Warrior
+A World Heroes 2
+A World Heroes 2 Jet
+A World Heroes Perfect
+C Blood Warrior
+B Samurai Aces
+B Samurai Nihon-Ichi
+B Shingen Samurai-Fighter
+A Super-X` },
+
+{ id: 'mario-chars', lvl: 1, cat: 'Video games', src: "Super Mario", q: "Name a Super Mario character", a: `
+E Mario | Super Mario
+E Luigi
+E Princess Peach | Peach | Princess Toadstool
+E Bowser | King Koopa
+E Yoshi
+E Toad
+E Princess Daisy | Daisy
+E Donkey Kong | DK
+E Wario
+E Waluigi
+E Toadette
+E Bowser Jr. | Bowser Junior
+E Rosalina | Rosetta
+E Pauline
+E Diddy Kong | Diddy
+E Birdo | Catherine
+E King Boo
+E Kamek
+E Goomba
+E Koopa Troopa
+E Piranha Plant
+E Shy Guy
+E Boo
+E Lakitu
+E Dry Bones
+E Bob-omb
+E Chain Chomp
+E Hammer Bro | Hammer Brother
+E Bullet Bill
+E Wiggler
+E Captain Toad
+E Professor E. Gadd | E Gadd | Elvin Gadd
+E Luma
+E Petey Piranha
+E Peachette
+E Nabbit
+E Toadsworth
+E Toadiko
+E Toadbert
+E Baby Mario
+E Baby Luigi
+E Baby Peach
+E Baby Daisy
+E Baby Rosalina
+E Baby Bowser
+E Baby Donkey Kong | Baby DK
+E Cranky Kong
+E Dixie Kong
+E Funky Kong
+D Candy Kong
+D Tiny Kong
+D Lanky Kong
+D Chunky Kong
+D King K. Rool | K Rool
+D Donkey Kong Jr. | Donkey Kong Junior
+D Lemmy Koopa | Lemmy
+D Larry Koopa | Larry
+D Morton Koopa Jr. | Morton
+D Wendy O. Koopa | Wendy
+D Iggy Koopa | Iggy
+D Roy Koopa | Roy
+D Ludwig von Koopa | Ludwig
+D Boom Boom
+D Pom Pom
+D King Bob-omb | Big Bob-omb
+D Whomp King | King Whomp
+D Wart
+D Mouser
+D Tatanga
+D Mips
+D Dorrie
+D Madame Broode
+D Topper
+D Hariet
+D Spewart
+D Rango
+D Prince Florian | Florian
+D Talking Flower
+D Cappy
+D Tiara
+D Captain Syrup
+D Jimmy T.
+D Mona
+D Dribble and Spitz
+D 9-Volt
+D Ashley (WarioWare) | Ashley
+D Orbulon
+D Dr. Crygor
+D Kat and Ana
+D Penny Crygor | Penny
+D Geno
+D Mallow
+C Smithy
+C Booster
+C Valentina
+C Croco
+C Frogfucius | Frog Sage
+C Belome
+C Jinx
+C Culex
+C Axem Rangers
+C Jonathan Jones | Johnny Jones
+C Vivian
+C Goombella
+C Koops
+C Madame Flurrie | Flurrie
+C Admiral Bobbery | Bobbery
+C Ms. Mowz
+C Grodus | Sir Grodus
+C Lord Crump
+C Shadow Queen
+C Beldam
+C Marilyn
+C Koopa Kid | Mini Bowser
+C Kammy Koopa | Kammy
+C Goombario
+C Kooper
+C Bombette
+C Parakarry
+C Lady Bow | Bow
+C Watt
+C Sushie
+C Lakilester | Spike (Paper Mario)
+C Twink (Paper Mario) | Twink
+C Count Bleck | Bleck | Blumiere
+C Tippi | Timpani
+B Dimentio
+B Mimi
+B O'Chunks
+B Nastasia
+B Mr. L
+B Fawful
+B Cackletta
+B Prince Peasley | Peasley
+B Popple
+B Queen Bean
+B Midbus
+B Starlow | Chippy
+B Princess Shroob
+B Elder Princess Shroob
+B Antasma
+B Prince Dreambert | Dreambert
+B Kersti
+B Huey (Paper Mario) | Huey
+B Olivia (Paper Mario) | Olivia
+B King Olly | Olly
+B Bobby (Paper Mario) | Bob-omb (The Origami King) | Bobby
+B Professor Toad
+B Kritter
+B Lubba
+B Fludd
+B Il Piantissimo
+B Gooper Blooper
+A Cataquack
+A Plessie
+A Major Burrows
+A Bouldergeist
+A King Kaliente
+A Queen Bee (Super Mario Galaxy) | Honey Queen | Queen Bee
+A Topmaniac
+A Melody Pianissima
+A Chauncey
+A Neville
+A Lydia
+A Bogmire
+A Boolossus
+A Vincent Van Gore
+A Polterpup
+A Gooigi
+A Hellen Gravely
+A Biff Atlas
+S Polari` },
+
+{ id: 'pokemon-any', lvl: 1, cat: 'Video games', src: "Pokémon", q: "Name any Pokémon", a: `
+E Pikachu | Gigantamax Pikachu | Partner Pikachu
+E Charizard | Lizardon | Dracaufeu | Glurak | Mega Charizard X | Mega Charizard Y | Gigantamax Charizard
+E Bulbasaur | Fushigidane | Bulbizarre | Bisasam
+E Squirtle | Zenigame | Carapuce | Schiggy
+E Charmander | Hitokage | Salamèche | Glumanda
+E Mewtwo | Mewtu | Mega Mewtwo X | Mega Mewtwo Y
+E Mew
+E Snorlax | Kabigon | Ronflex | Relaxo
+E Jigglypuff | Purin | Rondoudou | Pummeluff
+E Meowth | Nyarth | Miaouss | Mauzi | Alolan Meowth | Galarian Meowth
+E Gengar | Gangar | Ectoplasma
+E Psyduck | Koduck | Psykokwak | Enton
+E Magikarp | Koiking | Magicarpe | Karpador
+E Gyarados | Léviator | Garados
+E Ditto | Metamon | Métamorph
+E Piplup | Pochama | Tiplouf | Plinfa
+E Lucario
+E Greninja | Gekkouga | Amphinobi | Quajutsu
+E Mimikyu | Mimikkyu | Mimiqui | Mimigma
+E Rowlet | Mokuroh | Brindibou | Bauz
+E Sprigatito | Nyahoja | Poussacha | Felori
+E Fuecoco | Hogator | Chochodile | Krokel
+E Quaxly | Kuwassu | Coiffeton | Kwaks
+E Dragonite | Kairyu | Dracolosse | Dragoran
+E Arceus
+E Rayquaza | Mega Rayquaza
+E Groudon | Primal Groudon
+E Kyogre | Primal Kyogre
+E Lugia
+E Ho-Oh | Houou
+E Celebi
+E Riolu
+E Machamp | Kairiky | Mackogneur | Machomei
+E Blastoise | Kamex | Tortank | Turtok
+E Venusaur | Fushigibana | Florizarre | Bisaflor
+E Lapras | Laplace | Lokhlass
+E Onix | Iwark
+E Vulpix | Rokon | Goupix | Alolan Vulpix
+E Ninetales | Kyukon | Feunard | Vulnona | Alolan Ninetales
+E Cubone | Karakara | Osselait | Tragosso
+E Togepi | Togepy
+E Umbreon | Bracky | Noctali | Nachtara
+E Espeon | Eifie | Mentali | Psiana
+E Sylveon | Nymphia | Nymphali | Feelinara
+E Vaporeon | Showers | Aquali | Aquana
+E Jolteon | Thunders | Voltali | Blitza
+E Flareon | Booster | Pyroli | Flamara
+E Leafeon | Leafia | Phyllali | Folipurba
+E Glaceon | Glacia | Givrali | Glaziola
+E Mudkip | Mizugorou | Gobou | Hydropi
+E Torchic | Achamo | Poussifeu | Flemmli
+E Treecko | Kimori | Arcko | Geckarbor
+E Sceptile | Jukain | Jungko | Gewaldro
+E Blaziken | Bursyamo | Braségali | Lohgock
+E Swampert | Laglarge | Laggron | Sumpex
+E Totodile | Waninoko | Kaiminus | Karnimani
+E Cyndaquil | Hinoarashi | Héricendre | Feurigel
+E Chikorita | Chicorita | Germignon | Endivie
+E Oshawott | Mijumaru | Moustillon | Ottaro
+E Tepig | Pokabu | Gruikui | Floink
+E Snivy | Tsutarja | Vipélierre | Serpifeu
+E Turtwig | Naetle | Tortipouss | Chelast
+E Chimchar | Hikozaru | Ouisticram | Panflam
+E Infernape | Goukazaru | Simiabraz | Panferno
+E Empoleon | Emperte | Pingoléon | Impoleon
+E Torterra | Dodaitose | Chelterrar
+E Garchomp | Gaburias | Carchacrok | Knakrack
+E Salamence | Bohmander | Drattak | Brutalanda
+E Metagross | Métalosse
+E Tyranitar | Bangiras | Tyranocif | Despotar
+E Scizor | Hassam | Cizayox | Scherox
+E Heracross | Heracros | Scarhino | Skaraborn
+E Shuckle | Tsubotsubo | Caratroc | Pottrott
+E Crobat | Nostenfer | Iksbat
+E Pichu
+E Raichu | Alolan Raichu
+E Alakazam | Foodin | Simsala
+E Abra | Casey
+E Kadabra | Yungerer
+E Zubat | Nosferapti
+E Geodude | Isitsubute | Racaillou | Kleinstein | Alolan Geodude
+E Clefairy | Pippi | Mélofée | Piepi
+E Chansey | Lucky | Leveinard | Chaneira
+E Eevee | Eievui | Évoli | Gigantamax Eevee | Partner Eevee
+E Gardevoir | Sirnight | Guardevoir
+E Gallade | Erureido | Gallame | Galagladi
+E Ralts | Tarsal | Trasla
+E Wobbuffet | Sonans | Qulbutoké | Woingenau
+E Giratina | Origin Forme Giratina | Altered Forme Giratina
+E Dialga
+E Palkia
+E Darkrai
+E Bidoof | Bippa | Keunotor | Bidiza
+E Shinx | Kolink | Lixy | Sheinux
+E Luxray | Rentorar | Luxtra
+E Spiritomb | Mikaruge | Kryppuk
+E Rotom | Motisma
+E Gible | Fukamaru | Griknot | Kaumalat
+E Bagon | Tatsubay | Draby | Kindwurm
+E Zoroark | Hisuian Zoroark
+E Zorua | Hisuian Zorua
+E Reshiram
+E Zekrom
+E Kyurem
+E Victini
+E Volcarona | Ulgamoth | Pyrax | Ramoth
+E Hydreigon | Sazandora | Trioxhydre | Trikephalo
+E Axew | Kibago | Coupenotte | Milza
+E Haxorus | Ononokus | Tranchodon | Maxax
+E Joltik | Bachuru | Statitik | Wattzapf
+E Chandelure | Chandela | Lugulabre | Skelabra
+E Litwick | Hitomoshi | Funécire | Lichtel
+E Emolga
+E Fennekin | Fokko | Feunnec | Fynx
+E Froakie | Keromatsu | Grenousse | Froxy
+E Chespin | Harimaron | Marisson | Igamaro
+E Deoxys
+E Jirachi
+E Latios
+E Latias
+E Xerneas
+E Yveltal
+E Zygarde | Zygarde 10% Forme | Zygarde 50% Forme | Complete Forme Zygarde
+E Goodra | Numelgon | Muplodocus | Viscogon | Hisuian Goodra
+E Goomy | Numera | Mucuscule | Viscora
+E Litten | Nyabby | Flamiaou | Flamiau
+E Popplio | Ashimari | Otaquin | Robball
+E Decidueye | Junaiper | Archéduc | Silvarro | Hisuian Decidueye
+E Incineroar | Gaogaen | Félinferno | Fuegro
+E Primarina | Ashirene | Oratoria | Primarene
+E Rockruff | Iwanko | Rocabot | Wuffels
+E Lycanroc | Lugarugan | Lougaroc | Wolwerock
+E Solgaleo
+E Lunala
+E Necrozma
+E Cosmog
+E Tapu Koko | Kapu-Kokeko | Tokorico | Kapu-Riki
+E Grookey | Sarunori | Ouistempo | Chimpep
+E Scorbunny | Hibanny | Flambino | Hopplo
+E Sobble | Messon | Larméléon | Memmeon
+E Cinderace | Aceburn | Pyrobut | Liberlo
+E Yamper | Wanpachi | Voltoutou | Voldi
+E Corviknight | Armorga | Corvaillus | Krarmor
+E Wooloo | Wooluu | Moumouton | Wolly
+E Zacian
+E Zamazenta
+E Eternatus | Mugendina | Éthernatos | Endynalos
+E Dragapult | Dorapult | Lanssorien | Katapuldra
+E Snom | Yukihami | Frissonille | Snomnom
+E Tinkaton | Dekanuchan | Forgelina | Granforgita
+E Ogerpon
+E Koraidon
+E Miraidon
+E Meowscarada | Masquernya | Miascarade | Maskagato
+E Skeledirge | Laudbon | Flâmigator | Skelokrok
+E Quaquaval | Wanival | Palmaval | Bailonda
+E Clodsire | Dooh | Terraiste | Suelord
+E Lechonk | Gourton | Gourmelet | Ferkuli
+E Pawmi | Pamo | Pohm
+E Ceruledge | Soublades | Malvalame | Azugladis
+E Armarouge | Gurenarma | Carmadura | Crimanzo
+E Palafin | Irukaman | Superdofin | Delfinator
+E Tatsugiri | Syaritatsu | Nigirigon | Nigiragi
+E Iron Valiant | Tetsunobujin | Garde-de-Fer | Eisenkrieger | Ferropaladín | Eroeferreo
+E Iron Hands | Tetsunokaina | Paume-de-Fer | Eisenhand | Ferropalmas | Manoferrea
+E Great Tusk | Idainakiba | Fort-Ivoire | Riesenzahn | Colmilargo | Grandizanne
+E Roaring Moon | Todorokutsuki | Rugit-Lune | Donnersichel | Bramaluna | Lunaruggente
+E Dudunsparce | Nokokocchi | Deusolourdo | Dummimisel
+E Annihilape | Konoyozaru | Courrousinge | Epitaff
+E Kingambit | Dodogezan | Scalpereur | Gladimperio
+E Ivysaur | Fushigisou | Herbizarre | Bisaknosp
+E Charmeleon | Lizardo | Reptincel | Glutexo
+E Wartortle | Kameil | Carabaffe | Schillok
+E Caterpie | Chenipan | Raupy
+E Metapod | Transel | Chrysacier | Safcon
+E Butterfree | Papilusion | Smettbo
+E Weedle | Beedle | Aspicot | Hornliu
+E Kakuna | Cocoon | Coconfort | Kokuna
+E Beedrill | Spear | Dardargnan | Bibor
+E Pidgey | Poppo | Roucool | Taubsi
+E Pidgeotto | Pigeon | Roucoups | Tauboga
+E Pidgeot | Pigeot | Roucarnage | Tauboss
+E Rattata | Koratta | Rattfratz | Alolan Rattata
+E Raticate | Ratta | Rattatac | Rattikarl | Alolan Raticate
+E Spearow | Onisuzume | Piafabec | Habitak
+E Fearow | Onidrill | Rapasdepic | Ibitak
+E Ekans | Arbo | Abo | Rettan
+E Arbok
+E Sandshrew | Sand | Sabelette | Sandan | Alolan Sandshrew
+E Sandslash | Sandpan | Sablaireau | Sandamer | Alolan Sandslash
+E Nidoran (Female) | female Nidoran | Nidoran F
+E Nidorina
+E Nidoqueen
+E Nidoran (Male) | male Nidoran | Nidoran M
+E Nidorino
+E Nidoking
+E Clefable | Pixy | Mélodelfe | Pixi
+E Wigglytuff | Pukurin | Grodoudou | Knuddeluff
+E Golbat | Nosferalto
+S Binacle | Kametete | Opermine | Bithora
+E Machoke
+D Igglybuff
+D Dunsparce
+D Aggron
+D Monferno
+C Klink
+C Thundurus
+C Doublade
+A Pawmo
+A Tinkatink
+A Flamigo
+A Pawmot` },
+
+{ id: 'minecraft-items', lvl: 2, cat: 'Video games', src: "Minecraft", q: "Name a block or item from Minecraft", a: `
+E Diamond
+E Dirt
+E Stone
+E Grass Block
+E Cobblestone
+E Oak Log
+E Oak Planks
+E Crafting Table
+E Stick
+E Torch
+E Iron Ingot
+E Gold Ingot
+E Coal
+E Diamond Sword
+E Diamond Pickaxe
+E Netherite Ingot
+E Netherite Sword
+E Iron Pickaxe
+E Iron Sword
+E Wooden Pickaxe
+E Wooden Sword
+E Stone Pickaxe
+E Stone Sword
+E Bow
+E Arrow
+E Shield
+E Bucket
+E Water Bucket
+E Lava Bucket
+E TNT
+E Redstone Dust | Redstone
+E Redstone Torch
+E Furnace
+E Chest
+E Barrel
+E Sand
+E Gravel
+E Obsidian
+E Bedrock
+E Netherrack
+E End Stone
+E Ender Pearl
+E Eye of Ender | Ender Eye
+E Enchanted Book
+E Book
+E Bookshelf
+E Anvil
+E Enchanting Table | Enchantment Table
+E Block of Diamond | Diamond Block
+E Block of Iron | Iron Block
+E Block of Gold | Gold Block
+E Block of Redstone | Redstone Block
+E Raw Iron
+E Iron Ore
+E Gold Ore
+E Diamond Ore
+E Coal Ore
+E Emerald
+E Emerald Ore
+E Lapis Lazuli
+E Nether Quartz Ore
+E Nether Wart
+E Blaze Rod
+E Blaze Powder
+E Glass
+E Glass Pane
+E Bricks
+E Brick
+E Oak Sapling
+E Bone
+E Bone Meal
+E String
+E Leather
+E Feather
+E Gunpowder
+E Wheat
+E Bread
+E Wheat Seeds | Seeds
+E Apple
+E Golden Apple
+E Carrot
+E Potato
+E Raw Beef | Uncooked Beef
+E Cooked Porkchop
+E Raw Chicken
+E Cooked Chicken
+E Egg
+E Snowball
+E Ice
+E Snow Block
+E Slimeball
+E Slime Block
+E Honey Block
+E Soul Sand
+E Sponge
+E Beacon
+E Hopper
+E Dispenser
+E Dropper
+E Piston
+E Sticky Piston
+E Lever
+E Tripwire Hook
+E Observer
+E Elytra
+E Firework Rocket
+E Totem of Undying
+E Mace
+E Trident
+E Crossbow
+E Fishing Rod
+E Flint and Steel
+E Shears
+E Saddle
+E Lead
+E Name Tag
+E Compass
+E Clock
+E Map
+E Cake
+E Cookie
+E Pumpkin
+E Jack o'Lantern
+E Melon
+E Sugar Cane
+E Sugar
+E Water
+E Lava
+E Ladder
+E Red Bed
+E White Bed
+E Oak Door
+E Oak Fence
+E Minecart
+E Rail
+E Powered Rail
+E Armor Stand
+E Command Block
+E Barrier
+E Shulker Box
+E Ender Chest
+E Enchanted Golden Apple
+E Breeze Rod
+E Trial Key
+E Heavy Core
+E Ancient Debris
+E Netherite Scrap
+E Block of Netherite | Netherite Block
+E Netherite Pickaxe
+E Copper Ingot
+E Raw Copper
+E Copper Ore
+E Amethyst Shard
+E Block of Amethyst | Amethyst Block
+E Glowstone
+E Glowstone Dust
+E Sea Lantern
+E Lantern
+E Campfire
+E Target
+E Bell
+E Allium
+E Andesite
+E Azalea
+E Bamboo
+E Basalt
+E Beehive
+E Beetroot
+E Beetroots
+E Blackstone
+E Bowl
+E Brush
+E Bundle
+E Bush
+E Cactus
+E Calcite
+E Candle
+E Carrots
+E Cauldron
+E Charcoal
+E Cinnabar
+E Clay
+E Cobweb | Spider Web
+E Cocoa
+E Composter
+E Conduit
+E Cornflower
+E Crafter
+E Dandelion
+E Deepslate
+E Diorite
+E Farmland
+E Fern
+E Flint
+E Frogspawn
+E Granite
+E Grindstone
+E Honeycomb
+E Jukebox
+S Flow Pottery Sherd
+E Sandstone
+E Activator Rail
+E Andesite Slab
+E Andesite Stairs
+E Andesite Wall
+E Azalea Leaves
+E Baked Potato
+E Bamboo Button
+E Bamboo Door
+E Bamboo Fence
+E Bamboo Mosaic
+E Bamboo Planks
+E Bamboo Raft
+E Bamboo Shelf
+E Bamboo Shoot
+E Bamboo Sign
+E Bamboo Slab
+E Bamboo Stairs
+E Bamboo Trapdoor
+E Beetroot Seeds
+E Beetroot Soup
+E Black Bundle
+E Black Candle
+E Blackstone Slab
+E Blackstone Stairs
+E Blackstone Wall
+E Blast Furnace
+E Blue Bundle
+E Blue Candle
+E Bone Block
+E Brick Slab
+E Brick Stairs
+E Brick Wall
+E Brown Bundle
+E Brown Candle
+E Cactus Flower
+E Carved Pumpkin
+E Chipped Anvil
+E Chiseled Bookshelf
+E Chiseled Cinnabar
+E Chiseled Deepslate
+E Cinnabar Bricks
+E Cinnabar Slab
+E Cinnabar Stairs
+E Cinnabar Wall
+E Clay Ball
+E Coarse Dirt
+E Cobbled Deepslate
+E Cobblestone Slab
+E Cobblestone Stairs
+E Cobblestone Wall
+E Cocoa Beans
+E Copper Axe
+E Copper Chest
+E Copper Hoe
+E Copper Lantern
+E Copper Torch
+E Crying Obsidian
+E Cyan Bundle
+E Cyan Candle
+E Damaged Anvil
+E Dead Bush
+E Debug Stick
+E Deepslate Bricks
+E Deepslate Tiles
+E Detector Rail
+E Diamond Axe
+E Diamond Boots
+E Diamond Chestplate
+E Diamond Helmet
+E Diamond Hoe
+E Diamond Leggings
+E Diamond Shovel
+E Diamond Spear
+E Diorite Slab
+E Diorite Stairs
+E Diorite Wall
+E Dirt Path
+E Firefly Bush
+D Flowering Azalea
+D Gilded Blackstone
+D Glass Bottle
+D Golden Carrot
+D Golden Dandelion
+D Golden Pickaxe
+D Golden Sword
+D Granite Slab
+D Granite Stairs
+D Granite Wall
+D Gray Bundle
+D Gray Candle
+D Green Bundle
+D Green Candle
+D Honeycomb Block
+D Infested Cobblestone
+D Infested Deepslate
+D Infested Stone
+D Knowledge Book
+D Large Fern
+D Lava Cauldron
+D Leather Boots
+D Leather Cap
+D Leather Pants
+D Leather Tunic
+D Lime Bundle
+D Lime Candle
+D Magenta Bundle
+D Magenta Candle
+D Melon Seeds
+D Melon Slice
+D Melon Stem
+D Milk Bucket
+D Mossy Cobblestone
+D Mud Bricks
+D Nether Brick
+D Nether Bricks
+D Nether Quartz
+D Oak Shelf
+D Orange Bundle
+D Orange Candle
+D Pink Bundle
+D Pink Candle
+D Poisonous Potato
+D Polished Andesite
+D Polished Basalt
+D Polished Blackstone
+D Polished Cinnabar
+D Polished Deepslate
+D Polished Diorite
+D Polished Granite
+D Prismarine Bricks
+D Pumpkin Pie
+D Pumpkin Seeds
+D Pumpkin Stem
+D Purple Bundle
+D Purple Candle
+D Quartz Bricks
+D Recovery Compass
+D Red Bundle
+D Red Candle
+D Red Sand
+D Redstone Comparator
+D Redstone Lamp
+D Redstone Ore
+D Redstone Repeater
+D Reinforced Deepslate
+D Resin Brick
+D Resin Bricks
+D Rooted Dirt
+D Rose Bush
+D Smooth Basalt
+D Smooth Stone
+D Soul Campfire
+D Soul Lantern
+D Soul Torch
+D Spectral Arrow
+D Stone Axe
+D Stone Bricks
+D Stone Button
+D Stone Hoe
+D Stone Shovel
+D Stone Slab
+D Stone Spear
+D Stone Stairs
+D Sulfur Bricks
+D Suspicious Gravel
+D Suspicious Sand
+D Tinted Glass
+D Tipped Arrow
+D Torchflower Seeds
+D Trapped Chest
+D Tuff Bricks
+D Water Cauldron
+D Wet Sponge
+D White Bundle
+D White Candle
+D Written Book
+D Yellow Bundle
+D Yellow Candle
+C Bamboo Fence Gate
+C Bamboo Mosaic Slab
+C Bamboo Mosaic Stairs
+C Bamboo Pressure Plate
+C Black Shulker Box
+C Black Stained Glass
+C Block of Bamboo
+C Block of Coal
+C Block of Emerald
+C Blue Shulker Box
+C Blue Stained Glass
+C Book and Quill
+C Brown Shulker Box
+C Brown Stained Glass
+C Bucket of Axolotl
+C Bucket of Cod
+C Bucket of Pufferfish
+C Bucket of Salmon
+C Bucket of Tadpole
+C Cake with Candle
+C Chain Command Block
+C Chiseled Nether Bricks
+C Chiseled Polished Blackstone
+C Chiseled Resin Bricks
+C Chiseled Stone Bricks
+C Chiseled Tuff Bricks
+C Cinnabar Brick Slab
+C Cinnabar Brick Stairs
+C Cinnabar Brick Wall
+C Cobbled Deepslate Slab
+C Cobbled Deepslate Stairs
+C Cobbled Deepslate Wall
+C Copper Wall Torch
+C Cracked Deepslate Bricks
+C Cracked Deepslate Tiles
+C Cracked Nether Bricks
+C Cracked Stone Bricks
+C Cyan Shulker Box
+C Cyan Stained Glass
+C Dark Oak Door
+C Dark Oak Fence
+C Dark Oak Log
+C Dark Oak Planks
+C Dark Oak Sapling
+C Deepslate Brick Slab
+C Deepslate Brick Stairs
+C Deepslate Brick Wall
+C Deepslate Coal Ore
+C Deepslate Copper Ore
+C Deepslate Diamond Ore
+C Deepslate Emerald Ore
+C Deepslate Gold Ore
+C Deepslate Iron Ore
+C Deepslate Redstone Ore
+C Deepslate Tile Slab
+C Deepslate Tile Stairs
+C Deepslate Tile Wall
+C Diamond Horse Armor
+C Diamond Nautilus Armor
+C End Stone Bricks
+C Flowering Azalea Leaves
+C Glistering Melon Slice
+C Gray Shulker Box
+C Gray Stained Glass
+C Green Shulker Box
+C Green Stained Glass
+C Infested Stone Bricks
+C Lapis Lazuli Ore
+C Leather Horse Armor
+C Light Blue Bundle
+C Light Blue Candle
+C Light Gray Bundle
+C Light Gray Candle
+C Lime Shulker Box
+C Lime Stained Glass
+C Magenta Shulker Box
+C Magenta Stained Glass
+C Minecart with Chest
+C Minecart with Furnace
+C Minecart with Hopper
+C Minecart with TNT
+C Mossy Cobblestone Slab
+C Mossy Cobblestone Stairs
+C Mossy Cobblestone Wall
+C Mossy Stone Bricks
+C Mud Brick Slab
+C Mud Brick Stairs
+C Mud Brick Wall
+C Nether Brick Fence
+C Nether Brick Slab
+C Nether Brick Stairs
+C Nether Brick Wall
+C Nether Gold Ore
+C Nether Wart Block
+C Oak Fence Gate
+C Ominous Trial Key
+C Orange Shulker Box
+C Orange Stained Glass
+C Pale Oak Door
+C Pale Oak Fence
+C Pale Oak Log
+C Pale Oak Planks
+C Pale Oak Sapling
+C Pink Shulker Box
+C Pink Stained Glass
+C Polished Andesite Slab
+C Polished Andesite Stairs
+C Polished Blackstone Bricks
+C Polished Blackstone Button
+C Polished Blackstone Slab
+C Polished Blackstone Stairs
+C Polished Blackstone Wall
+C Polished Cinnabar Slab
+C Polished Cinnabar Stairs
+C Polished Cinnabar Wall
+C Polished Deepslate Slab
+C Polished Deepslate Stairs
+C Polished Deepslate Wall
+C Polished Diorite Slab
+C Polished Diorite Stairs
+C Polished Granite Slab
+C Polished Granite Stairs
+C Powder Snow Bucket
+C Powder Snow Cauldron
+C Prismarine Brick Slab
+C Purple Shulker Box
+C Purple Stained Glass
+C Red Nether Bricks
+B Red Shulker Box
+B Red Stained Glass
+B Repeating Command Block
+B Resin Brick Slab
+B Resin Brick Stairs
+B Resin Brick Wall
+B Smooth Stone Slab
+B Stone Brick Slab
+B Stone Brick Stairs
+B Stone Brick Wall
+B Stone Pressure Plate
+B Stripped Oak Log
+B Sulfur Brick Slab
+B Sulfur Brick Stairs
+B Sulfur Brick Wall
+B Sweet Berry Bush
+B Tuff Brick Slab
+B Tuff Brick Stairs
+B Tuff Brick Wall
+B Wheat (Crop Block)
+B White Shulker Box
+B White Stained Glass
+B Yellow Shulker Box
+B Yellow Stained Glass
+B Acacia Boat with Chest
+B Bamboo Raft with Chest
+B Birch Boat with Chest
+B Block of Lapis Lazuli
+B Block of Raw Copper
+B Block of Raw Iron
+B Block of Stripped Bamboo
+B Bucket of Sulfur Cube
+B Bucket of Tropical Fish
+B Cake with Black Candle
+B Cake with Blue Candle
+B Cake with Brown Candle
+B Cake with Cyan Candle
+B Cake with Gray Candle
+B Cake with Green Candle
+B Cake with Lime Candle
+B Cake with Magenta Candle
+B Cake with Orange Candle
+B Cake with Pink Candle
+B Cake with Purple Candle
+B Cake with Red Candle
+B Cake with White Candle
+B Cake with Yellow Candle
+B Carrot on a Stick
+B Cherry Boat with Chest
+B Cracked Polished Blackstone Bricks
+B Dark Oak Fence Gate
+B Deepslate Lapis Lazuli Ore
+B End Stone Brick Slab
+B End Stone Brick Stairs
+B End Stone Brick Wall
+B Infested Mossy Stone Bricks
+B Jungle Boat with Chest
+B Light Blue Shulker Box
+B Light Gray Shulker Box
+B Minecart with Command Block
+B Mossy Stone Brick Slab
+B Mossy Stone Brick Wall
+B Oak Boat with Chest
+B Pale Oak Fence Gate
+B Polished Blackstone Brick Slab
+B Polished Blackstone Brick Stairs
+B Polished Blackstone Brick Wall
+B Polished Blackstone Pressure Plate
+B Poplar Boat with Chest
+B Red Nether Brick Slab
+B Red Nether Brick Stairs
+B Red Nether Brick Wall
+B Spruce Boat with Chest
+B Stripped Dark Oak Log
+B Stripped Pale Oak Log
+B Cake with Light Blue Candle
+B Cake with Light Gray Candle
+B Dark Oak Boat with Chest
+B Pale Oak Boat with Chest
+B Warped Fungus on a Stick
+B Bamboo Hanging Sign
+B Exposed Copper Chest
+B Exposed Copper Lantern
+B Frog Spawn Egg
+A Oxidized Copper Chest
+A Oxidized Copper Lantern
+A Waxed Copper Chest
+A Waxed Copper Lantern
+A Weathered Copper Chest
+A Weathered Copper Lantern
+A Black Stained Glass Pane
+A Blue Stained Glass Pane
+A Brown Stained Glass Pane
+A Cyan Stained Glass Pane
+A Gray Stained Glass Pane
+A Green Stained Glass Pane
+A Lime Stained Glass Pane
+A Magenta Stained Glass Pane
+A Orange Stained Glass Pane
+A Pink Stained Glass Pane
+A Purple Stained Glass Pane
+A Red Stained Glass Pane
+A Waxed Exposed Copper Lantern
+A Waxed Oxidized Copper Lantern
+A Waxed Weathered Copper Lantern
+A White Stained Glass Pane
+A Yellow Stained Glass Pane
+A Light Blue Stained Glass Pane
+A Light Gray Stained Glass Pane
+E Prismarine
+E Sulfur
+E Torchflower
+E Acacia Boat
+E Birch Boat
+E Birch Slab
+E Birch Stairs
+E Cherry Boat
+E Chiseled Sandstone
+E Chiseled Tuff
+E Cut Sandstone
+D Jungle Boat
+D Note Block
+D Poplar Boat
+D Powder Snow
+D Red Sandstone
+D Sandstone Slab
+D Sandstone Stairs
+D Sandstone Wall
+D Smooth Sandstone
+D Spruce Boat
+D Warped Fungus
+C Chiseled Red Sandstone
+C Cut Red Sandstone
+C Cut Sandstone Slab
+C Dark Oak Boat
+C Dark Oak Shelf
+C Dark Oak Wood
+C Pale Oak Boat
+C Pale Oak Shelf
+C Pale Oak Wood
+C Prismarine Brick Stairs
+C Red Sandstone Slab
+C Red Sandstone Stairs
+B Red Sandstone Wall
+B Smooth Red Sandstone
+B Smooth Sandstone Slab
+B Smooth Sandstone Stairs
+B Cut Red Sandstone Slab
+B Infested Chiseled Stone Bricks
+B Infested Cracked Stone Bricks
+B Light Blue Stained Glass
+B Light Gray Stained Glass
+B Mossy Stone Brick Stairs
+B Smooth Red Sandstone Slab
+B Smooth Red Sandstone Stairs
+B Exposed Copper
+B Oxidized Copper
+B Weathered Copper
+B Fox Spawn Egg
+A Waxed Exposed Copper
+A Waxed Oxidized Copper
+A Waxed Weathered Copper
+A Waxed Exposed Copper Chest
+A Waxed Oxidized Copper Chest
+A Waxed Weathered Copper Chest
+E Chiseled Sulfur
+E Dark Prismarine
+D Polished Sulfur
+D Potent Sulfur
+D Prismarine Crystals
+D Prismarine Shard
+D Prismarine Slab
+D Prismarine Stairs
+D Prismarine Wall
+D Sulfur Slab
+D Sulfur Spike
+D Sulfur Stairs
+D Sulfur Wall
+D Torchflower Crop
+C Dark Prismarine Slab
+C Dark Prismarine Stairs
+C Polished Sulfur Slab
+C Polished Sulfur Stairs
+C Polished Sulfur Wall
+B Stripped Dark Oak Wood
+B Stripped Pale Oak Wood
+B Cod Spawn Egg
+B Cow Spawn Egg
+B Exposed Copper Bars
+B Exposed Copper Bulb
+B Exposed Copper Chain
+B Exposed Copper Door
+B Exposed Copper Grate
+B Exposed Copper Trapdoor
+A Oxidized Copper Bars
+A Oxidized Copper Bulb
+A Oxidized Copper Chain
+A Oxidized Copper Door
+A Oxidized Copper Grate
+A Oxidized Copper Trapdoor
+A Vex Spawn Egg
+A Weathered Copper Bars
+A Weathered Copper Bulb
+A Weathered Copper Chain
+A Weathered Copper Door
+A Weathered Copper Grate
+A Weathered Copper Trapdoor
+A Exposed Copper Golem Statue
+A Oxidized Copper Golem Statue
+A Sulfur Cube Spawn Egg
+A Waxed Exposed Copper Bars
+A Waxed Exposed Copper Bulb
+A Waxed Exposed Copper Chain
+A Waxed Exposed Copper Door
+A Waxed Exposed Copper Grate
+A Waxed Exposed Copper Trapdoor
+A Waxed Oxidized Copper Bars
+A Waxed Oxidized Copper Bulb
+A Waxed Oxidized Copper Chain
+A Waxed Oxidized Copper Door
+A Waxed Oxidized Copper Grate
+A Waxed Oxidized Copper Trapdoor
+A Waxed Weathered Copper Bars
+A Waxed Weathered Copper Bulb
+A Waxed Weathered Copper Chain
+A Waxed Weathered Copper Door
+A Waxed Weathered Copper Grate
+A Waxed Weathered Copper Trapdoor
+A Weathered Copper Golem Statue
+A Waxed Exposed Copper Golem Statue
+A Waxed Oxidized Copper Golem Statue
+A Waxed Weathered Copper Golem Statue
+B Bee Spawn Egg
+B Cat Spawn Egg
+B Bat Spawn Egg
+B Goat Spawn Egg
+B Ghast Spawn Egg
+A Happy Ghast Spawn Egg` },
+
+{ id: 'nintendo-series', lvl: 2, cat: 'Video games', src: "Nintendo", q: "Name a Nintendo game series", a: `
+E Super Mario | Mario | Super Mario Bros
+E The Legend of Zelda | Zelda | LoZ
+E Pokémon
+E Super Smash Bros. | Smash Bros | Smash | SSB
+E Mario Kart
+E Animal Crossing | AC
+E Kirby
+E Donkey Kong | DK | Donkey Kong Country
+E Metroid
+E Splatoon
+E Fire Emblem | FE
+E Pikmin
+E Luigi's Mansion
+E Mario Party
+E Paper Mario
+E Star Fox
+E Yoshi | Yoshi's Island
+E WarioWare
+E Xenoblade Chronicles | Xenoblade
+E F-Zero
+E EarthBound | Mother
+E Kid Icarus
+E Punch-Out!!
+E Wii Sports
+E Wii Fit
+D Mario & Luigi
+D Mario Tennis
+D Mario Golf
+D Mario Strikers | Super Mario Strikers
+D Wario Land
+D Mario vs. Donkey Kong | MvDK
+D Pokémon Mystery Dungeon | PMD
+D Pokémon Ranger
+D Pokémon Snap
+D Pokémon Stadium
+D Pokémon Rumble
+D Mario Baseball | Mario Super Sluggers | Mario Superstar Baseball
+D Advance Wars
+D Golden Sun
+D Rhythm Heaven | Rhythm Tengoku | Rhythm Paradise
+D Brain Age | Brain Training
+D Nintendogs
+D Pilotwings
+C Wave Race
+C 1080° Snowboarding
+C Excite | Excitebike | Excite Truck | Excitebots
+C Balloon Fight
+C Ice Climber
+C Duck Hunt
+C Clu Clu Land
+C Wrecking Crew
+C Dr. Mario | Doctor Mario
+C Picross | Mario's Picross | Picross DS
+C Picross 3D
+C Panel de Pon | Puzzle League | Tetris Attack
+C BoxBoy!
+C Big Brain Academy
+C Clubhouse Games | 42 All-Time Classics
+C English Training
+C Art Academy | DS Art Academy
+B Style Savvy | Style Boutique | Girls Mode
+B Pushmo | Pullblox | Hikuosu
+B Dillon's Rolling Western
+B Chibi-Robo!
+B Custom Robo
+B Mario Paint | Mario Artist
+B Kururin | Kuru Kuru Kururin
+B Fossil Fighters
+B Starfy | The Legendary Starfy | Densetsu no Starfy
+B Famicom Detective Club | Famicom Tantei Club
+B Another Code | Trace Memory
+B Endless Ocean | Forever Blue
+B Sin and Punishment
+B Tomodachi | Tomodachi Collection | Tomodachi Life
+A NES Remix
+A Wii Play
+A Wii Party
+A Game & Watch Gallery
+A Nintendo Labo | Labo
+A Jam with the Band | Daigasso Band Brothers
+A Electroplankton
+A Kousoku Card Battle: Card Hero | Card Hero
+S Calciobit | Nintendo Pocket Football Club` },
+
+{ id: 'game-mascots', lvl: 2, open: true, cat: 'Video games', src: "Any series", q: "Name a video game mascot", a: `
+E Mario | Super Mario
+E Sonic the Hedgehog | Sonic
+E Pikachu
+E Pac-Man
+E Kirby
+E Link | Link (Zelda)
+E Crash Bandicoot | Crash
+E Master Chief | John-117 | Master Chief Petty Officer John-117
+E Donkey Kong | DK
+E Yoshi
+E Mega Man | Rockman
+E Luigi
+E Samus Aran | Samus
+E Kratos
+E Lara Croft
+E Steve (Minecraft) | Minecraft Steve | Steve
+E Spyro the Dragon | Spyro
+E Rayman
+E Astro Bot | Astro
+E Ratchet
+E Clank
+E Sackboy
+E Creeper
+E Cuphead
+E Shovel Knight
+E Shantae
+E Vault Boy
+E Fox McCloud | Star Fox
+E Ryu (Street Fighter) | Ryu
+D Scorpion (Mortal Kombat) | Scorpion
+D Isabelle (Animal Crossing) | Isabelle
+D Tom Nook
+D Wario
+D Solid Snake
+D Bomberman | White Bomber
+D Q*bert
+D Sly Cooper
+D Nathan Drake
+D Princess Zelda | Zelda
+D Pit (Kid Icarus) | Pit
+D Aloy
+D Red (Angry Birds) | Angry Birds Red | Red
+D Monokuma
+D Morgana (Persona 5) | Morgana
+D Jack Frost (Atlus) | Jack Frost
+D Chocobo
+D Moogle
+D Slime (Dragon Quest) | Dragon Quest Slime | Slime
+D Cloud Strife | Cloud
+D Sora (Kingdom Hearts) | Sora
+D Sub-Zero
+D Doom Slayer | Doomguy
+D Banjo & Kazooie
+D Conker the Squirrel | Conker
+D PaRappa the Rapper | Parappa
+C Klonoa
+C Ori (Ori and the Blind Forest) | Ori
+C Rayman Rabbids | Rabbids
+C Beat (Jet Set Radio) | Beat
+C Gum (Jet Set Radio) | Gum
+C Kiryu Kazuma | Kazuma Kiryu
+C Gordon Freeman
+C Big Daddy (BioShock) | Big Daddy
+C Little Mac
+C Captain Olimar | Olimar
+C Pikmin
+C The Prince (Katamari Damacy) | Prince of All Cosmos | The Prince
+C Professor Layton | Hershel Layton
+C AiAi
+C Reiko Nagase
+C Kyo Kusanagi
+C Jin Kazama
+C Kazuya Mishima
+C Prinny
+C Leon S. Kennedy | Leon Kennedy
+C Jill Valentine
+B Sweet Tooth (Twisted Metal) | Sweet Tooth | Needles Kane
+B Duke Nukem
+B Peashooter (Plants vs. Zombies) | Peashooter
+B Sunflower (Plants vs. Zombies) | PVZ Sunflower | Sunflower
+B Aero the Acro-Bat
+B Bubsy the Bobcat | Bubsy
+B Bonk | PC Genjin
+B Jazz Jackrabbit
+B Gex
+B Glover
+B Croc | Croc the Crocodile
+B Bubblun | Bub (Bubble Bobble)
+B Bobblun | Bob (Bubble Bobble)
+B Blinx | Blinx the Time Sweeper
+B Toro Inoue | Toro | Sony Cat
+B Kuro (Doko Demo Issyo) | Kuro
+A Polygon Man
+A Carbuncle (Puyo Puyo) | Carbuncle
+A Servbot
+A Ulala
+A Ristar
+A Pocky and Rocky
+A James Pond
+A Athena Asamiya
+A Titus the Fox
+A Awesome Possum
+S Zero the Kamikaze Squirrel` },
 );

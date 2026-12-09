@@ -1,0 +1,11037 @@
+{
+ "id": "pokemon-any",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "key": "oddish",
+   "name": "Oddish",
+   "aliases": [
+    "Nazonokusa",
+    "Mystherbe",
+    "Myrapla"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gloom",
+   "name": "Gloom",
+   "aliases": [
+    "Kusaihana",
+    "Ortide",
+    "Duflor"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vileplume",
+   "name": "Vileplume",
+   "aliases": [
+    "Ruffresia",
+    "Rafflesia",
+    "Giflor"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "paras",
+   "name": "Paras",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "parasect",
+   "name": "Parasect",
+   "aliases": [
+    "Parasek"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "venonat",
+   "name": "Venonat",
+   "aliases": [
+    "Kongpang",
+    "Mimitoss",
+    "Bluzuk"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "venomoth",
+   "name": "Venomoth",
+   "aliases": [
+    "Morphon",
+    "Aéromite",
+    "Omot"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "diglett",
+   "name": "Diglett",
+   "aliases": [
+    "Digda",
+    "Taupiqueur",
+    "Alolan Diglett"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dugtrio",
+   "name": "Dugtrio",
+   "aliases": [
+    "Triopikeur",
+    "Digdri",
+    "Alolan Dugtrio"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "persian",
+   "name": "Persian",
+   "aliases": [
+    "Snobilikat",
+    "Alolan Persian"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "golduck",
+   "name": "Golduck",
+   "aliases": [
+    "Akwakwak",
+    "Entoron"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mankey",
+   "name": "Mankey",
+   "aliases": [
+    "Férosinge",
+    "Menki"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "primeape",
+   "name": "Primeape",
+   "aliases": [
+    "Okorizaru",
+    "Colossinge",
+    "Rasaff"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "growlithe",
+   "name": "Growlithe",
+   "aliases": [
+    "Gardie",
+    "Caninos",
+    "Fukano",
+    "Hisuian Growlithe"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arcanine",
+   "name": "Arcanine",
+   "aliases": [
+    "Windie",
+    "Arcanin",
+    "Arkani",
+    "Hisuian Arcanine"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poliwag",
+   "name": "Poliwag",
+   "aliases": [
+    "Nyoromo",
+    "Ptitard",
+    "Quapsel"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poliwhirl",
+   "name": "Poliwhirl",
+   "aliases": [
+    "Nyorozo",
+    "Têtarte",
+    "Quaputzi"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poliwrath",
+   "name": "Poliwrath",
+   "aliases": [
+    "Nyorobon",
+    "Tartard",
+    "Quappo"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "machop",
+   "name": "Machop",
+   "aliases": [
+    "Wanriky",
+    "Machoc",
+    "Machollo"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bellsprout",
+   "name": "Bellsprout",
+   "aliases": [
+    "Madatsubomi",
+    "Chétiflor",
+    "Knofensa"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weepinbell",
+   "name": "Weepinbell",
+   "aliases": [
+    "Utsudon",
+    "Boustiflor",
+    "Ultrigaria"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "victreebel",
+   "name": "Victreebel",
+   "aliases": [
+    "Utsubot",
+    "Empiflor",
+    "Sarzenia"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tentacool",
+   "name": "Tentacool",
+   "aliases": [
+    "Menokurage",
+    "Tentacha"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tentacruel",
+   "name": "Tentacruel",
+   "aliases": [
+    "Dokukurage",
+    "Tentoxa"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "graveler",
+   "name": "Graveler",
+   "aliases": [
+    "Golone",
+    "Gravalanch",
+    "Georok",
+    "Alolan Graveler"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "golem",
+   "name": "Golem",
+   "aliases": [
+    "Golonya",
+    "Grolem",
+    "Geowaz",
+    "Alolan Golem"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ponyta",
+   "name": "Ponyta",
+   "aliases": [
+    "Ponita",
+    "Galarian Ponyta"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rapidash",
+   "name": "Rapidash",
+   "aliases": [
+    "Gallop",
+    "Galopa",
+    "Gallopa",
+    "Galarian Rapidash"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slowpoke",
+   "name": "Slowpoke",
+   "aliases": [
+    "Yadon",
+    "Ramoloss",
+    "Flegmon",
+    "Galarian Slowpoke"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slowbro",
+   "name": "Slowbro",
+   "aliases": [
+    "Yadoran",
+    "Flagadoss",
+    "Lahmus",
+    "Galarian Slowbro"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magnemite",
+   "name": "Magnemite",
+   "aliases": [
+    "Coil",
+    "Magnéti",
+    "Magnetilo"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magneton",
+   "name": "Magneton",
+   "aliases": [
+    "Rarecoil"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "farfetchd",
+   "name": "Farfetch’d",
+   "aliases": [
+    "Kamonegi",
+    "Canarticho",
+    "Porenta",
+    "Galarian Farfetch'd"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "doduo",
+   "name": "Doduo",
+   "aliases": [
+    "Dodo",
+    "Dodu"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dodrio",
+   "name": "Dodrio",
+   "aliases": [
+    "Dodorio",
+    "Dodri"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seel",
+   "name": "Seel",
+   "aliases": [
+    "Pawou",
+    "Otaria",
+    "Jurob"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dewgong",
+   "name": "Dewgong",
+   "aliases": [
+    "Jugon",
+    "Lamantine",
+    "Jugong"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grimer",
+   "name": "Grimer",
+   "aliases": [
+    "Betbeter",
+    "Tadmorv",
+    "Sleima",
+    "Alolan Grimer"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "muk",
+   "name": "Muk",
+   "aliases": [
+    "Betbeton",
+    "Grotadmorv",
+    "Sleimok",
+    "Alolan Muk"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shellder",
+   "name": "Shellder",
+   "aliases": [
+    "Kokiyas",
+    "Muschas"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cloyster",
+   "name": "Cloyster",
+   "aliases": [
+    "Parshen",
+    "Crustabri",
+    "Austos"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gastly",
+   "name": "Gastly",
+   "aliases": [
+    "Ghos",
+    "Fantominus",
+    "Nebulak"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "haunter",
+   "name": "Haunter",
+   "aliases": [
+    "Ghost",
+    "Spectrum",
+    "Alpollo"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drowzee",
+   "name": "Drowzee",
+   "aliases": [
+    "Sleepe",
+    "Soporifik",
+    "Traumato"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hypno",
+   "name": "Hypno",
+   "aliases": [
+    "Sleeper",
+    "Hypnomade"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "krabby",
+   "name": "Krabby",
+   "aliases": [
+    "Crab"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kingler",
+   "name": "Kingler",
+   "aliases": [
+    "Krabboss"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "voltorb",
+   "name": "Voltorb",
+   "aliases": [
+    "Biriridama",
+    "Voltorbe",
+    "Voltobal",
+    "Hisuian Voltorb"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "electrode",
+   "name": "Electrode",
+   "aliases": [
+    "Marumine",
+    "Lektrobal",
+    "Hisuian Electrode"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exeggcute",
+   "name": "Exeggcute",
+   "aliases": [
+    "Tamatama",
+    "Noeunoeuf",
+    "Owei"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exeggutor",
+   "name": "Exeggutor",
+   "aliases": [
+    "Nassy",
+    "Noadkoko",
+    "Kokowei",
+    "Alolan Exeggutor"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hitmonlee",
+   "name": "Hitmonlee",
+   "aliases": [
+    "Sawamular",
+    "Kicklee"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hitmonchan",
+   "name": "Hitmonchan",
+   "aliases": [
+    "Ebiwalar",
+    "Tygnon",
+    "Nockchan"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lickitung",
+   "name": "Lickitung",
+   "aliases": [
+    "Beroringa",
+    "Excelangue",
+    "Schlurp"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "koffing",
+   "name": "Koffing",
+   "aliases": [
+    "Dogars",
+    "Smogo",
+    "Smogon"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weezing",
+   "name": "Weezing",
+   "aliases": [
+    "Matadogas",
+    "Smogogo",
+    "Smogmog",
+    "Galarian Weezing"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rhyhorn",
+   "name": "Rhyhorn",
+   "aliases": [
+    "Sihorn",
+    "Rhinocorne",
+    "Rihorn"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rhydon",
+   "name": "Rhydon",
+   "aliases": [
+    "Sidon",
+    "Rhinoféros",
+    "Rizeros"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tangela",
+   "name": "Tangela",
+   "aliases": [
+    "Monjara",
+    "Saquedeneu"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kangaskhan",
+   "name": "Kangaskhan",
+   "aliases": [
+    "Garura",
+    "Kangourex",
+    "Kangama"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "horsea",
+   "name": "Horsea",
+   "aliases": [
+    "Tattu",
+    "Hypotrempe",
+    "Seeper"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seadra",
+   "name": "Seadra",
+   "aliases": [
+    "Hypocéan",
+    "Seemon"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "goldeen",
+   "name": "Goldeen",
+   "aliases": [
+    "Tosakinto",
+    "Poissirène",
+    "Goldini"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seaking",
+   "name": "Seaking",
+   "aliases": [
+    "Azumao",
+    "Poissoroy",
+    "Golking"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "staryu",
+   "name": "Staryu",
+   "aliases": [
+    "Hitodeman",
+    "Stari",
+    "Sterndu"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "starmie",
+   "name": "Starmie",
+   "aliases": [
+    "Staross"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mrmime",
+   "name": "Mr. Mime",
+   "aliases": [
+    "Barrierd",
+    "M. Mime",
+    "Pantimos",
+    "Galarian Mr. Mime"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scyther",
+   "name": "Scyther",
+   "aliases": [
+    "Strike",
+    "Insécateur",
+    "Sichlor"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jynx",
+   "name": "Jynx",
+   "aliases": [
+    "Rougela",
+    "Lippoutou",
+    "Rossana"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "electabuzz",
+   "name": "Electabuzz",
+   "aliases": [
+    "Eleboo",
+    "Élektek"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmar",
+   "name": "Magmar",
+   "aliases": [
+    "Boober"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pinsir",
+   "name": "Pinsir",
+   "aliases": [
+    "Kailios",
+    "Scarabrute"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tauros",
+   "name": "Tauros",
+   "aliases": [
+    "Kentauros",
+    "Paldean Tauros",
+    "Combat Breed Tauros",
+    "Blaze Breed Tauros",
+    "Aqua Breed Tauros"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "porygon",
+   "name": "Porygon",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "omanyte",
+   "name": "Omanyte",
+   "aliases": [
+    "Omnite",
+    "Amonita",
+    "Amonitas"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "omastar",
+   "name": "Omastar",
+   "aliases": [
+    "Omstar",
+    "Amonistar",
+    "Amoroso"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kabuto",
+   "name": "Kabuto",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kabutops",
+   "name": "Kabutops",
+   "aliases": [],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aerodactyl",
+   "name": "Aerodactyl",
+   "aliases": [
+    "Ptera"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "articuno",
+   "name": "Articuno",
+   "aliases": [
+    "Freezer",
+    "Artikodin",
+    "Arktos",
+    "Galarian Articuno"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "moltres",
+   "name": "Moltres",
+   "aliases": [
+    "Fire",
+    "Sulfura",
+    "Lavados",
+    "Galarian Moltres"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dratini",
+   "name": "Dratini",
+   "aliases": [
+    "Miniryu",
+    "Minidraco"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bayleef",
+   "name": "Bayleef",
+   "aliases": [
+    "Bayleaf",
+    "Macronium",
+    "Lorblatt"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "meganium",
+   "name": "Meganium",
+   "aliases": [
+    "Meganie"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quilava",
+   "name": "Quilava",
+   "aliases": [
+    "Magmarashi",
+    "Feurisson",
+    "Igelavar"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "typhlosion",
+   "name": "Typhlosion",
+   "aliases": [
+    "Bakphoon",
+    "Tornupto",
+    "Hisuian Typhlosion"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "croconaw",
+   "name": "Croconaw",
+   "aliases": [
+    "Alligates",
+    "Crocrodil",
+    "Tyracroc"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "feraligatr",
+   "name": "Feraligatr",
+   "aliases": [
+    "Ordile",
+    "Aligatueur",
+    "Impergator"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sentret",
+   "name": "Sentret",
+   "aliases": [
+    "Otachi",
+    "Fouinette",
+    "Wiesor"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "furret",
+   "name": "Furret",
+   "aliases": [
+    "Ootachi",
+    "Fouinar",
+    "Wiesenior"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hoothoot",
+   "name": "Hoothoot",
+   "aliases": [
+    "Hoho"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "noctowl",
+   "name": "Noctowl",
+   "aliases": [
+    "Yorunozuku",
+    "Noarfang",
+    "Noctuh"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ledyba",
+   "name": "Ledyba",
+   "aliases": [
+    "Rediba",
+    "Coxy"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ledian",
+   "name": "Ledian",
+   "aliases": [
+    "Redian",
+    "Coxyclaque"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spinarak",
+   "name": "Spinarak",
+   "aliases": [
+    "Itomaru",
+    "Mimigal",
+    "Webarak"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ariados",
+   "name": "Ariados",
+   "aliases": [
+    "Migalos"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chinchou",
+   "name": "Chinchou",
+   "aliases": [
+    "Chonchie",
+    "Loupio",
+    "Lampi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lanturn",
+   "name": "Lanturn",
+   "aliases": [
+    "Lantern"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cleffa",
+   "name": "Cleffa",
+   "aliases": [
+    "Py",
+    "Mélo",
+    "Pii"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "togetic",
+   "name": "Togetic",
+   "aliases": [
+    "Togechick"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "natu",
+   "name": "Natu",
+   "aliases": [
+    "Naty"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "xatu",
+   "name": "Xatu",
+   "aliases": [
+    "Natio"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mareep",
+   "name": "Mareep",
+   "aliases": [
+    "Merriep",
+    "Wattouat",
+    "Voltilamm"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flaaffy",
+   "name": "Flaaffy",
+   "aliases": [
+    "Mokoko",
+    "Lainergie",
+    "Waaty"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ampharos",
+   "name": "Ampharos",
+   "aliases": [
+    "Denryu",
+    "Pharamp"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bellossom",
+   "name": "Bellossom",
+   "aliases": [
+    "Kireihana",
+    "Joliflor",
+    "Blubella"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "marill",
+   "name": "Marill",
+   "aliases": [
+    "Maril"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "azumarill",
+   "name": "Azumarill",
+   "aliases": [
+    "Marilli"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sudowoodo",
+   "name": "Sudowoodo",
+   "aliases": [
+    "Usokkie",
+    "Simularbre",
+    "Mogelbaum"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "politoed",
+   "name": "Politoed",
+   "aliases": [
+    "Nyorotono",
+    "Tarpaud",
+    "Quaxo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hoppip",
+   "name": "Hoppip",
+   "aliases": [
+    "Hanecco",
+    "Granivol",
+    "Hoppspross"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skiploom",
+   "name": "Skiploom",
+   "aliases": [
+    "Popocco",
+    "Floravol",
+    "Hubelupf"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jumpluff",
+   "name": "Jumpluff",
+   "aliases": [
+    "Watacco",
+    "Cotovol",
+    "Papungha"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aipom",
+   "name": "Aipom",
+   "aliases": [
+    "Eipam",
+    "Capumain",
+    "Griffel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sunkern",
+   "name": "Sunkern",
+   "aliases": [
+    "Himanuts",
+    "Tournegrin",
+    "Sonnkern"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sunflora",
+   "name": "Sunflora",
+   "aliases": [
+    "Kimawari",
+    "Héliatronc",
+    "Sonnflora"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yanma",
+   "name": "Yanma",
+   "aliases": [
+    "Yanyanma"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wooper",
+   "name": "Wooper",
+   "aliases": [
+    "Upah",
+    "Axoloto",
+    "Felino",
+    "Paldean Wooper"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quagsire",
+   "name": "Quagsire",
+   "aliases": [
+    "Nuoh",
+    "Maraiste",
+    "Morlord"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "murkrow",
+   "name": "Murkrow",
+   "aliases": [
+    "Yamikarasu",
+    "Cornèbre",
+    "Kramurx"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "misdreavus",
+   "name": "Misdreavus",
+   "aliases": [
+    "Muma",
+    "Feuforêve",
+    "Traunfugil"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "unown",
+   "name": "Unown",
+   "aliases": [
+    "Unknown",
+    "Zarbi",
+    "Icognito"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "girafarig",
+   "name": "Girafarig",
+   "aliases": [
+    "Kirinriki"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pineco",
+   "name": "Pineco",
+   "aliases": [
+    "Kunugidama",
+    "Pomdepik",
+    "Tannza"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "forretress",
+   "name": "Forretress",
+   "aliases": [
+    "Foretos",
+    "Foretress",
+    "Forstellka"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gligar",
+   "name": "Gligar",
+   "aliases": [
+    "Gliger",
+    "Scorplane",
+    "Skorgla"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "steelix",
+   "name": "Steelix",
+   "aliases": [
+    "Haganeil",
+    "Stahlos"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snubbull",
+   "name": "Snubbull",
+   "aliases": [
+    "Bulu"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "granbull",
+   "name": "Granbull",
+   "aliases": [
+    "Granbulu"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "qwilfish",
+   "name": "Qwilfish",
+   "aliases": [
+    "Harysen",
+    "Baldorfish",
+    "Hisuian Qwilfish"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sneasel",
+   "name": "Sneasel",
+   "aliases": [
+    "Nyula",
+    "Farfuret",
+    "Sniebel",
+    "Hisuian Sneasel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "teddiursa",
+   "name": "Teddiursa",
+   "aliases": [
+    "Himeguma"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ursaring",
+   "name": "Ursaring",
+   "aliases": [
+    "Ringuma"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slugma",
+   "name": "Slugma",
+   "aliases": [
+    "Magmag",
+    "Limagma",
+    "Schneckmag"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magcargo",
+   "name": "Magcargo",
+   "aliases": [
+    "Magcargot",
+    "Volcaropod"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swinub",
+   "name": "Swinub",
+   "aliases": [
+    "Urimoo",
+    "Marcacrin",
+    "Quiekel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "piloswine",
+   "name": "Piloswine",
+   "aliases": [
+    "Inomoo",
+    "Cochignon",
+    "Keifel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "corsola",
+   "name": "Corsola",
+   "aliases": [
+    "Sunnygo",
+    "Corayon",
+    "Corasonn",
+    "Galarian Corsola"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "remoraid",
+   "name": "Remoraid",
+   "aliases": [
+    "Teppouo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "octillery",
+   "name": "Octillery",
+   "aliases": [
+    "Okutank"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "delibird",
+   "name": "Delibird",
+   "aliases": [
+    "Cadoizo",
+    "Botogel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mantine",
+   "name": "Mantine",
+   "aliases": [
+    "Mantain",
+    "Démanta",
+    "Mantax"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skarmory",
+   "name": "Skarmory",
+   "aliases": [
+    "Airmd",
+    "Airmure",
+    "Panzaeron"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "houndoom",
+   "name": "Houndoom",
+   "aliases": [
+    "Hellgar",
+    "Démolosse",
+    "Hundemon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kingdra",
+   "name": "Kingdra",
+   "aliases": [
+    "Hyporoi",
+    "Seedraking"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "phanpy",
+   "name": "Phanpy",
+   "aliases": [
+    "Gomazou"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "donphan",
+   "name": "Donphan",
+   "aliases": [
+    "Donfan"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "porygon2",
+   "name": "Porygon2",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stantler",
+   "name": "Stantler",
+   "aliases": [
+    "Odoshishi",
+    "Cerfrousse",
+    "Damhirplex"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smeargle",
+   "name": "Smeargle",
+   "aliases": [
+    "Doble",
+    "Queulorior",
+    "Farbeagle"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tyrogue",
+   "name": "Tyrogue",
+   "aliases": [
+    "Balkie",
+    "Debugant",
+    "Rabauz"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hitmontop",
+   "name": "Hitmontop",
+   "aliases": [
+    "Kapoerer",
+    "Kapoera"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoochum",
+   "name": "Smoochum",
+   "aliases": [
+    "Muchul",
+    "Lippouti",
+    "Kussilla"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "elekid",
+   "name": "Elekid",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magby",
+   "name": "Magby",
+   "aliases": [
+    "Buby"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "miltank",
+   "name": "Miltank",
+   "aliases": [
+    "Écrémeuh"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blissey",
+   "name": "Blissey",
+   "aliases": [
+    "Happinas",
+    "Leuphorie",
+    "Heiteira"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "raikou",
+   "name": "Raikou",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "entei",
+   "name": "Entei",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "suicune",
+   "name": "Suicune",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "larvitar",
+   "name": "Larvitar",
+   "aliases": [
+    "Yogiras",
+    "Embrylex"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grovyle",
+   "name": "Grovyle",
+   "aliases": [
+    "Juptile",
+    "Massko",
+    "Reptain"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "combusken",
+   "name": "Combusken",
+   "aliases": [
+    "Wakasyamo",
+    "Galifeu",
+    "Jungglut"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "marshtomp",
+   "name": "Marshtomp",
+   "aliases": [
+    "Numacraw",
+    "Flobio",
+    "Moorabbel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poochyena",
+   "name": "Poochyena",
+   "aliases": [
+    "Pochiena",
+    "Medhyèna",
+    "Fiffyen"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mightyena",
+   "name": "Mightyena",
+   "aliases": [
+    "Graena",
+    "Grahyèna",
+    "Magnayen"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zigzagoon",
+   "name": "Zigzagoon",
+   "aliases": [
+    "Jiguzaguma",
+    "Zigzaton",
+    "Zigzachs",
+    "Galarian Zigzagoon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "linoone",
+   "name": "Linoone",
+   "aliases": [
+    "Massuguma",
+    "Linéon",
+    "Geradaks",
+    "Galarian Linoone"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wurmple",
+   "name": "Wurmple",
+   "aliases": [
+    "Kemusso",
+    "Chenipotte",
+    "Waumpel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "silcoon",
+   "name": "Silcoon",
+   "aliases": [
+    "Karasalis",
+    "Armulys",
+    "Schaloko"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cascoon",
+   "name": "Cascoon",
+   "aliases": [
+    "Mayuld",
+    "Blindalys",
+    "Panekon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dustox",
+   "name": "Dustox",
+   "aliases": [
+    "Dokucale",
+    "Papinox",
+    "Pudox"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lotad",
+   "name": "Lotad",
+   "aliases": [
+    "Hassboh",
+    "Nénupiot",
+    "Loturzel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lombre",
+   "name": "Lombre",
+   "aliases": [
+    "Hasubrero",
+    "Lombrero"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ludicolo",
+   "name": "Ludicolo",
+   "aliases": [
+    "Runpappa",
+    "Kappalores"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seedot",
+   "name": "Seedot",
+   "aliases": [
+    "Taneboh",
+    "Grainipiot",
+    "Samurzel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nuzleaf",
+   "name": "Nuzleaf",
+   "aliases": [
+    "Konohana",
+    "Pifeuil",
+    "Blanas"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shiftry",
+   "name": "Shiftry",
+   "aliases": [
+    "Dirteng",
+    "Tengalice",
+    "Tengulist"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "taillow",
+   "name": "Taillow",
+   "aliases": [
+    "Subame",
+    "Nirondelle",
+    "Schwalbini"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swellow",
+   "name": "Swellow",
+   "aliases": [
+    "Ohsubame",
+    "Hélédelle",
+    "Schwalboss"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wingull",
+   "name": "Wingull",
+   "aliases": [
+    "Camome",
+    "Goélise"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pelipper",
+   "name": "Pelipper",
+   "aliases": [
+    "Bekipan"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kirlia",
+   "name": "Kirlia",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "surskit",
+   "name": "Surskit",
+   "aliases": [
+    "Ametama",
+    "Arakdo",
+    "Gehweiher"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "masquerain",
+   "name": "Masquerain",
+   "aliases": [
+    "Amemoth",
+    "Maskadra",
+    "Maskeregen"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shroomish",
+   "name": "Shroomish",
+   "aliases": [
+    "Kinococo",
+    "Balignon",
+    "Knilz"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "breloom",
+   "name": "Breloom",
+   "aliases": [
+    "Kinogassa",
+    "Chapignon",
+    "Kapilz"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slakoth",
+   "name": "Slakoth",
+   "aliases": [
+    "Namakero",
+    "Parecool",
+    "Bummelz"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vigoroth",
+   "name": "Vigoroth",
+   "aliases": [
+    "Yarukimono",
+    "Muntier"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slaking",
+   "name": "Slaking",
+   "aliases": [
+    "Kekking",
+    "Monaflèmit",
+    "Letarking"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nincada",
+   "name": "Nincada",
+   "aliases": [
+    "Tutinin",
+    "Ningale"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ninjask",
+   "name": "Ninjask",
+   "aliases": [
+    "Tekkanin"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shedinja",
+   "name": "Shedinja",
+   "aliases": [
+    "Nukenin",
+    "Munja",
+    "Ninjatom"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whismur",
+   "name": "Whismur",
+   "aliases": [
+    "Gonyonyo",
+    "Chuchmur",
+    "Flurmel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "loudred",
+   "name": "Loudred",
+   "aliases": [
+    "Dogohmb",
+    "Ramboum",
+    "Krakeelo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "exploud",
+   "name": "Exploud",
+   "aliases": [
+    "Bakuong",
+    "Brouhabam",
+    "Krawumms"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "makuhita",
+   "name": "Makuhita",
+   "aliases": [
+    "Makunoshita"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hariyama",
+   "name": "Hariyama",
+   "aliases": [
+    "Hariteyama"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "azurill",
+   "name": "Azurill",
+   "aliases": [
+    "Ruriri"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nosepass",
+   "name": "Nosepass",
+   "aliases": [
+    "Tarinor",
+    "Nasgnet"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skitty",
+   "name": "Skitty",
+   "aliases": [
+    "Eneco"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "delcatty",
+   "name": "Delcatty",
+   "aliases": [
+    "Enekororo",
+    "Enekoro"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sableye",
+   "name": "Sableye",
+   "aliases": [
+    "Yamirami",
+    "Ténéfix",
+    "Zobiris"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mawile",
+   "name": "Mawile",
+   "aliases": [
+    "Kucheat",
+    "Mysdibule",
+    "Flunkifer"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aron",
+   "name": "Aron",
+   "aliases": [
+    "Cokodora",
+    "Galekid",
+    "Stollunior"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lairon",
+   "name": "Lairon",
+   "aliases": [
+    "Kodora",
+    "Galegon",
+    "Stollrak"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "meditite",
+   "name": "Meditite",
+   "aliases": [
+    "Asanan",
+    "Méditikka",
+    "Meditie"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "medicham",
+   "name": "Medicham",
+   "aliases": [
+    "Charem",
+    "Charmina",
+    "Meditalis"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "electrike",
+   "name": "Electrike",
+   "aliases": [
+    "Rakurai",
+    "Dynavolt",
+    "Frizelbliz"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "manectric",
+   "name": "Manectric",
+   "aliases": [
+    "Livolt",
+    "Élecsprint",
+    "Voltenso"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "plusle",
+   "name": "Plusle",
+   "aliases": [
+    "Prasle",
+    "Posipi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "minun",
+   "name": "Minun",
+   "aliases": [
+    "Négapi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "volbeat",
+   "name": "Volbeat",
+   "aliases": [
+    "Barubeat",
+    "Muciole"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "illumise",
+   "name": "Illumise",
+   "aliases": [
+    "Lumivole"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "roselia",
+   "name": "Roselia",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gulpin",
+   "name": "Gulpin",
+   "aliases": [
+    "Gokulin",
+    "Gloupti",
+    "Schluppuck"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swalot",
+   "name": "Swalot",
+   "aliases": [
+    "Marunoom",
+    "Avaltout",
+    "Schlukwech"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "carvanha",
+   "name": "Carvanha",
+   "aliases": [
+    "Kibanha",
+    "Kanivanha"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sharpedo",
+   "name": "Sharpedo",
+   "aliases": [
+    "Samehader",
+    "Tohaido"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wailmer",
+   "name": "Wailmer",
+   "aliases": [
+    "Hoeruko"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wailord",
+   "name": "Wailord",
+   "aliases": [
+    "Whaloh"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "numel",
+   "name": "Numel",
+   "aliases": [
+    "Donmel",
+    "Chamallot",
+    "Camaub"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "camerupt",
+   "name": "Camerupt",
+   "aliases": [
+    "Bakuuda"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "torkoal",
+   "name": "Torkoal",
+   "aliases": [
+    "Cotoise",
+    "Chartor",
+    "Qurtel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spoink",
+   "name": "Spoink",
+   "aliases": [
+    "Baneboo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grumpig",
+   "name": "Grumpig",
+   "aliases": [
+    "Boopig",
+    "Groret",
+    "Groink"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spinda",
+   "name": "Spinda",
+   "aliases": [
+    "Patcheel",
+    "Pandir"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trapinch",
+   "name": "Trapinch",
+   "aliases": [
+    "Nuckrar",
+    "Kraknoix",
+    "Knacklion"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vibrava",
+   "name": "Vibrava",
+   "aliases": [
+    "Vibraninf"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flygon",
+   "name": "Flygon",
+   "aliases": [
+    "Libégon",
+    "Libelldra"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cacnea",
+   "name": "Cacnea",
+   "aliases": [
+    "Sabonea",
+    "Tuska"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cacturne",
+   "name": "Cacturne",
+   "aliases": [
+    "Noctus",
+    "Noktuska"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swablu",
+   "name": "Swablu",
+   "aliases": [
+    "Tyltto",
+    "Tylton",
+    "Wablu"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "altaria",
+   "name": "Altaria",
+   "aliases": [
+    "Tyltalis"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zangoose",
+   "name": "Zangoose",
+   "aliases": [
+    "Mangriff",
+    "Sengo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seviper",
+   "name": "Seviper",
+   "aliases": [
+    "Habunake",
+    "Vipitis"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lunatone",
+   "name": "Lunatone",
+   "aliases": [
+    "Séléroc",
+    "Lunastein"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "solrock",
+   "name": "Solrock",
+   "aliases": [
+    "Solaroc",
+    "Sonnfel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "barboach",
+   "name": "Barboach",
+   "aliases": [
+    "Dojoach",
+    "Barloche",
+    "Schmerbe"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whiscash",
+   "name": "Whiscash",
+   "aliases": [
+    "Namazun",
+    "Barbicha",
+    "Welsar"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "corphish",
+   "name": "Corphish",
+   "aliases": [
+    "Heigani",
+    "Écrapince",
+    "Krebscorps"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crawdaunt",
+   "name": "Crawdaunt",
+   "aliases": [
+    "Shizariger",
+    "Colhomard",
+    "Krebutack"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "baltoy",
+   "name": "Baltoy",
+   "aliases": [
+    "Yajilon",
+    "Balbuto",
+    "Puppance"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "claydol",
+   "name": "Claydol",
+   "aliases": [
+    "Nendoll",
+    "Kaorine",
+    "Lepumentas"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lileep",
+   "name": "Lileep",
+   "aliases": [
+    "Lilyla",
+    "Lilia",
+    "Liliep"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cradily",
+   "name": "Cradily",
+   "aliases": [
+    "Yuradle",
+    "Vacilys",
+    "Wielie"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "anorith",
+   "name": "Anorith",
+   "aliases": [
+    "Anopth"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "armaldo",
+   "name": "Armaldo",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "feebas",
+   "name": "Feebas",
+   "aliases": [
+    "Hinbass",
+    "Barpau",
+    "Barschwa"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "milotic",
+   "name": "Milotic",
+   "aliases": [
+    "Milokaross",
+    "Milobellus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "castform",
+   "name": "Castform",
+   "aliases": [
+    "Powalen",
+    "Morphéo",
+    "Formeo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kecleon",
+   "name": "Kecleon",
+   "aliases": [
+    "Kakureon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shuppet",
+   "name": "Shuppet",
+   "aliases": [
+    "Kagebouzu",
+    "Polichombr"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "banette",
+   "name": "Banette",
+   "aliases": [
+    "Juppeta",
+    "Branette"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "duskull",
+   "name": "Duskull",
+   "aliases": [
+    "Yomawaru",
+    "Skelénox",
+    "Zwirrlicht"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dusclops",
+   "name": "Dusclops",
+   "aliases": [
+    "Samayouru",
+    "Téraclope",
+    "Zwirrklop"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tropius",
+   "name": "Tropius",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chimecho",
+   "name": "Chimecho",
+   "aliases": [
+    "Chirean",
+    "Éoko",
+    "Palimpalim"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "absol",
+   "name": "Absol",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wynaut",
+   "name": "Wynaut",
+   "aliases": [
+    "Sohnano",
+    "Okéoké",
+    "Isso"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snorunt",
+   "name": "Snorunt",
+   "aliases": [
+    "Yukiwarashi",
+    "Stalgamin",
+    "Schneppke"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glalie",
+   "name": "Glalie",
+   "aliases": [
+    "Onigohri",
+    "Oniglali",
+    "Firnontor"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spheal",
+   "name": "Spheal",
+   "aliases": [
+    "Tamazarashi",
+    "Obalie",
+    "Seemops"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sealeo",
+   "name": "Sealeo",
+   "aliases": [
+    "Todoggler",
+    "Phogleur",
+    "Seejong"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "walrein",
+   "name": "Walrein",
+   "aliases": [
+    "Todoseruga",
+    "Kaimorse",
+    "Walraisa"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clamperl",
+   "name": "Clamperl",
+   "aliases": [
+    "Pearlulu",
+    "Coquiperl",
+    "Perlu"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "huntail",
+   "name": "Huntail",
+   "aliases": [
+    "Serpang",
+    "Aalabyss"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gorebyss",
+   "name": "Gorebyss",
+   "aliases": [
+    "Sakurabyss",
+    "Rosabyss",
+    "Saganabyss"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "relicanth",
+   "name": "Relicanth",
+   "aliases": [
+    "Glanth"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "luvdisc",
+   "name": "Luvdisc",
+   "aliases": [
+    "Lovecus",
+    "Lovdisc",
+    "Liebiskus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shelgon",
+   "name": "Shelgon",
+   "aliases": [
+    "Komoruu",
+    "Drackhaus",
+    "Draschel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beldum",
+   "name": "Beldum",
+   "aliases": [
+    "Dumbber",
+    "Terhal",
+    "Tanhel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "metang",
+   "name": "Metang",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "regirock",
+   "name": "Regirock",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "regice",
+   "name": "Regice",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "registeel",
+   "name": "Registeel",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grotle",
+   "name": "Grotle",
+   "aliases": [
+    "Hayashigame",
+    "Boskara",
+    "Chelcarain"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "prinplup",
+   "name": "Prinplup",
+   "aliases": [
+    "Pottaishi",
+    "Prinplouf",
+    "Pliprin"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "starly",
+   "name": "Starly",
+   "aliases": [
+    "Mukkuru",
+    "Étourmi",
+    "Staralili"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "staravia",
+   "name": "Staravia",
+   "aliases": [
+    "Mukubird",
+    "Étourvol"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "staraptor",
+   "name": "Staraptor",
+   "aliases": [
+    "Mukuhawk",
+    "Étouraptor"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bibarel",
+   "name": "Bibarel",
+   "aliases": [
+    "Beadaru",
+    "Castorno",
+    "Bidifas"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kricketot",
+   "name": "Kricketot",
+   "aliases": [
+    "Korobohshi",
+    "Crikzik",
+    "Zirpurze"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kricketune",
+   "name": "Kricketune",
+   "aliases": [
+    "Korotock",
+    "Mélokrik",
+    "Zirpeise"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "luxio",
+   "name": "Luxio",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "budew",
+   "name": "Budew",
+   "aliases": [
+    "Subomie",
+    "Rozbouton",
+    "Knospi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "roserade",
+   "name": "Roserade",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cranidos",
+   "name": "Cranidos",
+   "aliases": [
+    "Zugaidos",
+    "Kranidos",
+    "Koknodon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rampardos",
+   "name": "Rampardos",
+   "aliases": [
+    "Rampald",
+    "Charkos",
+    "Rameidon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shieldon",
+   "name": "Shieldon",
+   "aliases": [
+    "Tatetops",
+    "Dinoclier",
+    "Schilterus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bastiodon",
+   "name": "Bastiodon",
+   "aliases": [
+    "Torideps",
+    "Bollterus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "burmy",
+   "name": "Burmy",
+   "aliases": [
+    "Minomucchi",
+    "Cheniti"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wormadam",
+   "name": "Wormadam",
+   "aliases": [
+    "Minomadam",
+    "Cheniselle",
+    "Burmadame"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mothim",
+   "name": "Mothim",
+   "aliases": [
+    "Gamale",
+    "Papilord",
+    "Moterpel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "combee",
+   "name": "Combee",
+   "aliases": [
+    "Mitsuhoney",
+    "Apitrini",
+    "Wadribie"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vespiquen",
+   "name": "Vespiquen",
+   "aliases": [
+    "Beequen",
+    "Apireine",
+    "Honweisel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pachirisu",
+   "name": "Pachirisu",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buizel",
+   "name": "Buizel",
+   "aliases": [
+    "Buoysel",
+    "Mustébouée",
+    "Bamelin"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "floatzel",
+   "name": "Floatzel",
+   "aliases": [
+    "Floazel",
+    "Mustéflott",
+    "Bojelin"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherubi",
+   "name": "Cherubi",
+   "aliases": [
+    "Cherinbo",
+    "Ceribou",
+    "Kikugi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cherrim",
+   "name": "Cherrim",
+   "aliases": [
+    "Ceriflor",
+    "Kinoso"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shellos",
+   "name": "Shellos",
+   "aliases": [
+    "Karanakushi",
+    "Sancoki",
+    "Schalellos"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gastrodon",
+   "name": "Gastrodon",
+   "aliases": [
+    "Tritodon",
+    "Tritosor"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ambipom",
+   "name": "Ambipom",
+   "aliases": [
+    "Eteboth",
+    "Capidextre",
+    "Ambidiffel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drifloon",
+   "name": "Drifloon",
+   "aliases": [
+    "Fuwante",
+    "Baudrive",
+    "Driftlon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drifblim",
+   "name": "Drifblim",
+   "aliases": [
+    "Fuwaride",
+    "Grodrive",
+    "Drifzepeli"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buneary",
+   "name": "Buneary",
+   "aliases": [
+    "Mimirol",
+    "Laporeille",
+    "Haspiror"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lopunny",
+   "name": "Lopunny",
+   "aliases": [
+    "Mimilop",
+    "Lockpin",
+    "Schlapor"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mismagius",
+   "name": "Mismagius",
+   "aliases": [
+    "Mumargi",
+    "Magirêve",
+    "Traunmagil"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "honchkrow",
+   "name": "Honchkrow",
+   "aliases": [
+    "Dongkarasu",
+    "Corboss",
+    "Kramshef"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glameow",
+   "name": "Glameow",
+   "aliases": [
+    "Nyarmar",
+    "Chaglam",
+    "Charmian"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purugly",
+   "name": "Purugly",
+   "aliases": [
+    "Bunyatto",
+    "Chaffreux",
+    "Shnurgarst"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chingling",
+   "name": "Chingling",
+   "aliases": [
+    "Lisyan",
+    "Korillon",
+    "Klingplim"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stunky",
+   "name": "Stunky",
+   "aliases": [
+    "Skunpuu",
+    "Moufouette",
+    "Skunkapuh"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skuntank",
+   "name": "Skuntank",
+   "aliases": [
+    "Skutank",
+    "Moufflair"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bronzor",
+   "name": "Bronzor",
+   "aliases": [
+    "Dohmirror",
+    "Archéomire",
+    "Bronzel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bronzong",
+   "name": "Bronzong",
+   "aliases": [
+    "Dohtakun",
+    "Archéodong"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bonsly",
+   "name": "Bonsly",
+   "aliases": [
+    "Usohachi",
+    "Manzaï",
+    "Mobai"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mimejr",
+   "name": "Mime Jr.",
+   "aliases": [
+    "Manene",
+    "Pantimimi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "happiny",
+   "name": "Happiny",
+   "aliases": [
+    "Pinpuku",
+    "Ptiravi",
+    "Wonneira"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chatot",
+   "name": "Chatot",
+   "aliases": [
+    "Perap",
+    "Pijako",
+    "Plaudagei"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gabite",
+   "name": "Gabite",
+   "aliases": [
+    "Carmache",
+    "Knarksel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "munchlax",
+   "name": "Munchlax",
+   "aliases": [
+    "Gonbe",
+    "Goinfrex",
+    "Mampfaxo"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hippopotas",
+   "name": "Hippopotas",
+   "aliases": [],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hippowdon",
+   "name": "Hippowdon",
+   "aliases": [
+    "Kabaldon",
+    "Hippodocus",
+    "Hippoterus"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skorupi",
+   "name": "Skorupi",
+   "aliases": [
+    "Scorupi",
+    "Rapion",
+    "Pionskora"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drapion",
+   "name": "Drapion",
+   "aliases": [
+    "Dorapion",
+    "Drascore",
+    "Piondragi"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "croagunk",
+   "name": "Croagunk",
+   "aliases": [
+    "Gureggru",
+    "Cradopaud",
+    "Glibunkel"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toxicroak",
+   "name": "Toxicroak",
+   "aliases": [
+    "Dokurog",
+    "Coatox",
+    "Toxiquak"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "carnivine",
+   "name": "Carnivine",
+   "aliases": [
+    "Muskippa",
+    "Vortente",
+    "Venuflibis"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "finneon",
+   "name": "Finneon",
+   "aliases": [
+    "Keikouo",
+    "Écayon"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lumineon",
+   "name": "Lumineon",
+   "aliases": [
+    "Neolant"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mantyke",
+   "name": "Mantyke",
+   "aliases": [
+    "Tamanta",
+    "Babimanta",
+    "Mantirps"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "snover",
+   "name": "Snover",
+   "aliases": [
+    "Yukikaburi",
+    "Blizzi",
+    "Shnebedeck"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "abomasnow",
+   "name": "Abomasnow",
+   "aliases": [
+    "Yukinooh",
+    "Blizzaroi",
+    "Rexblisar"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "weavile",
+   "name": "Weavile",
+   "aliases": [
+    "Manyula",
+    "Dimoret",
+    "Snibunna"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magnezone",
+   "name": "Magnezone",
+   "aliases": [
+    "Jibacoil"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lickilicky",
+   "name": "Lickilicky",
+   "aliases": [
+    "Berobelt",
+    "Coudlangue",
+    "Schlurplek"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rhyperior",
+   "name": "Rhyperior",
+   "aliases": [
+    "Dosidon",
+    "Rhinastoc",
+    "Rihornior"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tangrowth",
+   "name": "Tangrowth",
+   "aliases": [
+    "Mojumbo",
+    "Bouldeneu",
+    "Tangoloss"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magmortar",
+   "name": "Magmortar",
+   "aliases": [
+    "Booburn",
+    "Maganon",
+    "Magbrant"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "togekiss",
+   "name": "Togekiss",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yanmega",
+   "name": "Yanmega",
+   "aliases": [
+    "Megayanma"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gliscor",
+   "name": "Gliscor",
+   "aliases": [
+    "Glion",
+    "Scorvol",
+    "Skorgro"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mamoswine",
+   "name": "Mamoswine",
+   "aliases": [
+    "Mammoo",
+    "Mammochon",
+    "Mamutel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "porygonz",
+   "name": "Porygon-Z",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "probopass",
+   "name": "Probopass",
+   "aliases": [
+    "Dainose",
+    "Tarinorme",
+    "Voluminas"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dusknoir",
+   "name": "Dusknoir",
+   "aliases": [
+    "Yonoir",
+    "Noctunoir",
+    "Zwirrfinst"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "froslass",
+   "name": "Froslass",
+   "aliases": [
+    "Yukimenoko",
+    "Momartik",
+    "Frosdedje"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "uxie",
+   "name": "Uxie",
+   "aliases": [
+    "Yuxie",
+    "Créhelf",
+    "Selfe"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mesprit",
+   "name": "Mesprit",
+   "aliases": [
+    "Emrit",
+    "Créfollet",
+    "Vesprit"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "azelf",
+   "name": "Azelf",
+   "aliases": [
+    "Agnome",
+    "Créfadet",
+    "Tobutz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heatran",
+   "name": "Heatran",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "regigigas",
+   "name": "Regigigas",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cresselia",
+   "name": "Cresselia",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "phione",
+   "name": "Phione",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "manaphy",
+   "name": "Manaphy",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shaymin",
+   "name": "Shaymin",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "servine",
+   "name": "Servine",
+   "aliases": [
+    "Janovy",
+    "Lianaja",
+    "Efoserp"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "serperior",
+   "name": "Serperior",
+   "aliases": [
+    "Jalorda",
+    "Majaspic",
+    "Serpiroyal"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pignite",
+   "name": "Pignite",
+   "aliases": [
+    "Chaoboo",
+    "Grotichon",
+    "Ferkokel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "emboar",
+   "name": "Emboar",
+   "aliases": [
+    "Enbuoh",
+    "Roitiflam",
+    "Flambirex"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dewott",
+   "name": "Dewott",
+   "aliases": [
+    "Futachimaru",
+    "Mateloutre",
+    "Zwottronin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "samurott",
+   "name": "Samurott",
+   "aliases": [
+    "Daikenki",
+    "Clamiral",
+    "Admurai",
+    "Hisuian Samurott"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "patrat",
+   "name": "Patrat",
+   "aliases": [
+    "Minezumi",
+    "Ratentif",
+    "Nagelotz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "watchog",
+   "name": "Watchog",
+   "aliases": [
+    "Miruhog",
+    "Miradar",
+    "Kukmarda"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lillipup",
+   "name": "Lillipup",
+   "aliases": [
+    "Yorterrie",
+    "Ponchiot",
+    "Yorkleff"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "herdier",
+   "name": "Herdier",
+   "aliases": [
+    "Herderrie",
+    "Ponchien",
+    "Terribark"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stoutland",
+   "name": "Stoutland",
+   "aliases": [
+    "Mooland",
+    "Mastouffe",
+    "Bissbark"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "purrloin",
+   "name": "Purrloin",
+   "aliases": [
+    "Choroneko",
+    "Chacripan",
+    "Felilou"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "liepard",
+   "name": "Liepard",
+   "aliases": [
+    "Lepardas",
+    "Léopardus",
+    "Kleoparda"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pansage",
+   "name": "Pansage",
+   "aliases": [
+    "Yanappu",
+    "Feuillajou",
+    "Vegimak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "simisage",
+   "name": "Simisage",
+   "aliases": [
+    "Yanakkie",
+    "Feuiloutan",
+    "Vegichita"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "simisear",
+   "name": "Simisear",
+   "aliases": [
+    "Baokkie",
+    "Flamoutan",
+    "Grillchita"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "panpour",
+   "name": "Panpour",
+   "aliases": [
+    "Hiyappu",
+    "Flotajou",
+    "Sodamak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "simipour",
+   "name": "Simipour",
+   "aliases": [
+    "Hiyakkie",
+    "Flotoutan",
+    "Sodachita"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "munna",
+   "name": "Munna",
+   "aliases": [
+    "Somniam"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "musharna",
+   "name": "Musharna",
+   "aliases": [
+    "Mushana",
+    "Somnivora"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pidove",
+   "name": "Pidove",
+   "aliases": [
+    "Mamepato",
+    "Poichigeon",
+    "Dusselgurr"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tranquill",
+   "name": "Tranquill",
+   "aliases": [
+    "Hatoboh",
+    "Colombeau",
+    "Navitaub"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "unfezant",
+   "name": "Unfezant",
+   "aliases": [
+    "Kenhallow",
+    "Déflaisan",
+    "Fasasnob"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blitzle",
+   "name": "Blitzle",
+   "aliases": [
+    "Shimama",
+    "Zébibron",
+    "Elezeba"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zebstrika",
+   "name": "Zebstrika",
+   "aliases": [
+    "Zebraika",
+    "Zéblitz",
+    "Zebritz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "roggenrola",
+   "name": "Roggenrola",
+   "aliases": [
+    "Dangoro",
+    "Nodulithe",
+    "Kiesling"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boldore",
+   "name": "Boldore",
+   "aliases": [
+    "Gantle",
+    "Géolithe",
+    "Sedimantur"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gigalith",
+   "name": "Gigalith",
+   "aliases": [
+    "Gigaiath",
+    "Gigalithe",
+    "Brockoloss"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "woobat",
+   "name": "Woobat",
+   "aliases": [
+    "Koromori",
+    "Chovsourir",
+    "Fleknoil"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swoobat",
+   "name": "Swoobat",
+   "aliases": [
+    "Kokoromori",
+    "Rhinolove",
+    "Fletiamo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drilbur",
+   "name": "Drilbur",
+   "aliases": [
+    "Mogurew",
+    "Rototaupe",
+    "Rotomurf"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "excadrill",
+   "name": "Excadrill",
+   "aliases": [
+    "Doryuzu",
+    "Minotaupe",
+    "Stalobor"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "audino",
+   "name": "Audino",
+   "aliases": [
+    "Tabunne",
+    "Nanméouïe",
+    "Ohrdoch"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "timburr",
+   "name": "Timburr",
+   "aliases": [
+    "Dokkorer",
+    "Charpenti",
+    "Praktibalk"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gurdurr",
+   "name": "Gurdurr",
+   "aliases": [
+    "Dotekkotsu",
+    "Ouvrifier",
+    "Strepoli"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "conkeldurr",
+   "name": "Conkeldurr",
+   "aliases": [
+    "Roubushin",
+    "Bétochef",
+    "Meistagrif"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tympole",
+   "name": "Tympole",
+   "aliases": [
+    "Otamaro",
+    "Tritonde",
+    "Schallquap"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "palpitoad",
+   "name": "Palpitoad",
+   "aliases": [
+    "Gamagaru",
+    "Batracné",
+    "Mebrana"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "seismitoad",
+   "name": "Seismitoad",
+   "aliases": [
+    "Gamageroge",
+    "Crapustule",
+    "Branawarz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "throh",
+   "name": "Throh",
+   "aliases": [
+    "Nageki",
+    "Judokrak",
+    "Jiutesto"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sawk",
+   "name": "Sawk",
+   "aliases": [
+    "Dageki",
+    "Karaclée",
+    "Karadonis"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sewaddle",
+   "name": "Sewaddle",
+   "aliases": [
+    "Kurumiru",
+    "Larveyette",
+    "Strawickl"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swadloon",
+   "name": "Swadloon",
+   "aliases": [
+    "Kurumayu",
+    "Couverdure",
+    "Folikon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "leavanny",
+   "name": "Leavanny",
+   "aliases": [
+    "Hahakomori",
+    "Manternel",
+    "Matrifol"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "venipede",
+   "name": "Venipede",
+   "aliases": [
+    "Fushide",
+    "Venipatte",
+    "Toxiped"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whirlipede",
+   "name": "Whirlipede",
+   "aliases": [
+    "Wheega",
+    "Scobolide",
+    "Rollum"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scolipede",
+   "name": "Scolipede",
+   "aliases": [
+    "Pendror",
+    "Brutapode",
+    "Cerapendra"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cottonee",
+   "name": "Cottonee",
+   "aliases": [
+    "Monmen",
+    "Doudouvet",
+    "Waumboll"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "whimsicott",
+   "name": "Whimsicott",
+   "aliases": [
+    "Elfuun",
+    "Farfaduvet",
+    "Elfun"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "petilil",
+   "name": "Petilil",
+   "aliases": [
+    "Churine",
+    "Chlorobule",
+    "Lilminip"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lilligant",
+   "name": "Lilligant",
+   "aliases": [
+    "Dredear",
+    "Fragilady",
+    "Dressella",
+    "Hisuian Lilligant"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "basculin",
+   "name": "Basculin",
+   "aliases": [
+    "Bassrao",
+    "Bargantua",
+    "Barschuft",
+    "White-Striped Basculin",
+    "Blue-Striped Basculin",
+    "Red-Striped Basculin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sandile",
+   "name": "Sandile",
+   "aliases": [
+    "Meguroco",
+    "Mascaïman",
+    "Ganovil"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "krokorok",
+   "name": "Krokorok",
+   "aliases": [
+    "Waruvile",
+    "Escroco",
+    "Rokkaiman"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "krookodile",
+   "name": "Krookodile",
+   "aliases": [
+    "Waruvial",
+    "Crocorible",
+    "Rabigator"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darmanitan",
+   "name": "Darmanitan",
+   "aliases": [
+    "Hihidaruma",
+    "Darumacho",
+    "Flampivian",
+    "Galarian Darmanitan"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "maractus",
+   "name": "Maractus",
+   "aliases": [
+    "Maracacchi",
+    "Maracachi",
+    "Maracamba"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dwebble",
+   "name": "Dwebble",
+   "aliases": [
+    "Ishizumai",
+    "Crabicoque",
+    "Lithomith"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crustle",
+   "name": "Crustle",
+   "aliases": [
+    "Iwapalace",
+    "Crabaraque",
+    "Castellith"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scraggy",
+   "name": "Scraggy",
+   "aliases": [
+    "Zuruggu",
+    "Baggiguane",
+    "Zurrokex"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scrafty",
+   "name": "Scrafty",
+   "aliases": [
+    "Zuruzukin",
+    "Baggaïd",
+    "Irokex"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sigilyph",
+   "name": "Sigilyph",
+   "aliases": [
+    "Symboler",
+    "Cryptéro",
+    "Symvolara"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yamask",
+   "name": "Yamask",
+   "aliases": [
+    "Desumasu",
+    "Tutafeh",
+    "Makabaja",
+    "Galarian Yamask"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cofagrigus",
+   "name": "Cofagrigus",
+   "aliases": [
+    "Desukarn",
+    "Tutankafer",
+    "Echnatoll"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tirtouga",
+   "name": "Tirtouga",
+   "aliases": [
+    "Protoga",
+    "Carapagos",
+    "Galapaflos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "carracosta",
+   "name": "Carracosta",
+   "aliases": [
+    "Abagoura",
+    "Mégapagos",
+    "Karippas"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "archen",
+   "name": "Archen",
+   "aliases": [
+    "Arkéapti",
+    "Flapteryx"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "archeops",
+   "name": "Archeops",
+   "aliases": [
+    "Archeos",
+    "Aéroptéryx"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trubbish",
+   "name": "Trubbish",
+   "aliases": [
+    "Yabukuron",
+    "Miamiasme",
+    "Unratütox"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "garbodor",
+   "name": "Garbodor",
+   "aliases": [
+    "Dustdas",
+    "Miasmax",
+    "Deponitox"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "minccino",
+   "name": "Minccino",
+   "aliases": [
+    "Chillarmy",
+    "Chinchidou",
+    "Picochilla"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cinccino",
+   "name": "Cinccino",
+   "aliases": [
+    "Chillaccino",
+    "Pashmilla",
+    "Chillabell"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gothita",
+   "name": "Gothita",
+   "aliases": [
+    "Gothimu",
+    "Scrutella",
+    "Mollimorba"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gothorita",
+   "name": "Gothorita",
+   "aliases": [
+    "Gothimiru",
+    "Mesmérella",
+    "Hypnomorba"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gothitelle",
+   "name": "Gothitelle",
+   "aliases": [
+    "Gothiruselle",
+    "Sidérella",
+    "Morbitesse"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "solosis",
+   "name": "Solosis",
+   "aliases": [
+    "Uniran",
+    "Nucléos",
+    "Monozyto"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "reuniclus",
+   "name": "Reuniclus",
+   "aliases": [
+    "Lanculus",
+    "Symbios",
+    "Zytomega"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ducklett",
+   "name": "Ducklett",
+   "aliases": [
+    "Koaruhie",
+    "Couaneton",
+    "Piccolente"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swanna",
+   "name": "Swanna",
+   "aliases": [
+    "Lakmécygne",
+    "Swaroness"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vanillite",
+   "name": "Vanillite",
+   "aliases": [
+    "Vanipeti",
+    "Sorbébé",
+    "Gelatini"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vanillish",
+   "name": "Vanillish",
+   "aliases": [
+    "Vanirich",
+    "Sorboul",
+    "Gelatroppo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vanilluxe",
+   "name": "Vanilluxe",
+   "aliases": [
+    "Baivanilla",
+    "Sorbouboul",
+    "Gelatwino"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deerling",
+   "name": "Deerling",
+   "aliases": [
+    "Shikijika",
+    "Vivaldaim",
+    "Sesokitz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sawsbuck",
+   "name": "Sawsbuck",
+   "aliases": [
+    "Mebukijika",
+    "Haydaim",
+    "Kronjuwild"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "karrablast",
+   "name": "Karrablast",
+   "aliases": [
+    "Kaburumo",
+    "Carabing",
+    "Laukaps"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "escavalier",
+   "name": "Escavalier",
+   "aliases": [
+    "Chevargo",
+    "Lançargot",
+    "Cavalanzas"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "foongus",
+   "name": "Foongus",
+   "aliases": [
+    "Tamagetake",
+    "Trompignon",
+    "Tarnpignon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "amoonguss",
+   "name": "Amoonguss",
+   "aliases": [
+    "Morobareru",
+    "Gaulet",
+    "Hutsassa"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "frillish",
+   "name": "Frillish",
+   "aliases": [
+    "Pururill",
+    "Viskuse",
+    "Quabbel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jellicent",
+   "name": "Jellicent",
+   "aliases": [
+    "Burungel",
+    "Moyade",
+    "Apoquallyp"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "alomomola",
+   "name": "Alomomola",
+   "aliases": [
+    "Mamanbou",
+    "Mamanbo",
+    "Mamolida"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "galvantula",
+   "name": "Galvantula",
+   "aliases": [
+    "Dentula",
+    "Mygavolt",
+    "Voltula"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ferroseed",
+   "name": "Ferroseed",
+   "aliases": [
+    "Tesseed",
+    "Grindur",
+    "Kastadur"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ferrothorn",
+   "name": "Ferrothorn",
+   "aliases": [
+    "Nutrey",
+    "Noacier",
+    "Tentantel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "klang",
+   "name": "Klang",
+   "aliases": [
+    "Gigiaru",
+    "Clic",
+    "Kliklak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "klinklang",
+   "name": "Klinklang",
+   "aliases": [
+    "Gigigiaru",
+    "Cliticlic",
+    "Klikdiklak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tynamo",
+   "name": "Tynamo",
+   "aliases": [
+    "Shibishirasu",
+    "Anchwatt",
+    "Zapplardin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "eelektrik",
+   "name": "Eelektrik",
+   "aliases": [
+    "Shibibeel",
+    "Lampéroie",
+    "Zapplalek"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "eelektross",
+   "name": "Eelektross",
+   "aliases": [
+    "Shibirudon",
+    "Ohmassacre",
+    "Zapplarang"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "elgyem",
+   "name": "Elgyem",
+   "aliases": [
+    "Ligray",
+    "Lewsor",
+    "Pygraulon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beheeyem",
+   "name": "Beheeyem",
+   "aliases": [
+    "Ohbem",
+    "Neitram",
+    "Megalon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lampent",
+   "name": "Lampent",
+   "aliases": [
+    "Lampler",
+    "Mélancolux",
+    "Laternecto"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fraxure",
+   "name": "Fraxure",
+   "aliases": [
+    "Onondo",
+    "Incisache",
+    "Sharfax"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cubchoo",
+   "name": "Cubchoo",
+   "aliases": [
+    "Kumasyun",
+    "Polarhume",
+    "Petznief"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beartic",
+   "name": "Beartic",
+   "aliases": [
+    "Tunbear",
+    "Polagriffe",
+    "Siberio"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cryogonal",
+   "name": "Cryogonal",
+   "aliases": [
+    "Freegeo",
+    "Hexagel",
+    "Frigometri"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shelmet",
+   "name": "Shelmet",
+   "aliases": [
+    "Chobomaki",
+    "Escargaume",
+    "Schnuthelm"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "accelgor",
+   "name": "Accelgor",
+   "aliases": [
+    "Agilder",
+    "Limaspeed",
+    "Hydragil"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stunfisk",
+   "name": "Stunfisk",
+   "aliases": [
+    "Maggyo",
+    "Limonde",
+    "Flunschlik",
+    "Galarian Stunfisk"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mienfoo",
+   "name": "Mienfoo",
+   "aliases": [
+    "Kojofu",
+    "Kungfouine",
+    "Lin-Fu"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mienshao",
+   "name": "Mienshao",
+   "aliases": [
+    "Kojondo",
+    "Shaofouine",
+    "Wie-Shu"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "druddigon",
+   "name": "Druddigon",
+   "aliases": [
+    "Crimgan",
+    "Drakkarmin",
+    "Shardrago"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "golurk",
+   "name": "Golurk",
+   "aliases": [
+    "Goloog",
+    "Golemastoc",
+    "Golgantes"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pawniard",
+   "name": "Pawniard",
+   "aliases": [
+    "Komatana",
+    "Scalpion",
+    "Gladiantri"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bisharp",
+   "name": "Bisharp",
+   "aliases": [
+    "Kirikizan",
+    "Scalproie",
+    "Caesurio"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bouffalant",
+   "name": "Bouffalant",
+   "aliases": [
+    "Buffron",
+    "Frison",
+    "Bisofank"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rufflet",
+   "name": "Rufflet",
+   "aliases": [
+    "Washibon",
+    "Furaiglon",
+    "Geronimatz"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braviary",
+   "name": "Braviary",
+   "aliases": [
+    "Warrgle",
+    "Gueriaigle",
+    "Washakwil",
+    "Hisuian Braviary"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vullaby",
+   "name": "Vullaby",
+   "aliases": [
+    "Valchai",
+    "Vostourno",
+    "Skallyk"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mandibuzz",
+   "name": "Mandibuzz",
+   "aliases": [
+    "Vulgina",
+    "Vaututrice",
+    "Grypheldis"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heatmor",
+   "name": "Heatmor",
+   "aliases": [
+    "Kuitaran",
+    "Aflamanoir",
+    "Furnifraß"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "durant",
+   "name": "Durant",
+   "aliases": [
+    "Aiant",
+    "Fermite",
+    "Fermicula"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "deino",
+   "name": "Deino",
+   "aliases": [
+    "Monozu",
+    "Solochi",
+    "Kapuno"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zweilous",
+   "name": "Zweilous",
+   "aliases": [
+    "Dihead",
+    "Diamat",
+    "Duodino"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "larvesta",
+   "name": "Larvesta",
+   "aliases": [
+    "Merlarva",
+    "Pyronille",
+    "Ignivor"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cobalion",
+   "name": "Cobalion",
+   "aliases": [
+    "Cobalon",
+    "Cobaltium",
+    "Kobalium"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "terrakion",
+   "name": "Terrakion",
+   "aliases": [
+    "Terrakium"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "virizion",
+   "name": "Virizion",
+   "aliases": [
+    "Viridium"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tornadus",
+   "name": "Tornadus",
+   "aliases": [
+    "Tornelos",
+    "Boréas",
+    "Boreos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "landorus",
+   "name": "Landorus",
+   "aliases": [
+    "Landlos",
+    "Démétéros"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "keldeo",
+   "name": "Keldeo",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "meloetta",
+   "name": "Meloetta",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "genesect",
+   "name": "Genesect",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quilladin",
+   "name": "Quilladin",
+   "aliases": [
+    "Hariborg",
+    "Boguérisse",
+    "Igastarnish"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chesnaught",
+   "name": "Chesnaught",
+   "aliases": [
+    "Brigarron",
+    "Blindépique",
+    "Brigaron"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "braixen",
+   "name": "Braixen",
+   "aliases": [
+    "Tairenar",
+    "Roussil",
+    "Rutena"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "frogadier",
+   "name": "Frogadier",
+   "aliases": [
+    "Gekogashira",
+    "Croâporal",
+    "Amphizel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bunnelby",
+   "name": "Bunnelby",
+   "aliases": [
+    "Horubee",
+    "Sapereau",
+    "Scoppel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "diggersby",
+   "name": "Diggersby",
+   "aliases": [
+    "Horudo",
+    "Excavarenne",
+    "Grebbit"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fletchling",
+   "name": "Fletchling",
+   "aliases": [
+    "Yayakoma",
+    "Passerouge",
+    "Dartiri"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fletchinder",
+   "name": "Fletchinder",
+   "aliases": [
+    "Hinoyakoma",
+    "Braisillon",
+    "Dartignis"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "talonflame",
+   "name": "Talonflame",
+   "aliases": [
+    "Fiarrow",
+    "Flambusard",
+    "Fiaro"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scatterbug",
+   "name": "Scatterbug",
+   "aliases": [
+    "Kofukimushi",
+    "Lépidonille",
+    "Purmel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spewpa",
+   "name": "Spewpa",
+   "aliases": [
+    "Kofuurai",
+    "Pérégrain",
+    "Puponcho"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vivillon",
+   "name": "Vivillon",
+   "aliases": [
+    "Viviyon",
+    "Prismillon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "litleo",
+   "name": "Litleo",
+   "aliases": [
+    "Shishiko",
+    "Hélionceau",
+    "Leufeo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pyroar",
+   "name": "Pyroar",
+   "aliases": [
+    "Kaenjishi",
+    "Némélios",
+    "Pyroleo"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flabebe",
+   "name": "Flabébé",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "floette",
+   "name": "Floette",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "florges",
+   "name": "Florges",
+   "aliases": [],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skiddo",
+   "name": "Skiddo",
+   "aliases": [
+    "Meecle",
+    "Cabriolaine",
+    "Mähikel"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gogoat",
+   "name": "Gogoat",
+   "aliases": [
+    "Chevroum",
+    "Chevrumm"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pancham",
+   "name": "Pancham",
+   "aliases": [
+    "Yancham",
+    "Pandespiègle",
+    "Pam-Pam"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pangoro",
+   "name": "Pangoro",
+   "aliases": [
+    "Goronda",
+    "Pandarbare",
+    "Pandagro"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "furfrou",
+   "name": "Furfrou",
+   "aliases": [
+    "Trimmien",
+    "Couafarel",
+    "Coiffwaff"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "espurr",
+   "name": "Espurr",
+   "aliases": [
+    "Nyasper",
+    "Psystigri",
+    "Psiau"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "meowstic",
+   "name": "Meowstic",
+   "aliases": [
+    "Nyaonix",
+    "Mistigrix",
+    "Psiaugon"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "honedge",
+   "name": "Honedge",
+   "aliases": [
+    "Hitotsuki",
+    "Monorpale",
+    "Gramokles"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aegislash",
+   "name": "Aegislash",
+   "aliases": [
+    "Gillgard",
+    "Exagide",
+    "Durengard"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spritzee",
+   "name": "Spritzee",
+   "aliases": [
+    "Shushupu",
+    "Fluvetin",
+    "Parfi"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aromatisse",
+   "name": "Aromatisse",
+   "aliases": [
+    "Frefuwan",
+    "Cocotine",
+    "Parfinesse"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "swirlix",
+   "name": "Swirlix",
+   "aliases": [
+    "Peroppafu",
+    "Sucroquin",
+    "Flauschling"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slurpuff",
+   "name": "Slurpuff",
+   "aliases": [
+    "Peroream",
+    "Cupcanaille",
+    "Sabbaione"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "inkay",
+   "name": "Inkay",
+   "aliases": [
+    "Maaiika",
+    "Sepiatop",
+    "Iscalar"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "malamar",
+   "name": "Malamar",
+   "aliases": [
+    "Calamanero",
+    "Sepiatroce"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "barbaracle",
+   "name": "Barbaracle",
+   "aliases": [
+    "Gamenodes",
+    "Golgopathe",
+    "Thanathora"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skrelp",
+   "name": "Skrelp",
+   "aliases": [
+    "Kuzumo",
+    "Venalgue",
+    "Algitt"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dragalge",
+   "name": "Dragalge",
+   "aliases": [
+    "Dramidoro",
+    "Kravarech",
+    "Tandrak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clauncher",
+   "name": "Clauncher",
+   "aliases": [
+    "Udeppou",
+    "Flingouste",
+    "Scampisto"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "helioptile",
+   "name": "Helioptile",
+   "aliases": [
+    "Erikiteru",
+    "Galvaran",
+    "Eguana"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "heliolisk",
+   "name": "Heliolisk",
+   "aliases": [
+    "Elezard",
+    "Iguolta"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tyrantrum",
+   "name": "Tyrantrum",
+   "aliases": [
+    "Gachigoras",
+    "Rexillius",
+    "Monargoras"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "amaura",
+   "name": "Amaura",
+   "aliases": [
+    "Amarus",
+    "Amagara",
+    "Amarino"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "aurorus",
+   "name": "Aurorus",
+   "aliases": [
+    "Amaruruga",
+    "Dragmara",
+    "Amagarga"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hawlucha",
+   "name": "Hawlucha",
+   "aliases": [
+    "Luchabull",
+    "Brutalibré",
+    "Resladero"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dedenne",
+   "name": "Dedenne",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "carbink",
+   "name": "Carbink",
+   "aliases": [
+    "Melecie",
+    "Strassie",
+    "Rocara"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sliggoo",
+   "name": "Sliggoo",
+   "aliases": [
+    "Numeil",
+    "Colimucus",
+    "Viscargot",
+    "Hisuian Sliggoo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "klefki",
+   "name": "Klefki",
+   "aliases": [
+    "Cleffy",
+    "Trousselin",
+    "Clavion"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "phantump",
+   "name": "Phantump",
+   "aliases": [
+    "Bokurei",
+    "Brocélôme",
+    "Paragoni"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trevenant",
+   "name": "Trevenant",
+   "aliases": [
+    "Ohrot",
+    "Desséliande",
+    "Trombork"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pumpkaboo",
+   "name": "Pumpkaboo",
+   "aliases": [
+    "Bakeccha",
+    "Pitrouille",
+    "Irrbis"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gourgeist",
+   "name": "Gourgeist",
+   "aliases": [
+    "Pumpjin",
+    "Banshitrouye",
+    "Pumpdjinn"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bergmite",
+   "name": "Bergmite",
+   "aliases": [
+    "Kachikohru",
+    "Grelaçon",
+    "Arktip"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "avalugg",
+   "name": "Avalugg",
+   "aliases": [
+    "Crebase",
+    "Séracrawl",
+    "Arktilas",
+    "Hisuian Avalugg"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "noibat",
+   "name": "Noibat",
+   "aliases": [
+    "Onbat",
+    "Sonistrelle",
+    "eF-eM"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "noivern",
+   "name": "Noivern",
+   "aliases": [
+    "Onvern",
+    "Bruyverne",
+    "UHaFnir"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "diancie",
+   "name": "Diancie",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hoopa",
+   "name": "Hoopa",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "volcanion",
+   "name": "Volcanion",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dartrix",
+   "name": "Dartrix",
+   "aliases": [
+    "Fukuthrow",
+    "Efflèche",
+    "Arboretoss"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "torracat",
+   "name": "Torracat",
+   "aliases": [
+    "Nyaheat",
+    "Matoufeu",
+    "Miezunder"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brionne",
+   "name": "Brionne",
+   "aliases": [
+    "Osyamari",
+    "Otarlette",
+    "Marikeck"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pikipek",
+   "name": "Pikipek",
+   "aliases": [
+    "Tsutsukera",
+    "Picassaut",
+    "Peppeck"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "trumbeak",
+   "name": "Trumbeak",
+   "aliases": [
+    "Kerarappa",
+    "Piclairon",
+    "Trompeck"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toucannon",
+   "name": "Toucannon",
+   "aliases": [
+    "Dodekabashi",
+    "Bazoucan",
+    "Tukanon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "yungoos",
+   "name": "Yungoos",
+   "aliases": [
+    "Youngoose",
+    "Manglouton",
+    "Mangunior"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gumshoos",
+   "name": "Gumshoos",
+   "aliases": [
+    "Dekagoose",
+    "Argouste",
+    "Manguspektor"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grubbin",
+   "name": "Grubbin",
+   "aliases": [
+    "Agojimushi",
+    "Larvibule",
+    "Mabula"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "charjabug",
+   "name": "Charjabug",
+   "aliases": [
+    "Dendimushi",
+    "Chrysapile",
+    "Akkup"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "vikavolt",
+   "name": "Vikavolt",
+   "aliases": [
+    "Kuwagannon",
+    "Lucanon",
+    "Donarion"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crabrawler",
+   "name": "Crabrawler",
+   "aliases": [
+    "Makenkani",
+    "Crabagarre",
+    "Krabbox"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crabominable",
+   "name": "Crabominable",
+   "aliases": [
+    "Kekenkani",
+    "Krawell"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oricorio",
+   "name": "Oricorio",
+   "aliases": [
+    "Odoridori",
+    "Plumeline",
+    "Choreogel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cutiefly",
+   "name": "Cutiefly",
+   "aliases": [
+    "Abuly",
+    "Bombydou",
+    "Wommel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ribombee",
+   "name": "Ribombee",
+   "aliases": [
+    "Aburibbon",
+    "Rubombelle",
+    "Bandelby"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wishiwashi",
+   "name": "Wishiwashi",
+   "aliases": [
+    "Yowashi",
+    "Froussardine",
+    "Lusardin"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mareanie",
+   "name": "Mareanie",
+   "aliases": [
+    "Hidoide",
+    "Vorastérie",
+    "Garstella"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toxapex",
+   "name": "Toxapex",
+   "aliases": [
+    "Dohidoide",
+    "Prédastérie",
+    "Aggrostella"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mudbray",
+   "name": "Mudbray",
+   "aliases": [
+    "Dorobanko",
+    "Tiboudet",
+    "Pampuli"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mudsdale",
+   "name": "Mudsdale",
+   "aliases": [
+    "Banbadoro",
+    "Bourrinos",
+    "Pampross"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dewpider",
+   "name": "Dewpider",
+   "aliases": [
+    "Shizukumo",
+    "Araqua"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "araquanid",
+   "name": "Araquanid",
+   "aliases": [
+    "Onishizukumo",
+    "Tarenbulle",
+    "Aranestro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fomantis",
+   "name": "Fomantis",
+   "aliases": [
+    "Karikiri",
+    "Mimantis",
+    "Imantis"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lurantis",
+   "name": "Lurantis",
+   "aliases": [
+    "Lalantes",
+    "Floramantis",
+    "Mantidea"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "morelull",
+   "name": "Morelull",
+   "aliases": [
+    "Nemasyu",
+    "Spododo",
+    "Bubungus"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shiinotic",
+   "name": "Shiinotic",
+   "aliases": [
+    "Mashade",
+    "Lampignon",
+    "Lamellux"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "salandit",
+   "name": "Salandit",
+   "aliases": [
+    "Yatoumori",
+    "Tritox",
+    "Molunk"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "salazzle",
+   "name": "Salazzle",
+   "aliases": [
+    "Ennewt",
+    "Malamandre",
+    "Amfira"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stufful",
+   "name": "Stufful",
+   "aliases": [
+    "Nuikoguma",
+    "Nounourson",
+    "Velursi"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bewear",
+   "name": "Bewear",
+   "aliases": [
+    "Kiteruguma",
+    "Chelours",
+    "Kosturso"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bounsweet",
+   "name": "Bounsweet",
+   "aliases": [
+    "Amakaji",
+    "Croquine",
+    "Frubberl"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "steenee",
+   "name": "Steenee",
+   "aliases": [
+    "Amamaiko",
+    "Candine",
+    "Frubaila"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tsareena",
+   "name": "Tsareena",
+   "aliases": [
+    "Amajo",
+    "Sucreine",
+    "Fruyal"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "comfey",
+   "name": "Comfey",
+   "aliases": [
+    "Cuwawa",
+    "Guérilande",
+    "Curelei"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oranguru",
+   "name": "Oranguru",
+   "aliases": [
+    "Yareyuutan",
+    "Gouroutan",
+    "Kommandutan"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "passimian",
+   "name": "Passimian",
+   "aliases": [
+    "Nagetukesaru",
+    "Quartermac",
+    "Quartermak"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wimpod",
+   "name": "Wimpod",
+   "aliases": [
+    "Kosokumushi",
+    "Sovkipou",
+    "Reißlaus"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "golisopod",
+   "name": "Golisopod",
+   "aliases": [
+    "Gusokumusha",
+    "Sarmuraï",
+    "Tectass"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sandygast",
+   "name": "Sandygast",
+   "aliases": [
+    "Sunaba",
+    "Bacabouh",
+    "Sankabuh"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "palossand",
+   "name": "Palossand",
+   "aliases": [
+    "Sirodethna",
+    "Trépassable",
+    "Colossand"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pyukumuku",
+   "name": "Pyukumuku",
+   "aliases": [
+    "Namakobushi",
+    "Concombaffe",
+    "Gufa"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "typenull",
+   "name": "Type: Null",
+   "aliases": [
+    "Type:0",
+    "Typ:Null",
+    "Código Cero",
+    "Tipo Zero"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "silvally",
+   "name": "Silvally",
+   "aliases": [
+    "Silvady",
+    "Silvallié",
+    "Amigento"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "minior",
+   "name": "Minior",
+   "aliases": [
+    "Meteno"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "komala",
+   "name": "Komala",
+   "aliases": [
+    "Nekkoara",
+    "Dodoala",
+    "Koalelu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "turtonator",
+   "name": "Turtonator",
+   "aliases": [
+    "Bakugames",
+    "Boumata",
+    "Tortunator"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "togedemaru",
+   "name": "Togedemaru",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bruxish",
+   "name": "Bruxish",
+   "aliases": [
+    "Hagigishiri",
+    "Denticrisse",
+    "Knirfish"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drampa",
+   "name": "Drampa",
+   "aliases": [
+    "Jijilong",
+    "Draïeul",
+    "Sen-Long"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dhelmise",
+   "name": "Dhelmise",
+   "aliases": [
+    "Dadarin",
+    "Sinistrail",
+    "Moruda"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "jangmoo",
+   "name": "Jangmo-o",
+   "aliases": [
+    "Jyarako",
+    "Bébécaille",
+    "Miniras"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hakamoo",
+   "name": "Hakamo-o",
+   "aliases": [
+    "Jyarango",
+    "Écaïd",
+    "Mediras"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kommoo",
+   "name": "Kommo-o",
+   "aliases": [
+    "Jyararanga",
+    "Ékaïser",
+    "Grandiras"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tapulele",
+   "name": "Tapu Lele",
+   "aliases": [
+    "Kapu-Tetefu",
+    "Tokopiyon",
+    "Kapu-Fala"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tapubulu",
+   "name": "Tapu Bulu",
+   "aliases": [
+    "Kapu-Bulul",
+    "Tokotoro",
+    "Kapu-Toro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cosmoem",
+   "name": "Cosmoem",
+   "aliases": [
+    "Cosmovum"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nihilego",
+   "name": "Nihilego",
+   "aliases": [
+    "Uturoid",
+    "Zéroïd",
+    "Anego"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "buzzwole",
+   "name": "Buzzwole",
+   "aliases": [
+    "Massivoon",
+    "Mouscoto",
+    "Masskito"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pheromosa",
+   "name": "Pheromosa",
+   "aliases": [
+    "Pheroache",
+    "Cancrelove",
+    "Schabelle"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "xurkitree",
+   "name": "Xurkitree",
+   "aliases": [
+    "Denjyumoku",
+    "Câblifère",
+    "Voltriant"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "celesteela",
+   "name": "Celesteela",
+   "aliases": [
+    "Tekkaguya",
+    "Bamboiselle",
+    "Kaguron"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kartana",
+   "name": "Kartana",
+   "aliases": [
+    "Kamiturugi",
+    "Katagami"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "guzzlord",
+   "name": "Guzzlord",
+   "aliases": [
+    "Akuziking",
+    "Engloutyran",
+    "Schlingking"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "magearna",
+   "name": "Magearna",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "marshadow",
+   "name": "Marshadow",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poipole",
+   "name": "Poipole",
+   "aliases": [
+    "Bevenom",
+    "Vémini",
+    "Venicro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "naganadel",
+   "name": "Naganadel",
+   "aliases": [
+    "Agoyon",
+    "Mandrillon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stakataka",
+   "name": "Stakataka",
+   "aliases": [
+    "Tundetunde",
+    "Ama-Ama",
+    "Muramura"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blacephalon",
+   "name": "Blacephalon",
+   "aliases": [
+    "Zugadoon",
+    "Pierroteknik",
+    "Kopplosio"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zeraora",
+   "name": "Zeraora",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "meltan",
+   "name": "Meltan",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "melmetal",
+   "name": "Melmetal",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "thwackey",
+   "name": "Thwackey",
+   "aliases": [
+    "Bachinkey",
+    "Badabouin",
+    "Chimstix"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rillaboom",
+   "name": "Rillaboom",
+   "aliases": [
+    "Gorirander",
+    "Gorythmic",
+    "Gortrom"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "raboot",
+   "name": "Raboot",
+   "aliases": [
+    "Rabbifuto",
+    "Lapyro",
+    "Kickerlo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drizzile",
+   "name": "Drizzile",
+   "aliases": [
+    "Jimereon",
+    "Arrozard",
+    "Phlegleon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "inteleon",
+   "name": "Inteleon",
+   "aliases": [
+    "Intereon",
+    "Lézargus",
+    "Intelleon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "skwovet",
+   "name": "Skwovet",
+   "aliases": [
+    "Hoshigarisu",
+    "Rongourmand",
+    "Raffel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greedent",
+   "name": "Greedent",
+   "aliases": [
+    "Yokubarisu",
+    "Rongrigou",
+    "Schlaraffel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rookidee",
+   "name": "Rookidee",
+   "aliases": [
+    "Kokogara",
+    "Minisange",
+    "Meikro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "corvisquire",
+   "name": "Corvisquire",
+   "aliases": [
+    "Aogarasu",
+    "Bleuseille",
+    "Kranoviz"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "blipbug",
+   "name": "Blipbug",
+   "aliases": [
+    "Sacchimushi",
+    "Larvadar",
+    "Sensect"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dottler",
+   "name": "Dottler",
+   "aliases": [
+    "Redomushi",
+    "Coléodôme",
+    "Keradar"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orbeetle",
+   "name": "Orbeetle",
+   "aliases": [
+    "Eolb",
+    "Astronelle",
+    "Maritellit"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nickit",
+   "name": "Nickit",
+   "aliases": [
+    "Kusune",
+    "Goupilou",
+    "Kleptifux"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "thievul",
+   "name": "Thievul",
+   "aliases": [
+    "Foxly",
+    "Roublenard",
+    "Gaunux"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gossifleur",
+   "name": "Gossifleur",
+   "aliases": [
+    "Himenka",
+    "Tournicoton",
+    "Cottini"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "eldegoss",
+   "name": "Eldegoss",
+   "aliases": [
+    "Watashiraga",
+    "Blancoton",
+    "Cottomi"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chewtle",
+   "name": "Chewtle",
+   "aliases": [
+    "Kamukame",
+    "Khélocrok",
+    "Kamehaps"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drednaw",
+   "name": "Drednaw",
+   "aliases": [
+    "Kajirigame",
+    "Torgamord",
+    "Kamalm"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "boltund",
+   "name": "Boltund",
+   "aliases": [
+    "Pulsewan",
+    "Fulgudog",
+    "Bellektro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rolycoly",
+   "name": "Rolycoly",
+   "aliases": [
+    "Tandon",
+    "Charbi",
+    "Klonkett"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "carkol",
+   "name": "Carkol",
+   "aliases": [
+    "Toroggon",
+    "Wagomine",
+    "Wagong"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "coalossal",
+   "name": "Coalossal",
+   "aliases": [
+    "Sekitanzan",
+    "Monthracite",
+    "Montecarbo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "applin",
+   "name": "Applin",
+   "aliases": [
+    "Kajicchu",
+    "Verpom",
+    "Knapfel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flapple",
+   "name": "Flapple",
+   "aliases": [
+    "Appryu",
+    "Pomdrapi",
+    "Drapfel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "appletun",
+   "name": "Appletun",
+   "aliases": [
+    "Tarupple",
+    "Dratatin",
+    "Schlapfel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "silicobra",
+   "name": "Silicobra",
+   "aliases": [
+    "Sunahebi",
+    "Dunaja",
+    "Salanga"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sandaconda",
+   "name": "Sandaconda",
+   "aliases": [
+    "Sadaija",
+    "Dunaconda",
+    "Sanaconda"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cramorant",
+   "name": "Cramorant",
+   "aliases": [
+    "Uu",
+    "Nigosier",
+    "Urgl"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arrokuda",
+   "name": "Arrokuda",
+   "aliases": [
+    "Sasikamasu",
+    "Embrochet",
+    "Pikuda"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "barraskewda",
+   "name": "Barraskewda",
+   "aliases": [
+    "Kamasujaw",
+    "Hastacuda",
+    "Barrakiefa"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toxel",
+   "name": "Toxel",
+   "aliases": [
+    "Eleson",
+    "Toxizap"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toxtricity",
+   "name": "Toxtricity",
+   "aliases": [
+    "Strinder",
+    "Salarsen",
+    "Riffex"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sizzlipede",
+   "name": "Sizzlipede",
+   "aliases": [
+    "Yakude",
+    "Grillepattes",
+    "Thermopod"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "centiskorch",
+   "name": "Centiskorch",
+   "aliases": [
+    "Maruyakude",
+    "Scolocendre",
+    "Infernopod"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clobbopus",
+   "name": "Clobbopus",
+   "aliases": [
+    "Tatakko",
+    "Poulpaf",
+    "Klopptopus"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grapploct",
+   "name": "Grapploct",
+   "aliases": [
+    "Otosupus",
+    "Krakos",
+    "Kaocto"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sinistea",
+   "name": "Sinistea",
+   "aliases": [
+    "Yabacha",
+    "Théffroi",
+    "Fatalitee"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "polteageist",
+   "name": "Polteageist",
+   "aliases": [
+    "Potdeath",
+    "Polthégeist",
+    "Mortipot"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hatenna",
+   "name": "Hatenna",
+   "aliases": [
+    "Mibrim",
+    "Bibichut",
+    "Brimova"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hatterene",
+   "name": "Hatterene",
+   "aliases": [
+    "Brimuon",
+    "Sorcilence",
+    "Silembrim"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "impidimp",
+   "name": "Impidimp",
+   "aliases": [
+    "Beroba",
+    "Grimalin",
+    "Bähmon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "morgrem",
+   "name": "Morgrem",
+   "aliases": [
+    "Gimoh",
+    "Fourbelin",
+    "Pelzebub"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grimmsnarl",
+   "name": "Grimmsnarl",
+   "aliases": [
+    "Ohlonge",
+    "Angoliath",
+    "Olangaar"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "obstagoon",
+   "name": "Obstagoon",
+   "aliases": [
+    "Tachifusaguma",
+    "Ixon",
+    "Barrikadax"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "perrserker",
+   "name": "Perrserker",
+   "aliases": [
+    "Nyaiking",
+    "Berserkatt",
+    "Mauzinger"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cursola",
+   "name": "Cursola",
+   "aliases": [
+    "Sunigoon",
+    "Corayôme",
+    "Gorgasonn"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sirfetchd",
+   "name": "Sirfetch’d",
+   "aliases": [
+    "Negigaknight",
+    "Palarticho",
+    "Lauchzelot"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mrrime",
+   "name": "Mr. Rime",
+   "aliases": [
+    "Barrikohru",
+    "M. Glaquette",
+    "Pantifrost"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "runerigus",
+   "name": "Runerigus",
+   "aliases": [
+    "Deathbarn",
+    "Tutétékri",
+    "Oghnatoll"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "milcery",
+   "name": "Milcery",
+   "aliases": [
+    "Mahomil",
+    "Crèmy",
+    "Hokumil"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "alcremie",
+   "name": "Alcremie",
+   "aliases": [
+    "Mawhip",
+    "Charmilly",
+    "Pokusan"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "falinks",
+   "name": "Falinks",
+   "aliases": [
+    "Tairetsu",
+    "Hexadron",
+    "Legios"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pincurchin",
+   "name": "Pincurchin",
+   "aliases": [
+    "Bachinuni",
+    "Wattapik",
+    "Britzigel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "frosmoth",
+   "name": "Frosmoth",
+   "aliases": [
+    "Mothnow",
+    "Beldeneige",
+    "Mottineva"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "stonjourner",
+   "name": "Stonjourner",
+   "aliases": [
+    "Ishihengin",
+    "Dolman",
+    "Humanolith"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "eiscue",
+   "name": "Eiscue",
+   "aliases": [
+    "Korippo",
+    "Bekaglaçon",
+    "Kubuin"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "indeedee",
+   "name": "Indeedee",
+   "aliases": [
+    "Yessan",
+    "Wimessir",
+    "Servol"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "morpeko",
+   "name": "Morpeko",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "copperajah",
+   "name": "Copperajah",
+   "aliases": [
+    "Daioudou",
+    "Pachyradjah",
+    "Patinaraja"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dracozolt",
+   "name": "Dracozolt",
+   "aliases": [
+    "Patchiragon",
+    "Galvagon",
+    "Lectragon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arctozolt",
+   "name": "Arctozolt",
+   "aliases": [
+    "Patchilldon",
+    "Galvagla",
+    "Lecryodon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arctovish",
+   "name": "Arctovish",
+   "aliases": [
+    "Uochilldon",
+    "Hydragla",
+    "Pescryodon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "duraludon",
+   "name": "Duraludon",
+   "aliases": [
+    "Duralugon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dreepy",
+   "name": "Dreepy",
+   "aliases": [
+    "Dorameshiya",
+    "Fantyrm",
+    "Grolldra"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "drakloak",
+   "name": "Drakloak",
+   "aliases": [
+    "Doronch",
+    "Dispareptil",
+    "Phandra"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kubfu",
+   "name": "Kubfu",
+   "aliases": [
+    "Dakuma",
+    "Wushours"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "urshifu",
+   "name": "Urshifu",
+   "aliases": [
+    "Wulaosu",
+    "Shifours",
+    "Single Strike Urshifu",
+    "Rapid Strike Urshifu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zarude",
+   "name": "Zarude",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "regieleki",
+   "name": "Regieleki",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "regidrago",
+   "name": "Regidrago",
+   "aliases": [
+    "Regidorago"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glastrier",
+   "name": "Glastrier",
+   "aliases": [
+    "Blizzapos",
+    "Blizzeval",
+    "Polaross"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spectrier",
+   "name": "Spectrier",
+   "aliases": [
+    "Wraithpos",
+    "Spectreval",
+    "Phantoross"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "calyrex",
+   "name": "Calyrex",
+   "aliases": [
+    "Budrex",
+    "Sylveroy",
+    "Coronospa"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wyrdeer",
+   "name": "Wyrdeer",
+   "aliases": [
+    "Ayashishi",
+    "Cerbyllin",
+    "Damythir"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kleavor",
+   "name": "Kleavor",
+   "aliases": [
+    "Basagiri",
+    "Hachécateur",
+    "Axantor"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ursaluna",
+   "name": "Ursaluna",
+   "aliases": [
+    "Gachiguma",
+    "Ursaking"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "basculegion",
+   "name": "Basculegion",
+   "aliases": [
+    "Idaitou",
+    "Paragruel",
+    "Salmagnis"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sneasler",
+   "name": "Sneasler",
+   "aliases": [
+    "Ohnyula",
+    "Farfurex",
+    "Snieboss"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "overqwil",
+   "name": "Overqwil",
+   "aliases": [
+    "Haryman",
+    "Qwilpik",
+    "Myriador"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "enamorus",
+   "name": "Enamorus",
+   "aliases": [
+    "Lovetolos",
+    "Amovénus",
+    "Cupidos"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "floragato",
+   "name": "Floragato",
+   "aliases": [
+    "Nyarote",
+    "Matourgeon",
+    "Feliospa"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "crocalor",
+   "name": "Crocalor",
+   "aliases": [
+    "Achigator",
+    "Crocogril",
+    "Lokroko"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "quaxwell",
+   "name": "Quaxwell",
+   "aliases": [
+    "Welkamo",
+    "Canarbello",
+    "Fuentente"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "oinkologne",
+   "name": "Oinkologne",
+   "aliases": [
+    "Perfuton",
+    "Fragroin",
+    "Fragrunz"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tarountula",
+   "name": "Tarountula",
+   "aliases": [
+    "Tamantula",
+    "Tissenboule",
+    "Tarundel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "spidops",
+   "name": "Spidops",
+   "aliases": [
+    "Wanaider",
+    "Filentrappe",
+    "Spinsidias"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nymble",
+   "name": "Nymble",
+   "aliases": [
+    "Mamebatta",
+    "Lilliterelle",
+    "Micrick"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "lokix",
+   "name": "Lokix",
+   "aliases": [
+    "Exleg",
+    "Gambex",
+    "Lextremo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tandemaus",
+   "name": "Tandemaus",
+   "aliases": [
+    "Wakkanezumi",
+    "Compagnol",
+    "Zwieps"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "maushold",
+   "name": "Maushold",
+   "aliases": [
+    "Ikkanezumi",
+    "Famignol",
+    "Famieps"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fidough",
+   "name": "Fidough",
+   "aliases": [
+    "Pupimocchi",
+    "Pâtachiot",
+    "Hefel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dachsbun",
+   "name": "Dachsbun",
+   "aliases": [
+    "Bowtzel",
+    "Briochien",
+    "Backel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "smoliv",
+   "name": "Smoliv",
+   "aliases": [
+    "Minive",
+    "Olivini",
+    "Olini"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dolliv",
+   "name": "Dolliv",
+   "aliases": [
+    "Olinyo",
+    "Olivado",
+    "Olivinio"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arboliva",
+   "name": "Arboliva",
+   "aliases": [
+    "Oliva",
+    "Olithena"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "squawkabilly",
+   "name": "Squawkabilly",
+   "aliases": [
+    "Ikirinko",
+    "Tapatoès",
+    "Krawalloro"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "nacli",
+   "name": "Nacli",
+   "aliases": [
+    "Kojio",
+    "Selutin",
+    "Geosali"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "naclstack",
+   "name": "Naclstack",
+   "aliases": [
+    "Jiodumu",
+    "Amassel",
+    "Sedisal"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "garganacl",
+   "name": "Garganacl",
+   "aliases": [
+    "Kyojiohn",
+    "Gigansel",
+    "Saltigant"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "charcadet",
+   "name": "Charcadet",
+   "aliases": [
+    "Carbou",
+    "Charbambin",
+    "Knarbon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tadbulb",
+   "name": "Tadbulb",
+   "aliases": [
+    "Zupika",
+    "Têtampoule",
+    "Blipp"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bellibolt",
+   "name": "Bellibolt",
+   "aliases": [
+    "Harabarie",
+    "Ampibidou",
+    "Wampitz"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wattrel",
+   "name": "Wattrel",
+   "aliases": [
+    "Kaiden",
+    "Zapétrel",
+    "Voltrel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "kilowattrel",
+   "name": "Kilowattrel",
+   "aliases": [
+    "Taikaiden",
+    "Fulgulairo",
+    "Voltrean"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "maschiff",
+   "name": "Maschiff",
+   "aliases": [
+    "Orachifu",
+    "Grondogue",
+    "Mobtiff"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "mabosstiff",
+   "name": "Mabosstiff",
+   "aliases": [
+    "Mafitiff",
+    "Dogrino",
+    "Mastifioso"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "shroodle",
+   "name": "Shroodle",
+   "aliases": [
+    "Shirushrew",
+    "Gribouraigne",
+    "Sproxi"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "grafaiai",
+   "name": "Grafaiai",
+   "aliases": [
+    "Taggingru",
+    "Tag-Tag",
+    "Affiti"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bramblin",
+   "name": "Bramblin",
+   "aliases": [
+    "Anokusa",
+    "Virovent",
+    "Weherba"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brambleghast",
+   "name": "Brambleghast",
+   "aliases": [
+    "Anohoragusa",
+    "Virevorreur",
+    "Horrerba"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toedscool",
+   "name": "Toedscool",
+   "aliases": [
+    "Nonokurage",
+    "Terracool",
+    "Tentagra"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "klawf",
+   "name": "Klawf",
+   "aliases": [
+    "Gakegani",
+    "Craparoi",
+    "Klibbe"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "capsakid",
+   "name": "Capsakid",
+   "aliases": [
+    "Capsaiji",
+    "Pimito",
+    "Chilingel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "scovillain",
+   "name": "Scovillain",
+   "aliases": [
+    "Scovilain",
+    "Halupenjo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rellor",
+   "name": "Rellor",
+   "aliases": [
+    "Shigaroko",
+    "Léboulérou",
+    "Relluk"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "rabsca",
+   "name": "Rabsca",
+   "aliases": [
+    "Beracas",
+    "Bérasca",
+    "Skarabaks"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "espathra",
+   "name": "Espathra",
+   "aliases": [
+    "Cuespatra",
+    "Cléopsytra",
+    "Psiopatra"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wiglett",
+   "name": "Wiglett",
+   "aliases": [
+    "Umidigda",
+    "Taupikeau",
+    "Schligda"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wugtrio",
+   "name": "Wugtrio",
+   "aliases": [
+    "Umitrio",
+    "Triopikeau",
+    "Schligdri"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "bombirdier",
+   "name": "Bombirdier",
+   "aliases": [
+    "Otoshidori",
+    "Lestombaile",
+    "Adebom"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "finizen",
+   "name": "Finizen",
+   "aliases": [
+    "Namiiruka",
+    "Dofin",
+    "Normifin"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "varoom",
+   "name": "Varoom",
+   "aliases": [
+    "Buroron",
+    "Vrombi",
+    "Knattox"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "revavroom",
+   "name": "Revavroom",
+   "aliases": [
+    "Burororoom",
+    "Vrombotor",
+    "Knattatox"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cyclizar",
+   "name": "Cyclizar",
+   "aliases": [
+    "Mototokage",
+    "Motorizard",
+    "Mopex"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "orthworm",
+   "name": "Orthworm",
+   "aliases": [
+    "Mimizuzu",
+    "Ferdeter",
+    "Schlurm"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glimmet",
+   "name": "Glimmet",
+   "aliases": [
+    "Kirame",
+    "Germéclat",
+    "Lumispross"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "greavard",
+   "name": "Greavard",
+   "aliases": [
+    "Bochi",
+    "Toutombe",
+    "Gruff"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "houndstone",
+   "name": "Houndstone",
+   "aliases": [
+    "Hakadog",
+    "Tomberro",
+    "Friedwuff"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cetoddle",
+   "name": "Cetoddle",
+   "aliases": [
+    "Arukujira",
+    "Piétacé",
+    "Flaniwal"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cetitan",
+   "name": "Cetitan",
+   "aliases": [
+    "Hulkujira",
+    "Balbalèze",
+    "Kolowal"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "veluza",
+   "name": "Veluza",
+   "aliases": [
+    "Migalusa",
+    "Délestin",
+    "Agiluza"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dondozo",
+   "name": "Dondozo",
+   "aliases": [
+    "Heyrusher",
+    "Oyacata",
+    "Heerashai"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "farigiraf",
+   "name": "Farigiraf",
+   "aliases": [
+    "Rikikirin"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "screamtail",
+   "name": "Scream Tail",
+   "aliases": [
+    "Sakebushippo",
+    "Hurle-Queue",
+    "Brüllschweif",
+    "Colagrito",
+    "Codaurlante"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "brutebonnet",
+   "name": "Brute Bonnet",
+   "aliases": [
+    "Araburutake",
+    "Fongus-Furie",
+    "Wutpilz",
+    "Furioseta",
+    "Fungofurioso"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fluttermane",
+   "name": "Flutter Mane",
+   "aliases": [
+    "Habatakukami",
+    "Flotte-Mèche",
+    "Flatterhaar",
+    "Melenaleteo",
+    "Crinealato"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slitherwing",
+   "name": "Slither Wing",
+   "aliases": [
+    "Chiwohauhane",
+    "Rampe-Ailes",
+    "Kriechflügel",
+    "Reptalada",
+    "Alirasenti"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sandyshocks",
+   "name": "Sandy Shocks",
+   "aliases": [
+    "Sunanokegawa",
+    "Pelage-Sablé",
+    "Sandfell",
+    "Pelarena",
+    "Peldisabbia"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironbundle",
+   "name": "Iron Bundle",
+   "aliases": [
+    "Tetsunotsutsumi",
+    "Hotte-de-Fer",
+    "Eisenbündel",
+    "Ferrosaco",
+    "Saccoferreo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironmoth",
+   "name": "Iron Moth",
+   "aliases": [
+    "Tetsunodokuga",
+    "Mite-de-Fer",
+    "Eisenfalter",
+    "Ferropolilla",
+    "Falenaferrea"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironthorns",
+   "name": "Iron Thorns",
+   "aliases": [
+    "Tetsunoibara",
+    "Épine-de-Fer",
+    "Eisendorn",
+    "Ferropúas",
+    "Spineferree"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "frigibax",
+   "name": "Frigibax",
+   "aliases": [
+    "Sebie",
+    "Frigodo",
+    "Frospino"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "arctibax",
+   "name": "Arctibax",
+   "aliases": [
+    "Segohru",
+    "Cryodo",
+    "Cryospino"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "baxcalibur",
+   "name": "Baxcalibur",
+   "aliases": [
+    "Seglaive",
+    "Glaivodo",
+    "Espinodon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gimmighoul",
+   "name": "Gimmighoul",
+   "aliases": [
+    "Collecurei",
+    "Mordudor",
+    "Gierspenst"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gholdengo",
+   "name": "Gholdengo",
+   "aliases": [
+    "Surfugo",
+    "Gromago",
+    "Monetigo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "wochien",
+   "name": "Wo-Chien",
+   "aliases": [
+    "Chionjen",
+    "Chongjian"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chienpao",
+   "name": "Chien-Pao",
+   "aliases": [
+    "Paojian",
+    "Baojian"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tinglu",
+   "name": "Ting-Lu",
+   "aliases": [
+    "Dinlu",
+    "Dinglu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "chiyu",
+   "name": "Chi-Yu",
+   "aliases": [
+    "Yiyui",
+    "Yuyu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "walkingwake",
+   "name": "Walking Wake",
+   "aliases": [
+    "Uneruminamo",
+    "Serpente-Eau",
+    "Windewoge",
+    "Ondulagua",
+    "Acquecrespe"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironleaves",
+   "name": "Iron Leaves",
+   "aliases": [
+    "Tetsunoisaha",
+    "Vert-de-Fer",
+    "Eisenblatt",
+    "Ferroverdor",
+    "Fogliaferrea"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dipplin",
+   "name": "Dipplin",
+   "aliases": [
+    "Kamicchu",
+    "Pomdramour",
+    "Sirapfel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "poltchageist",
+   "name": "Poltchageist",
+   "aliases": [
+    "Chadeath",
+    "Mortcha"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "sinistcha",
+   "name": "Sinistcha",
+   "aliases": [
+    "Yabasocha",
+    "Théffroyable",
+    "Fatalitcha"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "okidogi",
+   "name": "Okidogi",
+   "aliases": [
+    "Iineinu",
+    "Félicanis",
+    "Boninu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "munkidori",
+   "name": "Munkidori",
+   "aliases": [
+    "Mashimashira",
+    "Fortusimia",
+    "Benesaru"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "fezandipiti",
+   "name": "Fezandipiti",
+   "aliases": [
+    "Kichikigisu",
+    "Favianos",
+    "Beatori"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "archaludon",
+   "name": "Archaludon",
+   "aliases": [
+    "Briduras",
+    "Pondralugon",
+    "Briduradon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hydrapple",
+   "name": "Hydrapple",
+   "aliases": [
+    "Kamitsuorochi",
+    "Pomdorochi",
+    "Hydrapfel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "gougingfire",
+   "name": "Gouging Fire",
+   "aliases": [
+    "Ugatsuhomura",
+    "Feu-Perçant",
+    "Keilflamme",
+    "Flamariete",
+    "Vampeaguzze"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ragingbolt",
+   "name": "Raging Bolt",
+   "aliases": [
+    "Takeruraiko",
+    "Ire-Foudre",
+    "Furienblitz",
+    "Electrofuria",
+    "Furiatonante"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironboulder",
+   "name": "Iron Boulder",
+   "aliases": [
+    "Tetsunoiwao",
+    "Roc-de-Fer",
+    "Eisenfels",
+    "Ferromole",
+    "Massoferreo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironcrown",
+   "name": "Iron Crown",
+   "aliases": [
+    "Tetsunokashira",
+    "Chef-de-Fer",
+    "Eisenhaupt",
+    "Ferrotesta",
+    "Capoferreo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "terapagos",
+   "name": "Terapagos",
+   "aliases": [],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pecharunt",
+   "name": "Pecharunt",
+   "aliases": [
+    "Momowarou",
+    "Pêchaminus",
+    "Infamomo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "marowak",
+   "name": "Marowak",
+   "aliases": [
+    "Ossatueur",
+    "Knogga",
+    "Alolan Marowak"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "zapdos",
+   "name": "Zapdos",
+   "aliases": [
+    "Électhor",
+    "Galarian Zapdos"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dragonair",
+   "name": "Dragonair",
+   "aliases": [
+    "Hakuryu",
+    "Draco"
+   ],
+   "tier": "E",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "slowking",
+   "name": "Slowking",
+   "aliases": [
+    "Roigada",
+    "Laschoking",
+    "Galarian Slowking"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "houndour",
+   "name": "Houndour",
+   "aliases": [
+    "Delvil",
+    "Hunduster"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pupitar",
+   "name": "Pupitar",
+   "aliases": [
+    "Ymphect"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "beautifly",
+   "name": "Beautifly",
+   "aliases": [
+    "Agehunt",
+    "Papinella"
+   ],
+   "tier": "D",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "electivire",
+   "name": "Electivire",
+   "aliases": [
+    "Elekible",
+    "Elevoltek"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "pansear",
+   "name": "Pansear",
+   "aliases": [
+    "Baoppu",
+    "Grillmak"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "darumaka",
+   "name": "Darumaka",
+   "aliases": [
+    "Darumakka",
+    "Darumarond",
+    "Galarian Darumaka"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "duosion",
+   "name": "Duosion",
+   "aliases": [
+    "Méios",
+    "Mitodos"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "golett",
+   "name": "Golett",
+   "aliases": [
+    "Gobit",
+    "Gringolem"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "delphox",
+   "name": "Delphox",
+   "aliases": [
+    "Mahoxy",
+    "Goupelin"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "clawitzer",
+   "name": "Clawitzer",
+   "aliases": [
+    "Gamblast",
+    "Wummer"
+   ],
+   "tier": "C",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tyrunt",
+   "name": "Tyrunt",
+   "aliases": [
+    "Chigoras",
+    "Ptyranidur"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tapufini",
+   "name": "Tapu Fini",
+   "aliases": [
+    "Kapu-Rehire",
+    "Kapu-Kime"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dubwool",
+   "name": "Dubwool",
+   "aliases": [
+    "Baiwooluu",
+    "Zwollock"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "hattrem",
+   "name": "Hattrem",
+   "aliases": [
+    "Tebrim",
+    "Chapotus"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "cufant",
+   "name": "Cufant",
+   "aliases": [
+    "Zoudou",
+    "Kupfanti"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "dracovish",
+   "name": "Dracovish",
+   "aliases": [
+    "Uonoragon",
+    "Pescragon"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "toedscruel",
+   "name": "Toedscruel",
+   "aliases": [
+    "Rikukurage",
+    "Terracruel"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "flittle",
+   "name": "Flittle",
+   "aliases": [
+    "Flotillon",
+    "Flattutu"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "tinkatuff",
+   "name": "Tinkatuff",
+   "aliases": [
+    "Tafforgita"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "glimmora",
+   "name": "Glimmora",
+   "aliases": [
+    "Floréclat",
+    "Lumiflora"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "irontreads",
+   "name": "Iron Treads",
+   "aliases": [
+    "Tetsunowadachi",
+    "Roue-de-Fer",
+    "Ferrodada",
+    "Solcoferreo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  },
+  {
+   "key": "ironjugulis",
+   "name": "Iron Jugulis",
+   "aliases": [
+    "Tetsunokoube",
+    "Têtes-de-Fer",
+    "Ferrocuello",
+    "Colloferreo"
+   ],
+   "tier": "B",
+   "status": "pool",
+   "meta": {
+    "source": "answer sheet"
+   }
+  }
+ ]
+}

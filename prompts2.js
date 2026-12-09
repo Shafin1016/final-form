@@ -1057,7 +1057,10 @@ A Fire Emblem Gaiden | gaiden | fire emblem 2 | fe2
 A Fire Emblem: Thracia 776 | thracia 776 | thracia | fire emblem 5 | fe5
 S Fire Emblem: Fortune's Weave | fortune's weave | fortunes weave
 S BS Fire Emblem: Archanea Saga | archanea saga | bs fire emblem
-B Fire Emblem Warriors | warriors | fire emblem warriors three hopes` },
+B Fire Emblem Warriors | warriors | fire emblem warriors three hopes
+B Fire Emblem Shadows | fe shadows
+A Tokyo Mirage Sessions ♯FE | TMS FE | Genei Ibun Roku FE
+A Tokyo Mirage Sessions ♯FE Encore | TMS Encore | Tokyo Mirage Sessions Encore` },
 
 /* ───────────── ANIME BATCH (Dec 2026): widens the anime daily's pool ───────────── */
 { id: 'ash-pokemon', lvl: 1, cat: 'Anime', src: 'Pokémon', q: 'Name a Pokémon that Ash caught or owned in the anime', a: `
@@ -1692,7 +1695,48 @@ B Macht | golden macht
 B Solitär | solitar | solitaire
 B Demon King
 B Stolz | stoltz
-S Graf Granat | count granat` },
+S Graf Granat | count granat
+D Falsch | Falsh
+D Schlacht | Schlacht the Omniscient
+D Grausam | Grausam the Miraculous
+D Tot | Tot the Saint of the End
+D Böse | Böse the Immortal
+D Revolte | Divine Revolte
+D Rivale | Rivale the Bloody
+C Blei
+C Kreis
+C Gabel
+C Fräse | Fraese
+C Lineal
+C Minus
+C Miliarde | Milliarde
+C Glück
+C Schritt
+C Hero of the South | Southern Hero
+C Sword Village Chief | Chief of the Sword Village
+C Old Man Voll | Voll
+B Orden | Lord Orden
+B Goddess of Creation | The Goddess
+B Clematis
+B Dünste | Duenste
+B Ewig the Sage | Ewig
+B Gazelle
+B Graf Dach | Count Dach
+B Grau
+B Iris
+B Lager
+B Lehrer
+B Lektüre | Lektuere
+B Lore
+B Länge | Laenge
+B Löwe | Loewe
+A Neu
+A Radaal
+A Routine
+A Scharf
+A Ton
+A Wahrheit
+A Weg` },
 
 { id: 'opm-s-class', lvl: 4, cat: 'Anime', src: 'One Punch Man', q: 'Name an S-Class hero from One Punch Man', a: `
 E Genos | demon cyborg
@@ -1899,7 +1943,214 @@ B Neko-Arc | neko arc
 B Black Hanekawa | tsubasa hanekawa | hanekawa
 B Nekomusume | neko musume
 B Hello Kitty
-S Navirou` },
+S Navirou
+E Gatomon | Tailmon
+D Puck
+E Mew
+D Felix Argyle | Ferris
+C Chomusuke
+C Puar
+B The Cat | Neko
+B Matatabi | Two-Tails
+B The King of Cats
+B Glameow
+B Purugly
+B Purrloin
+B Liepard
+B Meowstic
+B Perrserker
+E Beerus | Lord Beerus | God of Destruction Beerus
+D Korin | Master Korin | Karin-sama
+D Champa | Lord Champa
+E Neferpitou | Pitou
+D Kuro | Cat Sith Kuro
+D Sakamoto | Sakamoto-san
+D Mao | Ricardo
+D Kuroneko-sama | Kuroneko | Black Cat
+D Buyo
+D Arthur
+D Frosch
+D Lector
+C Millianna
+C Shagotte | Queen Shagotte
+C Nichiya | Ichiya Cat
+B Touka | White Mage Touka
+E Killer Queen
+D Chocola
+D Vanilla
+C Coconut
+C Azuki
+C Maple
+C Cinnamon
+D Koneko Toujou | Shirone | Koneko-chan
+C Kuroka | Kuroka Toujou
+D Dorami
+C Mini-Dora | Mini-Doras
+C Catherine | Katherina
+C Kamineko | Biting Cat
+C Maya | Yamamaya
+C Chiyo's Father | Chiyo-chichi | Father Cat
+C Shamisen | Shami
+C President Aria Pokoteng | Aria Pokoteng | Director Aria
+B President Maa | Maa
+C Meow
+D Bananya
+B Kuro Bananya | Black Bananya
+B Mike Bananya | Calico Bananya
+C Torracat
+D Incineroar | Gaogaen
+D Skitty | Eneco
+C Delcatty | Enelogor
+C Floragato
+D Meowscarada
+C Espurr | Nyasper
+C Shinx | Kolink
+C Luxio
+D Luxray | Rentorar
+B Litleo
+C Pyroar
+C Zeraora
+D Solgaleo | Nebby
+D Raikou
+C Meicoomon
+B Mikemon
+B BlackGatomon | BlackTailmon
+B Bastemon | Persiamon
+C Fran
+C Nyanta | Chief Nyanta
+C Natsume Soseki | Sensei
+C Chachamaru
+C Sphinx
+D Fou | Cath Palug
+C Poyo | Poyopoyo
+C Chobi
+C Kotatsu Neko | Kotatsu Cat
+B Torajima
+C Taokaka | Tao
+C Jubei | One of the Six Heroes
+B Torakaka
+C Kokonoe Mercury | Professor Kokonoe
+B Nyamsus
+B Noir
+C Aisha Clanclan
+C Eris
+C Cheshire Cat | Cheshire
+C Cyan Hijirikawa | Cyan
+B Chuchu
+B Retoree
+B Moa
+B Mi-kun
+C Mandalay | Shino Sosaki
+C Pixie-bob | Ryuko Tsuchikawa
+C Ragdoll | Tomoko Shiretoko
+C Tiger | Yawara Chatora
+D Felicia
+D Chococat
+C Charmmy Kitty
+B Alicia Rue
+C Cheetu
+B Blackie | Kuroi-san
+B Cacao
+B Kuune
+B Chaika
+B Baby Bananya
+B Tabby Bananya | Torabananya
+B Leopardmon | Duftmon
+B Mihiramon
+B Lynxmon
+B Noramyako
+B Nrvnqsr Chaos | Nero Chaos
+D Ryo-Ohki
+D Shampoo
+C Spinel Sun | Suppi
+D Ichigo Momomiya | Mew Ichigo
+C Mimi Pearlbaton
+B Hetaro Pearlbaton
+B Tivey Pearlbaton
+D Nekomamushi | Master Nekomamushi | Cat Viper
+D Rob Lucci | Lucci
+C Pedro
+C Pekoms
+C Who's-Who
+B Sham
+B Buchi
+B Shishilian | Sicilian
+C Karyl | Kyaru | Kiruya Momochi
+B Tamaki | Tamaki Miyasaka
+C Prince Lune | Lune
+C Yuki
+B Natoru
+B Natori
+C Shogunyan | Bushinyan
+C Robonyan
+C Hovernyan | Fuyunyan
+B Buchinyan
+B Sailornyan
+B Tomnyan
+B Baddinyan | Warunyan
+B Thornyan | Toganyan
+B Master Nyada
+C Speedy Cerviche | Yattarou
+C Polly Esther | Pururun
+C Guido Anchovy | Sukashii
+B Francine | Otama
+D Leomon
+C SaberLeomon
+B BanchoLeomon | Bancoleomon
+C Nefertimon
+C Nyaromon
+B Liollmon
+B Liamon
+B Meicrackmon
+E Mewtwo
+B Chien-Pao
+B Samuel
+D Serval
+C Caracal
+B Jaguar
+B Sand Cat | Suna Neko
+B Lion
+C Haru
+B Hachi
+B Roku
+B Chito
+B Kenny
+C Amanojaku
+B Kaya
+B Scratch
+C Sawari Neko
+B Hime | Princess Hime
+B Taisho | Tenshou | William Thomas Jefferson III
+C Yoru
+C Ikuto Tsukiyomi | Black Lynx
+B Hummy
+C Siren | Ellen Kurokawa | Cure Beat
+B Nyatoran
+C Garnet
+B Kaiya
+C Mimmy | Mimmy White
+C Dear Daniel | Daniel Starr
+C Dejiko | Di Gi Charat
+C Puchiko | Petit Charat
+B Bananyako
+B Elder Bananya | Ojiichan Bananya
+B Droopy-Eared Bananya | Tare Bananya
+B Kinako
+B Daru
+B Leonmitchelli Galette des Rois | Leo
+B Gaul Galette des Rois | Gaul
+D Atsushi Nakajima | Beast Beneath the Moonlight
+D Grimmjow Jaegerjaquez | Grimmjow
+C Byakko
+B Maomolin | Ghost Cat
+B Kuon
+B Fuku
+B Milk
+B Melwin
+B Toran
+B Karan
+B Shunran
+B Shuran` },
 
 { id: 'time-anime', lvl: 6, open: true, cat: 'Anime', src: 'Any series', q: 'Name an anime built around time travel or a time loop', a: `
 E Steins;Gate | steins gate | steinsgate
