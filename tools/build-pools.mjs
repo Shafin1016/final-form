@@ -8,15 +8,18 @@
 //
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --open            every open-ended prompt
 //   EXPAND_API_KEY=... node tools/build-pools.mjs --ids consoles,isekai --per 120 --rounds 3
-//   EXPAND_API_KEY=... node tools/build-pools.mjs --auto --limit 6   nightly: open prompts with no pool first, then pools older than 30 days
+//   EXPAND_API_KEY=... node tools/build-pools.mjs --auto --limit 6   nightly: open prompts with no pool, unfinished pools, then
+//     dealable prompts with short lists and no pool (scarcest daily slot first, shortest list first), then pools older than 30 days
 // Options: --per N (answers asked per round) --rounds N --min-c X --stale DAYS --limit N --minutes N (start no new round after N minutes) --dry (print, write nothing) --check (verify files only)
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadBank, env, modelConfig, askModel } from './lib.mjs';
+import { joinTags } from './joint-plan.mjs';
 
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : null; };
 export const POOL_DIR = path.join(ROOT, 'pools');
 const UA = 'FinalForm-pools/1.0';
+const THIN = 60;   // --auto also builds pools for dealable prompts with fewer listed answers than this
 const { core, prompts } = loadBank();
 
 // fame 1..5 from the model -> a starting tier (pool answers are capped at B in play anyway)
@@ -112,7 +115,11 @@ async function main() {
   const builtOn = p => { const f = path.join(POOL_DIR, p.id + '.json'); return fs.existsSync(f) ? Date.parse(JSON.parse(fs.readFileSync(f, 'utf8')).built) || 0 : null; };
   const staleMs = Number(opt('stale') || 30) * 864e5, open = prompts.filter(p => p.open);
   const partial = p => { const f = path.join(POOL_DIR, p.id + '.json'); return fs.existsSync(f) && !!JSON.parse(fs.readFileSync(f, 'utf8')).partial; };
-  const auto = () => [...open.filter(p => builtOn(p) === null), ...open.filter(p => builtOn(p) !== null && partial(p)), ...open.filter(p => builtOn(p) !== null && !partial(p) && Date.now() - builtOn(p) > staleMs).sort((a, b) => builtOn(a) - builtOn(b))];
+  const J = joinTags(prompts, JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/prompt-tags.json'), 'utf8'))), slotN = new Map();
+  for (const t of J.filter(t => t.dealable)) slotN.set(t.d + t.dom, (slotN.get(t.d + t.dom) || 0) + 1);
+  const short = J.filter(t => t.dealable && !t.broad && t.answers < THIN && builtOn(t) === null)
+    .sort((a, b) => slotN.get(a.d + a.dom) - slotN.get(b.d + b.dom) || a.answers - b.answers).map(t => prompts.find(p => p.id === t.id));
+  const auto = () => [...open.filter(p => builtOn(p) === null), ...open.filter(p => builtOn(p) !== null && partial(p)), ...short, ...open.filter(p => builtOn(p) !== null && !partial(p) && Date.now() - builtOn(p) > staleMs).sort((a, b) => builtOn(a) - builtOn(b))];
   let todo = opt('auto') ? auto() : opt('all') ? prompts : opt('open') ? prompts.filter(p => p.open) : String(opt('ids') || '').split(',').filter(Boolean).map(id => prompts.find(p => p.id === id) || (() => { throw new Error('unknown prompt ' + id); })());
   if (opt('limit')) todo = todo.slice(0, Number(opt('limit')));
   if (!todo.length) { if (opt('auto')) { console.log('every open prompt has a fresh pool'); return; } console.error('choose prompts: --ids a,b  or  --open  or  --all  or  --auto'); process.exit(2); }
