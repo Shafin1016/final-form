@@ -424,7 +424,7 @@ button{font-family:inherit;cursor:pointer}
       <span class="vert" aria-hidden="true">毎日の戦い</span>
       <div class="copy">
         <h2 aria-label="Final Form"><span class="kanji" aria-hidden="true">最終形態</span><span class="en" aria-hidden="true">Final Form</span></h2>
-        <p class="lede">Seven prompts a day from anime and video games. Any right answer is an attack, and the <b>rarer</b> it is, the harder you hit. Run out of time and the rival hits back.</p>
+        <p class="lede">Three dailies of anime and video game prompts. Any right answer is an attack, and the <b>rarer</b> it is, the harder you hit. Run out of time and the rival hits back.</p>
         <div class="chal" id="chalBox" hidden><small>⚔ Challenge from <span id="chalFrom">a friend</span></small><div class="ct" id="chalText"></div><div class="chips" id="chalChips"></div><button class="btn main" id="playChal" disabled>Accept challenge</button></div>
         <div class="cta">
           <button class="btn main" id="playDaily" disabled>Play today's daily</button>
@@ -554,7 +554,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div class="modal" id="howModal"><div class="card"><h3>How to play</h3>
-<p>You get seven prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
+<p>Each run is a string of prompts — anime and video games — starting easy and getting harder each round. Type any valid answer within 30 seconds.</p>
 <p style="margin-top:10px">Every right answer becomes an attack. Common answers land small hits; rare ones unleash bigger forms. A <b style="color:var(--S)">Mythic</b> answer is an instant K.O. A Common attack trades blows: you lose 20 HP in the exchange.</p>
 <p style="margin-top:10px">Answers we don't recognise cost nothing. The timer running out, or pressing <b>I don't know</b>, and the rival counterattacks for 25 HP. Damage carries over between rounds — knock a rival out and the next one steps in: the Oni Brute, then the Iron Warden, then the Hollow, and round again. Lose all your HP and the run ends.</p>
 <p style="margin-top:10px">Your score is the total damage you deal. It sets your rank: Bronze, Silver, Gold or Platinum.</p>
@@ -571,7 +571,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="modal" id="shareModal"><div class="card">
 <div id="shareView"><h3>Share your result</h3><img class="share-prev" id="shareImg" alt="Result card">
 <div class="sharebtns"><button class="btn ghost" id="shareClose">Close</button><button class="btn ghost" id="shareCopy">Copy text</button><button class="btn ghost" id="shareSave">Save image</button><button class="btn main" id="shareNative">Share…</button></div></div>
-<div id="chalView" hidden><h3>Challenge a friend</h3><p style="font-size:13px;color:var(--muted);margin:0 0 6px">They get the same 7 prompts and have to beat <b id="chalScore" style="color:var(--ink)">0</b> points. The link doesn't reveal your answers.</p>
+<div id="chalView" hidden><h3>Challenge a friend</h3><p style="font-size:13px;color:var(--muted);margin:0 0 6px">They get the same <span id="chalN">7</span> prompts and have to beat <b id="chalScore" style="color:var(--ink)">0</b> points. The link doesn't reveal your answers.</p>
 <label class="field">Your name (optional)<input id="chalName" maxlength="20" placeholder="Shown to your friend"></label>
 <div class="linkrow"><input id="chalLink" readonly></div>
 <div class="sharebtns"><button class="btn ghost" id="chalClose">Close</button><button class="btn ghost" id="chalCopy">Copy link</button><button class="btn main" id="chalNative">Send…</button></div></div>
@@ -639,6 +639,8 @@ const RANKS = [
   { key: 'platinum', name: 'Platinum', min: 340, c: 'conic-gradient(from 210deg,#7e9cc0,#f2fbff,#b6c7ef,#ffffff,#c9b8f2,#e6f6ff,#8fb7d8,#7e9cc0)', i: 'radial-gradient(circle at 35% 30%,#ffffff,#cfe2f7 50%,#8aa6cc)', t: 'linear-gradient(90deg,#9fd0ff,#ffffff,#d6c2ff,#ffffff,#9fd0ff)', ink: '#2c3d5c' },
 ];
 const rankOf = s => RANKS.reduce((r, k) => s >= k.min ? k : r, RANKS[0]);
+// rank bands and the leaderboard are set for 7 rounds; a shorter run is placed by its score per round (n = rounds played in the set)
+const per7 = (s, n) => n && n !== 7 ? s * 7 / n : s;
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 // rivals come in this order, then the cycle repeats
 const FOES = [{ id: 'oni', name: 'Oni Brute' }, { id: 'warden', name: 'Iron Warden' }, { id: 'hollow', name: 'The Hollow' }];
@@ -648,8 +650,8 @@ const Q = new URLSearchParams(location.search), FAST = Q.has('fast');
 const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))));
 const CH = (() => { try { const c = Q.get('c'); if (!c) return null; const d = b64d(c);
-  if (!d || !Array.isArray(d.s) || d.s.length !== 7 || !d.s.every(id => typeof id === 'string' && window.FF_PROMPTS.some(p => p.id === id))) return null;
-  return { s: d.s, sc: Math.max(0, Math.min(5000, +d.sc || 0)), t: String(d.t || '').replace(/[^SABCDEx]/g, '').slice(0, 7), n: String(d.n || '').replace(/[<>]/g, '').trim().slice(0, 20), k: Math.max(0, Math.min(20, +d.k || 0)) };
+  if (!d || !Array.isArray(d.s) || ![5, 7].includes(d.s.length) || !d.s.every(id => typeof id === 'string' && window.FF_PROMPTS.some(p => p.id === id))) return null;
+  return { s: d.s, sc: Math.max(0, Math.min(5000, +d.sc || 0)), t: String(d.t || '').replace(/[^SABCDEx]/g, '').slice(0, d.s.length), n: String(d.n || '').replace(/[<>]/g, '').trim().slice(0, 20), k: Math.max(0, Math.min(20, +d.k || 0)) };
 } catch (e) { return null; } })();
 const SITE = location.origin + location.pathname.replace(/index\.html$/, '');
 const $ = id => document.getElementById(id);
@@ -711,7 +713,13 @@ function catSet(cat, day) { const C = window.FF_SETS && FF_SETS.cats && FF_SETS.
     const c = pool.filter(p => !out.includes(p) && p.lvl >= lo && Math.abs(p.lvl - (i + 1)) <= 1).sort((a, b) => Math.abs(a.lvl - i - 1) - Math.abs(b.lvl - i - 1) || hashStr(a.id + day) - hashStr(b.id + day));
     out.push(c[0] || pool.find(p => !out.includes(p) && p.lvl >= lo) || pool.find(p => !out.includes(p))); }
   return out.filter(Boolean).length === 7 ? out : dailySet(day); }
-const setFor = (mode, day) => mode === 'daily' ? dailySet(day) : catSet(DAILY_MODES[mode].cat, day);
+// from the joint cutover (FF_SETS.joint, tools/joint-plan.mjs) each date has one fixed plan for all three dailies:
+// Mixed 7, Anime 5, Games 5, never sharing a prompt. Earlier dates keep their 7-prompt sets above.
+const JOINT_I = { daily: 0, 'daily-anime': 1, 'daily-games': 2 };
+function jointSet(mode, day) { const J = window.FF_SETS && FF_SETS.joint, d3 = J && day >= J.from && J.days[day - J.from];
+  const ids = d3 && d3[JOINT_I[mode]]; if (!ids) return null; const set = ids.map(id => PROMPTS.find(p => p.id === id.split('@')[0]));
+  return set.length && set.every(Boolean) ? set : null; }
+const setFor = (mode, day) => jointSet(mode, day) || (mode === 'daily' ? dailySet(day) : catSet(DAILY_MODES[mode].cat, day));
 function pickSet(r) { const dl = 5 + Math.floor(r() * 3); return POOLS.map((pool, i) => { const lvl = i + 1; if (lvl < 5) return pool[Math.floor(r() * pool.length)];
   const h = HARD[lvl - 5], src = lvl === dl && h.deep.length ? h.deep : h.open; return src[Math.floor(r() * src.length)]; }); }
 
@@ -955,9 +963,9 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 function drawTrack() { $('track').innerHTML = G.prompts.map((p, i) => { const r = G.res[i]; if (r) { const c = r.tier ? TIERS[r.tier].col : 'var(--X)'; return `<span class="done${MY(r.tier)}" style="background:${c};border-color:${c}">${r.tier || '✕'}</span>`; } return `<span class="${i === G.round ? 'cur' : ''}">${i + 1}</span>`; }).join(''); }
 function nextRound(first) {
   if (G.vs && vsGate()) return;   // versus: both players start each round together
-  if (G.round >= CFG.rounds || G.hp <= 0) return endGame();
+  if (G.round >= G.prompts.length || G.hp <= 0) return endGame();
   const p = G.prompts[G.round]; G.locked = false; skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
-  $('roundTxt').textContent = `Round ${G.round + 1} / ${CFG.rounds}`; $('pips').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < p.lvl ? 'on' : ''}"></i>`).join('');
+  $('roundTxt').textContent = `Round ${G.round + 1} / ${G.prompts.length}`; $('pips').innerHTML = Array.from({ length: G.prompts.length }, (_, i) => `<i class="${i <= G.round ? 'on' : ''}"></i>`).join('');
   $('catTxt').textContent = `${p.cat} · ${p.src}`; $('qTxt').textContent = p.q; $('ans').value = ''; $('fb').textContent = G.round === 0 ? 'Rarer answers hit harder.' : 'Any valid answer attacks.'; $('fb').className = 'fb';
   drawTrack(); $('askView').style.display = ''; if (G.vs) $('vsCall').classList.remove('on'); $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
   setTimeout(() => $('ans').focus(), first ? 300 : 50);
@@ -1079,7 +1087,7 @@ async function resolve(ans, why, raw) {
     G.emptyStage = false; if (!FAST) { await playCut('i', null); await rivalSay(foe(G.rvN)); } showBackdrop(); }
   G.round++;
   if (G.hp <= 0 && !FAST) return showDeath();
-  if (G.round >= CFG.rounds || G.hp <= 0) { $('nextBtn').textContent = 'See results ▸'; } else $('nextBtn').textContent = 'Next prompt ▸';
+  if (G.round >= G.prompts.length || G.hp <= 0) { $('nextBtn').textContent = 'See results ▸'; } else $('nextBtn').textContent = 'Next prompt ▸';
   $('nextBtn').style.display = ''; $('nextBtn').focus();
   if (FAST) $('nextBtn').click(); else if (G.vs) vsAutoNext();
 }
@@ -1090,8 +1098,8 @@ function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t
   return pick.length ? 'You could have said: ' + pick.map(([l, a]) => `<b>${esc(a.name)}</b> <small>(${l})</small>`).join(' · ') : ''; }
 function showDeath() {
   const d = $('death'), st = $('stage'), f = G.vs ? { name: vsOpp() + "'s double" } : foe(G.rvN);
-  $('deathSub').textContent = `${f.name} stands over you · Round ${G.round} of ${CFG.rounds}`;
-  $('dScore').textContent = G.score; $('dRound').textContent = `${G.round}/${CFG.rounds}`; $('dKos').textContent = G.kos;
+  $('deathSub').textContent = `${f.name} stands over you · Round ${G.round} of ${G.prompts.length}`;
+  $('dScore').textContent = G.score; $('dRound').textContent = `${G.round}/${G.prompts.length}`; $('dKos').textContent = G.kos;
   $('askView').style.display = 'none'; $('reveal').classList.remove('on');
   st.classList.remove('quake'); st.offsetWidth; st.classList.add('quake'); d.classList.add('on'); deathSound(); track('defeated', { mode: G.mode, round: G.round, score: G.score });
   setTimeout(() => { if (d.classList.contains('on')) $('deathBtn').focus(); }, 1400); }
@@ -1130,7 +1138,7 @@ function openReport() { $('repTxt').value = buildReport(); $('repModal').classLi
 /* ================= RESULTS ================= */
 async function endGame() {
   if (G.vs) return vsEnd();   // versus keeps nothing of the solo game's records
-  G.over = true; const rank = rankOf(G.score);
+  G.over = true; const rank = rankOf(per7(G.score, G.prompts.length));
   const run = { v: 1, ts: Date.now(), day: DAY, ...(G.mode === 'challenge' && CH ? { vs: { n: CH.n, sc: CH.sc } } : {}), mode: G.mode, score: G.score, rank: rank.key, hp: Math.max(0, G.hp), kos: G.kos, alive: G.hp > 0, ans: G.prompts.map((p, i) => { const r = G.res[i], o = { p: p.id, a: r ? r.a : null, t: r ? r.tier : null, pts: r ? r.pts : 0 }; if (r && r.raw && r.tier) o.r = r.raw; if (r && r.sug) o.sug = 1; if (r && r.miss && r.miss.length) o.miss = r.miss; return o; }), claims: (G.claims || []).slice() }; if (G.unsure && G.unsure.length) run.unsure = G.unsure.slice(); if (G.aiErr && G.aiErr.length) run.aiErr = G.aiErr.slice(); if (API) run.check = AI_DOWN ? 'off' : 'on';
   if (Q.get('who')) run.who = Q.get('who');
   if (G.prac) { run.prac = G.prac; try { const B = pracBest(), k = G.prac.kind + G.prac.n; if (!B[k] || run.score > B[k].score) { B[k] = { score: run.score, rank: run.rank }; localStorage.setItem('ff_prac_best', JSON.stringify(B)); } } catch (e) { } }
@@ -1157,7 +1165,7 @@ function answerBrowser(box) {
   I.oninput = () => { q = I.value; draw(); }; draw();
 }
 function renderResults(run, all, where) {
-  const rank = rankOf(run.score), ri = RANKS.indexOf(rank), next = RANKS[ri + 1];
+  const N = run.ans.length, s7 = per7(run.score, N), rank = rankOf(s7), ri = RANKS.indexOf(rank), next = RANKS[ri + 1];
   const md = $('medal'); md.className = 'medal ' + rank.key; md.style.setProperty('--m-c', rank.c); md.style.setProperty('--m-i', rank.i); $('rankName').style.setProperty('--m-k', RANK_INK[rank.key]); $('rankName').textContent = rank.name;
   $('medalGlyph').innerHTML = medalSVG(rank);
   md.querySelectorAll('.spark').forEach(s => s.remove()); if (ri >= 2) for (let i = 0; i < (ri === 3 ? 7 : 4); i++) { const s = document.createElement('i'); s.className = 'spark'; const a = i / (ri === 3 ? 7 : 4) * 6.283 + .4, rr = 86 + (i % 2) * 14; s.style.left = (95 + Math.cos(a) * rr - 5) + 'px'; s.style.top = (95 + Math.sin(a) * rr - 5) + 'px'; s.style.animationDelay = (i * .37) + 's'; md.appendChild(s); }
@@ -1165,15 +1173,15 @@ function renderResults(run, all, where) {
   const vl = $('vsLine'); vl.hidden = !run.vs;
   if (run.vs) { const who = run.vs.n || 'Your friend', d = run.score - run.vs.sc; vl.innerHTML = ''; vl.append(`vs ${who}: ${run.score} – ${run.vs.sc} · `); const b = document.createElement('b'); b.className = d > 0 ? 'win' : d < 0 ? 'lose' : ''; b.textContent = d > 0 ? 'You win!' : d < 0 ? `${who} wins` : 'Tie!'; vl.append(b); }
   if (!all) countUpEl($('bigScore'), run.score);
-  const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(run.score / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
+  const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(s7 / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
   const pct = n > 1 ? Math.round(clamp((below + Math.max(0, same - 1) / 2) / (n - 1)) * 100) : null;
   const hits = run.ans.filter(a => a.t).length, best = run.ans.reduce((b, a) => a.t && (!b || ORDER.indexOf(a.t) < ORDER.indexOf(b)) ? a.t : b, null);
-  $('resSub').innerHTML = `${hits}/7 answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : '') : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
-  $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((run.score - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
-  $('nextTxt').textContent = next ? `${next.min - run.score} points to ${next.name}` : 'Top rank reached';
+  $('resSub').innerHTML = `${hits}/${N} answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : '') : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
+  $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((s7 - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
+  $('nextTxt').textContent = next ? `${Math.ceil((next.min - s7) * N / 7)} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
-  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, run.score);
-  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}` : '';
+  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, s7, run.score);
+  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}${N !== 7 ? ` · placed by points per round, as ${Math.round(s7)} over 7` : ''}` : '';
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
   $('recap').innerHTML = run.ans.map((a, i) => { const p = P(a.p), T = a.t ? TIERS[a.t] : null;
@@ -1189,7 +1197,7 @@ function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill=
 // where you stand: the score spread as a smooth curve. The part of the field you beat is lit in the rank colours,
 // the rest stays dark, and a marker drops onto the curve at your score. It draws in left to right once.
 let histRAF = 0;
-function drawHist(binsIn, mine) { cancelAnimationFrame(histRAF);
+function drawHist(binsIn, mine, shown = mine) { cancelAnimationFrame(histRAF);
   const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 210; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
   const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb), pl = 10, pr = 10, pb = 40, pt = 22, base = H - pb, X = sc => pl + sc / MAX * (W - pl - pr);
   // smooth the bins into a density: one point every few pixels, gaussian kernel over the bin centres
@@ -1225,7 +1233,7 @@ function drawHist(binsIn, mine) { cancelAnimationFrame(histRAF);
     if (m > 0) { const top0 = pt - 4, yy = top0 + (cy - top0) * (1 - Math.pow(1 - m, 3));
       g.strokeStyle = '#ff6a5a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, base); g.lineTo(mx, Math.max(yy, top0)); g.stroke();
       g.fillStyle = '#ff6a5a'; g.shadowColor = '#ff6a5a'; g.shadowBlur = 10; g.beginPath(); g.arc(mx, yy, 4.5, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(mx, yy, 1.8, 0, 7); g.fill();
-      g.globalAlpha = m; g.fillStyle = '#ff6a5a'; g.font = '700 11px "Zen Kaku Gothic New"'; g.textBaseline = 'bottom'; const right = mx > W - 70; g.textAlign = right ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (right ? -9 : 9), Math.max(pt + 10, yy - 6)); g.globalAlpha = 1; g.textAlign = 'left'; }
+      g.globalAlpha = m; g.fillStyle = '#ff6a5a'; g.font = '700 11px "Zen Kaku Gothic New"'; g.textBaseline = 'bottom'; const right = mx > W - 70; g.textAlign = right ? 'right' : 'left'; g.fillText('YOU · ' + shown, mx + (right ? -9 : 9), Math.max(pt + 10, yy - 6)); g.globalAlpha = 1; g.textAlign = 'left'; }
     if (k < 1 || m < 1) histRAF = requestAnimationFrame(frame); };
   frame(); }
 $('reportBtn').onclick = openReport; $('myRepBtn').onclick = openReport; $('repClose').onclick = () => $('repModal').classList.remove('on');
@@ -1234,12 +1242,12 @@ $('repCopy').onclick = async () => { const t = $('repTxt'); try { await navigato
 const EMO = { S: '🌟', A: '🟧', B: '🟪', C: '🟦', D: '🟩', E: '⬜' };
 const RANK_INK = { bronze: '#e5a774', silver: '#e3e8ef', gold: '#ffd35c', platinum: '#d4e6ff' };
 const runLabel = r => isDaily(r.mode) ? `${DAILY_MODES[r.mode].label} · ${dateLabel(r.day)}` : r.mode === 'challenge' ? 'Challenge' : r.prac ? `Practice · ${pracName(r.prac)}` : 'Practice';
-function shareText(r) { const rk = rankOf(r.score);
+function shareText(r) { const rk = rankOf(per7(r.score, r.ans.length));
   return `FINAL FORM · ${runLabel(r)}\n${rk.name} · ${r.score} pts\n${r.ans.map(a => a.t ? EMO[a.t] : '🟥').join('')}` + (r.kos ? `\n${r.kos} rival${r.kos > 1 ? 's' : ''} defeated` : '') + (r.vs ? `\nvs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc}` : '') + `\n${SITE}`; }
 // 1200x900 result card
 async function drawCard(r) {
   try { await Promise.all([document.fonts.load('800 60px "Shippori Mincho B1"'), document.fonts.load('900 40px "Zen Kaku Gothic New"'), document.fonts.load('700 20px "Zen Kaku Gothic New"')]); } catch (e) {}
-  const W = 1200, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), rk = rankOf(r.score), ink = RANK_INK[rk.key] || '#fff';
+  const W = 1200, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), rk = rankOf(per7(r.score, r.ans.length)), ink = RANK_INK[rk.key] || '#fff';
   const rr = (X, Y, w, h, rad) => { x.beginPath(); x.moveTo(X + rad, Y); x.arcTo(X + w, Y, X + w, Y + h, rad); x.arcTo(X + w, Y + h, X, Y + h, rad); x.arcTo(X, Y + h, X, Y, rad); x.arcTo(X, Y, X + w, Y, rad); x.closePath(); };
   const spaced = (t, X, Y, sp) => { const ws = [...t].map(ch => x.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let cx = X - tot / 2; [...t].forEach((ch, i) => { x.fillText(ch, cx + ws[i] / 2, Y); cx += ws[i] + sp; }); };
   const bg = x.createRadialGradient(W / 2, 0, 50, W / 2, H / 2, 900); bg.addColorStop(0, '#34373c'); bg.addColorStop(1, '#16181b'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
@@ -1263,7 +1271,7 @@ async function drawCard(r) {
     x.fill(); x.shadowBlur = 0; x.fillStyle = a.t ? '#0a0a0c' : '#ff8a7a'; x.font = '800 46px "Shippori Mincho B1", Georgia, serif'; x.fillText(a.t || '✕', X + sz / 2, Y + sz / 2 + 16);
     if (a.t === 'S') { x.fillStyle = '#fff'; [[X + 10, Y + 14, 7], [X + sz - 12, Y + sz - 16, 6], [X + sz - 16, Y + 12, 4]].forEach(([sx, sy, sr]) => { x.beginPath(); x.moveTo(sx, sy - sr * 2); x.lineTo(sx + sr * .5, sy - sr * .5); x.lineTo(sx + sr * 2, sy); x.lineTo(sx + sr * .5, sy + sr * .5); x.lineTo(sx, sy + sr * 2); x.lineTo(sx - sr * .5, sy + sr * .5); x.lineTo(sx - sr * 2, sy); x.lineTo(sx - sr * .5, sy - sr * .5); x.closePath(); x.fill(); }); } });
   x.fillStyle = '#ecebe6'; x.font = '700 38px "Zen Kaku Gothic New", sans-serif';
-  x.fillText(r.vs ? `vs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'Won' : r.score < r.vs.sc ? 'Lost' : 'Tie'}` : r.kos ? `${r.kos} Rival${r.kos > 1 ? 's' : ''} Defeated` : (r.alive ? 'Survived all 7 rounds' : 'Fell in battle'), W / 2, 740);
+  x.fillText(r.vs ? `vs ${r.vs.n || 'a friend'}: ${r.score} – ${r.vs.sc} · ${r.score > r.vs.sc ? 'Won' : r.score < r.vs.sc ? 'Lost' : 'Tie'}` : r.kos ? `${r.kos} Rival${r.kos > 1 ? 's' : ''} Defeated` : (r.alive ? `Survived all ${r.ans.length} rounds` : 'Fell in battle'), W / 2, 740);
   x.fillStyle = '#5d5c58'; x.font = '600 24px "Zen Kaku Gothic New", sans-serif'; x.fillText(SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') + (r.streak > 1 ? `  ·  ${r.streak}-DAY STREAK` : ''), W / 2, 805);
   return c;
 }
@@ -1280,19 +1288,19 @@ $('shareCopy').onclick = async () => { const t = shareText(window.__lastRun); tr
 // challenge a friend: same 7 prompts, your score to beat
 function chalLink() { const r = window.__lastRun, nm = $('chalName').value.trim().slice(0, 20); try { localStorage.setItem('ff_name', nm); } catch (e) {}
   return SITE + '?c=' + b64e({ s: r.ans.map(a => a.p), sc: r.score, t: r.ans.map(a => a.t || 'x').join(''), n: nm, k: r.kos || 0 }); }
-const chalMsg = () => { const r = window.__lastRun; return `⚔ Beat my ${r.score} pts on Final Form — same 7 prompts:`; };
+const chalMsg = () => { const r = window.__lastRun; return `⚔ Beat my ${r.score} pts on Final Form — same ${r.ans.length} prompts:`; };
 $('chalBtn').onclick = () => { const r = window.__lastRun; if (!r) return; track('challenge_opened', { mode: r.mode, score: r.score }); try { $('chalName').value = localStorage.getItem('ff_name') || ''; } catch (e) {}
-  $('chalScore').textContent = r.score; $('chalLink').value = chalLink(); $('chalNative').hidden = !navigator.share; openModal('chal'); };
+  $('chalScore').textContent = r.score; $('chalN').textContent = r.ans.length; $('chalLink').value = chalLink(); $('chalNative').hidden = !navigator.share; openModal('chal'); };
 $('chalName').oninput = () => { $('chalLink').value = chalLink(); };
 $('chalLink').onfocus = () => $('chalLink').select();
 $('chalCopy').onclick = async () => { const t = `${chalMsg()} ${chalLink()}`; try { await navigator.clipboard.writeText(t); toast('Challenge link copied'); } catch (e) { $('chalLink').select(); document.execCommand('copy'); toast('Challenge link copied'); } };
 $('chalNative').onclick = async () => { try { await navigator.share({ text: chalMsg(), url: chalLink() }); } catch (e) { if (e.name !== 'AbortError') toast('Copy the link instead'); } };
 // arriving from a challenge link
 if (CH) { if (matchMedia('(max-width:720px)').matches) { const hb = $('chalBox'), hero = document.querySelector('#home .hero'); hero.after(hb); hb.style.margin = '14px 0 0'; hb.style.maxWidth = 'none'; } $('chalBox').hidden = false; $('chalFrom').textContent = CH.n || 'a friend';
-  $('chalText').innerHTML = ''; $('chalText').append('Beat '); const bb = document.createElement('b'); bb.textContent = `${CH.sc} pts`; $('chalText').append(bb, ` (${rankOf(CH.sc).name}) on the same 7 prompts`);
+  $('chalText').innerHTML = ''; $('chalText').append('Beat '); const bb = document.createElement('b'); bb.textContent = `${CH.sc} pts`; $('chalText').append(bb, ` (${rankOf(per7(CH.sc, CH.s.length)).name}) on the same ${CH.s.length} prompts`);
   $('chalChips').innerHTML = [...CH.t].map(t => t === 'x' ? '<span class="x">✕</span>' : `<span class="${t === 'S' ? 'myth' : ''}" style="background:${TIERS[t].col}">${t}</span>`).join(''); }
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
-addEventListener('resize', () => { if ($('results').classList.contains('on') && window.__lastRun) drawHist(window.__histBins || new Array(NBINS).fill(0), window.__lastRun.score); });
+addEventListener('resize', () => { if ($('results').classList.contains('on') && window.__lastRun) drawHist(window.__histBins || new Array(NBINS).fill(0), per7(window.__lastRun.score, window.__lastRun.ans.length), window.__lastRun.score); });
 
 /* ================= VERSUS ================= */
 // A live match with a friend: the same seven prompts at the same moment, each player fighting a double of the other.

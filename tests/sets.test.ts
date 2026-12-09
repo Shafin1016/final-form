@@ -9,8 +9,8 @@ const ROOT = path.resolve(import.meta.dir, '..');
 const w: any = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'daily-sets.js'), 'utf8'))(w);
 const F = w.FF_SETS, byId = new Map(loadBank().prompts.map((p: any) => [p.id, p]));
 
-test('the plan starts on Dec 7 2026 (day 20) and covers months ahead', () => {
-  expect(F.from).toBe(20); expect(F.sets.length).toBeGreaterThanOrEqual(300);
+test('the plan starts on Dec 7 2026 (day 20), hands over to the joint plan and covers months ahead', () => {
+  expect(F.from).toBe(20); expect(F.from + F.sets.length).toBe(F.joint.from); expect(F.joint.days.length).toBeGreaterThanOrEqual(300);
 });
 test('every planned set names real prompts and passes every rule', () => {
   F.sets.forEach((ids: string[], k: number) => { const set = ids.map(id => byId.get(id)); expect(set.every(Boolean)).toBe(true); expect(problems(set, 5 + ((F.from + k) % 3), mixOn(F.from + k))).toEqual([]); });
