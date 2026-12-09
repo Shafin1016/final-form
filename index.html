@@ -1180,8 +1180,8 @@ function renderResults(run, all, where) {
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((s7 - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${Math.ceil((next.min - s7) * N / 7)} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
-  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, run.score);
-  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}` : '';
+  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, s7, run.score);
+  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}${N !== 7 ? ` · placed by points per round, as ${Math.round(s7)} over 7` : ''}` : '';
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
   $('recap').innerHTML = run.ans.map((a, i) => { const p = P(a.p), T = a.t ? TIERS[a.t] : null;
@@ -1197,7 +1197,7 @@ function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill=
 // where you stand: the score spread as a smooth curve. The part of the field you beat is lit in the rank colours,
 // the rest stays dark, and a marker drops onto the curve at your score. It draws in left to right once.
 let histRAF = 0;
-function drawHist(binsIn, mine) { cancelAnimationFrame(histRAF);
+function drawHist(binsIn, mine, shown = mine) { cancelAnimationFrame(histRAF);
   const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 210; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
   const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb), pl = 10, pr = 10, pb = 40, pt = 22, base = H - pb, X = sc => pl + sc / MAX * (W - pl - pr);
   // smooth the bins into a density: one point every few pixels, gaussian kernel over the bin centres
@@ -1233,7 +1233,7 @@ function drawHist(binsIn, mine) { cancelAnimationFrame(histRAF);
     if (m > 0) { const top0 = pt - 4, yy = top0 + (cy - top0) * (1 - Math.pow(1 - m, 3));
       g.strokeStyle = '#ff6a5a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, base); g.lineTo(mx, Math.max(yy, top0)); g.stroke();
       g.fillStyle = '#ff6a5a'; g.shadowColor = '#ff6a5a'; g.shadowBlur = 10; g.beginPath(); g.arc(mx, yy, 4.5, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(mx, yy, 1.8, 0, 7); g.fill();
-      g.globalAlpha = m; g.fillStyle = '#ff6a5a'; g.font = '700 11px "Zen Kaku Gothic New"'; g.textBaseline = 'bottom'; const right = mx > W - 70; g.textAlign = right ? 'right' : 'left'; g.fillText('YOU · ' + mine, mx + (right ? -9 : 9), Math.max(pt + 10, yy - 6)); g.globalAlpha = 1; g.textAlign = 'left'; }
+      g.globalAlpha = m; g.fillStyle = '#ff6a5a'; g.font = '700 11px "Zen Kaku Gothic New"'; g.textBaseline = 'bottom'; const right = mx > W - 70; g.textAlign = right ? 'right' : 'left'; g.fillText('YOU · ' + shown, mx + (right ? -9 : 9), Math.max(pt + 10, yy - 6)); g.globalAlpha = 1; g.textAlign = 'left'; }
     if (k < 1 || m < 1) histRAF = requestAnimationFrame(frame); };
   frame(); }
 $('reportBtn').onclick = openReport; $('myRepBtn').onclick = openReport; $('repClose').onclick = () => $('repModal').classList.remove('on');
@@ -1300,7 +1300,7 @@ if (CH) { if (matchMedia('(max-width:720px)').matches) { const hb = $('chalBox')
   $('chalText').innerHTML = ''; $('chalText').append('Beat '); const bb = document.createElement('b'); bb.textContent = `${CH.sc} pts`; $('chalText').append(bb, ` (${rankOf(per7(CH.sc, CH.s.length)).name}) on the same ${CH.s.length} prompts`);
   $('chalChips').innerHTML = [...CH.t].map(t => t === 'x' ? '<span class="x">✕</span>' : `<span class="${t === 'S' ? 'myth' : ''}" style="background:${TIERS[t].col}">${t}</span>`).join(''); }
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
-addEventListener('resize', () => { if ($('results').classList.contains('on') && window.__lastRun) drawHist(window.__histBins || new Array(NBINS).fill(0), window.__lastRun.score); });
+addEventListener('resize', () => { if ($('results').classList.contains('on') && window.__lastRun) drawHist(window.__histBins || new Array(NBINS).fill(0), per7(window.__lastRun.score, window.__lastRun.ans.length), window.__lastRun.score); });
 
 /* ================= VERSUS ================= */
 // A live match with a friend: the same seven prompts at the same moment, each player fighting a double of the other.
