@@ -60,6 +60,7 @@ run_browser() {
   CHROME="$chrome" python3 tests/browser_test.py
   CHROME="$chrome" BASE=http://localhost:8790 python3 tests/practice_test.py
   CHROME="$chrome" BASE=http://localhost:8790 python3 tests/skip_test.py
+  CHROME="$chrome" BASE=http://localhost:8790 python3 tests/versus_test.py
 }
 
 case "$WHAT" in
