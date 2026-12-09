@@ -24,11 +24,15 @@ export const LEN = { mixed: 7, anime: 5, games: 5 };
 export const MIN_ANSWERS = 10;
 export const GAP = 14;                 // days a prompt should rest after any appearance, in any mode
 export const SAME_GAP = 21;            // ...and after an appearance in the same mode
+// a prompt with a deep answer list plays differently when it comes back (a rarer answer to chase), a short roster
+// plays the same: deep prompts may return sooner, narrow ones wait longer (both gaps are scaled)
+export const restScale = p => p.d === 'H' ? 1 : p.answers >= 100 ? 0.7 : p.answers >= 40 ? 1 : 1.4;   // Hards are scarce and mostly narrow: one rest for all
+export const NEW_PER_DAY = 2;          // never-dealt prompts released per date, oldest in the bank first: a batch drips in
 export const MIN_REST = 3;             // days: anything sooner costs W.tooSoon on top
 export const DOUBLE_DAYS = [2, 5];     // day % 7: the days that try for a second Mixed Hard (two a week to start)
 // costs; a prompt's cost is CROSS * (GAP - gap)² + SAME * (SAME_GAP - same-mode gap)² for the part of each gap that's short
 export const W = {
-  cross: 1, same: 1,
+  cross: 1, same: 1.5,
   tooSoon: 150,            // extra, for a prompt back within MIN_REST days of any appearance
   mediumFinale: 70,        // a category daily ends on a Medium instead of a Hard
   doubleOffDay: 90,        // a second Mixed Hard on a day that doesn't ask for one
@@ -63,7 +67,9 @@ export function record(H, day, sets) { for (const m of MODES) for (const id of s
 
 export function promptCost(H, p, mode, d) {
   const g = d - (H.any.get(p.id) ?? -1e9), s = d - (H.mode[mode].get(p.id) ?? -1e9);
-  return W.cross * Math.max(0, GAP - g) ** 2 + W.same * Math.max(0, SAME_GAP - s) ** 2 + (g < MIN_REST ? W.tooSoon : 0);
+  const k = restScale(p);
+  // measured against the prompt's own target, so a narrow prompt at half its rest costs what a deep one at half its rest does
+  return (W.cross * Math.max(0, GAP * k - g) ** 2 + W.same * Math.max(0, SAME_GAP * k - s) ** 2) / (k * k) + (g < MIN_REST ? W.tooSoon : 0);
 }
 
 // the shape combinations for a date, each with its base cost
@@ -109,7 +115,12 @@ function orderSet(mode, picks, shape, d) {
 }
 
 // Plan one date. Returns { sets: {mixed, anime, games} (ordered ids), combo, cost } or { fail: [...reasons] }.
+// First with MIN_REST as a rule (nothing back within MIN_REST days); only if that can't deal the date, as a cost.
 export function planDay(bank, H, d) {
+  const rested = bank.filter(p => !(d - (H.any.get(p.id) ?? -1e9) < MIN_REST)), r = planDayIn(rested, H, d);
+  return r.fail ? planDayIn(bank, H, d) : r;
+}
+function planDayIn(bank, H, d) {
   const memo = new Map(), candsFor = (mode, k) => { const key = mode + k; if (!memo.has(key)) memo.set(key,
     bank.filter(p => eligible(p, mode) && p.d === k).map(p => ({ p, c: promptCost(H, p, mode, d) }))
       .sort((a, b) => a.c - b.c || hash(a.p.id + mode + d) - hash(b.p.id + mode + d))); return memo.get(key); };
@@ -162,9 +173,13 @@ export const EPOCH = Date.UTC(2026, 10, 17);   // day 0 = Nov 17 2026
 export const dateLabel = d => new Date(EPOCH + d * 864e5).toISOString().slice(0, 10);
 
 // Plan days from..to (inclusive) on top of a history. Stops at the first date that can't be dealt and reports it.
+// Prompts never dealt wait in a queue (bank order, so the first written go first) and NEW_PER_DAY join each date, so
+// a batch of new prompts spreads over days instead of all landing at once. A bank with no history at all starts open.
 export function planRange(bank, H, from, to) {
-  const days = [], info = [];
-  for (let d = from; d <= to; d++) { const r = planDay(bank, H, d);
+  const days = [], info = [], queue = bank.filter(p => p.dealable && !H.any.has(p.id)), open = new Set(H.any.size ? [] : queue.map(p => p.id));
+  for (let d = from; d <= to; d++) {
+    let rel = 0; for (const p of queue) { if (rel >= NEW_PER_DAY) break; if (!open.has(p.id)) { open.add(p.id); rel++; } }
+    const r = planDay(bank.filter(p => H.any.has(p.id) || open.has(p.id)), H, d);
     if (r.fail) return { days, info, failed: { day: d, reasons: r.fail } };
     days.push([r.sets.mixed, r.sets.anime, r.sets.games]); info.push({ day: d, combo: r.combo, cost: r.cost }); record(H, d, r.sets); }
   return { days, info, failed: null };

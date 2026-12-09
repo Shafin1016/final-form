@@ -1,7 +1,7 @@
 // The schedule report for the joint dailies: what the next N days deal, how far apart repeats land, where the plan
 // had to bend, and which kinds of prompt would help most. Written by `node tools/build-sets.mjs --report 14`.
 import fs from 'node:fs';
-import { MODES, GAP, SAME_GAP, DOUBLE_DAYS, W, baseId, dateLabel } from './joint-plan.mjs';
+import { MODES, GAP, SAME_GAP, DOUBLE_DAYS, NEW_PER_DAY, W, baseId, dateLabel } from './joint-plan.mjs';
 
 const NAME = { mixed: 'Mixed', anime: 'Anime', games: 'Games' }, DIFF = { E: 'Easy', M: 'Medium', H: 'Hard' };
 
@@ -19,6 +19,11 @@ export function buildReport({ bank, S, J, today, n }) {
       gaps.push({ d, m, id, cross: a ? d - a.d : null, crossFrom: a && a.m, same: s != null ? d - s : null }); }
     lastAny.set(id, { d, m }); lastMode.set(m + id, d); }
   const days = []; for (let d = first; d <= last; d++) days.push({ d, sets: J.days[d - J.from].map(s => s.map(id => byId.get(baseId(id)))) });
+  // for someone who plays all three dailies every day: how many of a date's 17 prompts they met in the 7 days before
+  const seenDays = new Map(); for (const [d, , id] of apps) (seenDays.get(id) || seenDays.set(id, []).get(id)).push(d);
+  for (const x of days) { const ids = x.sets.flat().map(p => p.id);
+    x.recent = ids.filter(id => seenDays.get(id).some(d => d < x.d && d >= x.d - 7)).length;
+    x.fresh = ids.filter(id => !seenDays.get(id).some(d => d < x.d)).length; }
 
   const L = [], row = (...c) => L.push(`| ${c.join(' | ')} |`), tag = p => `${p.d} ${p.id}`;
   L.push(`# Joint daily schedule: ${dateLabel(first)} to ${dateLabel(last)}`, '',
@@ -42,6 +47,9 @@ export function buildReport({ bank, S, J, today, n }) {
     if (!(nb === 1 ? na === 3 && ng === 3 : Math.abs(na - ng) === 1)) ex.push(`${dateLabel(x.d).slice(5)} Mixed split ${na} anime / ${ng} games${nb ? ' / 1 crossover' : ''}`);
     const fams = new Map(); x.sets.forEach((s, i) => s.forEach(p => { if (p.fam) { const o = fams.get(p.fam); if (o && o.i !== i) ex.push(`${dateLabel(x.d).slice(5)} ${o.p.src} in ${NAME[MODES[o.i]]} (${o.p.id}) and ${NAME[MODES[i]]} (${p.id})`); fams.set(p.fam, { i, p }); } }));
     x.sets.forEach((s, i) => { const want = i ? 1 : 2, got = s.slice(0, 4).filter(p => p.broad).length; if (got < want) ex.push(`${dateLabel(x.d).slice(5)} ${NAME[MODES[i]]} has ${got} broad prompt${got === 1 ? '' : 's'} in rounds 1–4 (wants ${want})`); }); }
+  const avg = days.reduce((s, x) => s + x.recent, 0) / days.length;
+  L.push(`- **Repeats a daily player notices:** of the 17 prompts on a date, on average ${avg.toFixed(1)} also appeared in the 7 days before (range ${Math.min(...days.map(x => x.recent))}–${Math.max(...days.map(x => x.recent))}). New prompts drip in at ${NEW_PER_DAY} a day; ${days.reduce((s, x) => s + x.fresh, 0)} first-ever appearances in this window.`);
+  L.push(`- **Rest by depth:** gaps are scaled per prompt: 100+ answers ×0.7 (about ${Math.round(GAP * 0.7)} days), 40–99 ×1, under 40 ×1.4 (about ${Math.round(GAP * 1.4)} days); Hards all rest the same, as they are scarce. Narrow rosters wait longest; deep open prompts, which play differently each time, return soonest.`);
   L.push(`- **Preferred-mix exceptions:** ${ex.length || 'none'}${ex.length ? ' (listed below)' : ''}.`, '');
 
   // ---- prompt types most needed ----
@@ -65,7 +73,7 @@ export function buildReport({ bank, S, J, today, n }) {
   const gapOf = (d, m, id) => { const g = gaps.find(x => x.d === d && x.m === m && x.id === id); return g && g.cross != null ? g.cross : '–'; };
   for (const x of days) {
     const shapes = x.sets.map(s => s.map(p => p.d).join(''));
-    L.push(`### ${dateLabel(x.d)} (${new Date(dateLabel(x.d) + 'T12:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })})${shapes[0].endsWith('HH') ? ' · double Hard' : ''}`, '');
+    L.push(`### ${dateLabel(x.d)} (${new Date(dateLabel(x.d) + 'T12:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })})${shapes[0].endsWith('HH') ? ' · double Hard' : ''} · ${x.recent} of 17 seen in the last week${x.fresh ? ` · ${x.fresh} new` : ''}`, '');
     row('Round', 'Mixed', 'Anime', 'Games'); row('---', '---', '---', '---');
     for (let r = 0; r < 7; r++) row(r + 1, ...x.sets.map((s, i) => { const p = s[r]; return p ? `${p.d} ${p.id}${p.dom === 'both' ? ' ✱' : ''} (${gapOf(x.d, MODES[i], p.id)})` : ''; }));
     L.push('');

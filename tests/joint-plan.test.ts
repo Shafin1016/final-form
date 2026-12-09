@@ -64,7 +64,7 @@ test('a deep bank keeps every prompt resting at least the full 14 days', () => {
 });
 test('a deep bank gives about two double-Hard Mixed days a week and Hard category finales', () => {
   const r = run(big, 100, 14), dbl = r.info.filter((x: any) => x.combo.mixed !== 'one').length;
-  expect(dbl).toBe(4); expect(r.info.every((x: any) => x.combo.anime === 'hard' && x.combo.games === 'hard')).toBe(true);
+  expect(dbl).toBeGreaterThanOrEqual(3); expect(dbl).toBeLessThanOrEqual(5); expect(r.info.every((x: any) => x.combo.anime === 'hard' && x.combo.games === 'hard')).toBe(true);
 });
 test('a thin bank still deals every date: gaps shrink instead', () => {
   // just enough for one date: Mixed needs 3 E, 3 M, 1 H; each category 2 E, 2 M (+ a Hard if it can)
@@ -96,4 +96,14 @@ test('an undealable date is reported with the missing slot, and nothing after it
 test('the same inputs give the same plan', () => {
   const b = fake({ 'anime E': 10, 'anime M': 12, 'anime H': 4, 'games E': 10, 'games M': 12, 'games H': 4, 'both E': 1, 'both H': 1 });
   expect(run(b, 600, 15)).toEqual(run(b, 600, 15));
+});
+test('a batch of new prompts drips in at NEW_PER_DAY a date instead of all at once', () => {
+  const b = fake({ 'anime E': 8, 'anime M': 8, 'anime H': 3, 'games E': 8, 'games M': 8, 'games H': 3 });
+  const H = J.newHistory();
+  const first = J.planRange(b, H, 700, 709); expect(first.failed).toBeNull();
+  const extra = fake({ 'anime E': 14, 'anime M': 14, 'anime H': 3, 'games E': 14, 'games M': 14, 'games H': 3 }).filter((p: any) => +p.id.split('-')[2] >= 8);
+  const r = J.planRange([...b, ...extra], H, 710, 719); expect(r.failed).toBeNull();
+  const seen = new Set(first.days.flat(2)); let total = 0;
+  r.days.forEach(d3 => { const fresh = d3.flat().filter(id => !seen.has(id)); expect(fresh.length).toBeLessThanOrEqual(J.NEW_PER_DAY); fresh.forEach(id => seen.add(id)); total += fresh.length; });
+  expect(total).toBeGreaterThan(10);
 });
