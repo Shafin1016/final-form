@@ -36,6 +36,11 @@ describe('tiered validation', () => {
     const t = setup(); const r = await t.v('PlayStation 2');
     expect(r.status).toBe('valid'); expect(r.source).toBe('bank'); expect(t.ai.st.calls).toBe(0);
   });
+  test("another real thing's name is not fuzzy-matched to a listed answer (Mario is not Wario)", async () => {
+    const t = setup({ noAi: true }); const r = await t.v('Mario', 'game-villains');
+    expect(r.status).not.toBe('valid'); expect(r.reason).toBe('ai-off');           // judged as typed, not as Wario
+    expect((await t.v('Bowzer', 'game-villains')).answer.name).toBe('Bowser');      // a real slip still counts
+  });
   test('misspelled bank answer is fuzzy-matched without AI', async () => {
     const t = setup(); const r = await t.v('Playstaton 2');
     expect(r.status).toBe('valid'); expect(r.source).toBe('bank'); expect(t.ai.st.calls).toBe(0);
