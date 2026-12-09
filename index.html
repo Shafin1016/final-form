@@ -1066,7 +1066,8 @@ async function resolve(ans, why, raw) {
   $('rvT2').textContent = tier ? ans.name : 'No attack';
   if (tier && raw && window.FFCore.norm(raw) !== window.FFCore.norm(ans.name) && !(ans.alts || []).some(x => window.FFCore.norm(x) === window.FFCore.norm(raw))) $('rvT2').insertAdjacentHTML('beforeend', ` <small class="typed">you typed “${esc(raw)}”</small>`);
   $('rvT3').textContent = G.vs ? (tier ? `+${dealt} damage to ${vsOpp()}'s double` : 'No damage this round.') : tier ? `${tier === 'S' ? 'Instant K.O.' : dealt + ' damage'}${taken ? ` · you take ${taken} HP` : ''} · +${pts} points` : `The rival counterattacks for ${taken} HP.`; $('vsOpp').hidden = true;
-  // a round with no answer teaches something: a common, a rare and the Mythic answer it could have been
+  // a round with no answer teaches something: a common and a rare answer it could have been (never the Mythic: that
+  // stays a secret until the end-of-game answer list)
   $('rvCould').innerHTML = tier ? '' : couldHave(p);
   if (tier) G.streak = (G.streak || 0) + 1; else G.streak = 0; sfx(tier ? 'tier' : 'miss', { tier, streak: (G.streak || 1) - 1 });
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
@@ -1099,8 +1100,7 @@ async function resolve(ans, why, raw) {
 $('nextBtn').onclick = () => { clearTimeout(vsNextT); $('nextBtn').style.display = 'none'; nextRound(); };
 // "I don't know": end the round now, as if the clock ran out (the rival still counterattacks)
 $('idkBtn').onclick = () => { if (!G || G.locked || G.checking || G.over) return; unlockAudio(); G.sug = null; hideSug(); resolve(null, 'skip'); };
-// the Mythic named is the current one (dynTier), so once players wear one out the reveal points at its replacement
-function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')], ['Mythic', (p.answers || []).find(a => !a.extra && !a.ai && dynTier(p, a) === 'S')]].filter(x => x[1]);
+function couldHave(p) { const by = t => (p.answers || []).find(a => a.tier === t && !a.extra), pick = [['Common', by('E') || by('D')], ['Rare', by('C') || by('B')]].filter(x => x[1]);
   return pick.length ? 'You could have said: ' + pick.map(([l, a]) => `<b>${esc(a.name)}</b> <small>(${l})</small>`).join(' · ') : ''; }
 function showDeath() {
   const d = $('death'), st = $('stage'), f = G.vs ? { name: vsOpp() + "'s double" } : foe(G.rvN);

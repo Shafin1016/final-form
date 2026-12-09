@@ -23,13 +23,13 @@ async def main():
         new = await pg.evaluate(f"{MYTH}({G})")
         ok('a Mythic recent players keep giving is demoted', t != 'S', f'{old} is now {t}')
         ok('another answer becomes the Mythic', new and new != old, new)
-        # a missed round still names a Mythic: the current one
+        # a missed round never gives the Mythic away (it is only shown in the end-of-game answer list)
         await pg.click('#playPractice'); await pg.wait_for_selector('#ans', state='visible', timeout=60000)
         await pg.wait_for_function("__ff.state().round===0 && !__ff.state().locked", timeout=30000)
         await pg.evaluate("k => __ff.setStats({ n: 60, bins: [], pn: { 'game-guns': 60 }, ans: { 'game-guns': {} }, rpn: { 'game-guns': 60 }, rans: { 'game-guns': { [k]: 40 } } })", key)   # starting a run reloads the stats
         await pg.click('#idkBtn'); await pg.wait_for_function("__ff.state().round===1 || __ff.state().over", timeout=30000)
         could = await pg.inner_text('#rvCould')
-        ok('a miss names the current Mythic', f'{new} (Mythic)' in could and old not in could, could[:100])
+        ok('a miss never names the Mythic', 'Mythic' not in could and new not in could and old not in could, could[:100])
         ok('no page errors', not errs, errs[:2])
         await b.close()
     print('FAILED' if fails else 'ALL PASS'); sys.exit(1 if fails else 0)
