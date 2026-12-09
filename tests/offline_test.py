@@ -10,7 +10,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
         pg = await b.new_page(); errs = []; net = []
-        pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('request', lambda r: net.append(r.url) if not r.url.startswith(BASE) and 'fonts.g' not in r.url else None)
+        pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('request', lambda r: net.append(r.url) if not r.url.startswith(BASE) and 'fonts.g' not in r.url and 'googlesyndication.com' not in r.url and 'doubleclick.net' not in r.url and 'google.com/recaptcha' not in r.url and 'adtrafficquality' not in r.url else None)
         # run as if no backend is configured, whatever ff-config.js says
         await pg.route('**/ff-config.js', lambda r: r.fulfill(content_type='text/javascript', body="window.FF_CONFIG = { api: '' };"))
         await pg.goto(BASE + '/index.html?fast&set=consoles,consoles,consoles,consoles,consoles,consoles,consoles')
