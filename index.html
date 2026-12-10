@@ -6,6 +6,7 @@
 <script src="ff-move.js"></script>
 <meta name="description" content="Daily anime & video game trivia fights. Any right answer is an attack, and the rarer it is, the harder you hit.">
 <link rel="canonical" href="https://playobscuro.app/">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Obscuro">
 <meta property="og:title" content="Obscuro · Daily anime & video game trivia">
 <meta property="og:description" content="Any right answer is an attack. The rarer it is, the harder you hit.">
@@ -109,7 +110,6 @@ button{font-family:inherit;cursor:pointer}
 .seals{margin-top:76px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;border-top:1.5px solid var(--line);padding-top:34px}
 .seals h2{margin:0;font:800 30px/1.15 var(--serif);max-width:230px}
 .seals h2 small{display:block;margin-top:12px;font:500 15px/1.6 var(--sans);color:var(--muted)}
-.movesLink{display:inline-block;margin-top:14px;font:700 14px var(--sans);color:var(--ink2);text-decoration:underline;text-decoration-color:var(--seal);text-decoration-thickness:2px;text-underline-offset:4px}.movesLink:hover{color:#fff}
 .ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .tier{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .tier .hanko{width:76px;height:76px;font-size:40px;color:var(--c);border-width:4px;background:color-mix(in srgb,var(--c) 9%,transparent);transform:rotate(var(--r));transition:transform .2s}
@@ -449,7 +449,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="painting"><div id="heroStage"></div><span class="hanko date" id="dateSeal"></span></div>
     </div>
     <section class="seals" aria-labelledby="rarH">
-      <div><h2 id="rarH">Rarer answer, bigger move<small>Every answer is ranked by how few players gave it.</small></h2><a class="movesLink" href="moves.html" target="_blank" rel="noopener">See every move ↗</a></div>
+      <div><h2 id="rarH">Rarer answer, bigger move<small>Every answer is ranked by how few players gave it.</small></h2></div>
       <div class="ladder" id="ladder"></div>
     </section>
     <div class="ground">

@@ -8,3 +8,25 @@
 
 /admin/*
   X-Robots-Tag: noindex
+
+# Developer pages and repo files: keep them out of search results (ff-dev.js also sends players home)
+/cut/*
+  X-Robots-Tag: noindex
+/moves*
+  X-Robots-Tag: noindex
+/deaths*
+  X-Robots-Tag: noindex
+/shrine-preview*
+  X-Robots-Tag: noindex
+/si-preview*
+  X-Robots-Tag: noindex
+/docs/*
+  X-Robots-Tag: noindex
+/tools/*
+  X-Robots-Tag: noindex
+/tests/*
+  X-Robots-Tag: noindex
+/supabase/*
+  X-Robots-Tag: noindex
+/pools/*
+  X-Robots-Tag: noindex
