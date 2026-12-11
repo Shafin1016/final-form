@@ -815,7 +815,9 @@ function overlays() {
   if (t > a0 && t < a1) { const a = clamp((t - a0) / .25) * (1 - prog(t, a1 - .25, a1)); lowerThird(a, 'SPARK FIST', 'E RANK  ·  COMMON', '#b9bec7', '#f2f1ec', '#b9bec7', 40); }
 }
 let last = 0;
-function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
+function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } if (window.__freeze) { loopOn = false; return; } requestAnimationFrame(frame); }
+// a frozen clip parks its draw loop (twelve clip pages share the game's main thread); unfreezing restarts it
+let loopOn = true; { let fz = !!window.__freeze; Object.defineProperty(window, '__freeze', { configurable: true, get: () => fz, set: v => { fz = !!v; if (!fz && !loopOn) { loopOn = true; last = performance.now() / 1000; requestAnimationFrame(frame); } } }); }
 requestAnimationFrame(frame);
 // deterministic preview hook (used for testing): advance to anim-time `time` and render
 window.__T = T; window.__at = time => { reset(); playing = true; const d = 1 / 120; let guard = 0; while (t < time && guard++ < 20000) { const sdt = step(d); if (guard % 2 === 0 || t >= time) render(sdt); } render(0); };
@@ -840,12 +842,15 @@ if (window.EMBED) { const ID = new URLSearchParams(location.search).get('id'); w
   const done = () => { clearInterval(watch); if (!live) return; live = false; AUD.paused = true; window.__freeze = true; parent.postMessage({ ff: 'done', id: ID }, '*'); };
   // warm-up: play the whole clip once, unseen, in small slices of idle time, so every effect has been drawn before the
   // player sees it (the first draw of a new effect is what stalls). A real play request cuts it short.
-  let warming = false;
-  const warm = () => { if (live || warming || !window.__at) return; warming = true; const was = window.__freeze; window.__freeze = true; reset(); playing = true;
+  // Only in real idle time, as much as the idle slot allows (Safari has no requestIdleCallback: a slice every 40 ms).
+  // 'cool' (the player's prompt went live) drops it without reporting; it starts over the next time it is asked.
+  let warming = false, cool = false;
+  const warm = () => { if (live || !window.__at) return; if (warming) { cool = false; return; } warming = true; cool = false; const was = window.__freeze; window.__freeze = true; reset(); playing = true;
     const END = (window.__T && window.__T.end) || 30; let n = 0;
-    const next = () => window.requestIdleCallback ? requestIdleCallback(slice, { timeout: 250 }) : setTimeout(slice, 16);
-    const slice = () => { if (live) { warming = false; return; }
-      try { let sdt = 0; for (let k = 0; k < 4 && playing && t < END; k++) sdt = step(1 / 60); render(sdt); n++; } catch (e) { n = 1e9; }
+    const next = () => window.requestIdleCallback ? requestIdleCallback(slice) : setTimeout(slice, 40);
+    const slice = dl => { if (live) { warming = false; return; }
+      if (cool) { warming = false; playing = false; try { window.__at(0); } catch (e) { } playing = false; window.__freeze = was; return; }
+      try { do { let sdt = 0; for (let k = 0; k < 4 && playing && t < END; k++) sdt = step(1 / 60); render(sdt); n++; } while (dl && dl.timeRemaining() > 6 && playing && t < END && n < 6000); } catch (e) { n = 1e9; }
       if (playing && t < END && n < 6000) return next();
       warming = false; playing = false; try { window.__at(0); } catch (e) { } playing = false; window.__freeze = was; parent.postMessage({ ff: 'warmed', id: ID }, '*'); };
     next(); };
@@ -854,6 +859,7 @@ if (window.EMBED) { const ID = new URLSearchParams(location.search).get('id'); w
     if (m.ff === 'play') { window.__pts = m.pts; window.__ptsL = m.ptsL || null; AUD.currentTime = 0; AUD.paused = true; if (window.__at) { try { window.__at(0); } catch (e) { } } window.__freeze = false; live = true; start(); clearInterval(watch); watch = setInterval(() => { if (!playing) done(); }, 100); }
     else if (m.ff === 'clock') { AUD.currentTime = m.t; AUD.paused = !!m.paused; if (!m.paused && playing && realT - m.t > .2 && performance.now() - (window.__lastSeek || 0) > 600) { window.__lastSeek = performance.now(); parent.postMessage({ ff: 'seek', id: ID, t: realT }, '*'); } }
     else if (m.ff === 'warm') { warm(); }
+    else if (m.ff === 'cool') { cool = true; }
     else if (m.ff === 'stop') { playing = false; done(); }
     else if (m.ff === 'still') { live = false; clearInterval(watch); window.__pts = null; window.__freeze = true; if (window.__at) window.__at(m.t || 0); } });
   parent.postMessage({ ff: 'ready', id: ID }, '*'); }
