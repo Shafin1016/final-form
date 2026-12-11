@@ -810,12 +810,20 @@ const TT = new Map();
 function tierTable(p) { const pn = EFF.pn[p.id] || 0, live = pn >= MIN_SAMPLE, ck = (live ? pn : 0) + ':' + p.answers.length; let c = TT.get(p.id); if (c && c.ck === ck && c.eff === EFF) return c;
   const r = window.FFCore.rankTiers(p.answers.filter(a => !a.ai).map(a => ({ key: a.key, sh: live ? (shareOf(p.id, a.key) || 0) : null, hand: a.tier || 'C' })));
   c = { ck, eff: EFF, live, ...r }; TT.set(p.id, c); return c; }
-function dynTier(p, ans) { const c = tierTable(p); let t = c.map.get(ans.key);
+function rawTier(p, ans) { const c = tierTable(p); let t = c.map.get(ans.key);
   if (!t) { t = ans.tier || window.FFCore.UNREVIEWED_CAP;   // an answer added later (AI-checked): slot it in by its share
     if (c.live) { const sh = shareOf(p.id, ans.key) || 0, hit = c.sorted.find(r => r.sh <= sh); t = hit ? hit.tier : 'A'; }
     if (t === 'S') t = 'A'; }   // the prompt's one Mythic is its rarest listed answer; a later addition tops out at Legendary
-  // answers no person has reviewed yet (AI-validated) never score above the cap, so "nobody has said it yet" can't mean Mythic
-  return capTier(ans, t); }
+  return t; }
+// answers no person has reviewed yet (AI-validated) never score above the cap, so "nobody has said it yet" can't mean Mythic.
+// The cap rotates: of every four AI-confirmed answers it pulls down to B, the fourth lands at A (Legendary) instead.
+// Solo only: Versus tiers are checked by the server and stay at the cap. The first game to score an answer saves its tier
+// (A or B) on the server at the end of the run (/run), and that becomes the answer's cap for every later player.
+const LIFTED = new Set();
+function dynTier(p, ans) { const t = rawTier(p, ans), c = capTier(ans, t); return c !== t && LIFTED.has(p.id + '|' + ans.key) ? 'A' : c; }
+function aiLift(p, ans) { if ((G && G.vs) || !ans || !ans.ai || ans.cap) return;   // a tier already saved for everyone isn't rotated const t = rawTier(p, ans); if (capTier(ans, t) === t) return;
+  let n = 1; try { n = (+localStorage.getItem('ff_aiLift') || 0) + 1; localStorage.setItem('ff_aiLift', n); } catch (e) {}
+  if (n % 4 === 0) LIFTED.add(p.id + '|' + ans.key); }
 
 /* ================= AUDIO (one unlocked element plays every cutscene) ================= */
 const AUDIO = new Audio(); AUDIO.preload = 'auto'; AUDIO.setAttribute('playsinline', '');
@@ -1089,7 +1097,7 @@ async function aiCheck(p, raw) {
 async function resolve(ans, why, raw) {
   if (G.locked) return; G.locked = true; stopTimer(); $('ans').blur(); G.sug = null; hideSug(); if (ans) lockIn();
   G.via = !ans ? null : G.viaModel ? 'model' : ans.status === 'pool' ? 'pool' : ans.extra ? 'shared' : 'list'; G.viaModel = false;   // where the answer was found, for the hit-rate measure
-  const p = G.prompts[G.round]; let tier = ans ? dynTier(p, ans) : null;
+  const p = G.prompts[G.round]; aiLift(p, ans); let tier = ans ? dynTier(p, ans) : null;
   if (G.vs) { tier = await vsSubmit(G.round, ans, tier, why); if (!tier && ans) why = why || 'unverified'; }   // the server checks the hit
   const T = tier ? TIERS[tier] : null;
   // versus: no clip for a round without a hit (the friend's counter comes after); damage instead of health
@@ -1541,7 +1549,7 @@ if (Q.get('vs')) { const c = VSX && VSX.cleanCode(Q.get('vs')); if (c) setTimeou
 
 /* ================= BOOT ================= */
 mountCuts(); placeHero(); loadProgress();
-window.__ff = { DAY, setStats: st => { EFF = blend(st); TT.clear(); }, dynTier: (p, a) => dynTier(p, a), vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
+window.__ff = { DAY, setStats: st => { EFF = blend(st); TT.clear(); }, dynTier: (p, a) => dynTier(p, a), aiLift: (p, a) => aiLift(p, a), vs: () => VSM, curFoe: () => curFoe(), sound: (ac, k, o) => { const keep = AC, on = soundOn; AC = ac; SB = null; soundOn = true; sfx(k, o); AC = keep; SB = null; soundOn = on; }, mythify, drawTrack, catSet: (c, d) => catSet(c, d), DAILY_MODES, drawCard: r => drawCard(r), shareText: r => shareText(r), CH: () => CH, PROMPTS, dailySet, pickSet, rivalSay: (...a) => rivalSay(...a), foe: n => foe(n), playCut: (...a) => playCut(...a), match, norm, rankOf, RANKS, TIERS, state: () => G, audT: () => CUR ? [CUR.currentTime, CUR.paused] : null };
 })();
 </script>
 </body>

@@ -19,13 +19,15 @@
 
   // add answers that came from the shared validated-answer store (AI-checked or reviewed) to a parsed prompt
   // extra: [{ key, name, aliases:[...], tier|null, status:'ai'|'approved' }]
+  // the tier an unreviewed answer was first awarded in a real game (A or B): from then on it is that answer's cap
+  const AWARD = e => e.status === 'ai' && (e.awarded === 'A' || e.awarded === 'B');
   function addExtra(p, extra) {
     p.extraKeys = p.extraKeys || new Map();
     for (const e of extra || []) {
       if (!e || !e.key || !e.name) continue;
       let ans = p.answers.find(a => a.key === e.key), target;
-      if (!ans) { ans = target = { tier: e.tier || null, name: String(e.name).slice(0, 80), key: e.key, alts: [String(e.name).slice(0, 80)], ai: e.status !== 'approved', extra: true, status: e.status }; p.answers.push(ans); p._sug = null; }
-      else if (ans.extra) { ans.status = e.status; ans.ai = e.status !== 'approved'; if (e.tier) ans.tier = e.tier; target = ans; }
+      if (!ans) { ans = target = { tier: e.tier || null, name: String(e.name).slice(0, 80), key: e.key, alts: [String(e.name).slice(0, 80)], ai: e.status !== 'approved', extra: true, status: e.status, ...(AWARD(e) ? { cap: e.awarded } : {}) }; p.answers.push(ans); p._sug = null; }
+      else if (ans.extra) { ans.status = e.status; ans.ai = e.status !== 'approved'; if (e.tier) ans.tier = e.tier; if (AWARD(e)) ans.cap = e.awarded; target = ans; }
       // a new spelling of a hand-written answer: counts as that answer, but stays rarity-capped until a person approves the spelling
       else target = e.status === 'approved' ? ans : Object.assign({}, ans, { ai: true, via: 'alias' });
       for (const al of [e.key, ...(e.aliases || [])]) { const k = norm(al); if (k && !p.keys.has(k) && !p.extraKeys.has(k)) p.extraKeys.set(k, target); }
@@ -168,7 +170,7 @@
     for (const r of sorted) { if (r.sh != null && r.tier === 'A' && r.sh >= 0.02 && r.home !== 'S') r.tier = 'B'; map.set(r.key, r.tier); }
     return { map, sorted };
   }
-  function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }
+  function capTier(ans, tier) { if (!ans || !ans.ai) return tier; const cap = ans.cap === 'A' ? 'A' : UNREVIEWED_CAP; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(cap) ? cap : tier; }
 
   root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, suggestInfo, capTier, UNREVIEWED_CAP, TIER_ORDER };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -33,6 +33,11 @@ test('extra answers: matched only after the bank, unreviewed ones are capped', (
   const c = C.match(p, 'pioneer laseractive'); expect(C.capTier(c.ans, 'S')).toBe('S');  // reviewed: no cap
   expect(C.capTier(a.ans, 'D')).toBe('D');                                   // cap only lowers
   expect(C.match(p, 'Playstaton 2').ans.name).toBe('PlayStation 2');
+  // once a game has awarded an unreviewed answer A, A is its cap for everyone (still never Mythic, still only lowers)
+  C.addExtra(p, [{ key: 'bandaiplaydia', name: 'Bandai Playdia', aliases: [], tier: null, status: 'ai', awarded: 'A' }]);
+  expect(C.capTier(a.ans, 'S')).toBe('A'); expect(C.capTier(a.ans, 'C')).toBe('C');
+  C.addExtra(p, [{ key: 'zzz', name: 'Zzz', aliases: [], tier: null, status: 'ai', awarded: 'B' }]);
+  expect(C.capTier(C.match(p, 'zzz').ans, 'A')).toBe('B');
 });
 
 test('sequel numbers must agree for loose matches (from a real play report)', () => {
