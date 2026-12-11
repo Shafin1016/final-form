@@ -47,12 +47,25 @@
     for (const [key, ans] of keys) { const b = key.replace(/\d+$/, ''); if (b !== key && b) (bases.get(b) || bases.set(b, new Set()).get(b)).add(ans.key); }
     for (const [key, ans] of keys) { const o = bases.get(key); if (o && [...o].some(x => x !== ans.key)) s.add(key + '|' + ans.key); }
     numCache.set(keys, s); return s; }
+  // Known-name guard: the main name of every answer in the whole bank. A guess that IS another real thing's name is
+  // never a slip of a listed answer: "Mario" is not a typo of Wario, "Batman" not of Fat Man, "Justice" not of Injustice.
+  // So the typo step and the "sure" spelling fix skip it; the game offers "Did you mean …?" or checks it as typed.
+  // (The longer-phrase steps keep accepting franchise entries on purpose: "Gundam Thunderbolt" for Mobile Suit Gundam.)
+  // Built once from the hand-written bank (setKnown) by the game, the server and the tools alike.
+  const untag = s => String(s || '').replace(/\([^)]*\)/g, ' ');
+  let KNOWN = null;
+  function setKnown(prompts) { const s = new Set();
+    for (const p of prompts || []) for (const a of p.answers || []) if (!a.extra) for (const v of [a.name, untag(a.name)]) { const k = norm(v); if (k) s.add(k); }
+    KNOWN = s; return s; }
+  // the guess names this very answer, just without its franchise tag ("Kenpachi Zaraki" for "Kenpachi Zaraki (Bleach)")
+  const sameThing = (ans, k) => (ans.alts || [ans.name]).some(al => norm(untag(al)) === k);
+  const otherName = (k, ans) => !!(KNOWN && KNOWN.has(k) && !sameThing(ans, k));
   function matchKeys(keys, raw) { const k = norm(raw); if (!k) return { none: true };
     if (keys.has(k)) return { ans: keys.get(k) };
     // (a listed series with no number, like "Tekken", still accepts "Tekken 5"; but when the bank lists numbered
     // entries of that name as different answers, like "Persona 2" or "Persona Q2", an unlisted number is not that answer)
     const dk = digits(k), sameNum = key => { const d = digits(key); return !d || !dk || d === dk ? !(dk && !d && numbered(keys).has(key + '|' + keys.get(key).key)) : false; };
-    let best = 9, hits = new Set(); for (const [key, ans] of keys) { if (key.length < 5 || !sameNum(key)) continue; const tol = key.length <= 7 ? 1 : 2, d = osa(k, key, tol); if (d <= tol) { if (d < best) { best = d; hits = new Set([ans]); } else if (d === best) hits.add(ans); } }
+    let best = 9, hits = new Set(); for (const [key, ans] of keys) { if (key.length < 5 || !sameNum(key) || otherName(k, ans)) continue; const tol = key.length <= 7 ? 1 : 2, d = osa(k, key, tol); if (d <= tol) { if (d < best) { best = d; hits = new Set([ans]); } else if (d === best) hits.add(ans); } }
     if (hits.size === 1) return { ans: [...hits][0], fuzzy: true }; if (hits.size > 1) return { ambiguous: true };
     const toks = (raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').split(/[^a-z0-9]+/).filter(Boolean), spans = new Set();
     for (let i = 0; i < toks.length; i++) { let acc = ''; for (let j = i; j < toks.length; j++) { acc += toks[j]; spans.add(acc); } }
@@ -102,12 +115,15 @@
       if (short) continue;
       for (const [a, b] of [[k, x.key], [sk, x.sorted]]) {          // as typed, and with words in any order
         const L = Math.max(a.length, b.length), tol = Math.min(4, Math.floor(L * 0.3));   // roughly 1 slip per 3–4 letters
-        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0), true);
+        const d = a === b ? 0 : osa(a, b, tol); if (d <= tol) take(x.ans, d / L + (a === sk && a !== k ? 0.02 : 0), a === k || d === 0);
       }
       // one remembered word with a slip ("Socrattes"), only if that word belongs to a single answer
       if (it.length === 1 && k.length >= x.key.length * 0.45) for (const t of x.ts) if (t.length >= 5 && ix.freq.get(t) === 1) { const d = osa(k, t, 1); if (d <= 1) take(x.ans, 0.3 + d * 0.05); }
     }
-    if (best && !tie) return { ans: best, sure: typo && k.length >= 6 && bs <= 0.2 && second - bs >= 0.12 };
+    // sure only for a slip in the name as typed or the exact words in another order ("Uzumaki Naruto"), not a shuffle
+    // plus a slip, which can join two different names ("Dragon Fist" / "Mist Dragon"), and never
+    // when the guess is another real thing's name
+    if (best && !tie) return { ans: best, sure: typo && k.length >= 6 && bs <= 0.2 && second - bs >= 0.12 && !otherName(norm(raw), best) };
     const w = wordGuess(p, it); return w ? { ans: w, sure: false } : null;
   }
   function suggest(p, raw) { const r = suggestInfo(p, raw); return r ? r.ans : null; }
@@ -172,5 +188,5 @@
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; const cap = ans.cap === 'A' ? 'A' : UNREVIEWED_CAP; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(cap) ? cap : tier; }
 
-  root.FFCore = { rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, suggestInfo, capTier, UNREVIEWED_CAP, TIER_ORDER };
+  root.FFCore = { setKnown, rankTiers, mythicSlots, norm, parseAnswers, addExtra, osa, matchKeys, match, suggest, suggestInfo, capTier, UNREVIEWED_CAP, TIER_ORDER };
 })(typeof window !== 'undefined' ? window : globalThis);

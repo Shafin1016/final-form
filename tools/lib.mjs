@@ -19,6 +19,7 @@ export function loadBank() {
   const w = loadBrowserScripts(['ff-core.js', ...PROMPT_FILES, ...(fs.existsSync(path.join(ROOT, AUTO_FILE)) ? [AUTO_FILE] : [])]);
   const core = w.FFCore;
   const prompts = w.FF_PROMPTS.map(p => Object.assign({}, p, core.parseAnswers(p.a)));
+  core.setKnown(prompts);   // the same known-name guard the game and server use
   return { core, prompts, raw: w.FF_PROMPTS };
 }
 // which prompts file defines a prompt id

@@ -10,6 +10,7 @@ const ctx: any = { window: {} }; vm.createContext(ctx);
 // prompts-auto.js holds the nightly job's AI-written prompts; the server bank includes them too
 for (const f of ['ff-core.js', 'prompts.js', 'prompts2.js', 'prompts3.js', 'prompts-auto.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
 const C = ctx.window.FFCore, PROMPTS = ctx.window.FF_PROMPTS.map((p: any) => ({ ...p, ...C.parseAnswers(p.a) }));
+C.setKnown(PROMPTS);
 
 test('5,000+ panel answers match exactly as before', () => {
   const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/panel_expected.json'), 'utf8'));
@@ -141,4 +142,20 @@ test('minimum answers: every level keeps enough dealt prompts, and scheduled AI 
   for (let l = 1; l <= 7; l++) expect(PROMPTS.filter((p: any) => p.lvl === l && p.day == null && p.answers.length >= MIN).length).toBeGreaterThanOrEqual(5);
   for (const p of PROMPTS.filter((p: any) => p.day != null)) expect(p.answers.length).toBeGreaterThanOrEqual(MIN);
   expect(Number((fs.readFileSync(path.join(ROOT, 'tools/nightly.mjs'), 'utf8').match(/env\('MIN_ANSWERS', '(\d+)'\)/) || [])[1])).toBeGreaterThanOrEqual(MIN);
+});
+
+test("another real thing's name is never a typo of a listed answer (cross-bank probe)", () => {
+  const m = (id: string, raw: string) => { const p = PROMPTS.find((x: any) => x.id === id), r = C.match(p, raw); return r.ans ? r.ans.name : r.ambiguous ? 'AMB' : null; };
+  const sure = (id: string, raw: string) => { const s = C.suggestInfo(PROMPTS.find((x: any) => x.id === id), raw); return s && s.sure ? s.ans.name : null; };
+  expect(m('game-villains', 'Mario')).toBeNull();                  // was Wario
+  expect(m('game-guns', 'Batman')).toBeNull();                     // was Fat Man
+  expect(m('fighting-games', 'Justice')).toBeNull();               // was Injustice
+  expect(m('female-leads', 'Final Fantasy VIII')).toBeNull();      // was Final Fantasy XIII
+  expect(sure('scars', 'Sora (Kingdom Hearts)')).toBeNull();       // was auto-counted as Saïx
+  expect(sure('ff-summons', 'Dragon Fist')).toBeNull();            // a word shuffle plus a slip: offered, not counted
+  // unchanged: real slips, franchise entries, names without their tag, Japanese name order
+  expect(m('game-villains', 'Bowzer')).toBe('Bowser');
+  expect(m('mecha-anime', 'Gundam Thunderbolt')).toBe('Mobile Suit Gundam');
+  expect(m('scars', 'Kakashi Hatake')).toBe('Kakashi Hatake (Naruto)');
+  expect(sure('op-strawhats', 'Zoro Roronoa')).toBe('Roronoa Zoro');
 });
