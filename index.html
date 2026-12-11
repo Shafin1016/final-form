@@ -45,6 +45,8 @@ button{font-family:inherit;cursor:pointer}
 /* a sheet: a slightly lighter piece of paper with a rough edge */
 .card,.panel,.consent,.modal .card,.coach,.sugbox,.pcard{position:relative;isolation:isolate}
 .card::before,.panel::before,.consent::before,.pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);filter:url(#edge);pointer-events:none}
+/* the answer panel and the menu/answer buttons keep their filtered layer apart: typing or a hover doesn't re-run the filter (not every card: 120 layers on the practice screen) */
+.panel::before,.cta .btn::before,.ansrow .btn::before{will-change:transform}
 .card{padding:22px 24px}
 .card h3{margin:0 0 12px;font:800 17px var(--serif);letter-spacing:.02em;color:var(--ink)}
 .card p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.65}
@@ -84,17 +86,22 @@ button{font-family:inherit;cursor:pointer}
 .hero h2 .en{display:block;font:800 clamp(18px,2vw,26px)/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--ink2)}
 .hero .lede{margin:20px 0 26px;font-size:17px;line-height:1.65;color:var(--ink2);max-width:440px}
 .hero .lede b{color:var(--seal-ink)}
-.cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(460px,100%)}
 .cta .main{font-size:19px;padding:20px 42px 20px 38px}
-.duo{display:flex;gap:10px;flex-wrap:wrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .btn.cat{padding:13px 24px}
-.practice{position:relative;align-self:flex-start;margin-top:4px;background:none;border:0;padding:6px 0;color:var(--ink2);font:700 15px var(--sans)}
-.practice::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;background:var(--seal);border-radius:2px;transform:scaleX(.25);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:url(#rough)}
-.practice:hover:not([disabled])::after{transform:scaleX(1)}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:2px}
+.practice{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:none;border:0;padding:14px 22px;white-space:nowrap;color:var(--ink);font:700 17px var(--sans);letter-spacing:.01em;cursor:pointer;transition:transform .15s}
+.practice::before{content:"";position:absolute;inset:4px -4px;z-index:-1;border:2px solid var(--line2);border-radius:40% 12% 38% 14% / 60% 30% 70% 30%;background:rgba(230,232,234,.03);filter:url(#brush);will-change:transform;transition:border-color .2s,background .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.practice i{font-style:normal;color:var(--seal-ink);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.practice:hover:not([disabled])::before{border-color:var(--ink2);background:rgba(230,232,234,.07);transform:scaleX(1.03)}
+.practice:hover:not([disabled]) i{transform:translateX(4px)}
+.practice:active:not([disabled]){transform:scale(.97)}
 .practice[disabled]{opacity:.45;cursor:default}
 .loadwrap{width:min(320px,100%);margin-top:2px}
 .loadline{font:700 11.5px var(--sans);letter-spacing:.06em;color:var(--muted)}
-.loadbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.loadbar i{display:block;height:100%;width:0;background:var(--ink2);transition:width .3s}
+.loadbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.loadbar i{display:block;height:100%;width:100%;background:var(--ink2);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.loadwrap .loadbar{transition:opacity .5s .6s}.loadwrap.done .loadbar{opacity:0}
 /* the live fight is painted onto the sheet: a torn paper edge eats the frame (the clip's letterbox is cropped off) */
 .painting{position:relative}
 #heroStage{position:relative;aspect-ratio:964/490;overflow:hidden;background:#5c6066}
@@ -145,12 +152,12 @@ button{font-family:inherit;cursor:pointer}
   #home.on .tier:nth-child(4) .hanko{animation-delay:1.2s}#home.on .tier:nth-child(5) .hanko{animation-delay:1.3s}#home.on .tier:nth-child(6) .hanko{animation-delay:1.4s}
   #home.on .painting .date{animation:press .45s 1.1s cubic-bezier(.2,1.5,.4,1) both}}
 @keyframes brushin{to{clip-path:inset(0 0 0 0)}}
-@keyframes bleed{from{opacity:0;filter:blur(10px) saturate(0)}to{opacity:1;filter:none}}
+@keyframes bleed{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
 @keyframes press{from{opacity:0;transform:rotate(var(--r,-7deg)) scale(1.35)}to{opacity:1;transform:rotate(var(--r,-7deg)) scale(1)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:26px}.painting{order:-1}.vert{display:none}
   .seals,.rankrow{grid-template-columns:1fr;gap:24px}.seals h2,.rankrow h2{max-width:none}.ladder{grid-template-columns:repeat(3,1fr);row-gap:28px}.ranks{grid-template-columns:1fr 1fr;row-gap:22px}.steps{grid-template-columns:1fr;gap:26px}}
 @media(max-width:560px){.hero{gap:20px;margin-top:16px}.hero h2{gap:6px}.hero h2 .kanji{font-size:62px}.hero h2 .en{font-size:17px}.hero .lede{font-size:16px;margin:14px 0 20px}
-  .cta{align-items:stretch}.cta .main{width:100%}.duo{display:grid;grid-template-columns:1fr 1fr}.loadwrap{width:100%}
+  .cta{align-items:stretch}.cta .main{width:100%}.duo{display:grid;grid-template-columns:1fr 1fr}.more{display:grid;grid-template-columns:1fr}.loadwrap{width:100%}
   .painting .date{width:54px;height:54px;font-size:12px;right:-4px;bottom:-12px}.tier .hanko{width:64px;height:64px;font-size:32px}.tier.mythic .hanko{width:76px;height:76px;font-size:40px}.ground{margin-top:44px;padding-top:56px}}
 .nextmatch{margin-top:14px;font:700 13px var(--sans);letter-spacing:.04em;color:var(--muted);text-align:center}
 /* consent: a small torn slip */
@@ -341,7 +348,7 @@ button{font-family:inherit;cursor:pointer}
 .field input{display:block;width:100%;margin-top:6px;background:#1c1e21;border:0;border-bottom:2px solid var(--line2);border-radius:2px;padding:12px;color:var(--ink);font:500 16px var(--sans);outline:none}
 .vs{margin-top:8px;font:700 15px var(--sans)}.vs b.win{color:var(--D)}.vs b.lose{color:#ff9585}
 /* ---------- versus ---------- */
-.practice.vsb{margin-top:0}
+
 #versus .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:720px){#versus .vgrid{grid-template-columns:1fr}}
 #versus [data-v]{display:none}#versus[data-view="name"] [data-v~="name"],#versus[data-view="pick"] [data-v~="pick"],#versus[data-view="lobby"] [data-v~="lobby"],#versus[data-view="load"] [data-v~="load"],#versus[data-view="off"] [data-v~="off"]{display:block}
 #versus .vrow{display:flex;gap:10px;align-items:flex-end;margin-top:12px;flex-wrap:wrap}#versus .vrow .field{flex:1;min-width:150px;margin:0}
@@ -442,9 +449,8 @@ button{font-family:inherit;cursor:pointer}
         <div class="cta">
           <button class="btn main" id="playDaily" disabled>Play today's daily</button>
           <div class="duo"><button class="btn cat" id="playAnime" disabled>Anime daily</button><button class="btn cat" id="playGames" disabled>Games daily</button></div>
-          <button class="practice" id="playPractice" disabled>Practice sets →</button>
-          <button class="practice vsb" id="playVersus" disabled>Versus a friend →</button>
-          <div class="loadwrap"><div class="loadline" id="loadLine">Preparing cutscenes…</div><div class="loadbar"><i id="loadBar"></i></div></div>
+          <div class="more"><button class="practice" id="playPractice" disabled>Practice sets <i aria-hidden="true">→</i></button><button class="practice vsb" id="playVersus" disabled>Versus a friend <i aria-hidden="true">→</i></button></div>
+          <div class="loadwrap" id="loadWrap"><div class="loadline" id="loadLine">Preparing cutscenes…</div><div class="loadbar"><i id="loadBar"></i></div></div>
         </div>
       </div>
       <div class="painting"><div id="heroStage"></div><span class="hanko date" id="dateSeal"></span></div>
@@ -817,11 +823,15 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202612100100';   // moves.html has its own copy (V): keep them equal
+const CUT_V = '202612110100';   // moves.html has its own copy (V): keep them equal
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
-function unlockAudio() { try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { }); } catch (e) { }
-  for (const el of Object.values(AUDS)) { if (el.__ok) continue; try { el.muted = true; const pr = el.play(); if (pr && pr.then) pr.then(() => { el.pause(); el.currentTime = 0; el.muted = false; el.__ok = 1; }).catch(() => { el.muted = false; }); } catch (e) { el.muted = false; } } try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } }
+// runs on taps and keystrokes, so after the first time it only touches what is still locked (cheap enough per key)
+let silentOk = false;
+function unlockAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { }
+  if (!silentOk) { silentOk = true; try { AUDIO.src = SILENT; AUDIO.play().then(() => AUDIO.pause()).catch(() => { silentOk = false; }); } catch (e) { silentOk = false; } }
+  for (const el of Object.values(AUDS)) { if (el.__ok || el.__try) continue; el.__try = 1; const no = () => { el.muted = false; el.__try = 0; };
+    try { el.muted = true; const pr = el.play(); if (pr && pr.then) pr.then(() => { el.pause(); el.currentTime = 0; el.muted = false; el.__ok = 1; el.__try = 0; }).catch(no); else no(); } catch (e) { no(); } } }
 /* ================= UI SOUND (live Web Audio) =================
    Kept minimal and soft so it sits under the cutscenes: one muted pluck per answer (a second, higher note for
    Rare and up), stepping up a pentatonic scale with each answer in a row. Everything is short, fades in (no
@@ -873,10 +883,10 @@ function fadeOut(el) { if (!el || el.paused) return; const tok = el.__fade = (el
   const f = () => { if (el.__fade !== tok) return; const k = Math.min(1, (performance.now() - t0) / 220); try { el.volume = v0 * (1 - k); } catch (e) { } if (k < 1) requestAnimationFrame(f); else { el.pause(); try { el.volume = 1; } catch (e) { } } }; requestAnimationFrame(f); }
 // what most rounds need gates the Play button; the rare cinematics load right after, in the background
 const CORE_IDS = ['x', 'i', 'k', 'd', 'd2', 'e', 'e2'], LATER_IDS = CUT_IDS.filter(i => !CORE_IDS.includes(i));
-function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.width = Math.round((n + r) / (C.length * 2) * 100) + '%';
+function loadProgress() { const C = CORE_IDS, n = C.filter(i => audioIn[i]).length, r = C.filter(i => ready[i]).length; $('loadBar').style.transform = `scaleX(${((n + r) / (C.length * 2)).toFixed(3)})`;
   const ok = r === C.length && (n >= C.length || (n >= 4 && performance.now() > 6000)); $('loadLine').textContent = n >= C.length ? 'Ready' : ok ? `Ready · loading sound ${n}/${C.length}` : `Preparing cutscenes · ${n}/${C.length}`; if (ok || loadTimedOut) enableStart(); }
 let loadTimedOut = false; setTimeout(() => { loadTimedOut = true; loadProgress(); }, 20000);
-function enableStart() { if (!enableStart.later) { enableStart.later = 1; setTimeout(() => mountCuts(LATER_IDS), 200); } $('playDaily').disabled = false; $('playAnime').disabled = false; $('playGames').disabled = false; $('playVersus').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
+function enableStart() { if (!enableStart.later) { enableStart.later = 1; setTimeout(() => mountCuts(LATER_IDS), 200); setTimeout(() => { warmOK = true; warmNext(); }, 600); } $('loadBar').style.transform = 'scaleX(1)'; $('loadWrap').classList.add('done'); $('playDaily').disabled = false; $('playAnime').disabled = false; $('playGames').disabled = false; $('playVersus').disabled = false; $('playPractice').disabled = false; $('playChal').disabled = false; if (loadTimedOut) $('loadLine').textContent = 'Ready'; }
 function mountCuts(ids = CORE_IDS) { const st = $('stage');
   for (const id of ids) { if (frames[id]) continue; const f = document.createElement('iframe'); f.src = `cut/${id}.html?embed=1&id=${id}&v=${CUT_V}`; f.title = 'cutscene'; f.setAttribute('allow', 'autoplay'); f.dataset.id = id; st.insertBefore(f, st.firstChild); frames[id] = f; } }
 addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
@@ -886,16 +896,23 @@ addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
     else if (m.url) { cutSrc[m.id] = m.url; cutAudio(m.id, m.url); } else if (m.buf) cutSrc[m.id] = URL.createObjectURL(new Blob([m.buf], { type: 'audio/wav' })); audioIn[m.id] = 1; loadProgress(); }
   else if (m.ff === 'warmed') { warmed[m.id] = 1; if (warmingId === m.id) warmingId = null; if (warmFirst === m.id) warmFirst = null; warmNext(); }
   else if (m.ff === 'done') { if (m.id === activeCut) finishCut(); } });
-// warm the clips one at a time, the most common attacks first, while the player is on the menu or reading a prompt.
-// x is the live backdrop, so it never warms. A clip that is about to play jumps the queue (see resolve).
-const warmed = {}, WARM_ORDER = ['e', 'e2', 'd', 'd2', 'i', 'c', 'k', 'b', 'b2', 'a', 's']; let warmingId = null, warmFirst = null;
-function warmNext() { if (warmingId || activeCut || FAST) return; const id = [warmFirst, ...WARM_ORDER].find(k => k && ready[k] && !warmed[k] && k !== activeCut); if (!id) return; warmingId = id; post(id, { ff: 'warm' });
-  setTimeout(() => { if (warmingId === id) { warmingId = null; warmNext(); } }, 8000); }
-function prewarm(id) { if (FAST || warmed[id]) return; warmFirst = id; if (!warmingId) warmNext(); }
+// warm the clips one at a time, the most common attacks first, in idle time on the menu, on the reveal card and between
+// clips. Not while the page is still loading (warmOK) and never while a prompt is live: the cutscene pages share the
+// main thread, and typing comes first. x is the live backdrop, so it never warms (its warm-up would draw the counter
+// on screen). A clip that is about to play jumps the queue (see resolve).
+const warmed = {}, WARM_ORDER = ['e', 'e2', 'd', 'd2', 'i', 'c', 'k', 'b', 'b2', 'a', 's']; let warmingId = null, warmFirst = null, warmOK = false, warmTok = 0;
+const answering = () => !!(G && !G.locked && !G.over && $('play').classList.contains('on') && $('askView').style.display !== 'none');
+function warmNext() { if (!warmOK || warmingId || activeCut || FAST || answering()) return; const id = [warmFirst, ...WARM_ORDER].find(k => k && k !== 'x' && ready[k] && !warmed[k]); if (!id) return; warmingId = id; post(id, { ff: 'warm' });
+  const tok = ++warmTok; setTimeout(() => { if (warmTok === tok && warmingId === id) { warmingId = null; warmNext(); } }, 15000); }
+function prewarm(id) { if (FAST || id === 'x' || warmed[id]) return; warmFirst = id; if (!warmingId) warmNext(); }
+// a prompt went live: stop the warm-up in progress (it starts over later)
+function coolWarm() { if (!warmingId) return; post(warmingId, { ff: 'cool' }); warmingId = null; warmTok++; }
 function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); } catch (e) { } }
 function curFoe() { return G && G.vs ? (G.vsGone ? 'none' : 'twin') : foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
-function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; if ($('home').classList.contains('on')) { if (f.parentNode !== hs) { hs.appendChild(f); post('x', { ff: 'still', t: .3, rival: curFoe() }); } f.classList.add('vis'); } else if (f.parentNode !== $('stage')) { $('stage').insertBefore(f, $('stage').firstChild); post('x', { ff: 'still', t: .3, rival: curFoe() }); } }
+// moveBefore keeps the iframe alive where supported; a plain insert reloads it
+const moveIn = (par, el, ref) => { try { if (par.moveBefore) return par.moveBefore(el, ref); } catch (e) { } par.insertBefore(el, ref); };
+function placeHero() { const hs = $('heroStage'), f = frames.x; if (!f) return; if ($('home').classList.contains('on')) { if (f.parentNode !== hs) { moveIn(hs, f, null); post('x', { ff: 'still', t: .3, rival: curFoe() }); } f.classList.add('vis'); } else if (f.parentNode !== $('stage')) { moveIn($('stage'), f, $('stage').firstChild); post('x', { ff: 'still', t: .3, rival: curFoe() }); } }
 async function waitCut(id, ms = 6000) { if (!frames[id]) mountCuts([id]); const t0 = performance.now(); while (!ready[id] && performance.now() - t0 < ms) await wait(100); return !!ready[id]; }
 function playCut(id, pts, rival, extra) { if (!FAST && CUT_IDS.includes(id) && !ready[id]) return waitCut(id).then(ok => ok ? playCut(id, pts, rival, extra) : undefined);
   return new Promise(res => { if (FAST || !frames[id]) return res();
@@ -932,7 +949,7 @@ const TILT = [-6, 4, -3, 5, -4, 3], RANK_SEAL = { bronze: ['銅', '#d39062'], si
 $('ladder').innerHTML = ORDER.map((k, i) => { const T = TIERS[k], dmg = k === 'S' ? 'Instant K.O.' : `${T.pts} damage${T.taken ? `, costs ${T.taken} HP` : ''}`; return `<div class="tier${k === 'S' ? ' mythic' : ''}" style="--c:${T.col};--r:${TILT[i]}deg"><span class="hanko" aria-hidden="true">${k === 'S' ? '<i>S</i>' : k}</span><b>${T.name}</b><span>${Object.values(T.abil).join(' / ')}</span><em>${dmg}</em></div>`; }).join('');
 $('rankList').innerHTML = RANKS.map((r, i) => { const [kj, c] = RANK_SEAL[r.key]; return `<div class="rk" style="--c:${c};--r:${TILT[i + 1]}deg"><span class="hanko" aria-hidden="true">${kj}</span><div><b>${r.name}</b><span>${i === 0 ? `under ${RANKS[1].min}` : `${r.min}+`} points</span></div></div>`; }).join('');
 { const d = dayDate(DAY), s = $('dateSeal'); s.innerHTML = `<small>${d.toLocaleDateString('en', { month: 'short' }).toUpperCase()}</small>${d.getDate()}`; s.setAttribute('aria-label', d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })); }
-const show = id => { for (const s of ['home', 'play', 'results', 'practice', 'versus', 'vsres']) $(s).classList.toggle('on', s === id); placeHero(); scrollTo({ top: 0, behavior: 'smooth' }); };
+const show = id => { for (const s of ['home', 'play', 'results', 'practice', 'versus', 'vsres']) $(s).classList.toggle('on', s === id); placeHero(); setTimeout(warmNext, 400); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('howBtn').onclick = () => $('howModal').classList.add('on'); $('howClose').onclick = () => $('howModal').classList.remove('on');
 for (const m in DAILY_MODES) $(DAILY_MODES[m].btn).onclick = () => { unlockAudio(); startGame(m); };
 $('playPractice').onclick = () => { unlockAudio(); if (Q.get('set')) startGame('practice'); else openPractice(); };   // a ?set= link plays that set straight away
@@ -963,7 +980,7 @@ $('pracHome').onclick = () => { dailyLabels(); show('home'); };
 $('homeBtn').onclick = () => { dailyLabels(); show('home'); };
 
 /* ================= GAME ================= */
-let G = null, timerRAF = 0;
+let G = null, timerT = 0;
 function startGame(mode, prac) {
   refreshLive(); track('game_started', { mode, day: DAYNO }); $('death').classList.remove('on'); $('stage').classList.remove('quake');
   const r = isDaily(mode) ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
@@ -982,7 +999,7 @@ function drawTrack() { $('track').innerHTML = G.prompts.map((p, i) => { const r 
 function nextRound(first) {
   if (G.vs && vsGate()) return;   // versus: both players start each round together
   if (G.round >= G.prompts.length || G.hp <= 0) return endGame();
-  const p = G.prompts[G.round]; G.locked = false; skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
+  const p = G.prompts[G.round]; G.locked = false; coolWarm(); skipNext = false; G.rmiss = []; G.checking = false; G.aiN = 0; G.sug = null; G.sugSkip = null; G.lastSug = null; hideSug(); $('ansForm').classList.remove('chk'); $('ans').readOnly = false;
   $('roundTxt').textContent = `Round ${G.round + 1} / ${G.prompts.length}`; $('pips').innerHTML = Array.from({ length: G.prompts.length }, (_, i) => `<i class="${i <= G.round ? 'on' : ''}"></i>`).join('');
   $('catTxt').textContent = `${p.cat} · ${p.src}`; $('qTxt').textContent = p.q; $('ans').value = ''; $('fb').textContent = G.round === 0 ? 'Rarer answers hit harder.' : 'Any valid answer attacks.'; $('fb').className = 'fb';
   drawTrack(); $('askView').style.display = ''; if (G.vs) $('vsCall').classList.remove('on'); $('reveal').classList.remove('on'); $('nextBtn').style.display = 'none';
@@ -994,10 +1011,14 @@ function nextRound(first) {
     $('coachOk').onclick = () => { track('guide_dismissed', { how: 'button' }); start(); $('ans').focus(); }; $('ans').addEventListener('input', start);
   } else { $('coach').hidden = true; startTimer(); }
 }
-function startTimer(leftMs) { cancelAnimationFrame(timerRAF); const dur = CFG.time * 1000, t0 = performance.now() - (leftMs == null ? 0 : dur - leftMs); let lastSec = Math.ceil((leftMs == null ? dur : leftMs) / 1000), shown = -1;
-  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); $('timerFill').style.transform = `scaleX(${left / dur})`; if (sec !== shown) { shown = sec; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); }   // the DOM only when the second changes
-    if (sec <= 5 && sec !== lastSec && sec > 0) sfx('tick', { hi: sec <= 2 }); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerRAF = requestAnimationFrame(tick); };
-  G.timeLeft = () => Math.max(0, dur - (performance.now() - t0)); timerRAF = requestAnimationFrame(tick); }
+// the bar drains as one CSS transition (no per-frame script); the clock wakes just after each second boundary
+function startTimer(leftMs) { clearTimeout(timerT); const dur = CFG.time * 1000, left0 = leftMs == null ? dur : leftMs, t0 = performance.now() - (dur - left0), f = $('timerFill'); let lastSec = Math.ceil(left0 / 1000), shown = -1;
+  f.style.transition = 'none'; f.style.transform = `scaleX(${left0 / dur})`; f.offsetWidth; f.style.transition = `transform ${left0}ms linear`; f.style.transform = 'scaleX(0)';
+  const tick = () => { if (G.locked || G.checking) return; const left = Math.max(0, dur - (performance.now() - t0)), sec = Math.ceil(left / 1000); if (sec !== shown) { shown = sec; $('tleft').textContent = sec; const low = sec <= 5; $('timer').classList.toggle('low', low); $('tleft').classList.toggle('low', low); }
+    if (sec <= 5 && sec !== lastSec && sec > 0) sfx('tick', { hi: sec <= 2 }); lastSec = sec; if (left <= 0) return resolve(null, 'time'); timerT = setTimeout(tick, Math.max(16, left - (sec - 1) * 1000 + 4)); };
+  G.timeLeft = () => Math.max(0, dur - (performance.now() - t0)); tick(); }
+// freeze the bar where it is (answer check, or the round ended)
+function stopTimer() { clearTimeout(timerT); const f = $('timerFill'), m = getComputedStyle(f).transform; f.style.transition = 'none'; if (m && m !== 'none') f.style.transform = m; }
 $('ansForm').onsubmit = e => { e.preventDefault(); if (!G || G.locked || G.checking) return; unlockAudio(); const raw = $('ans').value.trim(); if (!raw) return; const p = G.prompts[G.round];
   // Enter again on an unchanged guess = take the suggestion
   if (G.sug && G.sug.raw === raw && G.sug.round === G.round) return takeSug();
@@ -1047,7 +1068,7 @@ aiHealth();
 async function aiCheck(p, raw) {
   const g = G, round = G.round, left = G.timeLeft ? G.timeLeft() : CFG.time * 1000;
   // the clock stops while we check, so a slow answer check never costs the player time
-  G.checking = true; G.aiN = (G.aiN || 0) + 1; cancelAnimationFrame(timerRAF); G.timeLeft = () => left;
+  G.checking = true; G.aiN = (G.aiN || 0) + 1; stopTimer(); G.timeLeft = () => left;
   $('ansForm').classList.add('chk'); $('ans').readOnly = true; $('fb').className = 'fb chk'; $('fb').textContent = `Checking “${raw}”…`;
   const t0 = performance.now(); let r;
   r = await aiAsk(p, raw);
@@ -1066,7 +1087,7 @@ async function aiCheck(p, raw) {
   if (r.status === 'uncertain') { (G.unsure = G.unsure || []).push({ p: p.id, raw }); return notice(`We couldn't confirm “${raw}” yet — it's been sent for review. Try another.`); }
   notice(AI_DOWN ? `Couldn't check “${raw}”. Answer checking is offline for now, so only listed answers count until it's back (we'll try again in a minute).` : `Couldn't check “${raw}” right now. Try another answer.`); }
 async function resolve(ans, why, raw) {
-  if (G.locked) return; G.locked = true; cancelAnimationFrame(timerRAF); $('ans').blur(); G.sug = null; hideSug(); if (ans) lockIn();
+  if (G.locked) return; G.locked = true; stopTimer(); $('ans').blur(); G.sug = null; hideSug(); if (ans) lockIn();
   G.via = !ans ? null : G.viaModel ? 'model' : ans.status === 'pool' ? 'pool' : ans.extra ? 'shared' : 'list'; G.viaModel = false;   // where the answer was found, for the hit-rate measure
   const p = G.prompts[G.round]; let tier = ans ? dynTier(p, ans) : null;
   if (G.vs) { tier = await vsSubmit(G.round, ans, tier, why); if (!tier && ans) why = why || 'unverified'; }   // the server checks the hit
