@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex"><script src="../ff-dev.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rock · with Prelude</title>
+<title>Rock · Preview (revised)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>ROCK · WITH PRELUDE</h1><div class="sub">the black-and-white power-up, straight into Rock</div>
+<h1>ROCK</h1><div class="sub">A rank · ability preview</div>
 <div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html" class="on">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
@@ -1776,7 +1776,7 @@ window.__begin = () => { window.__freeze = true; reset(); playing = true; realT 
 window.__realLen = () => { let tt = 0, real = 0; while (tt < T.end + 1) { const d = 1 / 240; real += d; tt += d * speedAt(tt); } return real; };
 window.__renderAudio = async () => { const blob = await renderSoundtrack(); const u8 = new Uint8Array(await blob.arrayBuffer()).subarray(44); let bin = ''; for (let i = 0; i < u8.length; i += 32768) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(bin); };
 // render the full soundtrack offline, then play it as a normal audio track (works in Safari / with the iPhone silent switch)
-function renderSoundtrack(secs = 18) { return new Promise((resolve, reject) => { try {
+function renderSoundtrack(secs = 19) { return new Promise((resolve, reject) => { try {
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, off = new OAC(2, sr * secs, sr), keepAC = AC; AC = off; buildBus(off.destination);
   let tt = 0, real = 0; const done = []; while (tt < T.end + 1 && real < secs - .5) { SND.forEach((e, i) => { if (!done[i] && tt >= e[0]) { done[i] = 1; T_OFF = real; try { e[1](); } catch (err) { console.warn(err); } } }); const d = 1 / 240; real += d; tt += d * speedAt(tt); }
   T_OFF = 0; AC = keepAC; LIVE = [];

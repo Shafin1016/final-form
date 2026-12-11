@@ -7,6 +7,7 @@ browser and encodes it with a light master:
     and a soft fade-out so nothing starts or stops with a click.
 
   python3 -m http.server 8765 &   then   python3 tools/record-sounds.py [ids...]
+Give id=secs (e.g. a=18.5) to set a new length when a clip's timing has grown or shrunk.
 Needs Playwright and ffmpeg. Set CHROME to a Chromium binary if Playwright's default isn't installed.
 """
 import base64, os, subprocess, sys, tempfile
@@ -31,10 +32,11 @@ def main(ids):
     with sync_playwright() as pw:
         kw = {'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}
         b = pw.chromium.launch(**kw)
-        for n in ids:
+        for arg in ids:
+            n, _, want = arg.partition('=')
             page_id, kind = CLIPS[n]
             out = os.path.join(SND, n + '.mp3')
-            secs = duration(out)
+            secs = float(want) if want else duration(out)
             pg = b.new_page()
             pg.goto(f'{BASE}/cut/{page_id}.html')
             pg.wait_for_function('typeof window.__renderAudio === "function"')
