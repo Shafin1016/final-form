@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex"><script src="../ff-dev.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rock · Preview (revised)</title>
+<title>Rock · with Prelude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ canvas{display:block;width:100%;height:auto;background:#000}
 <style>.embed body{padding:0!important;background:#000!important;min-height:0!important;display:block!important;overflow:hidden}.embed h1,.embed .sub,.embed .nav,.embed .row,.embed .note,.embed .play{display:none!important}.embed .stage{max-width:none!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
-<h1>ROCK</h1><div class="sub">A rank · ability preview</div>
+<h1>ROCK · WITH PRELUDE</h1><div class="sub">the black-and-white power-up, straight into Rock</div>
 <div class="nav"><a href="index.html">S · Silver Instinct</a><a href="a.html" class="on">A · Rock</a><a href="b.html">B · Malicious Fate</a><a href="c.html">C · Phantom Rush</a><a href="#d">D · Random (Crescent / Orb)</a><a href="#e">E · Random (Spark / Steam)</a><a href="x.html">✕ · Enemy counter</a><a href="intro.html">Rival entrance</a></div>
 <div class="nav" style="margin-top:-8px" id="rivalNav"><a href="?rival=oni">Rival: Oni Brute</a><a href="?rival=warden">Iron Warden</a><a href="?rival=hollow">The Hollow</a></div><div class="stage"><canvas id="c"></canvas><div class="play" id="ov"><button id="go">Play</button></div></div>
 <div class="row"><button id="replay">Replay</button><button id="slow">Slow-mo</button><button id="snd" class="on">Sound on</button></div>
@@ -1564,6 +1564,209 @@ at(Q.white - .2, () => FX.muffle(0, 380, .35));
 at(Q.down, () => { FX.muffle(0, 18000, 1.2); FX.whoosh(0, 1.6, 500, 200, .25, { p0: -.5, p1: .5 }); FX.crackle(.2, 1.4, .15); });
 at(Q.glyph, () => { IFX.stamp(0, 'A', .9); IFX.gong(.05, .5); });
 SND.sort((a, b) => a[0] - b[0]);
+
+/* ================= ROCK · PRELUDE: the black-and-white power-up (display page only; not in the game) =================
+   Before the kick. The world drains to black and white; the hero braces and charges the way the punch does (light
+   streaming in, heartbeats closing in, the ground cracking, stones lifting), the aura wraps his whole body, a strobing ink
+   frame, and he grows in three heavy throbs. The aura burns off. Silence. Then the one colour in the frame: the scarf
+   catches gold at the knot, the gold runs out along the tails and they rise straight up into the sky (a Gon homage). */
+const ROCK = { render, speedAt, snd: SND.slice(), end: T.end };   // the Rock scene, kept to play after the prelude
+// ---- carrying the transformation into Rock: on this page Rock's hero keeps the grown build and the glowing gold scarf ----
+let RM = false; const GROWN = 1.14, GBULK = 1.3; let PIV = null;
+const pivOf = J => [(J.ftF[0] + J.ftB[0]) / 2, Math.max(J.ftF[1], J.ftB[1])];
+const grownXf = (g, P) => { g.translate(P[0], P[1]); g.scale(GROWN, GROWN); g.translate(-P[0], -P[1]); };
+const _drawHero = drawHero, _tails = drawScarfTails, _wrap = drawScarfWrap, _heroDraw = heroDraw;
+drawHero = (g, J, o = {}) => { if (!RM) return _drawHero(g, J, o); PIV = pivOf(J); g.save(); grownXf(g, PIV); _drawHero(g, J, { ...o, bulk: GBULK }); g.restore(); };
+drawScarfTails = (g, col, dark, T) => { if (!RM || col !== SCARF) return _tails(g, col, dark, T); g.save(); if (PIV) grownXf(g, PIV);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = 'rgba(255,190,50,1)'; g.shadowBlur = 22; g.globalAlpha = .5; _tails(g, '#ffb21e', '#ffb21e', T); g.restore();
+  _tails(g, GOLD[0], GOLD[1], T); g.restore(); };
+drawScarfWrap = (g, J, col, dark) => { if (!RM || col !== SCARF) return _wrap(g, J, col, dark); g.save(); grownXf(g, pivOf(J)); _wrap(g, J, GOLD[0], GOLD[1]); g.restore(); };
+heroDraw = (g, J, o = {}) => { if (RM) PIV = pivOf(J); return _heroDraw(g, J, o); };
+const PR = { c0: .45, burst: 2.4, g1: [2.56, 2.8, 3.04], fade0: 3.45, fade1: 4.15, gold0: 4.2, gold1: 4.36, rise0: 4.26, rise1: 5.0, cut: 4.85, tilt0: 99, tilt1: 100, out: 98, end: 99 };
+const PBEAT = [.7, 1.2, 1.58, 1.86, 2.06, 2.2, 2.3];   // heartbeats speeding up into the burst
+const OFF = PR.cut, TRZ = .3; T.end = OFF + ROCK.end;
+lowerThird = () => { };   // no title card: the prelude already introduced him
+EVENTS.length = 0;
+speedAt = tt => tt >= OFF ? ROCK.speedAt(tt - OFF) * lerp(.22, 1, E.io(clamp(prog(tt, OFF + .1, OFF + .26)))) : (tt > PR.burst && tt < PR.burst + .1) ? .3 : 1;
+// a black-and-white costume: neutral grey trousers instead of the warm cream
+const CREAM = { pants: HSTYLE.pants, pantsS: HSTYLE.pantsS, pantsB: HSTYLE.pantsB, pantsBS: HSTYLE.pantsBS, fold: HSTYLE.fold }, GREYP = { pants: '#d6d6d6', pantsS: '#a2a2a2', pantsB: '#b9b9b9', pantsBS: '#848484', fold: 'rgba(70,70,70,.7)' };
+const GREY = ['#d2d2d2', '#7c7c7c'], GOLD = ['#ffd24a', '#c98a10'];
+const PX0 = 455;
+const BRACE = { lean: .2, head: .38, aF: .3, fF: .85, aB: -.22, fB: .62, lF: .58, sF: -.12, lB: -.48, sB: -.38 };
+const BRACE2 = { ...BRACE, lean: .26, head: .5, aF: .24, fF: 1.05, aB: -.16, fB: .8, lF: .74, sF: -.24, lB: -.58, sB: -.5 };
+const ROARP = { lean: -.2, head: -.42, aF: .78, fF: .82, aB: -.78, fB: -.84, lF: .44, sF: .05, lB: -.42, sB: -.12 };
+const TALL = { lean: -.03, head: -.1, aF: .22, fF: .34, aB: -.18, fB: -.12, lF: .3, sF: .04, lB: -.28, sB: -.08 };
+const LOOKUP = { ...TALL, head: -.55, lean: -.08 };
+const POSE = [[0, AP.bowed], [PR.c0 + .35, BRACE, 'io'], [PR.burst - .08, BRACE2, 'io'], [PR.burst + .06, ROARP, 'x'], [PR.fade0, ROARP], [PR.fade0 + .55, TALL, 'io'], [PR.rise0 + .2, TALL], [PR.rise0 + .9, LOOKUP, 'io']];
+const backOut = k => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const growAt = u => PR.g1.reduce((a, b) => a + backOut(clamp((u - b) / .17)), 0) / PR.g1.length;
+const chargeAt = u => E.io(clamp(prog(u, PR.c0, PR.burst)));
+const auraAt = u => u < PR.burst ? .25 * chargeAt(u) + .75 * Math.pow(chargeAt(u), 2) : 1 - E.io(clamp(prog(u, PR.fade0, PR.fade1)));
+const goldAt = u => clamp(prog(u, PR.gold0, PR.gold1));
+const riseAt = u => E.io(clamp(prog(u, PR.rise0, PR.rise1)));
+const beatPulse = (u, d = 14) => PBEAT.concat(PR.g1).reduce((a, b) => a + (u > b ? Math.exp(-(u - b) * d) : 0), 0);
+function heroPre(u) { const k = growAt(u), sc = lerp(HS, BIG, k), bulk = lerp(1, 1.3, k); const J = solve(track(u, POSE), PX0, sc, 1, 0); return { J, sc, bulk, k }; }
+
+// the charge, built from the punch's own parts, centred on his body instead of his fist:
+// a pool of light on the ground, needles of light streaming in, a glow that swells round him, sparks, and heartbeat rings
+const coreOf = J => [lerp(J.hip[0], J.sh[0], .55), lerp(J.hip[1], J.sh[1], .55)];
+// ---- the ink aura (manga reference): brush-stroke flame tongues rising straight up, redrawn at 12 fps so the edges jitter like hand-drawn frames ----
+const boil = () => Math.floor(now * 12);
+function tongue(g, x, y, h, w, sd, sway, col, rim) { if (h < 2 || w < .5) return; const r = SR(sd * 131 + boil() * 7 + 1), N = 16, Lp = [], Rp = [];
+  for (let i = 0; i <= N; i++) { const q = i / N, cx = x + Math.sin(q * 3.4 + now * 2.6 + sd) * sway * q + Math.sin(q * 9 + sd) * sway * .15, cy = y - h * q, wd = w * Math.pow(1 - q, .7) * (.72 + .56 * r()) * Math.min(1, .45 + q * 6);
+    Lp.push([cx - wd / 2 + (r() - .5) * w * .12, cy]); Rp.push([cx + wd / 2 + (r() - .5) * w * .12, cy]); }
+  g.beginPath(); Lp.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) g.lineTo(Rp[i][0], Rp[i][1]); g.closePath();
+  g.fillStyle = col; g.fill(); if (rim) { g.strokeStyle = rim; g.lineWidth = 1.5; g.stroke(); }
+  // dry-brush streak down the middle
+  if (rim && w > 9) { g.strokeStyle = rim; g.lineWidth = 1; g.globalAlpha *= .7; g.beginPath(); for (let i = 2; i < N - 3; i++) { const q = i / N, cx = x + Math.sin(q * 3.4 + now * 2.6 + sd) * sway * q + Math.sin(q * 9 + sd) * sway * .15 + w * .12; i > 2 ? g.lineTo(cx, y - h * q) : g.moveTo(cx, y - h * q); } g.stroke(); } }
+// tongues hugging the body: rooted along his outline, licking up past his head and peeling away
+function inkAura(g, J, k, u, col, rim, bulk) { if (k <= .01) return; const sc = J.s / HS, cx = J.hip[0];
+  // 3 · a tight column of manga speed lines shooting straight up behind him
+  { const r = SR(707), top = J.head[1] - 700, n = 16 + 50 * k | 0; g.save(); g.fillStyle = col;
+    for (let i = 0; i < n; i++) { const side = r() < .5 ? -1 : 1, d = Math.pow(r(), .7), x = cx + side * (6 + 95 * d) * sc * (.7 + .3 * k), sp = 1.3 + 1.6 * r(), f = (((r() + u * sp) % 1) + 1) % 1;
+      const L = (90 + 260 * r()) * (.6 + .4 * k) * sc, y1 = lerp(G + 20, top, f), y0 = y1 + L, w = (.8 + 3 * r()) * (1 - .5 * d) * (.6 + .4 * k);
+      g.globalAlpha = k * (.35 + .65 * (1 - d)) * Math.min(1, f * 6) * Math.min(1, (1 - f) * 3);
+      g.beginPath(); g.moveTo(x - w / 2, y0); g.lineTo(x + w / 2, y0); g.lineTo(x, y1); g.closePath(); g.fill(); } g.restore(); }
+  // the crisp outline hugging him
+  g.save(); g.globalAlpha = k; drawHero(g, J, { flat: col, ex: 3 + 2.5 * k + 1.2 * Math.sin(now * 20), bulk }); g.restore();
+}
+// 2 · specks and short dashes lifting off his body in the updraft (drawn over him)
+function riseSpecks(g, J, k, u, col) { if (k <= .01) return; const sc = J.s / HS, segs = [[J.hip, J.head], [J.sh, J.hF], [J.sh, J.hB], [J.hip, J.ftF], [J.hip, J.ftB]], r = SR(313), n = 30 + 110 * k | 0;
+  g.save(); g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const sg = segs[(r() * segs.length) | 0], a = r(), b0 = [lerp(sg[0][0], sg[1][0], a), lerp(sg[0][1], sg[1][1], a)], sp = .6 + 1.1 * r(), f = (((r() + u * sp) % 1) + 1) % 1;
+    const rise = f * (90 + 200 * k) * sc * (.6 + .8 * r()), x = b0[0] + (r() - .5) * 22 * sc + Math.sin(now * 3 + i) * 4 * f, y = b0[1] - rise, al = k * Math.min(1, f * 8) * (1 - f);
+    g.globalAlpha = al; if (r() < .45) { const L = (4 + 14 * r()) * (.5 + k); g.lineWidth = .9 + 1.4 * r(); g.beginPath(); g.moveTo(x, y + L); g.lineTo(x, y); g.stroke(); }
+    else { const sz = (.8 + 2.2 * r()) * (1 - .5 * f); g.fillRect(x - sz / 2, y - sz / 2, sz, sz); } }
+  g.restore(); }
+// the panel behind him after the burst: huge strokes climbing the whole frame
+function inkPanel(g, k, u, col) { if (k <= .01) return; g.save(); g.globalAlpha = k;
+  for (let i = 0; i < 11; i++) { const r = SR(900 + i * 23), f = (((r() + u * (.35 + .35 * r())) % 1) + 1) % 1, x = -40 + (W + 80) * (i + r() * .7) / 11;
+    if (Math.abs(x - PX0) < 110) continue; tongue(g, x, G + 140 - f * 260, 380 + 520 * r(), 26 + 46 * r(), 40 + i, (70 + 70 * r()) * (i % 2 ? 1 : -1), col, null); }
+  g.restore(); }
+// glowing white eyes
+function eyes(g, J, k) { if (k <= 0) return; const s = J.s; g.save(); g.translate(J.head[0], J.head[1]); g.rotate(J.hd * .9); const fl = .85 + .15 * Math.sin(now * 40);
+  bloom(g, [3 * s, -1.3 * s], 16 * s, [[0, `rgba(255,255,255,${.7 * k * fl})`], [1, 'rgba(255,255,255,0)']]);
+  g.fillStyle = `rgba(255,255,255,${k})`; for (const [x, y, rx, ry] of [[4.6, -1.2, 2.4, 2.9], [-.6, -1.5, 1.7, 2.4]]) { g.beginPath(); g.ellipse(x * s, y * s, rx * s, ry * s, 0, 0, 7); g.fill(); } g.restore(); }
+// heartbeat rings going out from his chest, and ink flecks thrown off the aura
+function ringsAndFlecks(g, J, k, u, beats, col) { if (k <= 0) return; const c = coreOf(J);
+  if (k > .35) sparks(g, c, (70 + 90 * k) * J.s / HS, 10 + 30 * k | 0, 7 + (now * 15 | 0) % 6, col);
+  for (const b of beats) if (u > b && u < b + .35) { const q = (u - b) / .35; g.save(); g.globalAlpha = .75 * (1 - q); g.strokeStyle = col; g.lineWidth = 3 * (1 - q) + .5; g.beginPath(); g.arc(c[0], c[1], 40 + 260 * E.o(q), 0, 7); g.stroke(); g.restore(); } }
+// the scarf, segment by segment, so the gold can run from the knot to the tips
+function scarfMix(g, gk, glow) { const mixC = (a, b, k) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], k))).join(',')})`; };
+  for (const [R, ci] of [[tails[1], 1], [tails[0], 0]]) { if (!R.ok) continue; const poly = ribbonPoly(R), n = R.n, Lh = poly.slice(0, n), Rh = poly.slice(n).reverse();
+    if (glow > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = 'rgba(255,200,60,1)'; g.shadowBlur = 34 * glow; g.globalAlpha = .55 * glow; g.fillStyle = '#ffb21e'; g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.restore(); }
+    for (let i = 0; i < n - 1; i++) { const q = clamp((gk * 1.35 - i / n) * 5), col = mixC(GREY[ci], GOLD[ci], q); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = .8;
+      g.beginPath(); g.moveTo(Lh[i][0], Lh[i][1]); g.lineTo(Lh[i + 1][0], Lh[i + 1][1]); g.lineTo(Rh[i + 1][0], Rh[i + 1][1]); g.lineTo(Rh[i][0], Rh[i][1]); g.closePath(); g.fill(); g.stroke(); }
+    if (glow > 0 && ci === 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .7 * glow; g.strokeStyle = '#fff6d8'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i < n - 2; i++) { const p = R.p[i]; i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); g.restore(); } }
+  const k0 = clamp(gk * 6); return [mixC(GREY[0], GOLD[0], k0), mixC(GREY[1], GOLD[1], k0)]; }
+
+function shotPrelude(sdt, u) { const g = ctx, { J, sc, bulk, k: gk } = heroPre(u), ch = chargeAt(u), au = auraAt(u), gd = goldAt(u), rs = riseAt(u), pulse = beatPulse(u);
+  const chest = [lerp(J.hip[0], J.sh[0], .6), lerp(J.hip[1], J.sh[1], .6)], postBurst = u > PR.burst;
+  // the scarf: hangs and stirs, lifts in the aura's updraft, then is pulled straight up as it turns gold
+  const R0 = [17, 9.5, 15, 5], R1 = [12, 9, 12, 4], gs = sc / HS;
+  tails[0].len = R0[1] * gs * (1 + 3.8 * rs); tails[1].len = R1[1] * gs * (1 + 3.4 * rs);
+  tails[0].w0 = R0[2] * gs * (1 + 1.1 * rs); tails[0].w1 = R0[3] * gs * (1 + 2.2 * rs); tails[1].w0 = R1[2] * gs * (1 + 1.1 * rs); tails[1].w1 = R1[3] * gs * (1 + 2.2 * rs);
+  const w = rs > 0 ? .25 * Math.sin(now * 1.7) * (1 - rs) + .12 * Math.sin(now * 3.1) : lerp(1.1 + .4 * Math.sin(now * .8), .2 * Math.sin(now * 2.3), au), gr = rs > 0 ? lerp(-2.2 * au, -6.5, clamp(rs * 3)) : lerp(1, -2.4, au);
+  scarfGo(J, 'pre', sdt, w, gr, 1);
+  // the rise: steer both tails onto a rippling vertical line above the knot, the ripple running upward like a flame
+  { const pull = E.io(clamp(prog(u, PR.rise0, PR.rise0 + .4))); if (pull > 0) { const kx = J.neck[0] - 9 * J.s, ky = J.neck[1] + 3.5 * J.s;
+    tails.forEach((R, ti) => { const side = ti ? 1 : -1; let x = kx, y = ky; for (let i = 1; i < R.n; i++) { const q = i / (R.n - 1); y -= R.len; x = kx + side * (4 + 26 * q) * J.s / HS + Math.sin(i * .55 - now * 4.2 + ti * 1.3) * (2 + 22 * q) + Math.sin(i * .21 - now * 1.3) * 8 * q;
+      const p = R.p[i], o = R.o[i], nx = lerp(p[0], x, pull), ny = lerp(p[1], y, pull); o[0] += nx - p[0]; o[1] += ny - p[1]; p[0] = nx; p[1] = ny; } }); } }
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // camera: a slow push into his chest through the charge, snapped wide by the burst, re-framed for his new height, then tilting up after the scarf
+  const tilt = E.io(clamp(prog(u, PR.tilt0, PR.tilt1))), push = postBurst ? .14 * (1 - E.o(clamp(prog(u, PR.burst, PR.burst + .35)))) : .14 * ch;
+  const z = (postBurst ? lerp(1.32, 1.06, E.o(clamp(prog(u, PR.burst, PR.g1[2] + .3)))) : 1.3 + .22 * ch) + .03 * pulse - .3 * tilt;
+  zoomAt(g, z, PX0 + 15, postBurst ? lerp(G - 105, G - 165, E.o(clamp(prog(u, PR.burst, PR.g1[2] + .3)))) : lerp(G - 100, chest[1], .4 * ch)); g.translate(lerp(0, 25, tilt), 210 * tilt);
+  // the last beat: the camera closes in on his upper body, so Rock can open on him and pull back
+  { const ep = E.io(clamp(prog(u, PR.cut - .6, PR.cut))); if (ep > 0) zoomAt(g, 1 + 1.25 * ep, J.neck[0], J.neck[1] + 12 * J.s); }
+  const quake = (u > PR.c0 ? 1 + 4 * ch : 0) * (postBurst ? 0 : 1) + PR.g1.reduce((a, b) => a + (u > b ? 13 * Math.exp(-(u - b) * 9) : 0), 0) + (postBurst && u < PR.burst + .6 ? 16 * Math.exp(-(u - PR.burst) * 7) : 0) + 2.5 * au * (postBurst ? 1 : 0) * (1 - clamp(prog(u, PR.fade0, PR.fade1)));
+  shakeG(g, quake);
+  stage(g, .82 * Math.max(ch, au) + .15 * (1 - tilt) * (u > PR.fade1 ? 1 : 0), 0);
+  // after the burst the world flips to the page: paper, and black ink climbing it
+  const pm = postBurst ? clamp(prog(u, PR.burst + .1, PR.burst + .14)) * (1 - E.io(clamp(prog(u, PR.fade0, PR.fade1)))) : 0;
+  if (pm > 0) { g.save(); g.globalAlpha = pm; g.fillStyle = '#efede7'; g.fillRect(-300, -1200, W + 600, H + 1600); g.restore(); }
+  // stones lifting off the ground and hanging in the updraft; the throbs blow them outward
+  if (ch > 0) { const r = SR(71), blow = PR.g1.reduce((a, b) => a + (u > b ? E.o(clamp((u - b) / .5)) : 0), 0) / 3; for (let i = 0; i < 30; i++) { const side = r() < .5 ? -1 : 1, x0 = J.hip[0] + side * (40 + r() * 230), start = r() * .6, sp = 30 + 90 * r(), s = 2 + 4.5 * r(), q = clamp((ch - start) / (1 - start)); if (q <= 0) continue;
+    const fall = clamp(prog(u, PR.fade0 + r() * .3, PR.fade1 + .2)), y = lerp(G - 2 - q * sp * (1.4 + .4 * Math.sin(now * 3 + i)), G - 3, E.i(fall)), x = x0 + side * blow * (120 + 200 * r()) + Math.sin(now * 2 + i) * 3;
+    g.fillStyle = '#26282b'; g.save(); g.translate(x, y); g.rotate(now * (1 + r()) * (1 - fall) + i); g.beginPath(); g.moveTo(-s, s * .5); g.lineTo(-s * .3, -s); g.lineTo(s, -s * .4); g.lineTo(s * .6, s * .7); g.closePath(); g.fill(); g.fillStyle = `rgba(255,255,255,${.4 * au})`; g.fillRect(-s * .3, -s * .9, s * .8, s * .4); g.restore(); } }
+  // a ring of dust rolling out along the ground with every throb
+  for (const b of [PR.burst].concat(PR.g1)) if (u > b && u < b + .6) { const q = (u - b) / .6, R = 60 + 520 * E.o(q); g.save(); g.globalAlpha = .55 * (1 - q); g.strokeStyle = pm > .5 ? '#0b0b0d' : '#f0f0f0'; g.lineWidth = 6 * (1 - q) + 1; g.beginPath(); g.ellipse(J.hip[0], G + 4, R, R * .09, 0, 0, 7); g.stroke();
+    const r = SR(90 + (b * 10 | 0)); g.fillStyle = pm > .5 ? 'rgba(20,20,22,.6)' : 'rgba(200,200,200,.5)'; for (let i = 0; i < 28; i++) { const a = r() * 6.283, d = R * (.8 + .25 * r()); g.beginPath(); g.arc(J.hip[0] + Math.cos(a) * d, G + 2 + Math.sin(a) * d * .09 - r() * 14 * (1 - q), 4 + 10 * r() * (1 - q * .5), 0, 7); g.fill(); } g.restore(); }
+  shadow(g, J.hip[0], 34 * sc / HS, .5);
+  // the punch's charge, on his body: ground light, needles of light pulled into him, the glow behind
+  if (ch > 0 && !postBurst) suckIn(g, coreOf(J), 30 + 80 * ch | 0, 30, 300 + 240 * ch, 70 + 90 * ch, 260 + 300 * ch, 4, ch, u * 1.5);
+  // the aura: white ink on the dark while he charges, black ink on the page after the burst
+  if (pm < 1) inkAura(g, J, au * (1 - pm), u, '#f4f2ec', '#0b0b0d', bulk);
+  if (pm > 0) inkAura(g, J, au * pm, u, '#0b0b0d', '#f4f2ec', bulk);
+  // everything so far drains to black and white
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.restore();
+  // the risen scarf lights the air round it: soft gold haze traced along the ribbons themselves, fading at the tips, plus a few slow motes of light
+  if (rs > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+    const path = R => { g.beginPath(); for (let i = 0; i < R.n; i++) { const p = R.p[i]; i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } };
+    for (const [wd, al, bl] of [[260, .07, 60], [130, .1, 34], [56, .14, 14]]) { g.filter = `blur(${bl}px)`; for (const R of tails) { const tip = R.p[R.n - 1], kn = R.p[0], gr = g.createLinearGradient(kn[0], kn[1], tip[0], tip[1]);
+      gr.addColorStop(0, `rgba(255,196,70,${al * rs * 1.4})`); gr.addColorStop(.55, `rgba(255,190,60,${al * rs})`); gr.addColorStop(1, 'rgba(255,180,50,0)'); g.strokeStyle = gr; g.lineWidth = wd * (.9 + .1 * Math.sin(now * 2.2)); path(R); g.stroke(); } }
+    g.filter = 'none'; bloom(g, tails[0].p[0], 120 + 30 * Math.sin(now * 2), [[0, `rgba(255,214,120,${.35 * rs})`], [1, 'rgba(255,190,60,0)']]); g.restore(); }
+  // the hero; the scarf is the only thing allowed colour
+  const glow = gd * (.8 + .2 * Math.sin(now * 6)); const [wc, wd] = scarfMix(g, gd, glow); if (pm > 0) { g.save(); g.globalAlpha = pm; drawHero(g, J, { flat: '#efede7', ex: 2.5, bulk }); g.restore(); } drawHero(g, J, { bulk }); drawScarfWrap(g, J, wc, wd); eyes(g, J, clamp(prog(u, PR.burst - .5, PR.burst - .2)) * (1 - clamp(prog(u, PR.fade0 + .3, PR.fade1))));
+  // the hot core, sparks and heartbeat rings going out, over the body like the fist's light
+  if (pm < 1) riseSpecks(g, J, au * (1 - pm), u, '#f4f2ec'); if (pm > 0) riseSpecks(g, J, au * pm, u, '#0b0b0d');
+  ringsAndFlecks(g, J, au, u, PBEAT.concat(PR.g1), pm > .5 ? '#0b0b0d' : '#f4f2ec');
+  // the gold: a spark at the knot, then motes drifting up the risen tails
+  if (gd > 0) { const knot = [J.neck[0] - 9 * J.s, J.neck[1] + 3.5 * J.s], flare = clamp(1 - (u - PR.gold0) / .35);
+    bloom(g, knot, 40 + 160 * flare, [[0, `rgba(255,250,225,${.9 * flare + .25})`], [.35, `rgba(255,200,70,${.5 * flare + .12})`], [1, 'rgba(255,170,40,0)']]);
+    const r = SR(808); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 60 * gd; i++) { const R = tails[r() < .6 ? 0 : 1], j = Math.min(R.n - 1, (r() * R.n) | 0), p = R.p[j], f = (((r() + u * (.4 + .5 * r())) % 1) + 1) % 1, x = p[0] + (r() - .5) * 30 + Math.sin(now * 3 + i) * 6, y = p[1] - f * 140;
+      g.globalAlpha = gd * (1 - f) * .9; g.fillStyle = r() < .5 ? '#ffe9a0' : '#ffc23a'; g.beginPath(); g.arc(x, y, 1 + 2 * r(), 0, 7); g.fill(); } g.restore(); }
+  g.restore(); g.drawImage(vig, 0, 0, W, H);
+  // the burst: a strobing ink frame, white on black then black on white
+  if (u > PR.burst && u < PR.burst + .1) { const ph = Math.floor((u - PR.burst) / .033) % 2; inkHit(!ph, [J.hip[0], J.sh[1]], (g2, ink) => { g2.save(); zoomAt(g2, 1.1, J.hip[0], J.sh[1]); g2.globalAlpha = 1; drawHero(g2, J, { flat: ink, ex: 16, bulk }); drawHero(g2, J, { flat: ph ? '#f4f2ec' : '#050506', ex: 6, bulk }); drawHero(g2, J, { flat: ink, ex: 0, bulk }); g2.restore(); }, 31 + ph); }
+  if (u > PR.burst + .1) flashOver(.5 * (1 - clamp(prog(u, PR.burst + .1, PR.burst + .4))));
+  for (const b of PR.g1) if (u > b) flashOver(.22 * (1 - clamp(prog(u, b, b + .16))));
+  if (u > PR.gold0) flashOver(.12 * (1 - clamp(prog(u, PR.gold0, PR.gold0 + .3))), '255,214,120');
+  flashOver(1 - clamp(u / .35), '0,0,0'); flashOver(E.i(clamp(prog(u, PR.out, PR.end))), '0,0,0'); }
+
+// the handover: the prelude's last frame is kept and dissolved away over Rock's first frames, and the risen scarf is handed
+// to Rock still standing up, shortening and settling into Rock's wind instead of popping to a new shape
+const SNAP = (() => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; return { c, g: c.getContext('2d') }; })();
+let PEND = null;
+render = sdt => { const u = U(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (u < OFF) { RM = false; Object.assign(HSTYLE, GREYP); shotPrelude(sdt, u); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54); ctx.fillRect(0, H - 54, W, 54);
+    PEND = tails.map(R => [R.len, R.w0, R.w1]); if (u > OFF - .25) { SNAP.g.setTransform(1, 0, 0, 1, 0, 0); SNAP.g.clearRect(0, 0, cv.width, cv.height); SNAP.g.drawImage(cv, 0, 0); st.snap = 1; } return; }
+  RM = true;
+  const tr = E.io(clamp(prog(u, OFF, OFF + TRZ))), hand = E.io(clamp(prog(u, OFF, OFF + .34))), keep = t, st0 = ctx.setTransform;
+  // the scarf: lengths ease from the prelude's long tails back to Rock's, and the shape is held upright, then let go
+  const DEF = [[9.5, 15, 5], [9, 12, 4]]; tails.forEach((R, i) => { const P = PEND ? PEND[i] : DEF[i]; const wk = E.o(clamp(prog(u, OFF, OFF + .1))); [R.len, R.w0, R.w1] = DEF[i].map((d, j) => lerp(P[j], d, j ? wk : hand)); });
+  { const rJ = heroStage(u - OFF), bx = rJ.neck[0] - 9 * rJ.s, by = rJ.neck[1] + 3.5 * rJ.s, hold = 1 - hand;
+    if (st.sk !== 'stage') { st.sk = 'stage'; tails.forEach(R => { R.ok = true; for (let i = 0; i < R.n; i++) { R.p[i] = [bx, by - i * R.len]; R.o[i] = [bx, by - i * R.len]; } }); }
+    if (hold > 0) tails.forEach((R, ti) => { const side = ti ? 1 : -1; let y = by; for (let i = 1; i < R.n; i++) { const q = i / (R.n - 1); y -= R.len; const x = bx + side * (4 + 26 * q) * rJ.s / HS + Math.sin(i * .55 - now * 4.2 + ti * 1.3) * (2 + 22 * q);
+      const p = R.p[i], o = R.o[i], nx = lerp(p[0], x, hold * .6), ny = lerp(p[1], y, hold * .6); o[0] += nx - p[0]; o[1] += ny - p[1]; p[0] = nx; p[1] = ny; } }); }
+  // Rock opens tight on him and pulls back to reveal the Oni
+  const zc = lerp(3, 1, tr);
+  if (zc > 1.001) { const P = [330, 290], C = [lerp(W / 2, P[0], tr), lerp(H / 2 + 20, P[1], tr)], ex = (C[0] - zc * P[0]) * DPR, ey = (C[1] - zc * P[1]) * DPR;
+    ctx.setTransform = function (a, b, c, d, e, f) { if (typeof a === 'object') return st0.call(this, a); return st0.call(this, zc * a, zc * b, zc * c, zc * d, zc * e + ex, zc * f + ey); }; }
+  t -= OFF; try { ROCK.render(sdt); } finally { t = keep; ctx.setTransform = st0; }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // dissolve out of the prelude's last frame
+  const dis = 1 - E.io(clamp(prog(u, OFF, OFF + .14))); if (st.snap && dis > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = dis; ctx.drawImage(SNAP.c, 0, 0); ctx.restore(); }
+  if (tr < 1) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54); ctx.fillRect(0, H - 54, W, 54); } };
+
+// ---------- sound: the charge builds like the punch's, the burst lands, three throbs, then a held quiet and a ring for the gold ----------
+SND.length = 0;
+// ink-themed and low: brush strokes on paper, breaths, taiko for the heart, a struck gong for the gold. Nothing bright or ringing.
+at(0, () => { IFX.swell(0, .22, 1.6); IFX.swipe(.15, .5, -.2); });
+at(PR.c0, () => IFX.huff(.3, .35, PR.burst - PR.c0 - .3));
+{ let tt = PR.c0 + .15, gap = .2, i = 0; while (tt < PR.burst - .04) { const k = (tt - PR.c0) / (PR.burst - PR.c0), pan = i % 2 ? .35 : -.35; at(tt, () => IFX.swipe(0, .25 + .5 * k, pan)); tt += gap; gap = Math.max(.05, gap * .9); i++; } }
+PBEAT.forEach((b, i) => at(b, () => IFX.taiko(0, .3 + .07 * i)));
+at(PR.burst - .12, () => IFX.huff(0, .5, .2));
+at(PR.burst, () => { IFX.softHit(0, 1, 2.4); IFX.taiko(0, .9); IFX.boom(0, .4); });
+at(PR.burst + .1, () => { IFX.whoosh(0, .9, 1.4); IFX.swipe(.02, .9, .3); IFX.swipe(.1, .5, -.3); });
+PR.g1.forEach((b, i) => at(b, () => { IFX.taiko(0, .6 + .15 * i); IFX.thud(0, .5 + .15 * i); IFX.swipe(.01, .55 + .1 * i, i % 2 ? .3 : -.3); }));
+at(PR.fade0, () => { IFX.huff(0, .4, .8); IFX.whoosh(.05, .35, 1); });
+at(PR.gold0, () => { IFX.gong(0, .45); IFX.thud(0, .35); });
+at(PR.rise0 + .05, () => { IFX.swell(0, .35, .9); IFX.whoosh(0, .5, 1.2); });
+at(OFF - .1, () => IFX.whoosh(0, .7, 1.6));
+ROCK.snd.forEach(([at0, fn]) => SND.push([at0 + OFF, fn]));
+SND.sort((a, b) => a[0] - b[0]);
+
 let last = 0;
 function frame(ms) { const tt = ms / 1000, dt = Math.min(.05, Math.max(0, tt - last || 0)); last = tt; if (!window.__freeze) { let sdt = step(dt); if (playing && soundOn && audReady && !AUD.paused) { let g = 0; while (realT < AUD.currentTime - .03 && playing && g++ < 30) sdt = step(1 / 120); } render(sdt); } requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
@@ -1573,7 +1776,7 @@ window.__begin = () => { window.__freeze = true; reset(); playing = true; realT 
 window.__realLen = () => { let tt = 0, real = 0; while (tt < T.end + 1) { const d = 1 / 240; real += d; tt += d * speedAt(tt); } return real; };
 window.__renderAudio = async () => { const blob = await renderSoundtrack(); const u8 = new Uint8Array(await blob.arrayBuffer()).subarray(44); let bin = ''; for (let i = 0; i < u8.length; i += 32768) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(bin); };
 // render the full soundtrack offline, then play it as a normal audio track (works in Safari / with the iPhone silent switch)
-function renderSoundtrack(secs = 13) { return new Promise((resolve, reject) => { try {
+function renderSoundtrack(secs = 18) { return new Promise((resolve, reject) => { try {
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, off = new OAC(2, sr * secs, sr), keepAC = AC; AC = off; buildBus(off.destination);
   let tt = 0, real = 0; const done = []; while (tt < T.end + 1 && real < secs - .5) { SND.forEach((e, i) => { if (!done[i] && tt >= e[0]) { done[i] = 1; T_OFF = real; try { e[1](); } catch (err) { console.warn(err); } } }); const d = 1 / 240; real += d; tt += d * speedAt(tt); }
   T_OFF = 0; AC = keepAC; LIVE = [];
