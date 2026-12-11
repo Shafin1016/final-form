@@ -3,7 +3,7 @@
 
 import { AppError, redact } from './errors.ts';
 
-export type Answer = { prompt_id: string; key: string; name: string; aliases: string[]; tier: string | null; status: 'ai' | 'approved' | 'rejected'; source: string; hits?: number; confidence?: number | null; model?: string | null; created_at?: string };
+export type Answer = { prompt_id: string; key: string; name: string; aliases: string[]; tier: string | null; status: 'ai' | 'approved' | 'rejected'; source: string; awarded_tier?: string | null; hits?: number; confidence?: number | null; model?: string | null; created_at?: string };
 export type Verdict = { prompt_id: string; norm: string; raw: string; verdict: 'invalid' | 'uncertain' | 'claim'; ai_name: string | null; confidence: number | null; count: number; expires_at: string | null; review_status: string; last_at?: string };
 
 export interface Store {
@@ -19,6 +19,7 @@ export interface Store {
   // review
   queue(limit: number): Promise<{ answers: Answer[]; verdicts: Verdict[] }>;
   setAnswer(promptId: string, key: string, patch: Partial<Answer>): Promise<Answer | null>;
+  awardTier(promptId: string, key: string, tier: 'A' | 'B'): Promise<boolean>;   // first write wins, unreviewed rows only
   setVerdict(promptId: string, norm: string, patch: Partial<Verdict>): Promise<void>;
   approved(): Promise<Answer[]>;
   metrics(hours: number): Promise<unknown>;
@@ -53,7 +54,7 @@ export function pgStore(url: string, key: string, fetchFn: typeof fetch = fetch)
   const rpc = (fn: string, args: unknown) => call('POST', '/rpc/' + fn, args);
   const inList = (xs: string[]) => '(' + xs.map(x => '"' + x.replace(/["\\]/g, '') + '"').join(',') + ')';
   return {
-    answers: ids => ids.length ? call('GET', `/ff_answers?select=prompt_id,key,name,aliases,tier,status,source&prompt_id=in.${q(inList(ids))}`) : Promise.resolve([]),
+    answers: ids => ids.length ? call('GET', `/ff_answers?select=*&prompt_id=in.${q(inList(ids))}`) : Promise.resolve([]),
     verdict: async (p, n) => (await call('GET', `/ff_verdicts?prompt_id=eq.${q(p)}&norm=eq.${q(n)}&limit=1`))[0] || null,
     noteVerdict: async (p, n, raw, v, ai, c, ttl) => { await rpc('ff_note_verdict', { p_prompt: p, p_norm: n, p_raw: raw, p_verdict: v, p_ai_name: ai, p_conf: c, p_ttl_secs: ttl }); },
     addAnswer: (p, k, name, al, src, model, c) => rpc('ff_add_answer', { p_prompt: p, p_key: k, p_name: name, p_aliases: al, p_source: src, p_model: model, p_conf: c }),
@@ -67,6 +68,7 @@ export function pgStore(url: string, key: string, fetchFn: typeof fetch = fetch)
       verdicts: await call('GET', `/ff_verdicts?review_status=eq.open&verdict=in.(uncertain,claim,invalid)&order=count.desc,last_at.desc&limit=${limit}`),
     }),
     setAnswer: async (p, k, patch) => (await call('PATCH', `/ff_answers?prompt_id=eq.${q(p)}&key=eq.${q(k)}`, { ...patch, updated_at: new Date().toISOString() }, 'return=representation'))[0] || null,
+    awardTier: async (p, k, t) => ((await call('PATCH', `/ff_answers?prompt_id=eq.${q(p)}&key=eq.${q(k)}&status=eq.ai&awarded_tier=is.null`, { awarded_tier: t }, 'return=representation')) || []).length > 0,
     setVerdict: async (p, n, patch) => { await call('PATCH', `/ff_verdicts?prompt_id=eq.${q(p)}&norm=eq.${q(n)}`, patch, 'return=minimal'); },
     approved: () => call('GET', `/ff_answers?status=eq.approved&order=prompt_id,key`),
     metrics: h => rpc('ff_metrics', { p_hours: h }),

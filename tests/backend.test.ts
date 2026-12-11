@@ -172,6 +172,27 @@ describe('runs, stats, claims', () => {
     const t = setup(); await t.v('Bandai Playdia'); await t.call('/run', { player: 'u3', run: run(3, 'bandaiplaydia') });
     expect((await t.call('/stats')).json.stats.ans[P].bandaiplaydia).toBe(1);
   });
+  test('the first run to score an AI-checked answer saves its tier (A or B) for every later player', async () => {
+    const t = setup(); await t.v('Bandai Playdia');
+    const mk = (ts: number, a: string, tier: string) => ({ v: 1, ts, day: 9, mode: 'daily', score: 100, rank: 'gold', ans: [{ p: P, a, t: tier, pts: 60 }] });
+    await t.call('/run', { player: 'u4', run: mk(4, 'bandaiplaydia', 'A') });
+    const row = () => t.store.answers([P]).then(r => r.find((x: any) => x.key === 'bandaiplaydia'));
+    expect((await row()).awarded_tier).toBe('A');
+    await t.call('/run', { player: 'u5', run: mk(5, 'bandaiplaydia', 'B') });        // first award sticks
+    expect((await row()).awarded_tier).toBe('A');
+    expect((await t.call('/answers?p=' + P)).json.answers[P].find((x: any) => x.key === 'bandaiplaydia').awarded).toBe('A');
+    const r = await t.v('bandai playdia!'); expect(r.source).toBe('cache'); expect(r.answer.awarded).toBe('A');            // and later checks carry it
+    await t.call('/run', { player: 'u6', run: mk(6, 'playstation2', 'A') });         // a hand-written answer is never touched
+    expect((await t.store.answers([P])).some((x: any) => x.key === 'playstation2')).toBe(false);
+  });
+  test('only A or B on an unreviewed answer is saved', async () => {
+    const t = setup(); await t.v('Bandai Playdia');
+    await t.call('/run', { player: 'u7', run: { v: 1, ts: 7, day: 9, mode: 'daily', score: 100, rank: 'gold', ans: [{ p: P, a: 'bandaiplaydia', t: 'S', pts: 60 }] } });
+    expect((await t.store.answers([P])).find((x: any) => x.key === 'bandaiplaydia').awarded_tier).toBeFalsy();
+    await t.store.setAnswer(P, 'bandaiplaydia', { status: 'approved' } as any);
+    await t.call('/run', { player: 'u8', run: { v: 1, ts: 8, day: 9, mode: 'daily', score: 100, rank: 'gold', ans: [{ p: P, a: 'bandaiplaydia', t: 'A', pts: 60 }] } });
+    expect((await t.store.answers([P])).find((x: any) => x.key === 'bandaiplaydia').awarded_tier).toBeFalsy();
+  });
   test('bad runs rejected', async () => {
     const t = setup(); expect((await t.call('/run', { player: 'u', run: { ts: 1, score: 99999, ans: [] } })).status).toBe(400);
     expect((await t.call('/run', { run: run(1) })).status).toBe(400);
