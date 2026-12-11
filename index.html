@@ -44,14 +44,16 @@ button{font-family:inherit;cursor:pointer}
 .hanko small{font:700 11px var(--sans);letter-spacing:.1em}
 /* a sheet: a slightly lighter piece of paper with a rough edge */
 .card,.panel,.consent,.modal .card,.coach,.sugbox,.pcard{position:relative;isolation:isolate}
-.card::before,.panel::before,.consent::before,.pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);filter:url(#edge);pointer-events:none;will-change:transform}
+.card::before,.panel::before,.consent::before,.pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);filter:url(#edge);pointer-events:none}
+/* the answer panel and the menu/answer buttons keep their filtered layer apart: typing or a hover doesn't re-run the filter (not every card: 120 layers on the practice screen) */
+.panel::before,.cta .btn::before,.ansrow .btn::before{will-change:transform}
 .card{padding:22px 24px}
 .card h3{margin:0 0 12px;font:800 17px var(--serif);letter-spacing:.02em;color:var(--ink)}
 .card p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.65}
 .card p b{color:var(--ink)}
 /* an ink stroke is the button: a rough swipe behind crisp text */
 .btn{position:relative;isolation:isolate;border:0;background:none;color:var(--ink);padding:14px 28px;font:700 15px var(--sans);letter-spacing:.02em;transition:transform .15s,opacity .2s}
-.btn::before{content:"";position:absolute;inset:4px -5px;z-index:-1;will-change:transform;background:rgba(230,232,234,.12);border-radius:40% 12% 38% 14% / 60% 30% 70% 30%;filter:url(#brush);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn::before{content:"";position:absolute;inset:4px -5px;z-index:-1;background:rgba(230,232,234,.12);border-radius:40% 12% 38% 14% / 60% 30% 70% 30%;filter:url(#brush);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
 .btn:hover:not([disabled])::before{transform:scaleX(1.04);background:rgba(230,232,234,.2)}
 .btn:active:not([disabled]){transform:translateY(2px) scale(.98)}
 .btn:focus-visible{outline:2px dashed var(--seal-ink);outline-offset:5px}
@@ -84,11 +86,11 @@ button{font-family:inherit;cursor:pointer}
 .hero h2 .en{display:block;font:800 clamp(18px,2vw,26px)/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--ink2)}
 .hero .lede{margin:20px 0 26px;font-size:17px;line-height:1.65;color:var(--ink2);max-width:440px}
 .hero .lede b{color:var(--seal-ink)}
-.cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(460px,100%)}
 .cta .main{font-size:19px;padding:20px 42px 20px 38px}
-.duo{display:flex;gap:10px;flex-wrap:wrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .btn.cat{padding:13px 24px}
-.more{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:2px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:2px}
 .practice{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:none;border:0;padding:14px 22px;white-space:nowrap;color:var(--ink);font:700 17px var(--sans);letter-spacing:.01em;cursor:pointer;transition:transform .15s}
 .practice::before{content:"";position:absolute;inset:4px -4px;z-index:-1;border:2px solid var(--line2);border-radius:40% 12% 38% 14% / 60% 30% 70% 30%;background:rgba(230,232,234,.03);filter:url(#brush);will-change:transform;transition:border-color .2s,background .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .practice i{font-style:normal;color:var(--seal-ink);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
