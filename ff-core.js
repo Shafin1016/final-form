@@ -133,8 +133,8 @@
   // rarity safeguard: an answer nobody has reviewed yet can never score above this tier,
   // so a freshly AI-validated answer doesn't land at Mythic just because no one has given it before
   const UNREVIEWED_CAP = 'B';
-  // Rarity: every answer has a HOME tier, the one written next to it in the answer bank (a diamond overall: few Common,
-  // most answers Uncommon to Epic). Popularity can move an answer ONE step from home, never more: a Legendary everyone
+  // Rarity: every answer has a HOME tier, the one written next to it in the answer bank. Popularity
+  // can move an answer ONE step from home, never more: a Legendary everyone
   // gives drops to Epic, an Epic nobody gives rises to Legendary. How far it wants to move comes from its popularity rank:
   // the k-th most given answer "should" have the k-th most common home tier of the prompt.
   // Exactly one Mythic per prompt: its home Mythic, until so many players give it that its rank falls to Epic or below;
