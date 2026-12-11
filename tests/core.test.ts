@@ -109,11 +109,12 @@ test('every prompt has exactly one Mythic: its rarest answer, whatever its share
   for (const p of PROMPTS) for (const sh of [null, .01]) expect(S(C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh, hand: a.tier })))).length).toBe(1);
 });
 
-test('home tiers: popularity moves an answer one step at most, and the Mythic hands over to a Legendary', () => {
+test('home tiers: a diamond fitted to the hand-written order; popularity moves one step at most; one Mythic', () => {
   const hands = 'EEDDDCCCCBBBBAAS'.split(''), mk = (sh: (i: number) => number | null) => hands.map((hand, i) => ({ key: 'k' + i, hand, sh: sh(i) }));
-  const step = (t: any) => hands.map((h, i) => Math.abs('EDCBAS'.indexOf(t.map.get('k' + i)) - 'EDCBAS'.indexOf(h)));
-  // no stats yet: every answer sits at home
-  expect(hands.map((_, i) => C.rankTiers(mk(() => null)).map.get('k' + i))).toEqual(hands);
+  // no stats yet: the homes, cut from the hand-written order into a diamond (few Common, widest Uncommon, one Mythic)
+  const home = hands.map((_, i) => C.rankTiers(mk(() => null)).map.get('k' + i));
+  expect(home.join('')).toBe('EDDDDDCCCCBBBAAS');
+  const step = (t: any) => home.map((h, i) => Math.abs('EDCBAS'.indexOf(t.map.get('k' + i)) - 'EDCBAS'.indexOf(h)));
   // popularity fully reversed (the Legendaries and the Mythic are the most given): nobody moves more than one step
   const rev = C.rankTiers(mk(i => (i + 1) / 200));
   expect(Math.max(...step(rev))).toBeLessThanOrEqual(1);
@@ -123,7 +124,10 @@ test('home tiers: popularity moves an answer one step at most, and the Mythic ha
   expect(rev.map.get('k13')).toBe('S');                                        // the least given Legendary takes its place
   // a long tail of never-given answers doesn't creep up a tier
   const tail = C.rankTiers(mk(i => i < 4 ? 0.2 : 0));
-  expect(hands.slice(4).every((h, j) => tail.map.get('k' + (j + 4)) === h)).toBe(true);
+  expect(home.slice(4).every((h, j) => tail.map.get('k' + (j + 4)) === h)).toBe(true);
+  // real prompts: always exactly one Mythic, and Common is the smallest band
+  for (const p of PROMPTS.filter((x: any) => x.answers.length >= 30)) { const t = [...C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh: null, hand: a.tier }))).map.values()];
+    const c = (x: string) => t.filter(v => v === x).length; expect(c('S')).toBe(1); expect(c('E')).toBeLessThan(c('D')); }
 });
 
 test('minimum answers: every level keeps enough dealt prompts, and scheduled AI prompts clear the bar', () => {

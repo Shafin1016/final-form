@@ -133,22 +133,24 @@
   // rarity safeguard: an answer nobody has reviewed yet can never score above this tier,
   // so a freshly AI-validated answer doesn't land at Mythic just because no one has given it before
   const UNREVIEWED_CAP = 'B';
-  // Rarity: every answer has a HOME tier, the one written next to it in the answer bank. Popularity
-  // can move an answer ONE step from home, never more: a Legendary everyone
+  // Rarity: every answer has a HOME tier. The answers are lined up by their hand-written tier (the bank's order breaks
+  // ties) and cut into a diamond: a few obvious Commons, the widest band at Uncommon, then Rare, Epic, Legendary and
+  // exactly one Mythic (the rarest). Popularity can move an answer ONE step from home, never more: a Legendary everyone
   // gives drops to Epic, an Epic nobody gives rises to Legendary. How far it wants to move comes from its popularity rank:
   // the k-th most given answer "should" have the k-th most common home tier of the prompt.
-  // Exactly one Mythic per prompt: its home Mythic, until so many players give it that its rank falls to Epic or below;
-  // then it drops to Legendary and the least-given home-Legendary answer takes its place.
+  // The Mythic stays put until so many players give it that its rank falls to Epic or below; then it drops to Legendary
+  // and the least-given home-Legendary answer takes its place.
   // list: [{ key, sh: share of players 0..1 (null before a prompt has enough plays), hand: hand-written tier }]
   const ORD = 'EDCBAS';   // most common -> rarest
+  const DIAMOND = [['E', 0.08], ['D', 0.30], ['C', 0.24], ['B', 0.22], ['A', 0.16]];   // shares of the non-Mythic answers
   function mythicSlots(n) { return n < 2 ? 0 : 1; }
   function rankTiers(list) {
     const n = list.length, map = new Map(), live = list.some(r => r.sh != null);
-    const rows = list.map((r, i) => ({ ...r, i, home: ORD.includes(r.hand) ? r.hand : 'C' }));
-    // the one home Mythic: the last hand-written Mythic (the bank lists answers common -> rare), or the last of the rarest
-    // tier the prompt has; every other hand-written Mythic is at home in Legendary
-    let M = null; if (mythicSlots(n)) { const top = Math.max(...rows.map(r => ORD.indexOf(r.home))); M = rows.filter(r => ORD.indexOf(r.home) === top).pop(); }
-    for (const r of rows) if (r.home === 'S' && r !== M) r.home = 'A'; if (M) M.home = 'S';
+    const rows = list.map((r, i) => ({ ...r, i })), line = rows.slice().sort((x, y) => ORD.indexOf(ORD.includes(x.hand) ? x.hand : 'C') - ORD.indexOf(ORD.includes(y.hand) ? y.hand : 'C') || x.i - y.i);
+    const m = n - mythicSlots(n); let i = 0;
+    DIAMOND.forEach(([t, q], j) => { const take = j === DIAMOND.length - 1 ? m - i : Math.min(m - i, Math.max(t === 'E' && m ? 1 : 0, Math.round(m * q))); for (let k = 0; k < take; k++) line[i + k].home = t; i += take; });
+    for (; i < n; i++) line[i].home = 'S';
+    const M = rows.find(r => r.home === 'S') || null;
     const byHome = rows.map(r => ORD.indexOf(r.home)).sort((x, y) => x - y);   // the prompt's home shape, common first
     const sorted = rows.slice().sort((x, y) => ((y.sh == null ? -1 : y.sh) - (x.sh == null ? -1 : x.sh)) || ORD.indexOf(x.home) - ORD.indexOf(y.home) || x.i - y.i);
     // answers given equally often (most often: never yet) are one block: they only move when the block's whole span of
