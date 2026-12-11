@@ -133,19 +133,37 @@
   // rarity safeguard: an answer nobody has reviewed yet can never score above this tier,
   // so a freshly AI-validated answer doesn't land at Mythic just because no one has given it before
   const UNREVIEWED_CAP = 'B';
-  // Rarity by RANK inside one prompt: answers sorted from most to least popular, each tier takes a fixed slice of
-  // the list, so every prompt is a pyramid (lots of Common/Uncommon, a few Legendary, 1-3 Mythic).
+  // Rarity: every answer has a HOME tier, the one written next to it in the answer bank (a diamond overall: few Common,
+  // most answers Uncommon to Epic). Popularity can move an answer ONE step from home, never more: a Legendary everyone
+  // gives drops to Epic, an Epic nobody gives rises to Legendary. How far it wants to move comes from its popularity rank:
+  // the k-th most given answer "should" have the k-th most common home tier of the prompt.
+  // Exactly one Mythic per prompt: its home Mythic, until so many players give it that its rank falls to Epic or below;
+  // then it drops to Legendary and the least-given home-Legendary answer takes its place.
   // list: [{ key, sh: share of players 0..1 (null before a prompt has enough plays), hand: hand-written tier }]
-  const QUOTA = [['E', 0.30], ['D', 0.25], ['C', 0.20], ['B', 0.14]];
-  function mythicSlots(n) { return n < 2 ? 0 : 1; }   // exactly one Mythic per prompt: its rarest answer
+  const ORD = 'EDCBAS';   // most common -> rarest
+  function mythicSlots(n) { return n < 2 ? 0 : 1; }
   function rankTiers(list) {
-    const ord = 'EDCBAS', n = list.length, map = new Map();
-    const sorted = list.slice().sort((x, y) => ((y.sh == null ? -1 : y.sh) - (x.sh == null ? -1 : x.sh)) || ord.indexOf(x.hand) - ord.indexOf(y.hand) || (x.key < y.key ? -1 : 1));
-    const nS = mythicSlots(n), nA = n < 8 ? 0 : Math.max(1, Math.round(n * 0.08)), m = n - nS - nA, W = QUOTA.reduce((a, q) => a + q[1], 0); let i = 0;
-    QUOTA.forEach(([t, q], j) => { const take = j === QUOTA.length - 1 ? m - i : Math.min(m - i, Math.max(t === 'E' && m ? 1 : 0, Math.round(m * q / W))); for (let k = 0; k < take; k++) sorted[i + k].tier = t; i += Math.max(0, take); });
-    for (; i < n; i++) sorted[i].tier = i >= n - nS ? 'S' : 'A';
-    // never call something Legendary when a real share of players gives it; the one Mythic (the rarest answer) always stays
-    for (const r of sorted) { if (r.sh != null && r.tier === 'A' && r.sh >= 0.02) r.tier = 'B'; map.set(r.key, r.tier); }
+    const n = list.length, map = new Map(), live = list.some(r => r.sh != null);
+    const rows = list.map((r, i) => ({ ...r, i, home: ORD.includes(r.hand) ? r.hand : 'C' }));
+    // the one home Mythic: the last hand-written Mythic (the bank lists answers common -> rare), or the last of the rarest
+    // tier the prompt has; every other hand-written Mythic is at home in Legendary
+    let M = null; if (mythicSlots(n)) { const top = Math.max(...rows.map(r => ORD.indexOf(r.home))); M = rows.filter(r => ORD.indexOf(r.home) === top).pop(); }
+    for (const r of rows) if (r.home === 'S' && r !== M) r.home = 'A'; if (M) M.home = 'S';
+    const byHome = rows.map(r => ORD.indexOf(r.home)).sort((x, y) => x - y);   // the prompt's home shape, common first
+    const sorted = rows.slice().sort((x, y) => ((y.sh == null ? -1 : y.sh) - (x.sh == null ? -1 : x.sh)) || ORD.indexOf(x.home) - ORD.indexOf(y.home) || x.i - y.i);
+    // answers given equally often (most often: never yet) are one block: they only move when the block's whole span of
+    // tiers sits away from their home, so a long tail of unplayed answers doesn't all creep up a tier
+    for (let a = 0; a < n;) { let b = a; while (b + 1 < n && sorted[b + 1].sh === sorted[a].sh) b++;
+      for (let k = a; k <= b; k++) { const r = sorted[k], h = ORD.indexOf(r.home);
+        r.want = live ? Math.max(byHome[a], Math.min(byHome[b], h)) : h;
+        r.tier = ORD[Math.max(h - 1, Math.min(h + 1, r.want))]; if (r.tier === 'S' && r !== M) r.tier = 'A'; }
+      a = b + 1; }
+    if (M) { M.tier = 'S';
+      if (live && M.want <= ORD.indexOf('B')) {   // the Mythic got popular: ranked at Epic or below
+        const next = sorted.filter(r => r.home === 'A').pop();      // the least given home Legendary takes its place
+        if (next) { M.tier = 'A'; next.tier = 'S'; } } }
+    // never call something Legendary when a real share of players gives it (still one step at most: a former Mythic stays A)
+    for (const r of sorted) { if (r.sh != null && r.tier === 'A' && r.sh >= 0.02 && r.home !== 'S') r.tier = 'B'; map.set(r.key, r.tier); }
     return { map, sorted };
   }
   function capTier(ans, tier) { if (!ans || !ans.ai) return tier; return TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf(UNREVIEWED_CAP) ? UNREVIEWED_CAP : tier; }

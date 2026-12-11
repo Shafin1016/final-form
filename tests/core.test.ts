@@ -109,6 +109,23 @@ test('every prompt has exactly one Mythic: its rarest answer, whatever its share
   for (const p of PROMPTS) for (const sh of [null, .01]) expect(S(C.rankTiers(p.answers.map((a: any) => ({ key: a.key, sh, hand: a.tier })))).length).toBe(1);
 });
 
+test('home tiers: popularity moves an answer one step at most, and the Mythic hands over to a Legendary', () => {
+  const hands = 'EEDDDCCCCBBBBAAS'.split(''), mk = (sh: (i: number) => number | null) => hands.map((hand, i) => ({ key: 'k' + i, hand, sh: sh(i) }));
+  const step = (t: any) => hands.map((h, i) => Math.abs('EDCBAS'.indexOf(t.map.get('k' + i)) - 'EDCBAS'.indexOf(h)));
+  // no stats yet: every answer sits at home
+  expect(hands.map((_, i) => C.rankTiers(mk(() => null)).map.get('k' + i))).toEqual(hands);
+  // popularity fully reversed (the Legendaries and the Mythic are the most given): nobody moves more than one step
+  const rev = C.rankTiers(mk(i => (i + 1) / 200));
+  expect(Math.max(...step(rev))).toBeLessThanOrEqual(1);
+  expect(rev.map.get('k0')).toBe('D');                                         // an unloved Common rises one step
+  expect(rev.map.get('k15')).toBe('A');                                        // the popular Mythic drops to Legendary only
+  expect([...rev.map.values()].filter(t => t === 'S').length).toBe(1);
+  expect(rev.map.get('k13')).toBe('S');                                        // the least given Legendary takes its place
+  // a long tail of never-given answers doesn't creep up a tier
+  const tail = C.rankTiers(mk(i => i < 4 ? 0.2 : 0));
+  expect(hands.slice(4).every((h, j) => tail.map.get('k' + (j + 4)) === h)).toBe(true);
+});
+
 test('minimum answers: every level keeps enough dealt prompts, and scheduled AI prompts clear the bar', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), MIN = Number((html.match(/const MIN_ANSWERS = (\d+)/) || [])[1]);
   expect(MIN).toBeGreaterThanOrEqual(10);
