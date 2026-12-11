@@ -97,7 +97,7 @@ export function makeVersus(c: Ctx) {
     // the player's own /validate may have added it a moment ago.
     for (const fresh of [false, true]) {
       const v = await c.view(pid, fresh), e = v && v.answers.find((a: any) => a.key === key && !v.rejected.has(a.key));
-      if (e) { const t = C.capTier({ ai: true }, tier === 'S' ? 'A' : tier); return { tier: e.status === 'approved' && tier !== 'S' ? tier : t, name: e.name }; }
+      if (e) { const t = C.capTier({ ai: true, cap: e.cap }, tier === 'S' ? 'A' : tier); return { tier: e.status === 'approved' && tier !== 'S' ? tier : t, name: e.name }; }
     }
     return null;
   }

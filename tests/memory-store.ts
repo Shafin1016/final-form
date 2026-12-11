@@ -28,6 +28,7 @@ export function memoryStore(opts: { latencyMs?: number; now?: () => number } = {
       return { n: [...bins.values()].reduce((s, x) => s + x, 0), bins: Array.from({ length: nb }, (_, i) => bins.get(i) || 0), pn, ans }; },
     async log(p, n, o, ms, d) { logs.push({ p, n, o, ms, d }); },
     async queue(limit) { return { answers: [...A.values()].filter(a => a.status === 'ai').slice(0, limit), verdicts: [...V.values()].filter(v => v.review_status === 'open').slice(0, limit) }; },
+    async awardTier(p, key, t) { const r = A.get(k2(p, key)); if (!r || r.status !== 'ai' || r.awarded_tier) return false; r.awarded_tier = t; return true; },
     async setAnswer(p, key, patch) { const r = A.get(k2(p, key)); if (!r) return null; Object.assign(r, patch); return { ...r }; },
     async setVerdict(p, n, patch) { const r = V.get(k2(p, n)); if (r) Object.assign(r, patch); },
     async approved() { return [...A.values()].filter(a => a.status === 'approved'); },

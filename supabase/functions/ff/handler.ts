@@ -71,7 +71,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     const p = PROMPTS.get(pid), live = rows.filter(r => r.status !== 'rejected');
     const v: any = { at: now(), rows, keys: p.keys, answers: p.answers.slice(), rejected: new Set<string>() };
     for (const r of rows) if (r.status === 'rejected') for (const k of [r.key, ...(r.aliases || [])]) if (!p.keys.has(k)) v.rejected.add(k);  // a rejected spelling never blocks the bank answer itself
-    C.addExtra(v, live.map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status })));
+    C.addExtra(v, live.map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status, awarded: r.awarded_tier || null })));
     // the prompt's wide pool (wiki-checked offline): accepted like the game accepts it, unless a reviewer rejected that answer
     const pool = ((deps.pools ?? (POOLS as any))[pid] || []).filter((e: any) => !v.rejected.has(e.key) && !rows.some(r => r.key === e.key));
     C.addExtra(v, pool.map((e: any) => ({ ...e, status: 'pool' })));
@@ -88,7 +88,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
   }
   const versus = makeVersus({ store, now, prompts: PROMPTS, bg, deps: deps.versus || null,
     view: async (pid, fresh) => { if (fresh) views.delete(pid); return (await getViews([pid])).get(pid); } });
-  const pubAnswer = (a: any, status: string, alias = false) => ({ key: a.key, name: a.name, tier: a.tier || null, status, alias });
+  const pubAnswer = (a: any, status: string, alias = false) => ({ key: a.key, name: a.name, tier: a.tier || null, status, alias, ...(a.cap ? { awarded: a.cap } : {}) });
   const elapsed = (t0: number) => now() - t0;
 
   async function validate(pid: string, rawIn: string, player: string, ip: string) {
@@ -159,7 +159,7 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
   async function answers(ids: string[]) {
     ids = [...new Set(ids)].filter(id => PROMPTS.has(id)).slice(0, 12);
     const vm = await getViews(ids), out: Record<string, unknown[]> = {};
-    for (const id of ids) out[id] = vm.get(id)!.rows.filter(r => r.status !== 'rejected').map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status }));
+    for (const id of ids) out[id] = vm.get(id)!.rows.filter(r => r.status !== 'rejected').map(r => ({ key: r.key, name: r.name, aliases: r.aliases, tier: r.tier, status: r.status, ...(r.awarded_tier ? { awarded: r.awarded_tier } : {}) }));
     return { answers: out };
   }
 
@@ -179,6 +179,11 @@ export function makeApp(store: Store, ai: AiConfig | null, settings: Partial<Set
     const data = JSON.parse(JSON.stringify(run)); if (JSON.stringify(data).length > 12000) return { http: 413, error: 'run too large' };
     const recorded = await store.recordRun(player, Math.round(run.ts), Number.isInteger(run.day) ? run.day : null, String(run.mode || '').slice(0, 12), score, String(run.rank || '').slice(0, 12), data, Math.min(NBINS - 1, Math.floor(score / BIN)), ans);
     statsCache = null;
+    // the first game that scores an unreviewed (AI-checked) answer fixes its tier for everyone: A or B, whichever it got
+    if (recorded) for (const a of run.ans) { const k = a && typeof a.a === 'string' ? a.a : null, t = a && a.t;
+      if (!k || (t !== 'A' && t !== 'B') || !PROMPTS.has(a.p) || PROMPTS.get(a.p).answers.some((x: any) => x.key === k)) continue;
+      const row = vm.get(a.p)!.rows.find(r => r.key === k);
+      if (row && row.status === 'ai' && !row.awarded_tier) { try { if (await store.awardTier(a.p, k, t)) views.delete(a.p); } catch (e) { console.warn('award', e); } } }
     return { ok: true, recorded };
   }
 

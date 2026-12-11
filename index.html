@@ -817,10 +817,11 @@ function rawTier(p, ans) { const c = tierTable(p); let t = c.map.get(ans.key);
   return t; }
 // answers no person has reviewed yet (AI-validated) never score above the cap, so "nobody has said it yet" can't mean Mythic.
 // The cap rotates: of every four AI-confirmed answers it pulls down to B, the fourth lands at A (Legendary) instead.
-// Solo only: Versus tiers are checked by the server and stay at the cap.
+// Solo only: Versus tiers are checked by the server and stay at the cap. The first game to score an answer saves its tier
+// (A or B) on the server at the end of the run (/run), and that becomes the answer's cap for every later player.
 const LIFTED = new Set();
 function dynTier(p, ans) { const t = rawTier(p, ans), c = capTier(ans, t); return c !== t && LIFTED.has(p.id + '|' + ans.key) ? 'A' : c; }
-function aiLift(p, ans) { if ((G && G.vs) || !ans || !ans.ai) return; const t = rawTier(p, ans); if (capTier(ans, t) === t) return;
+function aiLift(p, ans) { if ((G && G.vs) || !ans || !ans.ai || ans.cap) return;   // a tier already saved for everyone isn't rotated const t = rawTier(p, ans); if (capTier(ans, t) === t) return;
   let n = 1; try { n = (+localStorage.getItem('ff_aiLift') || 0) + 1; localStorage.setItem('ff_aiLift', n); } catch (e) {}
   if (n % 4 === 0) LIFTED.add(p.id + '|' + ans.key); }
 
