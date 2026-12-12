@@ -581,7 +581,7 @@ button{font-family:inherit;cursor:pointer}
 <p style="margin-top:10px;font-size:13px;color:var(--muted)">Anonymous play statistics: <button type="button" class="linkbtn" id="phToggle">off</button> · <a href="privacy" style="color:var(--muted)">Privacy</a></p>
   <div style="margin-top:16px;text-align:right"><button class="btn main" id="howClose">Got it</button></div></div></div>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Anonymous play statistics">
-  <p><b>Help tune the game?</b> We'd like to count anonymous play statistics<span>: rounds, rarity tiers, timings and scores</span>. Never what you type, never who you are.</p>
+  <p><b>Help tune the game?</b> We'd like to count anonymous play statistics<span>: rounds, rarity tiers, timings, scores and which buttons get tapped</span>. Never what you type, never who you are.</p>
   <div class="consent-btns"><button class="btn main" type="button" id="consentYes">Allow</button><button class="btn ghost" type="button" id="consentNo">No thanks</button></div>
 </div>
 <div class="modal" id="repModal"><div class="card"><h3>Your play report</h3>
@@ -611,16 +611,29 @@ button{font-family:inherit;cursor:pointer}
 (() => {
 /* ================= ANALYTICS (opt-in) =================
    PostHog loads only after the player taps Allow on the notice; the choice is kept in this browser. We send game
-   events only (no autocapture, no session recording, no person profiles), and never the text a player types. */
+   events, our own button-tap counts and PostHog heatmaps (tap positions); no autocapture, which would send button
+   text and attributes, some of which hold what the player typed. No session recording, no person profiles. */
 const PH = { key: 'phc_pgWD7ZPR46TmDgftXmEDwy59NZVaj5yZeJW2iheS42nv', host: 'https://us.i.posthog.com', js: 'https://us-assets.i.posthog.com/static/array.js' };
 let phOn = false; const phQueue = [];
 const consentOf = () => { try { return localStorage.getItem('ff_consent'); } catch (e) { return null; } };
 function loadPH() { if (phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
-  el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
+  el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, enable_heatmaps: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
   document.head.appendChild(el); }
 function track(e, props) { if (consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
 function setConsent(v) { try { localStorage.setItem('ff_consent', v); } catch (e) { } $('consent').hidden = true; $('phToggle').textContent = v === 'yes' ? 'on · turn off' : 'off · turn on';
-  if (v === 'yes') loadPH(); else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
+  if (v === 'yes') { loadPH(); if (phOn && window.posthog) { try { window.posthog.opt_in_capturing(); } catch (e) { } } screenSeen(true); } else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
+// Which buttons get pressed, and on which screen. Sends a stable name only (the element's id, or its class and data
+// kind/tier), never its text: some labels repeat what the player typed ("No, “…”"). Pair with screen_viewed to see
+// buttons that are shown but rarely pressed.
+function tapWhere() { const m = document.querySelector('.modal.on'); if (m) return m.id; const sc = document.querySelector('.screen.on'); return sc ? sc.id + (sc.dataset.view ? ':' + sc.dataset.view : '') : ''; }
+const tapName = el => el.id || [el.classList[0] || el.tagName.toLowerCase(), el.dataset.kind || el.dataset.k || el.dataset.t || (el.dataset.d ? 'd' + el.dataset.d : ''), el.dataset.n].filter(Boolean).join(':');
+document.addEventListener('click', e => { if (consentOf() !== 'yes') return; const el = e.target.closest && e.target.closest('button, a[href], [role=button]'); if (!el) return;
+  track('ui_tap', { el: tapName(el), screen: tapWhere(), kbd: e.detail === 0, link: el.tagName === 'A' ? (el.getAttribute('href') || '').split(/[?#]/)[0] : undefined }); }, true);
+let lastScreen = '';
+function screenSeen(fresh) { if (consentOf() !== 'yes') return; const w = tapWhere(); if (w && (fresh || w !== lastScreen)) { lastScreen = w; track('screen_viewed', { screen: w }); } }
+{ const mo = new MutationObserver(() => screenSeen());   // screens and pop-ups only, not the combat stage
+  for (const el of document.querySelectorAll('.screen, .modal')) mo.observe(el, { attributes: true, attributeFilter: ['class', 'data-view'] });
+  screenSeen(); }
 
 /* ================= DAILY STREAK ================= */
 function streakRead() { try { return JSON.parse(localStorage.getItem('ff_streak') || '{}'); } catch (e) { return {}; } }
