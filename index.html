@@ -1216,8 +1216,12 @@ async function endGame() {
   if (isDaily(G.mode)) { try { localStorage.setItem(DAILY_MODES[G.mode].key + DAY, JSON.stringify(run)); } catch (e) { } run.streak = bumpStreak(); } showStreak();
   track('game_finished', { mode: run.mode, day: DAYNO, score: run.score, rank: run.rank, kos: run.kos, alive: run.alive, streak: run.streak || 0, mythics: run.ans.filter(a => a.t === 'S').length, misses: run.ans.filter(a => !a.t).length });
   window.__lastRun = run;
-  show('results'); renderResults(run, null);
-  const where = await Store.save(run); const all = await Store.stats(); if (all) { all.stats = blend(all.stats); EFF = all.stats; } renderResults(run, all, where);
+  // the board and the graph draw at once from the stats loaded when the game started, with this run added; the
+  // saved run and fresh stats then update the numbers in place (no second count-up or graph sweep)
+  const early = withRun(EFF, run); show('results'); renderResults(run, { stats: early, early: true }); const shown = performance.now();
+  const where = await Store.save(run); const all = await Store.stats(); if (all) { all.stats = blend(all.stats); EFF = all.stats; if (all.stats.n < early.n) all.stats = withRun(all.stats, run); }   // stats cached from before this run: count it, so the board never shrinks
+  await wait(Math.max(0, 1200 - (performance.now() - shown)));   // let the graph finish drawing in first
+  renderResults(run, all, where, true);
 }
 // Krillion-style answer browser for one prompt: tier chips with counts, search, scrollable list (rarest tier first)
 function answerBrowser(box) {
@@ -1235,7 +1239,8 @@ function answerBrowser(box) {
   box.querySelectorAll('.ab-chip').forEach(c => c.onclick = () => { tier = c.dataset.t; box.querySelectorAll('.ab-chip').forEach(o => o.classList.toggle('on', o === c)); I.placeholder = `Search ${tier === 'all' ? 'all' : TIERS[tier].name} answers…`; draw(); });
   I.oninput = () => { q = I.value; draw(); }; draw();
 }
-function renderResults(run, all, where) {
+function withRun(S, run) { const b = S.bins.slice(); b[Math.min(NBINS - 1, Math.floor(run.score / BIN))]++; return { ...S, n: S.n + 1, bins: b, liveN: (S.liveN || 0) + 1 }; }
+function renderResults(run, all, where, quiet) {
   const N = run.ans.length, s7 = per7(run.score, N), rank = rankOf(s7), ri = RANKS.indexOf(rank), next = RANKS[ri + 1];
   const md = $('medal'); md.className = 'medal ' + rank.key; md.style.setProperty('--m-c', rank.c); md.style.setProperty('--m-i', rank.i); $('rankName').style.setProperty('--m-k', RANK_INK[rank.key]); $('rankName').textContent = rank.name;
   $('medalGlyph').innerHTML = medalSVG(rank);
@@ -1243,7 +1248,7 @@ function renderResults(run, all, where) {
   $('resHead').textContent = (run.mode === 'daily' ? dateLabel(run.day) : isDaily(run.mode) ? `${DAILY_MODES[run.mode].label} · ${dateLabel(run.day)}` : run.mode === 'challenge' ? 'Challenge' : run.prac ? `Practice · ${pracName(run.prac)}` : 'Practice run') + (run.alive ? ' · Complete' : ' · Defeated');
   const vl = $('vsLine'); vl.hidden = !run.vs;
   if (run.vs) { const who = run.vs.n || 'Your friend', d = run.score - run.vs.sc; vl.innerHTML = ''; vl.append(`vs ${who}: ${run.score} – ${run.vs.sc} · `); const b = document.createElement('b'); b.className = d > 0 ? 'win' : d < 0 ? 'lose' : ''; b.textContent = d > 0 ? 'You win!' : d < 0 ? `${who} wins` : 'Tie!'; vl.append(b); }
-  if (!all) countUpEl($('bigScore'), run.score);
+  if (!quiet) countUpEl($('bigScore'), run.score);
   const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(s7 / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
   const pct = n > 1 ? Math.round(clamp((below + Math.max(0, same - 1) / 2) / (n - 1)) * 100) : null;
   const hits = run.ans.filter(a => a.t).length, best = run.ans.reduce((b, a) => a.t && (!b || ORDER.indexOf(a.t) < ORDER.indexOf(b)) ? a.t : b, null);
@@ -1251,7 +1256,7 @@ function renderResults(run, all, where) {
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((s7 - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${Math.ceil((next.min - s7) * N / 7)} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
-  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, s7, run.score);
+  $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, s7, run.score, quiet);
   $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}${N !== 7 ? ` · placed by points per round, as ${Math.round(s7)} over 7` : ''}` : '';
   $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
   const P = id => PROMPTS.find(p => p.id === id);
@@ -1260,15 +1265,15 @@ function renderResults(run, all, where) {
     return `<tr><td class="n">${i + 1}</td><td><div class="qq">${p.q}<small>${p.cat} · ${p.src}</small></div><div class="rare">Rarest picks: <em>${rare.join(', ') || '—'}</em></div><button type="button" class="abtog" data-i="${i}">All answers ▾</button></td><td class="aa">${ansName ? (a.t === 'S' ? `<span class="mythT">${ansName}</span>` : ansName) : '<span style="color:var(--muted)">No answer</span>'}${a.miss && a.miss.length ? `<div class="misses">${a.miss.map(m => { const on = (run.claims || []).some(c => c.p === a.p && c.raw === m); return `<span><s>✕ ${esc(m)}</s><button type="button" class="claim${on ? ' on' : ''}" data-p="${a.p}" data-raw="${esc(m)}">${on ? 'Flagged ✓' : 'I think this is an answer'}</button></span>`; }).join('')}</div>` : ''}</td><td><span class="tc${T ? MY(a.t) : ''}" style="background:${T ? T.col : 'var(--X)'}">${a.t || '✕'}</span></td><td class="pp" style="color:${T ? T.col : 'var(--muted)'}">+${a.pts}</td></tr><tr class="ab-row" hidden><td colspan="5"><div class="ab" data-p="${a.p}" data-a="${a.a || ''}"></div></td></tr>`; }).join('');
   $('recap').querySelectorAll('.abtog').forEach(b => b.onclick = () => { const row = b.closest('tr').nextElementSibling, open = row.hidden; row.hidden = !open; b.textContent = open ? 'Hide answers ▴' : 'All answers ▾'; if (open) answerBrowser(row.querySelector('.ab')); });
   $('recap').querySelectorAll('.claim').forEach(b => b.onclick = () => { if (b.classList.contains('on')) return; const raw = b.dataset.raw, pid = b.dataset.p; addClaim(pid, raw); run.claims = run.claims || []; if (!run.claims.some(c => c.p === pid && c.raw === raw)) run.claims.push({ p: pid, raw }); b.classList.add('on'); b.textContent = 'Flagged ✓'; Store.patch(run); toast('Thanks — flagged for review'); });
-  $('foot').textContent = all ? (all.shared ? 'Scores are shared with everyone who plays this page.' : API ? 'Scores are saved on this device only — the score server could not be reached.' : 'Scores are saved on this device only — shared scoring needs a signed-in view of the published game.') : '';
-  window.__resultsReady = !!all;
+  $('foot').textContent = all && !all.early ? (all.shared ? 'Scores are shared with everyone who plays this page.' : API ? 'Scores are saved on this device only — the score server could not be reached.' : 'Scores are saved on this device only — shared scoring needs a signed-in view of the published game.') : '';
+  window.__resultsReady = !!(all && !all.early);
 }
-function countUpEl(el, to) { const t0 = performance.now(), d = 1300; const f = () => { const k = Math.min(1, (performance.now() - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; f(); }
+function countUpEl(el, to) { const t0 = performance.now(), d = 800; const f = () => { const k = Math.min(1, (performance.now() - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; f(); }
 function medalSVG(r) { const c = r.ink; return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 14 L60 38 L86 40 L66 57 L72 83 L50 69 L28 83 L34 57 L14 40 L40 38 Z" fill="${c}" fill-opacity=".85"/><path d="M50 22 L57.5 40 L77 41.5 L62 54 L66.5 73.5 L50 63 L33.5 73.5 L38 54 L23 41.5 L42.5 40 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>${RANKS.indexOf(r) >= 2 ? `<circle cx="50" cy="50" r="44" stroke="${c}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 4"/>` : ''}</svg>`; }
 // where you stand: the score spread as a smooth curve. The part of the field you beat is lit in the rank colours,
 // the rest stays dark, and a marker drops onto the curve at your score. It draws in left to right once.
 let histRAF = 0;
-function drawHist(binsIn, mine, shown = mine) { cancelAnimationFrame(histRAF);
+function drawHist(binsIn, mine, shown = mine, quiet = false) { cancelAnimationFrame(histRAF);
   const cv = $('hist'), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth || 900, H = 210; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
   const MAX = 700, nb = NBINS, bins = binsIn.slice(0, nb), pl = 10, pr = 10, pb = 40, pt = 22, base = H - pb, X = sc => pl + sc / MAX * (W - pl - pr);
   // smooth the bins into a density: one point every few pixels, gaussian kernel over the bin centres
@@ -1276,7 +1281,7 @@ function drawHist(binsIn, mine, shown = mine) { cancelAnimationFrame(histRAF);
   for (let k = 0; k <= N; k++) { const sc = k / N * MAX; let v = 0; for (let b = 0; b < nb; b++) if (bins[b]) { const d = (sc - (b + .5) * BIN) / sig; v += bins[b] * Math.exp(-d * d / 2); } ys.push(v); }
   const top = Math.max(1e-9, ...ys), Y = v => base - (base - pt - 8) * v / top, px = k => pl + k / N * (W - pl - pr), yAt = sc => Y(ys[Math.round(clamp(sc / MAX) * N)]);
   const COL = ['#c98652', '#c8d0da', '#e8b53e', '#9fd0ff'], mx = X(Math.min(mine, MAX)), empty = !bins.some(Boolean);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || FAST, t0 = performance.now();
+  const still = quiet || matchMedia('(prefers-reduced-motion: reduce)').matches || FAST, t0 = performance.now();
   const frame = () => { const k = still ? 1 : clamp((performance.now() - t0) / 1100), e = 1 - Math.pow(1 - k, 3), xr = pl + (W - pl - pr) * e;
     g.clearRect(0, 0, W, H);
     // faint grid, axis ticks and rank names along the bottom
