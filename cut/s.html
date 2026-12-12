@@ -1508,16 +1508,19 @@ if (window.EMBED) { const ID = new URLSearchParams(location.search).get('id'); w
   const done = () => { clearInterval(watch); if (!live) return; live = false; AUD.paused = true; window.__freeze = true; parent.postMessage({ ff: 'done', id: ID }, '*'); };
   // warm-up: play the whole clip once, unseen, in small slices of idle time, so every effect has been drawn before the
   // player sees it (the first draw of a new effect is what stalls). A real play request cuts it short.
-  // Only in real idle time, as much as the idle slot allows (Safari has no requestIdleCallback: a slice every 40 ms).
-  // 'cool' (the player's prompt went live) drops it without reporting; it starts over the next time it is asked.
-  let warming = false, cool = false;
-  const warm = () => { if (live || !window.__at) return; if (warming) { cool = false; return; } warming = true; cool = false; const was = window.__freeze; window.__freeze = true; reset(); playing = true;
-    const END = (window.__T && window.__T.end) || 30; let n = 0;
-    const next = () => window.requestIdleCallback ? requestIdleCallback(slice) : setTimeout(slice, 40);
-    const slice = dl => { if (live) { warming = false; return; }
-      if (cool) { warming = false; playing = false; try { window.__at(0); } catch (e) { } playing = false; window.__freeze = was; return; }
-      try { do { let sdt = 0; for (let k = 0; k < 4 && playing && t < END; k++) sdt = step(1 / 60); render(sdt); n++; } while (dl && dl.timeRemaining() > 6 && playing && t < END && n < 6000); } catch (e) { n = 1e9; }
-      if (playing && t < END && n < 6000) return next();
+  // Only in idle time where the browser offers it (Safari has no requestIdleCallback), as much as the idle slot allows.
+  // 'cool' (the player is busy: a prompt went live, a tap or a key) pauses it where it is, at once and without a
+  // redraw; the next 'warm' carries on from there, so interruptions never throw away work already done.
+  let warming = false, cool = false, wAt = -1, n = 0;
+  const warm = () => { if (live || !window.__at) return; if (warming) { cool = false; return; } warming = true; cool = false; const was = window.__freeze; window.__freeze = true;
+    if (!(wAt > 0 && t === wAt)) { reset(); n = 0; } wAt = -1; playing = true;   // resume only if nothing has moved the clip since the pause
+    const END = (window.__T && window.__T.end) || 30;
+    // after each slice, rest as long as it took, so warm-up never holds the page more than half the time
+    const next = d => setTimeout(() => window.requestIdleCallback ? requestIdleCallback(slice, { timeout: 1000 }) : slice(), Math.max(40, d || 0));
+    const slice = dl => { if (live) { warming = false; wAt = -1; return; }
+      if (cool) { warming = false; playing = false; wAt = t; window.__freeze = was; return; }
+      const s0 = performance.now(); try { do { let sdt = 0; for (let k = 0; k < 4 && playing && t < END; k++) sdt = step(1 / 60); render(sdt); n++; } while (dl && dl.timeRemaining() > 6 && playing && t < END && n < 6000); } catch (e) { n = 1e9; }
+      if (playing && t < END && n < 6000) return next(performance.now() - s0);
       warming = false; playing = false; try { window.__at(0); } catch (e) { } playing = false; window.__freeze = was; parent.postMessage({ ff: 'warmed', id: ID }, '*'); };
     next(); };
   addEventListener('message', e => { const m = e.data || {}; if (!m.ff) return;

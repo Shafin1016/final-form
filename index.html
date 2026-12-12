@@ -847,7 +847,7 @@ let soundOn = localStorage.getItem('ff_sound') !== 'off', AC = null;
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // one preloaded audio element per cutscene, so sound starts the instant a cutscene does
 // bump when cutscenes or their sounds change, so browsers fetch the new files instead of a cached copy
-const CUT_V = '202612110100';   // moves.html has its own copy (V): keep them equal
+const CUT_V = '202612120100';   // moves.html has its own copy (V): keep them equal
 const AUDS = {};
 function cutAudio(id, url) { if (AUDS[id]) return AUDS[id]; const el = new Audio(); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = url + (url.includes('?') ? '&' : '?') + 'v=' + CUT_V; try { el.load(); } catch (e) { } AUDS[id] = el; return el; }
 // runs on taps and keystrokes, so after the first time it only touches what is still locked (cheap enough per key)
@@ -870,7 +870,7 @@ function note(t0, type, f0, f1, a, peak, dur) { const B = sbus(), o = AC.createO
 const PENT = [0, 2, 4, 7, 9]; const deg = k => 392 * Math.pow(2, (PENT[((k % 5) + 5) % 5] + 12 * Math.floor(k / 5)) / 12);
 // a muted pluck: a soft triangle with a faint octave, gone in a quarter second
 function pluck(t, f, v = 1, len = .22) { note(t, 'triangle', f, f, .006, .08 * v, len); note(t, 'sine', f * 2, f * 2, .004, .02 * v, len * .5); }
-function sfx(type, o = {}) { if (!soundOn || !AC) return; try { const t0 = AC.currentTime + .01;
+function sfx(type, o = {}) { if (!soundOn || !AC) return; if (AC.state !== 'running') { try { AC.resume(); } catch (e) { } return; } /* never play a sound late: a suspended context would queue it for when it wakes */ try { const t0 = AC.currentTime + .01;
   if (type === 'tick') note(t0, 'sine', o.hi ? 1175 : 988, o.hi ? 1175 : 988, .004, .025, .05);
   else if (type === 'strike') note(t0, 'triangle', 294, 247, .008, .04, .12);   // a soft "nope"
   else if (type === 'miss') note(t0, 'triangle', 262, 196, .01, .045, .25);
@@ -924,13 +924,18 @@ addEventListener('message', e => { const m = e.data; if (!m || !m.ff) return;
 // clips. Not while the page is still loading (warmOK) and never while a prompt is live: the cutscene pages share the
 // main thread, and typing comes first. x is the live backdrop, so it never warms (its warm-up would draw the counter
 // on screen). A clip that is about to play jumps the queue (see resolve).
-const warmed = {}, WARM_ORDER = ['e', 'e2', 'd', 'd2', 'i', 'c', 'k', 'b', 'b2', 'a', 's']; let warmingId = null, warmFirst = null, warmOK = false, warmTok = 0;
+// It also waits for the player: any tap or key pauses it (the clip keeps its place) until 1.5 s of quiet, and a new
+// screen gets 2.5 s to settle first.
+const warmed = {}, WARM_ORDER = ['e', 'e2', 'd', 'd2', 'i', 'c', 'k', 'b', 'b2', 'a', 's']; let warmingId = null, warmFirst = null, warmOK = false, quietAt = 0, quietT = 0;
+function busy(ms) { quietAt = Math.max(quietAt, performance.now() + ms); coolWarm(); clearTimeout(quietT); quietT = setTimeout(warmNext, quietAt - performance.now() + 20); }
+addEventListener('pointerdown', () => busy(1500), { capture: true, passive: true }); addEventListener('keydown', () => busy(1500), { capture: true, passive: true });
 const answering = () => !!(G && !G.locked && !G.over && $('play').classList.contains('on') && $('askView').style.display !== 'none');
-function warmNext() { if (!warmOK || warmingId || activeCut || FAST || answering()) return; const id = [warmFirst, ...WARM_ORDER].find(k => k && k !== 'x' && ready[k] && !warmed[k]); if (!id) return; warmingId = id; post(id, { ff: 'warm' });
-  const tok = ++warmTok; setTimeout(() => { if (warmTok === tok && warmingId === id) { warmingId = null; warmNext(); } }, 15000); }
+function warmNext() { if (!warmOK || warmingId || activeCut || FAST || answering()) return; const id = [warmFirst, ...WARM_ORDER].find(k => k && k !== 'x' && ready[k] && !warmed[k]); if (!id) return;
+  if (id !== warmFirst && performance.now() < quietAt) return;   // the clip about to play may warm behind the reveal card; the rest wait for quiet
+  warmingId = id; post(id, { ff: 'warm' }); }
 function prewarm(id) { if (FAST || id === 'x' || warmed[id]) return; warmFirst = id; if (!warmingId) warmNext(); }
-// a prompt went live: stop the warm-up in progress (it starts over later)
-function coolWarm() { if (!warmingId) return; post(warmingId, { ff: 'cool' }); warmingId = null; warmTok++; }
+// a prompt went live or the player is busy: pause the warm-up in progress (the clip carries on from there later)
+function coolWarm() { if (!warmingId) return; post(warmingId, { ff: 'cool' }); warmingId = null; }
 function post(id, msg) { try { frames[id].contentWindow.postMessage(msg, '*'); } catch (e) { } }
 function curFoe() { return G && G.vs ? (G.vsGone ? 'none' : 'twin') : foe(G ? G.rvN : 0).id; }
 function showBackdrop() { post('x', { ff: 'still', t: .3, rival: G && G.emptyStage ? 'none' : curFoe() }); for (const id of CUT_IDS) frames[id] && frames[id].classList.toggle('vis', id === 'x'); placeHero(); }
@@ -973,7 +978,7 @@ const TILT = [-6, 4, -3, 5, -4, 3], RANK_SEAL = { bronze: ['銅', '#d39062'], si
 $('ladder').innerHTML = ORDER.map((k, i) => { const T = TIERS[k], dmg = k === 'S' ? 'Instant K.O.' : `${T.pts} damage${T.taken ? `, costs ${T.taken} HP` : ''}`; return `<div class="tier${k === 'S' ? ' mythic' : ''}" style="--c:${T.col};--r:${TILT[i]}deg"><span class="hanko" aria-hidden="true">${k === 'S' ? '<i>S</i>' : k}</span><b>${T.name}</b><span>${Object.values(T.abil).join(' / ')}</span><em>${dmg}</em></div>`; }).join('');
 $('rankList').innerHTML = RANKS.map((r, i) => { const [kj, c] = RANK_SEAL[r.key]; return `<div class="rk" style="--c:${c};--r:${TILT[i + 1]}deg"><span class="hanko" aria-hidden="true">${kj}</span><div><b>${r.name}</b><span>${i === 0 ? `under ${RANKS[1].min}` : `${r.min}+`} points</span></div></div>`; }).join('');
 { const d = dayDate(DAY), s = $('dateSeal'); s.innerHTML = `<small>${d.toLocaleDateString('en', { month: 'short' }).toUpperCase()}</small>${d.getDate()}`; s.setAttribute('aria-label', d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })); }
-const show = id => { for (const s of ['home', 'play', 'results', 'practice', 'versus', 'vsres']) $(s).classList.toggle('on', s === id); placeHero(); setTimeout(warmNext, 400); scrollTo({ top: 0, behavior: 'smooth' }); };
+const show = id => { for (const s of ['home', 'play', 'results', 'practice', 'versus', 'vsres']) $(s).classList.toggle('on', s === id); placeHero(); busy(2500); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('howBtn').onclick = () => $('howModal').classList.add('on'); $('howClose').onclick = () => $('howModal').classList.remove('on');
 for (const m in DAILY_MODES) $(DAILY_MODES[m].btn).onclick = () => { unlockAudio(); startGame(m); };
 $('playPractice').onclick = () => { unlockAudio(); if (Q.get('set')) startGame('practice'); else openPractice(); };   // a ?set= link plays that set straight away
@@ -1120,7 +1125,7 @@ async function resolve(ans, why, raw) {
   if (G.vs) { tier = await vsSubmit(G.round, ans, tier, why); if (!tier && ans) why = why || 'unverified'; }   // the server checks the hit
   const T = tier ? TIERS[tier] : null;
   // versus: no clip for a round without a hit (the friend's counter comes after); damage instead of health
-  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : G.vs ? null : 'x'; if (cut) prewarm(cut); const cut0 = performance.now(), abil = tier ? T.abil[cut] : 'Enemy Counter';
+  const cut = tier ? T.cuts[Math.floor(Math.random() * T.cuts.length)] : G.vs ? null : 'x'; if (cut) prewarm(cut); const abil = tier ? T.abil[cut] : 'Enemy Counter';
   const pts = tier ? T.pts : 0, dealt = tier ? (G.vs ? VSX.dmgOf(tier, TIERS) : tier === 'S' ? G.rv : T.pts) : 0, taken = G.vs ? 0 : tier ? T.taken : CFG.missDmg;
   // reveal panel
   $('askView').style.display = 'none'; $('reveal').classList.add('on'); const tb = $('rvTier'); tb.textContent = tier || '✕'; tb.style.background = tier ? T.col : 'var(--X)'; mythify(tier); tb.classList.remove('stamp'); tb.offsetWidth; tb.classList.add('stamp');
@@ -1135,8 +1140,6 @@ async function resolve(ans, why, raw) {
   G.res[G.round] = { miss: (G.rmiss || []).slice(), p: p.id, a: tier ? ans.key : null, name: tier ? ans.name : null, raw: raw || null, tier, pts, dealt, taken, cut, why: why || null, ms: Math.round(CFG.time * 1000 - (G.timeLeft ? G.timeLeft() : 0)) }; if (tier && G.lastSug && G.lastSug === raw) G.res[G.round].sug = true;
   drawTrack(); track('round_played', { mode: G.mode, round: G.round + 1, prompt: p.id, tier: tier || 'miss', why: why || null, src: G.via, ms: G.res[G.round].ms, misses: (G.rmiss || []).length, suggestion: !!G.res[G.round].sug });
   await wait(FAST ? 0 : 900);
-  // cover-up: a clip that hasn't been warmed yet finishes warming behind the reveal card (at most .7 s more)
-  while (!FAST && cut && cut !== 'x' && !warmed[cut] && (warmingId === cut || warmFirst === cut) && performance.now() - cut0 < 1600) await wait(50);
   if (cut) await playCut(cut, G.vs ? dealt : pts, null, G.vs ? { ptsL: 'D A M A G E' } : null);
   // apply results after the cutscene
   const s0 = G.score; G.score += pts; countUp(s0, G.score);
