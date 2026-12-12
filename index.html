@@ -615,11 +615,13 @@ button{font-family:inherit;cursor:pointer}
    text and attributes, some of which hold what the player typed. No session recording, no person profiles. */
 const PH = { key: 'phc_pgWD7ZPR46TmDgftXmEDwy59NZVaj5yZeJW2iheS42nv', host: 'https://us.i.posthog.com', js: 'https://us-assets.i.posthog.com/static/array.js' };
 let phOn = false; const phQueue = [];
+// only the live site counts: local servers, test hosts and Cloudflare preview builds send nothing (add ?stats=on to check events there)
+const PH_LIVE = /(^|\.)playobscuro\.app$/.test(location.hostname) || new URLSearchParams(location.search).get('stats') === 'on';
 const consentOf = () => { try { return localStorage.getItem('ff_consent'); } catch (e) { return null; } };
-function loadPH() { if (phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
+function loadPH() { if (!PH_LIVE || phOn || document.getElementById('phjs')) return; const el = document.createElement('script'); el.id = 'phjs'; el.async = true; el.src = PH.js;
   el.onload = () => { try { window.posthog.init(PH.key, { api_host: PH.host, person_profiles: 'identified_only', autocapture: false, capture_pageview: true, capture_pageleave: true, disable_session_recording: true, disable_surveys: true, enable_heatmaps: true, persistence: 'localStorage' }); phOn = true; for (const [e, pr] of phQueue.splice(0)) window.posthog.capture(e, pr); } catch (e) { } };
   document.head.appendChild(el); }
-function track(e, props) { if (consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
+function track(e, props, opts) { if (!PH_LIVE || consentOf() !== 'yes') return; if (phOn && window.posthog) { try { window.posthog.capture(e, props, opts); } catch (x) { } } else { if (phQueue.length < 50) phQueue.push([e, props]); loadPH(); } }
 function setConsent(v) { try { localStorage.setItem('ff_consent', v); } catch (e) { } $('consent').hidden = true; $('phToggle').textContent = v === 'yes' ? 'on · turn off' : 'off · turn on';
   if (v === 'yes') { loadPH(); if (phOn && window.posthog) { try { window.posthog.opt_in_capturing(); } catch (e) { } } screenSeen(true); } else if (phOn && window.posthog) { try { window.posthog.opt_out_capturing(); } catch (e) { } } }
 // Which buttons get pressed, and on which screen. Sends a stable name only (the element's id, or its class and data
@@ -1002,9 +1004,12 @@ $('pracHome').onclick = () => { dailyLabels(); show('home'); };
 $('homeBtn').onclick = () => { dailyLabels(); show('home'); };
 
 /* ================= GAME ================= */
-let G = null, timerT = 0;
+let G = null, timerT = 0, gameT0 = 0;
+// leaving the page mid-game (closing the tab, reloading, going elsewhere): sent once, by beacon so it survives the unload
+addEventListener('pagehide', () => { if (!G || G.over || G.left || !$('play').classList.contains('on') || $('death').classList.contains('on')) return; G.left = true;   // (a defeat is already sent as 'defeated')
+  track('game_abandoned', { mode: G.mode, day: DAYNO, round: G.round + 1, of: G.prompts.length, score: G.score, hp: Math.max(0, G.hp), secs: Math.round((Date.now() - gameT0) / 1000) }, { transport: 'sendBeacon' }); });
 function startGame(mode, prac) {
-  refreshLive(); track('game_started', { mode, day: DAYNO }); $('death').classList.remove('on'); $('stage').classList.remove('quake');
+  refreshLive(); track('game_started', { mode, day: DAYNO }); gameT0 = Date.now(); $('death').classList.remove('on'); $('stage').classList.remove('quake');
   const r = isDaily(mode) ? rng(DAY * 7919 + 13) : rng((Math.random() * 2 ** 31) | 0);
   G = { mode, vs: mode === 'versus' ? VSM : null, prompts: mode === 'versus' ? VSM.m.prompts.map(id => PROMPTS.find(p => p.id === id)) : mode === 'challenge' && CH ? CH.s.map(id => PROMPTS.find(p => p.id === id)) : Q.get('set') ? Q.get('set').split(',').map(id => PROMPTS.find(p => p.id === id)) : isDaily(mode) ? setFor(mode, DAY) : (prac && pracSet(prac.kind, prac.n)) || pickSet(r), prac: prac && pracSet(prac.kind, prac.n) ? prac : null, round: 0, hp: CFG.hp, rv: CFG.rivalHP, rvN: 0, score: 0, res: [], kos: 0, over: false, vsD: 0, vsT: 0 };
   loadExtras(G.prompts); if (AI_DOWN || aiFails) aiHealth();
