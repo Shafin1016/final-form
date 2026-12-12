@@ -565,7 +565,7 @@ button{font-family:inherit;cursor:pointer}
         </div>
       </div>
     </div>
-    <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div class="histpct" id="histPct"></div><div id="seedNote" style="margin-top:8px;font-size:11.5px;color:var(--muted)"></div></div>
+    <div class="card" style="margin-top:12px"><h3>Where you stand · <span id="histN">0</span> runs</h3><canvas class="hist" id="hist"></canvas><div class="histpct" id="histPct"></div></div>
     <div class="card" style="margin-top:12px"><h3>Your rounds</h3><table class="recap" id="recap"></table></div>
     <div class="res-actions"><button class="btn main" id="shareBtn">Share result</button><button class="btn main" id="chalBtn">Challenge a friend</button><button class="btn ghost" id="againBtn">Practice sets</button><button class="btn ghost" id="homeBtn">Home</button><button class="btn ghost" id="reportBtn" hidden>Copy report for the developer</button></div>
     <div class="nextmatch" id="nextMatch"></div>
@@ -1252,13 +1252,12 @@ function renderResults(run, all, where, quiet) {
   const S = all ? all.stats : emptyStats(), n = Math.round(S.n), mb = Math.min(NBINS - 1, Math.floor(s7 / BIN)), below = S.bins.slice(0, mb).reduce((a, b) => a + b, 0), same = S.bins[mb] || 0;
   const pct = n > 1 ? Math.round(clamp((below + Math.max(0, same - 1) / 2) / (n - 1)) * 100) : null;
   const hits = run.ans.filter(a => a.t).length, best = run.ans.reduce((b, a) => a.t && (!b || ORDER.indexOf(a.t) < ORDER.indexOf(b)) ? a.t : b, null);
-  $('resSub').innerHTML = `${hits}/${N} answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? (S.seedW > .5 ? `<br>Early days: most of the board is simulated players, so your place on it is a rough guide.` : '') : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
+  $('resSub').innerHTML = `${hits}/${N} answers landed${best ? ` · best form <b class="${MYT(best)}" style="color:${TIERS[best].col}">${TIERS[best].name}</b>` : ''}${run.kos ? ` · <b>${run.kos}</b> rival${run.kos > 1 ? 's' : ''} K.O.'d` : ''}` + (all ? (pct != null ? '' : `<br>You're the first run on the board.`) : '<br><span style="color:var(--muted)">Loading the leaderboard…</span>');
   $('nextFill').style.background = (next || rank).t; requestAnimationFrame(() => { $('nextFill').style.width = (next ? clamp((s7 - rank.min) / (next.min - rank.min)) * 100 : 100) + '%'; });
   $('nextTxt').textContent = next ? `${Math.ceil((next.min - s7) * N / 7)} points to ${next.name}` : 'Top rank reached';
   const nm = () => { $('nextMatch').textContent = `Next daily in ${untilNext()}${run.streak > 1 ? ` · ${run.streak}-day streak` : ''}`; }; nm(); clearInterval(window.__nmT); window.__nmT = setInterval(nm, 1000);
   $('histN').textContent = n.toLocaleString(); window.__histBins = S.bins; drawHist(S.bins, s7, run.score, quiet);
-  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${S.seedW > .5 ? ' · a rough guide for now' : ''}${N !== 7 ? ` · placed by points per round, as ${Math.round(s7)} over 7` : ''}` : '';
-  $('seedNote').textContent = S.seedW > 0.01 ? `Includes a starter pool of simulated players while the game is new (${Math.round(S.seedW * 100)}% weight now) — it fades out as more people play. ${S.liveN || 0} real run${S.liveN === 1 ? '' : 's'} so far.` : '';
+  $('histPct').innerHTML = all && pct != null ? `Better than <b>${pct}%</b> of ${(n - 1).toLocaleString()} other run${n - 1 === 1 ? '' : 's'}${N !== 7 ? ` · placed by points per round, as ${Math.round(s7)} over 7` : ''}` : '';
   const P = id => PROMPTS.find(p => p.id === id);
   $('recap').innerHTML = run.ans.map((a, i) => { const p = P(a.p), T = a.t ? TIERS[a.t] : null;
     const ansName = a.a ? (p.answers.find(x => x.key === a.a) || {}).name : null, rare = p.answers.filter(x => x.key !== a.a && !x.ai && ['S', 'A'].includes(dynTier(p, x))).sort((x, y) => (shareOf(p.id, x.key) || 0) - (shareOf(p.id, y.key) || 0) || 'SABCDE'.indexOf(x.tier) - 'SABCDE'.indexOf(y.tier)).slice(0, 3).map(x => x.name);
